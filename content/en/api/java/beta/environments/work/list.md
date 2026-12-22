@@ -145,6 +145,8 @@ This endpoint accepts the environment key as a bearer token. It rejects a Claude
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
+    - `RESUMPTION_2026_10_08("resumption-2026-10-08")`
+
 ## Returns
 
 - `class BetaSelfHostedWork`
@@ -273,5 +275,53 @@ public final class Main {
     }
   ],
   "next_page": "next_page"
+}
+```
+
+## Example (Claude Platform on AWS)
+
+```java
+package com.anthropic.example;
+
+import com.anthropic.aws.backends.AwsBackend;
+import com.anthropic.client.AnthropicClient;
+import com.anthropic.client.okhttp.AnthropicOkHttpClient;
+import com.anthropic.models.beta.environments.work.WorkListPage;
+import com.anthropic.models.beta.environments.work.WorkListParams;
+
+public final class Main {
+    private Main() {}
+
+    public static void main(String[] args) {
+        AnthropicClient client = AnthropicOkHttpClient.builder()
+            .backend(AwsBackend.fromEnv())
+            .build();
+
+        WorkListPage page = client.beta().environments().work().list("env_011CZkZ9X2dpNyB7HsEFoRfW");
+    }
+}
+```
+
+## Example (Google Cloud, Anthropic managed)
+
+```java
+package com.anthropic.example;
+
+import com.anthropic.client.AnthropicClient;
+import com.anthropic.client.okhttp.AnthropicOkHttpClient;
+import com.anthropic.googlecloud.backends.GoogleCloudBackend;
+import com.anthropic.models.beta.environments.work.WorkListPage;
+import com.anthropic.models.beta.environments.work.WorkListParams;
+
+public final class Main {
+    private Main() {}
+
+    public static void main(String[] args) {
+        AnthropicClient client = AnthropicOkHttpClient.builder()
+            .backend(GoogleCloudBackend.fromEnv())
+            .build();
+
+        WorkListPage page = client.beta().environments().work().list("env_011CZkZ9X2dpNyB7HsEFoRfW");
+    }
 }
 ```

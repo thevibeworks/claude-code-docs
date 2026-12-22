@@ -347,3 +347,37 @@ Console.WriteLine(modelInfo);
   "type": "model"
 }
 ```
+
+## Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Models;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+ModelRetrieveParams parameters = new() { ModelID = "model_id" };
+
+var modelInfo = await client.Models.Retrieve(parameters);
+
+Console.WriteLine(modelInfo);
+```
+
+## Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Models;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+ModelRetrieveParams parameters = new() { ModelID = "model_id" };
+
+var modelInfo = await client.Models.Retrieve(parameters);
+
+Console.WriteLine(modelInfo);
+```

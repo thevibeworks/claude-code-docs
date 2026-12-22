@@ -202,3 +202,71 @@ var_dump($page);
   "next_page": "page_MjAyNS0wNS0xNFQwMDowMDowMFo="
 }
 ```
+
+## Example (Claude Platform on AWS)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Beta\MemoryStores\Memories\ManagedAgentsMemoryView;
+use Anthropic\Beta\MemoryStores\MemoryVersions\ManagedAgentsMemoryVersionOperation;
+
+use Anthropic\Aws;
+
+$client = new Aws\Client();
+
+$page = $client->beta->memoryStores->memoryVersions->list(
+  'memory_store_id',
+  apiKeyID: 'api_key_id',
+  createdAtGte: new \DateTimeImmutable('2019-12-27T18:11:19.117Z'),
+  createdAtLte: new \DateTimeImmutable('2019-12-27T18:11:19.117Z'),
+  limit: 0,
+  memoryID: 'memory_id',
+  operation: ManagedAgentsMemoryVersionOperation::CREATED,
+  page: 'page',
+  serviceAccountID: 'service_account_id',
+  sessionID: 'session_id',
+  view: ManagedAgentsMemoryView::BASIC,
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($page);
+```
+
+## Example (Google Cloud, Anthropic managed)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Beta\MemoryStores\Memories\ManagedAgentsMemoryView;
+use Anthropic\Beta\MemoryStores\MemoryVersions\ManagedAgentsMemoryVersionOperation;
+
+use Anthropic\GoogleCloud;
+
+$client = new GoogleCloud\Client();
+
+$page = $client->beta->memoryStores->memoryVersions->list(
+  'memory_store_id',
+  apiKeyID: 'api_key_id',
+  createdAtGte: new \DateTimeImmutable('2019-12-27T18:11:19.117Z'),
+  createdAtLte: new \DateTimeImmutable('2019-12-27T18:11:19.117Z'),
+  limit: 0,
+  memoryID: 'memory_id',
+  operation: ManagedAgentsMemoryVersionOperation::CREATED,
+  page: 'page',
+  serviceAccountID: 'service_account_id',
+  sessionID: 'session_id',
+  view: ManagedAgentsMemoryView::BASIC,
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($page);
+```

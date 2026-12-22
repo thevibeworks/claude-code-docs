@@ -133,6 +133,8 @@ Get statistics about the work queue for an environment.
 
   - `:"user-profiles-billing-2026-10-01"`
 
+  - `:"resumption-2026-10-08"`
+
 - `workspace_id: optional String` (header parameter)
 
   Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`).
@@ -199,4 +201,28 @@ puts(beta_self_hosted_work_queue_stats)
   "type": "work_queue_stats",
   "workers_polling": 0
 }
+```
+
+## Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_self_hosted_work_queue_stats = anthropic.beta.environments.work.stats("env_011CZkZ9X2dpNyB7HsEFoRfW")
+
+puts(beta_self_hosted_work_queue_stats)
+```
+
+## Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_self_hosted_work_queue_stats = anthropic.beta.environments.work.stats("env_011CZkZ9X2dpNyB7HsEFoRfW")
+
+puts(beta_self_hosted_work_queue_stats)
 ```

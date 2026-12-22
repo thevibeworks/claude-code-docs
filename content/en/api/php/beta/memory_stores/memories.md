@@ -143,6 +143,58 @@ var_dump($betaManagedAgentsMemory);
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Beta\MemoryStores\Memories\ManagedAgentsMemoryView;
+
+use Anthropic\Aws;
+
+$client = new Aws\Client();
+
+$betaManagedAgentsMemory = $client->beta->memoryStores->memories->create(
+  'memory_store_id',
+  content: 'content',
+  path: '/P',
+  view: ManagedAgentsMemoryView::BASIC,
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($betaManagedAgentsMemory);
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Beta\MemoryStores\Memories\ManagedAgentsMemoryView;
+
+use Anthropic\GoogleCloud;
+
+$client = new GoogleCloud\Client();
+
+$betaManagedAgentsMemory = $client->beta->memoryStores->memories->create(
+  'memory_store_id',
+  content: 'content',
+  path: '/P',
+  view: ManagedAgentsMemoryView::BASIC,
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($betaManagedAgentsMemory);
+```
+
 ## List Memories
 
 `$client->beta->memoryStores->memories->list(string memoryStoreID, ?int depth, ?int limit, ?string page, ?string pathPrefix, ?ManagedAgentsMemoryView view, ?list<AnthropicBeta> betas, ?string workspaceID): PageCursor<ManagedAgentsMemoryListItem>`
@@ -306,6 +358,62 @@ var_dump($page);
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Beta\MemoryStores\Memories\ManagedAgentsMemoryView;
+
+use Anthropic\Aws;
+
+$client = new Aws\Client();
+
+$page = $client->beta->memoryStores->memories->list(
+  'memory_store_id',
+  depth: 0,
+  limit: 0,
+  page: 'page',
+  pathPrefix: 'path_prefix',
+  view: ManagedAgentsMemoryView::BASIC,
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($page);
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Beta\MemoryStores\Memories\ManagedAgentsMemoryView;
+
+use Anthropic\GoogleCloud;
+
+$client = new GoogleCloud\Client();
+
+$page = $client->beta->memoryStores->memories->list(
+  'memory_store_id',
+  depth: 0,
+  limit: 0,
+  page: 'page',
+  pathPrefix: 'path_prefix',
+  view: ManagedAgentsMemoryView::BASIC,
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($page);
+```
+
 ## Retrieve a Memory
 
 `$client->beta->memoryStores->memories->retrieve(string memoryID, string memoryStoreID, ?ManagedAgentsMemoryView view, ?list<AnthropicBeta> betas, ?string workspaceID): ManagedAgentsMemory`
@@ -431,6 +539,56 @@ var_dump($betaManagedAgentsMemory);
   "updated_at": "2019-12-27T18:11:19.117Z",
   "content": "content"
 }
+```
+
+### Example (Claude Platform on AWS)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Beta\MemoryStores\Memories\ManagedAgentsMemoryView;
+
+use Anthropic\Aws;
+
+$client = new Aws\Client();
+
+$betaManagedAgentsMemory = $client->beta->memoryStores->memories->retrieve(
+  'memory_id',
+  memoryStoreID: 'memory_store_id',
+  view: ManagedAgentsMemoryView::BASIC,
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($betaManagedAgentsMemory);
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Beta\MemoryStores\Memories\ManagedAgentsMemoryView;
+
+use Anthropic\GoogleCloud;
+
+$client = new GoogleCloud\Client();
+
+$betaManagedAgentsMemory = $client->beta->memoryStores->memories->retrieve(
+  'memory_id',
+  memoryStoreID: 'memory_store_id',
+  view: ManagedAgentsMemoryView::BASIC,
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($betaManagedAgentsMemory);
 ```
 
 ## Update a Memory
@@ -582,6 +740,68 @@ var_dump($betaManagedAgentsMemory);
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Beta\MemoryStores\Memories\ManagedAgentsMemoryView;
+
+use Anthropic\Aws;
+
+$client = new Aws\Client();
+
+$betaManagedAgentsMemory = $client->beta->memoryStores->memories->update(
+  'memory_id',
+  memoryStoreID: 'memory_store_id',
+  view: ManagedAgentsMemoryView::BASIC,
+  content: 'content',
+  path: '/P',
+  precondition: [
+    'type' => 'content_sha256',
+    'contentSha256' => '210b9798eb53baa4e69d31c1071cf03d212b8ad0ca30cf321e0ea82e120aac26',
+  ],
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($betaManagedAgentsMemory);
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Beta\MemoryStores\Memories\ManagedAgentsMemoryView;
+
+use Anthropic\GoogleCloud;
+
+$client = new GoogleCloud\Client();
+
+$betaManagedAgentsMemory = $client->beta->memoryStores->memories->update(
+  'memory_id',
+  memoryStoreID: 'memory_store_id',
+  view: ManagedAgentsMemoryView::BASIC,
+  content: 'content',
+  path: '/P',
+  precondition: [
+    'type' => 'content_sha256',
+    'contentSha256' => '210b9798eb53baa4e69d31c1071cf03d212b8ad0ca30cf321e0ea82e120aac26',
+  ],
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($betaManagedAgentsMemory);
+```
+
 ## Delete a Memory
 
 `$client->beta->memoryStores->memories->delete(string memoryID, string memoryStoreID, ?string expectedContentSha256, ?list<AnthropicBeta> betas, ?string workspaceID): ManagedAgentsDeletedMemory`
@@ -656,6 +876,54 @@ var_dump($betaManagedAgentsDeletedMemory);
   "id": "id",
   "type": "memory_deleted"
 }
+```
+
+### Example (Claude Platform on AWS)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\Aws;
+
+$client = new Aws\Client();
+
+$betaManagedAgentsDeletedMemory = $client->beta->memoryStores->memories->delete(
+  'memory_id',
+  memoryStoreID: 'memory_store_id',
+  expectedContentSha256: 'expected_content_sha256',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($betaManagedAgentsDeletedMemory);
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\GoogleCloud;
+
+$client = new GoogleCloud\Client();
+
+$betaManagedAgentsDeletedMemory = $client->beta->memoryStores->memories->delete(
+  'memory_id',
+  memoryStoreID: 'memory_store_id',
+  expectedContentSha256: 'expected_content_sha256',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($betaManagedAgentsDeletedMemory);
 ```
 
 ## Domain types

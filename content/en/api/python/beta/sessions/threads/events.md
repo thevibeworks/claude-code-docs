@@ -3394,6 +3394,34 @@ print(page)
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```python
+from anthropic import AnthropicAWS
+
+client = AnthropicAWS()
+page = client.beta.sessions.threads.events.list(
+    thread_id="sthr_011CZkZVWa6oJjw1rgXZpnBt",
+    session_id="sesn_011CZkZAtmR3yMPDzynEDxu7",
+)
+page = page.data[0]
+print(page)
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```python
+from anthropic import AnthropicGoogleCloud
+
+client = AnthropicGoogleCloud()
+page = client.beta.sessions.threads.events.list(
+    thread_id="sthr_011CZkZVWa6oJjw1rgXZpnBt",
+    session_id="sesn_011CZkZAtmR3yMPDzynEDxu7",
+)
+page = page.data[0]
+print(page)
+```
+
 ## Stream Session Thread Events
 
 `beta.sessions.threads.events.stream(thread_id, **kwargs) -> Stream[BetaManagedAgentsStreamSessionThreadEvents]`
@@ -6814,4 +6842,30 @@ for event in client.beta.sessions.threads.events.stream(
   "type": "user.message",
   "processed_at": "2026-03-15T10:00:00Z"
 }
+```
+
+### Example (Claude Platform on AWS)
+
+```python
+from anthropic import AnthropicAWS
+
+client = AnthropicAWS()
+for event in client.beta.sessions.threads.events.stream(
+    thread_id="sthr_011CZkZVWa6oJjw1rgXZpnBt",
+    session_id="sesn_011CZkZAtmR3yMPDzynEDxu7",
+):
+    print(event)
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```python
+from anthropic import AnthropicGoogleCloud
+
+client = AnthropicGoogleCloud()
+for event in client.beta.sessions.threads.events.stream(
+    thread_id="sthr_011CZkZVWa6oJjw1rgXZpnBt",
+    session_id="sesn_011CZkZAtmR3yMPDzynEDxu7",
+):
+    print(event)
 ```

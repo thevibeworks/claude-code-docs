@@ -135,6 +135,8 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
+    - `RESUMPTION_2026_10_08("resumption-2026-10-08")`
+
   - `Optional<String> userProfileId` (header parameter)
 
     The user profile ID to attribute this request to. Use when acting on behalf of a party other than your organization.
@@ -3666,6 +3668,10 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
 
     Configuration options for the model's output, such as the output format.
 
+  - `Optional<BetaResumptionParam> resumption`
+
+    Accepted here so that you can count the request that continues a paused turn. The request must match the paused request in the fields that this endpoint accepts. The block that the token stands for is counted. Counting does not use the token up.
+
   - `Optional<Speed> speed`
 
     The inference speed mode for this request. `"fast"` enables high output-tokens-per-second inference.
@@ -4052,6 +4058,122 @@ public final class Main {
         MessageCountTokensParams params = MessageCountTokensParams.builder()
             .addUserMessage("Hello, world")
             .model(Model.of("anthropic.claude-opus-5-5"))
+            .build();
+        BetaMessageTokensCount betaMessageTokensCount = client.beta().messages().countTokens(params);
+    }
+}
+```
+
+## Example (Claude Platform on AWS)
+
+```java
+package com.anthropic.example;
+
+import com.anthropic.aws.backends.AwsBackend;
+import com.anthropic.client.AnthropicClient;
+import com.anthropic.client.okhttp.AnthropicOkHttpClient;
+import com.anthropic.models.beta.messages.BetaMessageTokensCount;
+import com.anthropic.models.beta.messages.MessageCountTokensParams;
+import com.anthropic.models.messages.Model;
+
+public final class Main {
+    private Main() {}
+
+    public static void main(String[] args) {
+        AnthropicClient client = AnthropicOkHttpClient.builder()
+            .backend(AwsBackend.fromEnv())
+            .build();
+
+        MessageCountTokensParams params = MessageCountTokensParams.builder()
+            .addUserMessage("Hello, world")
+            .model(Model.CLAUDE_OPUS_5_5)
+            .build();
+        BetaMessageTokensCount betaMessageTokensCount = client.beta().messages().countTokens(params);
+    }
+}
+```
+
+## Example (Google Cloud, Anthropic managed)
+
+```java
+package com.anthropic.example;
+
+import com.anthropic.client.AnthropicClient;
+import com.anthropic.client.okhttp.AnthropicOkHttpClient;
+import com.anthropic.googlecloud.backends.GoogleCloudBackend;
+import com.anthropic.models.beta.messages.BetaMessageTokensCount;
+import com.anthropic.models.beta.messages.MessageCountTokensParams;
+import com.anthropic.models.messages.Model;
+
+public final class Main {
+    private Main() {}
+
+    public static void main(String[] args) {
+        AnthropicClient client = AnthropicOkHttpClient.builder()
+            .backend(GoogleCloudBackend.fromEnv())
+            .build();
+
+        MessageCountTokensParams params = MessageCountTokensParams.builder()
+            .addUserMessage("Hello, world")
+            .model(Model.CLAUDE_OPUS_5_5)
+            .build();
+        BetaMessageTokensCount betaMessageTokensCount = client.beta().messages().countTokens(params);
+    }
+}
+```
+
+## Example (Microsoft Foundry)
+
+```java
+package com.anthropic.example;
+
+import com.anthropic.client.AnthropicClient;
+import com.anthropic.client.okhttp.AnthropicOkHttpClient;
+import com.anthropic.foundry.backends.FoundryBackend;
+import com.anthropic.models.beta.messages.BetaMessageTokensCount;
+import com.anthropic.models.beta.messages.MessageCountTokensParams;
+import com.anthropic.models.messages.Model;
+
+public final class Main {
+    private Main() {}
+
+    public static void main(String[] args) {
+        AnthropicClient client = AnthropicOkHttpClient.builder()
+            .backend(FoundryBackend.fromEnv())
+            .build();
+
+        MessageCountTokensParams params = MessageCountTokensParams.builder()
+            .addUserMessage("Hello, world")
+            .model(Model.CLAUDE_OPUS_5_5)
+            .build();
+        BetaMessageTokensCount betaMessageTokensCount = client.beta().messages().countTokens(params);
+    }
+}
+```
+
+## Example (Google Cloud, Google managed)
+
+```java
+package com.anthropic.example;
+
+import com.anthropic.client.AnthropicClient;
+import com.anthropic.client.okhttp.AnthropicOkHttpClient;
+import com.anthropic.models.beta.messages.BetaMessageTokensCount;
+import com.anthropic.models.beta.messages.MessageCountTokensParams;
+import com.anthropic.models.messages.Model;
+import com.anthropic.vertex.backends.VertexBackend;
+
+public final class Main {
+    private Main() {}
+
+    public static void main(String[] args) {
+        AnthropicClient client = AnthropicOkHttpClient.builder()
+            .backend(VertexBackend.fromEnv())
+            .build();
+
+        MessageCountTokensParams params = MessageCountTokensParams.builder()
+            .addUserMessage("Hello, world")
+            .model(Model.CLAUDE_OPUS_5_5)
             .build();
         BetaMessageTokensCount betaMessageTokensCount = client.beta().messages().countTokens(params);
     }

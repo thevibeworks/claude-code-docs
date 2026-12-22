@@ -195,6 +195,58 @@ var_dump($page);
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Beta\Sessions\Threads\ManagedAgentsSessionThreadStatus;
+
+use Anthropic\Aws;
+
+$client = new Aws\Client();
+
+$page = $client->beta->sessions->threads->list(
+  'sesn_011CZkZAtmR3yMPDzynEDxu7',
+  limit: 0,
+  page: 'page',
+  statuses: [ManagedAgentsSessionThreadStatus::RUNNING],
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($page);
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Beta\Sessions\Threads\ManagedAgentsSessionThreadStatus;
+
+use Anthropic\GoogleCloud;
+
+$client = new GoogleCloud\Client();
+
+$page = $client->beta->sessions->threads->list(
+  'sesn_011CZkZAtmR3yMPDzynEDxu7',
+  limit: 0,
+  page: 'page',
+  statuses: [ManagedAgentsSessionThreadStatus::RUNNING],
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($page);
+```
+
 ## Get Session Thread
 
 `$client->beta->sessions->threads->retrieve(string threadID, string sessionID, ?list<AnthropicBeta> betas, ?string workspaceID): ManagedAgentsSessionThread`
@@ -363,6 +415,52 @@ var_dump($betaManagedAgentsSessionThread);
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\Aws;
+
+$client = new Aws\Client();
+
+$betaManagedAgentsSessionThread = $client->beta->sessions->threads->retrieve(
+  'sthr_011CZkZVWa6oJjw1rgXZpnBt',
+  sessionID: 'sesn_011CZkZAtmR3yMPDzynEDxu7',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($betaManagedAgentsSessionThread);
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\GoogleCloud;
+
+$client = new GoogleCloud\Client();
+
+$betaManagedAgentsSessionThread = $client->beta->sessions->threads->retrieve(
+  'sthr_011CZkZVWa6oJjw1rgXZpnBt',
+  sessionID: 'sesn_011CZkZAtmR3yMPDzynEDxu7',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($betaManagedAgentsSessionThread);
+```
+
 ## Archive Session Thread
 
 `$client->beta->sessions->threads->archive(string threadID, string sessionID, ?list<AnthropicBeta> betas, ?string workspaceID): ManagedAgentsSessionThread`
@@ -529,6 +627,52 @@ var_dump($betaManagedAgentsSessionThread);
   },
   "workflow_run_id": null
 }
+```
+
+### Example (Claude Platform on AWS)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\Aws;
+
+$client = new Aws\Client();
+
+$betaManagedAgentsSessionThread = $client->beta->sessions->threads->archive(
+  'sthr_011CZkZVWa6oJjw1rgXZpnBt',
+  sessionID: 'sesn_011CZkZAtmR3yMPDzynEDxu7',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($betaManagedAgentsSessionThread);
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\GoogleCloud;
+
+$client = new GoogleCloud\Client();
+
+$betaManagedAgentsSessionThread = $client->beta->sessions->threads->archive(
+  'sthr_011CZkZVWa6oJjw1rgXZpnBt',
+  sessionID: 'sesn_011CZkZAtmR3yMPDzynEDxu7',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($betaManagedAgentsSessionThread);
 ```
 
 ## Domain types
@@ -2565,6 +2709,56 @@ var_dump($page);
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\Aws;
+
+$client = new Aws\Client();
+
+$page = $client->beta->sessions->threads->events->list(
+  'sthr_011CZkZVWa6oJjw1rgXZpnBt',
+  sessionID: 'sesn_011CZkZAtmR3yMPDzynEDxu7',
+  limit: 0,
+  page: 'page',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($page);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\GoogleCloud;
+
+$client = new GoogleCloud\Client();
+
+$page = $client->beta->sessions->threads->events->list(
+  'sthr_011CZkZVWa6oJjw1rgXZpnBt',
+  sessionID: 'sesn_011CZkZAtmR3yMPDzynEDxu7',
+  limit: 0,
+  page: 'page',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($page);
+```
+
 ### Stream Session Thread Events
 
 `$client->beta->sessions->threads->events->streamStream(string threadID, string sessionID, ?list<BetaManagedAgentsDeltaType> eventDeltas, ?list<AnthropicBeta> betas, ?string workspaceID): BaseStream<ManagedAgentsStreamSessionThreadEvents>`
@@ -3551,4 +3745,66 @@ var_dump($betaManagedAgentsStreamSessionThreadEvents);
   "type": "user.message",
   "processed_at": "2026-03-15T10:00:00Z"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Beta\Sessions\BetaManagedAgentsDeltaType;
+
+use Anthropic\Aws;
+
+$client = new Aws\Client();
+
+$betaManagedAgentsStreamSessionThreadEvents = $client
+  ->beta
+  ->sessions
+  ->threads
+  ->events
+  ->streamStream(
+    'sthr_011CZkZVWa6oJjw1rgXZpnBt',
+    sessionID: 'sesn_011CZkZAtmR3yMPDzynEDxu7',
+    eventDeltas: [BetaManagedAgentsDeltaType::AGENT_MESSAGE],
+    betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+    workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+  )
+;
+
+var_dump($betaManagedAgentsStreamSessionThreadEvents);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Beta\Sessions\BetaManagedAgentsDeltaType;
+
+use Anthropic\GoogleCloud;
+
+$client = new GoogleCloud\Client();
+
+$betaManagedAgentsStreamSessionThreadEvents = $client
+  ->beta
+  ->sessions
+  ->threads
+  ->events
+  ->streamStream(
+    'sthr_011CZkZVWa6oJjw1rgXZpnBt',
+    sessionID: 'sesn_011CZkZAtmR3yMPDzynEDxu7',
+    eventDeltas: [BetaManagedAgentsDeltaType::AGENT_MESSAGE],
+    betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+    workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+  )
+;
+
+var_dump($betaManagedAgentsStreamSessionThreadEvents);
 ```

@@ -143,6 +143,8 @@ Retrieve a service account by its ID (`svac_...`).
 
   - `"user-profiles-billing-2026-10-01"`
 
+  - `"resumption-2026-10-08"`
+
 ## Returns
 
 - `BetaServiceAccount object`

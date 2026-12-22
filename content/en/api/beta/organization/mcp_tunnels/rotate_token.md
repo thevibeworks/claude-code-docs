@@ -149,6 +149,8 @@ restarted after rotation must use the new value. An optional
 
   - `"user-profiles-billing-2026-10-01"`
 
+  - `"resumption-2026-10-08"`
+
 ## Body parameters
 
 - `reason: optional string or null`

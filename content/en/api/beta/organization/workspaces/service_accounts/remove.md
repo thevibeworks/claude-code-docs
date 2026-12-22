@@ -153,6 +153,8 @@ membership. Archived workspaces return 400.
 
   - `"user-profiles-billing-2026-10-01"`
 
+  - `"resumption-2026-10-08"`
+
 ## Returns
 
 - `type: "service_account_workspace_member_deleted"`

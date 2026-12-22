@@ -135,6 +135,8 @@ See the [User profiles guide](https://platform.claude.com/docs/en/manage-claude/
 
   - `"user-profiles-billing-2026-10-01"`
 
+  - `"resumption-2026-10-08"`
+
 - `--workspace-id: optional string` (header parameter)
 
   Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`).
@@ -474,4 +476,20 @@ ant beta:user-profiles retrieve \
   "type": "user_profile",
   "updated_at": "2026-03-15T10:00:00Z"
 }
+```
+
+## Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:user-profiles retrieve \
+  --user-profile-id uprof_011CZkZCu8hGbp5mYRQgUmz9
+```
+
+## Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:user-profiles retrieve \
+  --user-profile-id uprof_011CZkZCu8hGbp5mYRQgUmz9
 ```

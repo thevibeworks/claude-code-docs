@@ -155,6 +155,8 @@ Retrieve a Memory Version
 
   - `:"user-profiles-billing-2026-10-01"`
 
+  - `:"resumption-2026-10-08"`
+
 - `workspace_id: optional String` (header parameter)
 
   Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`).
@@ -338,4 +340,34 @@ puts(beta_managed_agents_memory_version)
     "type": "session_actor"
   }
 }
+```
+
+## Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_managed_agents_memory_version = anthropic.beta.memory_stores.memory_versions.retrieve(
+  "memory_version_id",
+  memory_store_id: "memory_store_id"
+)
+
+puts(beta_managed_agents_memory_version)
+```
+
+## Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_managed_agents_memory_version = anthropic.beta.memory_stores.memory_versions.retrieve(
+  "memory_version_id",
+  memory_store_id: "memory_store_id"
+)
+
+puts(beta_managed_agents_memory_version)
 ```

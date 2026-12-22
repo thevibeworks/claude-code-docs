@@ -7,7 +7,7 @@ url: https://platform.claude.com/docs/en/api/beta/organization/claude_tag/bundle
 
 **POST** `/v1/organizations/claude_tag/bundles/{bundle_id}`
 
-Change a Bundle's instructions. The update is partial: a field left out is unchanged, and `instructions` sent as null or as an empty string clears them. The later of two updates wins. Sessions that start after the change use the new instructions; sessions already running keep the ones they started with. Some Bundles are managed in claude.ai, and an update of one returns 400.
+Change a Bundle's name, description, or instructions. The update is partial: a field left out is unchanged. To clear `description` or `instructions`, send null or an empty string. The later of two updates wins. Sessions that start after the change use the new instructions; sessions already running keep the ones they started with. Some Bundles are managed in claude.ai, and an update of one returns 400.
 
 ## Path parameters
 
@@ -141,7 +141,17 @@ Change a Bundle's instructions. The update is partial: a field left out is uncha
 
   - `"user-profiles-billing-2026-10-01"`
 
+  - `"resumption-2026-10-08"`
+
 ## Body parameters
+
+- `description: optional string or null`
+
+  What the Bundle is for, up to 2,000 bytes (UTF-8). Leading and trailing white space is removed. Null or blank clears it.
+
+- `display_name: optional string`
+
+  The Bundle's name: a single line of up to 200 bytes (UTF-8) that is not blank. Another Bundle can have the same name.
 
 - `instructions: optional string or null`
 
@@ -151,7 +161,7 @@ Change a Bundle's instructions. The update is partial: a field left out is uncha
 
 - `BetaClaudeTagBundle object`
 
-  A named set of access that Claude can use in a Slack channel or a Slack workspace: connectors, Plugins, repositories and credentials. Created and edited in claude.ai; this API also changes its instructions, Plugins and repositories.
+  A named set of access that Claude can use in a Slack channel or a Slack workspace: connectors, Plugins, repositories, credentials, and domains. You can create and edit a Bundle in claude.ai or through this API. You can change its connectors or delete the Bundle only in claude.ai.
 
   - `type: "bundle"`
 
@@ -167,11 +177,11 @@ Change a Bundle's instructions. The update is partial: a field left out is uncha
 
   - `description: string or null`
 
-    What the Bundle is for. Null when it has none. Read-only.
+    What the Bundle is for. Null when it has none.
 
   - `display_name: string`
 
-    The Bundle's name. Always set. Read-only.
+    The Bundle's name. Always set.
 
   - `instructions: string or null`
 
@@ -197,6 +207,14 @@ Each code below is the value of `error.details.error_code` in the response body.
 
   This Bundle is managed in claude.ai and can't be changed through the API.
 
+- `cmek_not_ruled_out` (HTTP status 400)
+
+  The request is not supported for an organization that may use customer-managed encryption keys.
+
+- `cmek_operation_unsupported` (HTTP status 400)
+
+  The request is not supported for an organization that uses customer-managed encryption keys.
+
 - `api_key_scope_missing` (HTTP status 403)
 
   The API key lacks the scope the request needs: `read:claude_tag` for a read, `write:claude_tag` for a change.
@@ -212,6 +230,10 @@ Each code below is the value of `error.details.error_code` in the response body.
 - `organization_level_scoped_api_key_required` (HTTP status 403)
 
   The credential is not a scoped API key that is bound at the organization level.
+
+- `remote_sessions_not_enabled` (HTTP status 403)
+
+  Remote sessions are not enabled for the organization.
 
 - `slack_channel_set_up_settings_conflict` (HTTP status 409)
 

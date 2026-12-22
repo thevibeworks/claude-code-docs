@@ -168,6 +168,8 @@ archived tunnels are excluded unless `include_archived` is set.
 
   - `"user-profiles-billing-2026-10-01"`
 
+  - `"resumption-2026-10-08"`
+
 ## Returns
 
 - `data: array of BetaOrganizationTunnel`

@@ -313,6 +313,8 @@ Then, pick how to retry on another model. The same model usually declines the sa
 
 A refusal with the category `reasoning_extraction` needs a different prompt, not a different model. [Reasoning extraction](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/categories#reasoning-extraction) lists what to ask for instead. When you stream, also handle [streaming refusals](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/handle-streaming-refusals), which can come after text is on screen.
 
+With [Resumable Messages](https://platform.claude.com/docs/en/build-with-claude/resumption) turned on, a refusal leaves the interrupted block out of `content` and can return a token to [resume on another model](https://platform.claude.com/docs/en/build-with-claude/resumption-refusals#retry-on-another-model). That token replaces the fallback credit token.
+
 ## Managed Agents
 
 In Managed Agents, a refusal ends the agent’s turn, and the session goes idle. Treat the turn as refused when the idle event’s `stop_reason` or `stop_details` has the type `refusal`. [Refusal responses](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/responses#managed-agents) has the rules.

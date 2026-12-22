@@ -530,6 +530,54 @@ public final class Main {
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```java
+package com.anthropic.example;
+
+import com.anthropic.aws.backends.AwsBackend;
+import com.anthropic.client.AnthropicClient;
+import com.anthropic.client.okhttp.AnthropicOkHttpClient;
+import com.anthropic.models.beta.models.ModelListPage;
+import com.anthropic.models.beta.models.ModelListParams;
+
+public final class Main {
+    private Main() {}
+
+    public static void main(String[] args) {
+        AnthropicClient client = AnthropicOkHttpClient.builder()
+            .backend(AwsBackend.fromEnv())
+            .build();
+
+        ModelListPage page = client.beta().models().list();
+    }
+}
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```java
+package com.anthropic.example;
+
+import com.anthropic.client.AnthropicClient;
+import com.anthropic.client.okhttp.AnthropicOkHttpClient;
+import com.anthropic.googlecloud.backends.GoogleCloudBackend;
+import com.anthropic.models.beta.models.ModelListPage;
+import com.anthropic.models.beta.models.ModelListParams;
+
+public final class Main {
+    private Main() {}
+
+    public static void main(String[] args) {
+        AnthropicClient client = AnthropicOkHttpClient.builder()
+            .backend(GoogleCloudBackend.fromEnv())
+            .build();
+
+        ModelListPage page = client.beta().models().list();
+    }
+}
+```
+
 ## Get a Model
 
 `BetaModelInfo beta().models().retrieve(params = ModelRetrieveParams.none(), requestOptions = RequestOptions.none())`
@@ -1021,6 +1069,54 @@ public final class Main {
   "max_tokens": 0,
   "retires_at": "2019-12-27T18:11:19.117Z",
   "type": "model"
+}
+```
+
+### Example (Claude Platform on AWS)
+
+```java
+package com.anthropic.example;
+
+import com.anthropic.aws.backends.AwsBackend;
+import com.anthropic.client.AnthropicClient;
+import com.anthropic.client.okhttp.AnthropicOkHttpClient;
+import com.anthropic.models.beta.models.BetaModelInfo;
+import com.anthropic.models.beta.models.ModelRetrieveParams;
+
+public final class Main {
+    private Main() {}
+
+    public static void main(String[] args) {
+        AnthropicClient client = AnthropicOkHttpClient.builder()
+            .backend(AwsBackend.fromEnv())
+            .build();
+
+        BetaModelInfo betaModelInfo = client.beta().models().retrieve("model_id");
+    }
+}
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```java
+package com.anthropic.example;
+
+import com.anthropic.client.AnthropicClient;
+import com.anthropic.client.okhttp.AnthropicOkHttpClient;
+import com.anthropic.googlecloud.backends.GoogleCloudBackend;
+import com.anthropic.models.beta.models.BetaModelInfo;
+import com.anthropic.models.beta.models.ModelRetrieveParams;
+
+public final class Main {
+    private Main() {}
+
+    public static void main(String[] args) {
+        AnthropicClient client = AnthropicOkHttpClient.builder()
+            .backend(GoogleCloudBackend.fromEnv())
+            .build();
+
+        BetaModelInfo betaModelInfo = client.beta().models().retrieve("model_id");
+    }
 }
 ```
 

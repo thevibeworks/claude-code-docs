@@ -12,7 +12,7 @@ agent:
 
 # Interactive viewers in Claude Science in Claude
 
-> Explore single-cell maps, gene expression, proteins, molecules, and genome tracks in Claude, and ask about what you see.
+> Explore single-cell maps, gene expression, proteins, molecules, genome tracks, and animations in Claude, and ask about what you see.
 
 Interactive viewers let you explore scientific results beside your chat. After you [add Claude Science](https://claude.com/docs/claude-science-in-claude/get-started.md), open a chat on a computer and select a result in Claude's answer.
 
@@ -70,8 +70,21 @@ To save the view as a PNG, select the download icon inside the viewer. The downl
 
 These files include your sample names and gene levels. Check them before you [share the chat](https://claude.com/docs/claude-science-in-claude/work-with-your-team.md#share-an-analysis) or [share a single result](https://claude.com/docs/claude-science-in-claude/work-with-your-team.md#share-a-single-result).
 
+## Animate your data
+
+Attach data that changes over time, or ask Claude to run a simulation, then ask for an animation. For example: "Animate how these cells close the wound." You can also ask for an interactive chart, network, 3D view, or map.
+
+* **Watch it change**: play or pause the animation, or drag the slider to a point in time.
+* **Look closer**: zoom in, or point to the data to read its values.
+* **Focus on one part**: select a name in the legend to hide or show it.
+
+These files include the data they show, so check them before you share them. Animations don't play in shared chats, so ask Claude for a figure or a GIF before you share.
+
+Animations aren't available in the [new version of projects (beta)](https://support.claude.com/en/articles/9517075-what-are-projects#h_e9fb2a161e). To get one, start a chat outside the project.
+
 ## When a result opens as text
 
 * **On a phone or tablet**: you see a picture of the result or its text. To explore it, open the chat on a computer.
+* **If it's an animation**: in your own chat, reload the page. In a chat shared with you, ask the sender for a figure or a GIF.
 * **If the file is over 10 MB**: ask Claude for a smaller one, such as one region of the genome.
 * **On a Team or Enterprise plan**: ask an Owner to check that **Artifacts** is on in [**Organization settings > Artifacts**](https://claude.ai/admin-settings/artifacts).

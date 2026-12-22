@@ -3506,6 +3506,44 @@ await foreach (var item in page.Paginate())
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Sessions.Events;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+EventListParams parameters = new() { SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7" };
+
+var page = await client.Beta.Sessions.Events.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Sessions.Events;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+EventListParams parameters = new() { SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7" };
+
+var page = await client.Beta.Sessions.Events.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
 ## Send Events
 
 `BetaManagedAgentsSendSessionEvents Beta.Sessions.Events.Send(parameters, cancellationToken = default)`
@@ -4490,6 +4528,58 @@ Console.WriteLine(betaManagedAgentsSendSessionEvents);
     }
   ]
 }
+```
+
+### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Sessions.Events;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+EventSendParams parameters = new()
+{
+    SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7",
+    Events =
+    [
+        new BetaManagedAgentsUserMessageEventParams(
+            [new BetaManagedAgentsTextBlock("Where is my order #1234?")]
+        ),
+    ],
+};
+
+var betaManagedAgentsSendSessionEvents = await client.Beta.Sessions.Events.Send(parameters);
+
+Console.WriteLine(betaManagedAgentsSendSessionEvents);
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Sessions.Events;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+EventSendParams parameters = new()
+{
+    SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7",
+    Events =
+    [
+        new BetaManagedAgentsUserMessageEventParams(
+            [new BetaManagedAgentsTextBlock("Where is my order #1234?")]
+        ),
+    ],
+};
+
+var betaManagedAgentsSendSessionEvents = await client.Beta.Sessions.Events.Send(parameters);
+
+Console.WriteLine(betaManagedAgentsSendSessionEvents);
 ```
 
 ## Stream Events
@@ -7907,6 +7997,50 @@ await foreach (
   ],
   "type": "user.message",
   "processed_at": "2026-03-15T10:00:00Z"
+}
+```
+
+### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Sessions.Events;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+EventStreamParams parameters = new() { SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7" };
+
+await foreach (
+    var betaManagedAgentsStreamSessionEvents in client.Beta.Sessions.Events.StreamStreaming(
+        parameters
+    )
+)
+{
+    Console.WriteLine(betaManagedAgentsStreamSessionEvents);
+}
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Sessions.Events;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+EventStreamParams parameters = new() { SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7" };
+
+await foreach (
+    var betaManagedAgentsStreamSessionEvents in client.Beta.Sessions.Events.StreamStreaming(
+        parameters
+    )
+)
+{
+    Console.WriteLine(betaManagedAgentsStreamSessionEvents);
 }
 ```
 

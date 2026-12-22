@@ -102,6 +102,10 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
 
   Configuration options for the model's output, such as the output format.
 
+- `resumption?: optional BetaResumptionParam`
+
+  Accepted here so that you can count the request that continues a paused turn. The request must match the paused request in the fields that this endpoint accepts. The block that the token stands for is counted. Counting does not use the token up.
+
 - `speed?: optional Speed`
 
   The inference speed mode for this request. `"fast"` enables high output-tokens-per-second inference.
@@ -440,4 +444,549 @@ var_dump($betaMessageTokensCount);
 
 ## Example (Amazon Bedrock)
 
-There's no PHP example for this platform. This method's HTTP page has a cURL one.
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Beta\Messages\BetaBillTo;
+use Anthropic\Beta\Messages\BetaThinkingPrefixMismatchBehavior;
+
+use Anthropic\Bedrock;
+
+$client = new Bedrock\MantleClient();
+
+$betaMessageTokensCount = $client->beta->messages->countTokens(
+  messages: [['content' => 'Hello, world', 'role' => 'user']],
+  model: 'anthropic.claude-opus-5-5',
+  billingPolicy: ['type' => 'billing_policy', 'billTo' => BetaBillTo::SELF],
+  cacheControl: ['type' => 'ephemeral', 'ttl' => '5m'],
+  compaction: ['type' => 'summarize', 'instructions' => 'instructions'],
+  contextManagement: [
+    'edits' => [
+      [
+        'type' => 'clear_tool_uses_20250919',
+        'clearAtLeast' => ['type' => 'input_tokens', 'value' => 0],
+        'clearToolInputs' => true,
+        'excludeTools' => ['string'],
+        'keep' => ['type' => 'tool_uses', 'value' => 0],
+        'trigger' => ['type' => 'input_tokens', 'value' => 1],
+      ],
+    ],
+  ],
+  mcpServers: [
+    [
+      'name' => 'name',
+      'type' => 'url',
+      'url' => 'url',
+      'authorizationToken' => 'authorization_token',
+      'toolConfiguration' => ['allowedTools' => ['string'], 'enabled' => true],
+    ],
+  ],
+  outputConfig: [
+    'effort' => 'low',
+    'format' => ['schema' => ['foo' => 'bar'], 'type' => 'json_schema'],
+    'taskBudget' => ['total' => 1024, 'type' => 'tokens', 'remaining' => 0],
+  ],
+  outputFormat: ['schema' => ['foo' => 'bar'], 'type' => 'json_schema'],
+  speed: 'standard',
+  system: [
+    [
+      'text' => 'Today\'s date is 2024-06-01.',
+      'type' => 'text',
+      'cacheControl' => ['type' => 'ephemeral', 'ttl' => '5m'],
+      'citations' => [
+        [
+          'citedText' => 'The grass is green. The sky is blue.',
+          'documentIndex' => 0,
+          'documentTitle' => 'x',
+          'endCharIndex' => 0,
+          'startCharIndex' => 0,
+          'type' => 'char_location',
+        ],
+      ],
+    ],
+  ],
+  thinking: [
+    'type' => 'adaptive',
+    'blockBinding' => [
+      'prefixMismatchBehavior' => BetaThinkingPrefixMismatchBehavior::ERROR,
+    ],
+    'display' => 'summarized',
+  ],
+  toolChoice: ['type' => 'auto', 'disableParallelToolUse' => true],
+  tools: [
+    [
+      'inputSchema' => [
+        'type' => 'object',
+        'properties' => [
+          'location' => [
+            'description' => 'The city and state, e.g. San Francisco, CA',
+            'type' => 'string',
+          ],
+          'unit' => [
+            'description' => 'Unit for the output - one of (celsius, fahrenheit)',
+            'type' => 'string',
+          ],
+        ],
+        'required' => ['location'],
+      ],
+      'name' => 'name',
+      'allowedCallers' => ['direct'],
+      'cacheControl' => ['type' => 'ephemeral', 'ttl' => '5m'],
+      'deferLoading' => true,
+      'description' => 'Get the current weather in a given location',
+      'eagerInputStreaming' => true,
+      'inputExamples' => [['foo' => 'bar']],
+      'strict' => true,
+      'type' => 'custom',
+    ],
+  ],
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  userProfileID: 'anthropic-user-profile-id',
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($betaMessageTokensCount);
+```
+
+## Example (Claude Platform on AWS)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Beta\Messages\BetaBillTo;
+use Anthropic\Beta\Messages\BetaThinkingPrefixMismatchBehavior;
+use Anthropic\Messages\Model;
+
+use Anthropic\Aws;
+
+$client = new Aws\Client();
+
+$betaMessageTokensCount = $client->beta->messages->countTokens(
+  messages: [['content' => 'Hello, world', 'role' => 'user']],
+  model: Model::CLAUDE_OPUS_5_5,
+  billingPolicy: ['type' => 'billing_policy', 'billTo' => BetaBillTo::SELF],
+  cacheControl: ['type' => 'ephemeral', 'ttl' => '5m'],
+  compaction: ['type' => 'summarize', 'instructions' => 'instructions'],
+  contextManagement: [
+    'edits' => [
+      [
+        'type' => 'clear_tool_uses_20250919',
+        'clearAtLeast' => ['type' => 'input_tokens', 'value' => 0],
+        'clearToolInputs' => true,
+        'excludeTools' => ['string'],
+        'keep' => ['type' => 'tool_uses', 'value' => 0],
+        'trigger' => ['type' => 'input_tokens', 'value' => 1],
+      ],
+    ],
+  ],
+  mcpServers: [
+    [
+      'name' => 'name',
+      'type' => 'url',
+      'url' => 'url',
+      'authorizationToken' => 'authorization_token',
+      'toolConfiguration' => ['allowedTools' => ['string'], 'enabled' => true],
+    ],
+  ],
+  outputConfig: [
+    'effort' => 'low',
+    'format' => ['schema' => ['foo' => 'bar'], 'type' => 'json_schema'],
+    'taskBudget' => ['total' => 1024, 'type' => 'tokens', 'remaining' => 0],
+  ],
+  outputFormat: ['schema' => ['foo' => 'bar'], 'type' => 'json_schema'],
+  speed: 'standard',
+  system: [
+    [
+      'text' => 'Today\'s date is 2024-06-01.',
+      'type' => 'text',
+      'cacheControl' => ['type' => 'ephemeral', 'ttl' => '5m'],
+      'citations' => [
+        [
+          'citedText' => 'The grass is green. The sky is blue.',
+          'documentIndex' => 0,
+          'documentTitle' => 'x',
+          'endCharIndex' => 0,
+          'startCharIndex' => 0,
+          'type' => 'char_location',
+        ],
+      ],
+    ],
+  ],
+  thinking: [
+    'type' => 'adaptive',
+    'blockBinding' => [
+      'prefixMismatchBehavior' => BetaThinkingPrefixMismatchBehavior::ERROR,
+    ],
+    'display' => 'summarized',
+  ],
+  toolChoice: ['type' => 'auto', 'disableParallelToolUse' => true],
+  tools: [
+    [
+      'inputSchema' => [
+        'type' => 'object',
+        'properties' => [
+          'location' => [
+            'description' => 'The city and state, e.g. San Francisco, CA',
+            'type' => 'string',
+          ],
+          'unit' => [
+            'description' => 'Unit for the output - one of (celsius, fahrenheit)',
+            'type' => 'string',
+          ],
+        ],
+        'required' => ['location'],
+      ],
+      'name' => 'name',
+      'allowedCallers' => ['direct'],
+      'cacheControl' => ['type' => 'ephemeral', 'ttl' => '5m'],
+      'deferLoading' => true,
+      'description' => 'Get the current weather in a given location',
+      'eagerInputStreaming' => true,
+      'inputExamples' => [['foo' => 'bar']],
+      'strict' => true,
+      'type' => 'custom',
+    ],
+  ],
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  userProfileID: 'anthropic-user-profile-id',
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($betaMessageTokensCount);
+```
+
+## Example (Google Cloud, Anthropic managed)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Beta\Messages\BetaBillTo;
+use Anthropic\Beta\Messages\BetaThinkingPrefixMismatchBehavior;
+use Anthropic\Messages\Model;
+
+use Anthropic\GoogleCloud;
+
+$client = new GoogleCloud\Client();
+
+$betaMessageTokensCount = $client->beta->messages->countTokens(
+  messages: [['content' => 'Hello, world', 'role' => 'user']],
+  model: Model::CLAUDE_OPUS_5_5,
+  billingPolicy: ['type' => 'billing_policy', 'billTo' => BetaBillTo::SELF],
+  cacheControl: ['type' => 'ephemeral', 'ttl' => '5m'],
+  compaction: ['type' => 'summarize', 'instructions' => 'instructions'],
+  contextManagement: [
+    'edits' => [
+      [
+        'type' => 'clear_tool_uses_20250919',
+        'clearAtLeast' => ['type' => 'input_tokens', 'value' => 0],
+        'clearToolInputs' => true,
+        'excludeTools' => ['string'],
+        'keep' => ['type' => 'tool_uses', 'value' => 0],
+        'trigger' => ['type' => 'input_tokens', 'value' => 1],
+      ],
+    ],
+  ],
+  mcpServers: [
+    [
+      'name' => 'name',
+      'type' => 'url',
+      'url' => 'url',
+      'authorizationToken' => 'authorization_token',
+      'toolConfiguration' => ['allowedTools' => ['string'], 'enabled' => true],
+    ],
+  ],
+  outputConfig: [
+    'effort' => 'low',
+    'format' => ['schema' => ['foo' => 'bar'], 'type' => 'json_schema'],
+    'taskBudget' => ['total' => 1024, 'type' => 'tokens', 'remaining' => 0],
+  ],
+  outputFormat: ['schema' => ['foo' => 'bar'], 'type' => 'json_schema'],
+  speed: 'standard',
+  system: [
+    [
+      'text' => 'Today\'s date is 2024-06-01.',
+      'type' => 'text',
+      'cacheControl' => ['type' => 'ephemeral', 'ttl' => '5m'],
+      'citations' => [
+        [
+          'citedText' => 'The grass is green. The sky is blue.',
+          'documentIndex' => 0,
+          'documentTitle' => 'x',
+          'endCharIndex' => 0,
+          'startCharIndex' => 0,
+          'type' => 'char_location',
+        ],
+      ],
+    ],
+  ],
+  thinking: [
+    'type' => 'adaptive',
+    'blockBinding' => [
+      'prefixMismatchBehavior' => BetaThinkingPrefixMismatchBehavior::ERROR,
+    ],
+    'display' => 'summarized',
+  ],
+  toolChoice: ['type' => 'auto', 'disableParallelToolUse' => true],
+  tools: [
+    [
+      'inputSchema' => [
+        'type' => 'object',
+        'properties' => [
+          'location' => [
+            'description' => 'The city and state, e.g. San Francisco, CA',
+            'type' => 'string',
+          ],
+          'unit' => [
+            'description' => 'Unit for the output - one of (celsius, fahrenheit)',
+            'type' => 'string',
+          ],
+        ],
+        'required' => ['location'],
+      ],
+      'name' => 'name',
+      'allowedCallers' => ['direct'],
+      'cacheControl' => ['type' => 'ephemeral', 'ttl' => '5m'],
+      'deferLoading' => true,
+      'description' => 'Get the current weather in a given location',
+      'eagerInputStreaming' => true,
+      'inputExamples' => [['foo' => 'bar']],
+      'strict' => true,
+      'type' => 'custom',
+    ],
+  ],
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  userProfileID: 'anthropic-user-profile-id',
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($betaMessageTokensCount);
+```
+
+## Example (Microsoft Foundry)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Beta\Messages\BetaBillTo;
+use Anthropic\Beta\Messages\BetaThinkingPrefixMismatchBehavior;
+use Anthropic\Messages\Model;
+
+use Anthropic\Foundry;
+
+$client = Foundry\Client::fromEnvironment();
+
+$betaMessageTokensCount = $client->beta->messages->countTokens(
+  messages: [['content' => 'Hello, world', 'role' => 'user']],
+  model: Model::CLAUDE_OPUS_5_5,
+  billingPolicy: ['type' => 'billing_policy', 'billTo' => BetaBillTo::SELF],
+  cacheControl: ['type' => 'ephemeral', 'ttl' => '5m'],
+  compaction: ['type' => 'summarize', 'instructions' => 'instructions'],
+  contextManagement: [
+    'edits' => [
+      [
+        'type' => 'clear_tool_uses_20250919',
+        'clearAtLeast' => ['type' => 'input_tokens', 'value' => 0],
+        'clearToolInputs' => true,
+        'excludeTools' => ['string'],
+        'keep' => ['type' => 'tool_uses', 'value' => 0],
+        'trigger' => ['type' => 'input_tokens', 'value' => 1],
+      ],
+    ],
+  ],
+  mcpServers: [
+    [
+      'name' => 'name',
+      'type' => 'url',
+      'url' => 'url',
+      'authorizationToken' => 'authorization_token',
+      'toolConfiguration' => ['allowedTools' => ['string'], 'enabled' => true],
+    ],
+  ],
+  outputConfig: [
+    'effort' => 'low',
+    'format' => ['schema' => ['foo' => 'bar'], 'type' => 'json_schema'],
+    'taskBudget' => ['total' => 1024, 'type' => 'tokens', 'remaining' => 0],
+  ],
+  outputFormat: ['schema' => ['foo' => 'bar'], 'type' => 'json_schema'],
+  speed: 'standard',
+  system: [
+    [
+      'text' => 'Today\'s date is 2024-06-01.',
+      'type' => 'text',
+      'cacheControl' => ['type' => 'ephemeral', 'ttl' => '5m'],
+      'citations' => [
+        [
+          'citedText' => 'The grass is green. The sky is blue.',
+          'documentIndex' => 0,
+          'documentTitle' => 'x',
+          'endCharIndex' => 0,
+          'startCharIndex' => 0,
+          'type' => 'char_location',
+        ],
+      ],
+    ],
+  ],
+  thinking: [
+    'type' => 'adaptive',
+    'blockBinding' => [
+      'prefixMismatchBehavior' => BetaThinkingPrefixMismatchBehavior::ERROR,
+    ],
+    'display' => 'summarized',
+  ],
+  toolChoice: ['type' => 'auto', 'disableParallelToolUse' => true],
+  tools: [
+    [
+      'inputSchema' => [
+        'type' => 'object',
+        'properties' => [
+          'location' => [
+            'description' => 'The city and state, e.g. San Francisco, CA',
+            'type' => 'string',
+          ],
+          'unit' => [
+            'description' => 'Unit for the output - one of (celsius, fahrenheit)',
+            'type' => 'string',
+          ],
+        ],
+        'required' => ['location'],
+      ],
+      'name' => 'name',
+      'allowedCallers' => ['direct'],
+      'cacheControl' => ['type' => 'ephemeral', 'ttl' => '5m'],
+      'deferLoading' => true,
+      'description' => 'Get the current weather in a given location',
+      'eagerInputStreaming' => true,
+      'inputExamples' => [['foo' => 'bar']],
+      'strict' => true,
+      'type' => 'custom',
+    ],
+  ],
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  userProfileID: 'anthropic-user-profile-id',
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($betaMessageTokensCount);
+```
+
+## Example (Google Cloud, Google managed)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Beta\Messages\BetaBillTo;
+use Anthropic\Beta\Messages\BetaThinkingPrefixMismatchBehavior;
+use Anthropic\Messages\Model;
+
+use Anthropic\Vertex;
+
+$client = Vertex\Client::fromEnvironment(region: 'global');
+
+$betaMessageTokensCount = $client->beta->messages->countTokens(
+  messages: [['content' => 'Hello, world', 'role' => 'user']],
+  model: Model::CLAUDE_OPUS_5_5,
+  billingPolicy: ['type' => 'billing_policy', 'billTo' => BetaBillTo::SELF],
+  cacheControl: ['type' => 'ephemeral', 'ttl' => '5m'],
+  compaction: ['type' => 'summarize', 'instructions' => 'instructions'],
+  contextManagement: [
+    'edits' => [
+      [
+        'type' => 'clear_tool_uses_20250919',
+        'clearAtLeast' => ['type' => 'input_tokens', 'value' => 0],
+        'clearToolInputs' => true,
+        'excludeTools' => ['string'],
+        'keep' => ['type' => 'tool_uses', 'value' => 0],
+        'trigger' => ['type' => 'input_tokens', 'value' => 1],
+      ],
+    ],
+  ],
+  mcpServers: [
+    [
+      'name' => 'name',
+      'type' => 'url',
+      'url' => 'url',
+      'authorizationToken' => 'authorization_token',
+      'toolConfiguration' => ['allowedTools' => ['string'], 'enabled' => true],
+    ],
+  ],
+  outputConfig: [
+    'effort' => 'low',
+    'format' => ['schema' => ['foo' => 'bar'], 'type' => 'json_schema'],
+    'taskBudget' => ['total' => 1024, 'type' => 'tokens', 'remaining' => 0],
+  ],
+  outputFormat: ['schema' => ['foo' => 'bar'], 'type' => 'json_schema'],
+  speed: 'standard',
+  system: [
+    [
+      'text' => 'Today\'s date is 2024-06-01.',
+      'type' => 'text',
+      'cacheControl' => ['type' => 'ephemeral', 'ttl' => '5m'],
+      'citations' => [
+        [
+          'citedText' => 'The grass is green. The sky is blue.',
+          'documentIndex' => 0,
+          'documentTitle' => 'x',
+          'endCharIndex' => 0,
+          'startCharIndex' => 0,
+          'type' => 'char_location',
+        ],
+      ],
+    ],
+  ],
+  thinking: [
+    'type' => 'adaptive',
+    'blockBinding' => [
+      'prefixMismatchBehavior' => BetaThinkingPrefixMismatchBehavior::ERROR,
+    ],
+    'display' => 'summarized',
+  ],
+  toolChoice: ['type' => 'auto', 'disableParallelToolUse' => true],
+  tools: [
+    [
+      'inputSchema' => [
+        'type' => 'object',
+        'properties' => [
+          'location' => [
+            'description' => 'The city and state, e.g. San Francisco, CA',
+            'type' => 'string',
+          ],
+          'unit' => [
+            'description' => 'Unit for the output - one of (celsius, fahrenheit)',
+            'type' => 'string',
+          ],
+        ],
+        'required' => ['location'],
+      ],
+      'name' => 'name',
+      'allowedCallers' => ['direct'],
+      'cacheControl' => ['type' => 'ephemeral', 'ttl' => '5m'],
+      'deferLoading' => true,
+      'description' => 'Get the current weather in a given location',
+      'eagerInputStreaming' => true,
+      'inputExamples' => [['foo' => 'bar']],
+      'strict' => true,
+      'type' => 'custom',
+    ],
+  ],
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  userProfileID: 'anthropic-user-profile-id',
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($betaMessageTokensCount);
+```

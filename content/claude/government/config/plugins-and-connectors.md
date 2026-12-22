@@ -98,8 +98,10 @@ A tenant administrator can lock the plugin list, under **Advanced: raw configura
 
 ## Update or remove a plugin
 
+A plugin stays at the version you last uploaded.
+
 To update a plugin, go to **Settings > Config**, open the **Plugins** card, click **Add plugins**, and upload the new version's archive. An archive whose manifest `name` matches a plugin you already added replaces that plugin, whatever the two versions say, and members who have the plugin receive the new version automatically. Give each upload a new `version`, so that older Claude Desktop versions pick it up. To refresh the plugins you added from a marketplace archive, upload a new version of it with the same **Tag**, which the preview fills in from the marketplace's name. Plugins under that tag that the new archive lacks are removed unless you choose in the preview to keep them.
 
 To update a skill that you added on its own, [upload the changed file](#distribute-skills) with the same `name` in `SKILL.md`. The upload replaces the plugin that holds the skill and sets a new version for you.
 
-To remove a plugin, click its remove icon and save the change. Claude for Government stops delivering the plugin, and Claude Desktop removes it for members who have it the next time it [syncs your organization's plugin list](#install-behavior). After that sync the plugin's hooks no longer run. A new chat cannot use the plugin's skills or commands, but a chat the member was using at the time can still use them. Claude Desktop versions earlier than 1.46388.1 keep the plugin, hooks included, until the member removes it.
+To remove a plugin, click its remove icon and save the change. Claude for Government stops delivering the plugin, and Claude Desktop removes it for members who have it the next time it [syncs your organization's plugin list](#install-behavior). After that sync, a new chat, task, or Code session cannot use the plugin. To stop it in one that is already open, have the member fully quit and reopen Claude Desktop. Claude Desktop versions earlier than 1.46388.1 keep the plugin, hooks included, until the member removes it.

@@ -1187,6 +1187,7 @@ To check a feature that isn’t listed here, find it in [Features overview](http
 * [Citations](https://platform.claude.com/docs/en/build-with-claude/citations)
 * [Compaction on demand on Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy#compaction-on-demand-on-bedrock), in beta on [supported models](https://platform.claude.com/docs/en/build-with-claude/compaction-on-demand#feature-availability) through the InvokeModel API
 * [Structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs)
+* [Resumable Messages](https://platform.claude.com/docs/en/build-with-claude/resumption), in beta, through the InvokeModel API
 * [User profiles](https://platform.claude.com/docs/en/manage-claude/user-profiles), on [models that accept a user profile ID](https://platform.claude.com/docs/en/manage-claude/user-profiles/platforms#amazon-bedrock-models) (send the ID in the [request body](https://platform.claude.com/docs/en/manage-claude/user-profiles/platforms#send-the-id-on-amazon-bedrock), not in a header)
 
 ### Features not supported

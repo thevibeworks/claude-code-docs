@@ -1343,6 +1343,8 @@ Create Session
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
 
+    - `Resumption2026_10_08("resumption-2026-10-08")`
+
   - `string workspaceID` (header parameter)
 
     Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`).
@@ -2676,4 +2678,46 @@ Console.WriteLine(betaManagedAgentsSession);
   ],
   "deployment_id": "deployment_id"
 }
+```
+
+## Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Sessions;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+SessionCreateParams parameters = new()
+{
+    Agent = "agent_011CZkYpogX7uDKUyvBTophP",
+    EnvironmentID = "env_011CZkZ9X2dpNyB7HsEFoRfW",
+};
+
+var betaManagedAgentsSession = await client.Beta.Sessions.Create(parameters);
+
+Console.WriteLine(betaManagedAgentsSession);
+```
+
+## Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Sessions;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+SessionCreateParams parameters = new()
+{
+    Agent = "agent_011CZkYpogX7uDKUyvBTophP",
+    EnvironmentID = "env_011CZkZ9X2dpNyB7HsEFoRfW",
+};
+
+var betaManagedAgentsSession = await client.Beta.Sessions.Create(parameters);
+
+Console.WriteLine(betaManagedAgentsSession);
 ```

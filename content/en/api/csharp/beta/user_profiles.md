@@ -530,6 +530,40 @@ Console.WriteLine(betaUserProfile);
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.UserProfiles;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+UserProfileCreateParams parameters = new();
+
+var betaUserProfile = await client.Beta.UserProfiles.Create(parameters);
+
+Console.WriteLine(betaUserProfile);
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.UserProfiles;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+UserProfileCreateParams parameters = new();
+
+var betaUserProfile = await client.Beta.UserProfiles.Create(parameters);
+
+Console.WriteLine(betaUserProfile);
+```
+
 ## List User Profiles
 
 `UserProfileListPage Beta.UserProfiles.List(parameters, cancellationToken = default)`
@@ -1052,6 +1086,44 @@ await foreach (var item in page.Paginate())
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.UserProfiles;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+UserProfileListParams parameters = new();
+
+var page = await client.Beta.UserProfiles.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.UserProfiles;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+UserProfileListParams parameters = new();
+
+var page = await client.Beta.UserProfiles.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
 ## Get User Profile
 
 `BetaUserProfile Beta.UserProfiles.Retrieve(parameters, cancellationToken = default)`
@@ -1531,6 +1603,40 @@ Console.WriteLine(betaUserProfile);
   "type": "user_profile",
   "updated_at": "2026-03-15T10:00:00Z"
 }
+```
+
+### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.UserProfiles;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+UserProfileRetrieveParams parameters = new() { UserProfileID = "uprof_011CZkZCu8hGbp5mYRQgUmz9" };
+
+var betaUserProfile = await client.Beta.UserProfiles.Retrieve(parameters);
+
+Console.WriteLine(betaUserProfile);
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.UserProfiles;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+UserProfileRetrieveParams parameters = new() { UserProfileID = "uprof_011CZkZCu8hGbp5mYRQgUmz9" };
+
+var betaUserProfile = await client.Beta.UserProfiles.Retrieve(parameters);
+
+Console.WriteLine(betaUserProfile);
 ```
 
 ## Update User Profile
@@ -2060,6 +2166,40 @@ Console.WriteLine(betaUserProfile);
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.UserProfiles;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+UserProfileUpdateParams parameters = new() { UserProfileID = "uprof_011CZkZCu8hGbp5mYRQgUmz9" };
+
+var betaUserProfile = await client.Beta.UserProfiles.Update(parameters);
+
+Console.WriteLine(betaUserProfile);
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.UserProfiles;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+UserProfileUpdateParams parameters = new() { UserProfileID = "uprof_011CZkZCu8hGbp5mYRQgUmz9" };
+
+var betaUserProfile = await client.Beta.UserProfiles.Update(parameters);
+
+Console.WriteLine(betaUserProfile);
+```
+
 ## Delete User Profile
 
 `BetaDeletedUserProfile Beta.UserProfiles.Delete(parameters, cancellationToken = default)`
@@ -2239,6 +2379,40 @@ Console.WriteLine(betaDeletedUserProfile);
   "type": "user_profile_deleted",
   "user_profile_id": "uprof_011CZkZCu8hGbp5mYRQgUmz9"
 }
+```
+
+### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.UserProfiles;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+UserProfileDeleteParams parameters = new() { UserProfileID = "uprof_011CZkZCu8hGbp5mYRQgUmz9" };
+
+var betaDeletedUserProfile = await client.Beta.UserProfiles.Delete(parameters);
+
+Console.WriteLine(betaDeletedUserProfile);
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.UserProfiles;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+UserProfileDeleteParams parameters = new() { UserProfileID = "uprof_011CZkZCu8hGbp5mYRQgUmz9" };
+
+var betaDeletedUserProfile = await client.Beta.UserProfiles.Delete(parameters);
+
+Console.WriteLine(betaDeletedUserProfile);
 ```
 
 ## Create Enrollment URL
@@ -2425,6 +2599,46 @@ Console.WriteLine(betaUserProfileEnrollmentUrl);
   "type": "enrollment_url",
   "url": "https://platform.claude.com/user-profiles/enrollment/M3J0bGJxZ2ppMnptbnB1"
 }
+```
+
+### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.UserProfiles;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+UserProfileCreateEnrollmentUrlParams parameters = new()
+{
+    UserProfileID = "uprof_011CZkZCu8hGbp5mYRQgUmz9",
+};
+
+var betaUserProfileEnrollmentUrl = await client.Beta.UserProfiles.CreateEnrollmentUrl(parameters);
+
+Console.WriteLine(betaUserProfileEnrollmentUrl);
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.UserProfiles;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+UserProfileCreateEnrollmentUrlParams parameters = new()
+{
+    UserProfileID = "uprof_011CZkZCu8hGbp5mYRQgUmz9",
+};
+
+var betaUserProfileEnrollmentUrl = await client.Beta.UserProfiles.CreateEnrollmentUrl(parameters);
+
+Console.WriteLine(betaUserProfileEnrollmentUrl);
 ```
 
 ## Domain types
@@ -3556,6 +3770,27 @@ Console.WriteLine(betaUserProfileActionUrl);
 }
 ```
 
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.UserProfiles.ActionUrls;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+ActionUrlCreateParams parameters = new()
+{
+    UserProfileID = "uprof_011CZkZCu8hGbp5mYRQgUmz9",
+    Action = new(),
+};
+
+var betaUserProfileActionUrl = await client.Beta.UserProfiles.ActionUrls.Create(parameters);
+
+Console.WriteLine(betaUserProfileActionUrl);
+```
+
 ## User Profiles › Eligibility Lists
 
 ### List Eligibility Lists
@@ -3789,6 +4024,44 @@ await foreach (var item in page.Paginate())
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.UserProfiles.EligibilityLists;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+EligibilityListListParams parameters = new() { Policy = "policy" };
+
+var page = await client.Beta.UserProfiles.EligibilityLists.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.UserProfiles.EligibilityLists;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+EligibilityListListParams parameters = new() { Policy = "policy" };
+
+var page = await client.Beta.UserProfiles.EligibilityLists.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
 ### Get Eligibility List
 
 `BetaEligibilityList Beta.UserProfiles.EligibilityLists.Retrieve(parameters, cancellationToken = default)`
@@ -4008,6 +4281,46 @@ Console.WriteLine(betaEligibilityList);
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.UserProfiles.EligibilityLists;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+EligibilityListRetrieveParams parameters = new()
+{
+    EligibilityListID = "elst_011CZkZEw1jJdr7oATSiWoB2",
+};
+
+var betaEligibilityList = await client.Beta.UserProfiles.EligibilityLists.Retrieve(parameters);
+
+Console.WriteLine(betaEligibilityList);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.UserProfiles.EligibilityLists;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+EligibilityListRetrieveParams parameters = new()
+{
+    EligibilityListID = "elst_011CZkZEw1jJdr7oATSiWoB2",
+};
+
+var betaEligibilityList = await client.Beta.UserProfiles.EligibilityLists.Retrieve(parameters);
+
+Console.WriteLine(betaEligibilityList);
+```
+
 ### Download Eligibility List
 
 `HttpResponse Beta.UserProfiles.EligibilityLists.Download(parameters, cancellationToken = default)`
@@ -4167,6 +4480,46 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```csharp
 using System;
 using Anthropic.Models.Beta.UserProfiles.EligibilityLists;
+
+EligibilityListDownloadParams parameters = new()
+{
+    EligibilityListID = "elst_011CZkZEw1jJdr7oATSiWoB2",
+};
+
+var response = await client.Beta.UserProfiles.EligibilityLists.Download(parameters);
+
+Console.WriteLine(response);
+```
+
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.UserProfiles.EligibilityLists;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+EligibilityListDownloadParams parameters = new()
+{
+    EligibilityListID = "elst_011CZkZEw1jJdr7oATSiWoB2",
+};
+
+var response = await client.Beta.UserProfiles.EligibilityLists.Download(parameters);
+
+Console.WriteLine(response);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.UserProfiles.EligibilityLists;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
 
 EligibilityListDownloadParams parameters = new()
 {

@@ -14,7 +14,7 @@ agent:
 
 > Prepare devices for the sandbox that limits shell commands in Code sessions, and see what runs outside it and which files Claude can read
 
-In [Code](https://claude.com/docs/third-party/claude-desktop/code.md) sessions, Claude Desktop limits shell commands with two sandboxes. [`coworkEgressAllowedHosts`](https://claude.com/docs/third-party/claude-desktop/configuration#coworkegressallowedhosts) produces a network sandbox, and [`allowedWorkspaceFolders`](https://claude.com/docs/third-party/claude-desktop/configuration#allowedworkspacefolders) produces a filesystem sandbox.
+In [Code](https://claude.com/docs/third-party/claude-desktop/code.md) sessions, Claude Desktop limits shell commands with two sandboxes. [`allowedEgressHosts`](https://claude.com/docs/third-party/claude-desktop/configuration#allowedegresshosts) produces a network sandbox, and [`allowedWorkspaceFolders`](https://claude.com/docs/third-party/claude-desktop/configuration#allowedworkspacefolders) produces a filesystem sandbox.
 
 > [!NOTE]
 >
@@ -30,14 +30,14 @@ Check each kind of machine that runs Code sessions:
 
 Your configuration can also leave both sandboxes off:
 
-* **`coworkEgressAllowedHosts` contains `*` and `allowedWorkspaceFolders` is unset**: Claude Desktop turns on neither sandbox
-* **The local configuration file is the device's only configuration**: an unset `coworkEgressAllowedHosts` can leave both sandboxes off. See [Unset allowlist in Code sessions](https://claude.com/docs/third-party/claude-desktop/web-tools.md#unset-allowlist-in-code-sessions).
+* **`allowedEgressHosts` contains `*` and `allowedWorkspaceFolders` is unset**: Claude Desktop turns on neither sandbox
+* **The local configuration file is the device's only configuration**: an unset `allowedEgressHosts` can leave both sandboxes off. See [Unset allowlist in Code sessions](https://claude.com/docs/third-party/claude-desktop/web-tools.md#unset-allowlist-in-code-sessions).
 
 On Windows, on Linux without the packages, and with the `*` configuration, [`blockReadsOutsideWorkingDirectories`](#reads-outside-the-working-directories) still confines Claude's file tools. The key hides no files from shell commands there, and [only some commands need approval](#reads-outside-the-working-directories).
 
 > [!WARNING]
 >
-> Shell commands that run unsandboxed can reach hosts outside `coworkEgressAllowedHosts`, change files outside `allowedWorkspaceFolders`, and read files outside the working directories. To keep Code off devices where the sandbox can't run, [turn off Code](https://claude.com/docs/third-party/claude-desktop/code.md#turn-off-code) in the configuration you deploy to them.
+> Shell commands that run unsandboxed can reach hosts outside `allowedEgressHosts`, change files outside `allowedWorkspaceFolders`, and read files outside the working directories. To keep Code off devices where the sandbox can't run, [turn off Code](https://claude.com/docs/third-party/claude-desktop/code.md#turn-off-code) in the configuration you deploy to them.
 >
 > On SSH hosts, you can [refuse sessions](https://claude.com/docs/third-party/claude-desktop/ssh-policy.md#refuse-sessions-on-a-host-without-a-working-sandbox) where the sandbox from your policy can't start. For what a remote session shows when it runs without the sandbox, see [Sandbox status on the remote host](https://claude.com/docs/third-party/claude-desktop/ssh-policy.md#sandbox-status-on-the-remote-host).
 
@@ -118,7 +118,7 @@ Even where the sandbox runs, these run outside it:
 
 > [!WARNING]
 >
-> All of these can reach hosts outside `coworkEgressAllowedHosts`, change files outside `allowedWorkspaceFolders`, and read files that `blockReadsOutsideWorkingDirectories` hides from shell commands.
+> All of these can reach hosts outside `allowedEgressHosts`, change files outside `allowedWorkspaceFolders`, and read files that `blockReadsOutsideWorkingDirectories` hides from shell commands.
 >
 > Where the sandbox runs, a command that matches [`sandbox.excludedCommands`](https://code.claude.com/docs/en/sandbox-setup#run-commands-outside-the-sandbox-with-excludedcommands) in the user's own Claude Code settings also runs [unsandboxed](#where-the-sandbox-runs), after Claude Code's regular permission flow.
 
@@ -140,7 +140,7 @@ The limits on shell commands need a [running sandbox](#where-the-sandbox-runs), 
 
 ### Allowed network hosts
 
-The network sandbox is restricted to the hosts that you list in [`coworkEgressAllowedHosts`](https://claude.com/docs/third-party/claude-desktop/configuration#coworkegressallowedhosts). A shell command or [HTTP hook](https://code.claude.com/docs/en/hooks#http-hook-fields) that calls your inference provider, `api.anthropic.com`, or your OTLP collector needs that host in the list.
+The network sandbox is restricted to the hosts that you list in [`allowedEgressHosts`](https://claude.com/docs/third-party/claude-desktop/configuration#allowedegresshosts). On a [Claude apps gateway](https://code.claude.com/docs/en/claude-apps-gateway), and before Claude Desktop 19.28495.0, use the key's [earlier name](https://claude.com/docs/third-party/claude-desktop/configuration.md#earlier-names-of-six-keys), `coworkEgressAllowedHosts`, because an earlier version of Claude Desktop ignores the newer name. A shell command or [HTTP hook](https://code.claude.com/docs/en/hooks#http-hook-fields) that calls your inference provider, `api.anthropic.com`, or your OTLP collector needs that host in the list.
 
 The key also produces `WebFetch` allow rules for the same hosts, which [don't block other hosts](https://claude.com/docs/third-party/claude-desktop/web-tools.md#how-the-egress-allowlist-applies-in-code-sessions).
 
@@ -159,7 +159,7 @@ The folders that you list in [`allowedWorkspaceFolders`](https://claude.com/docs
 The key requires Claude Desktop 1.46388.1 or later. The block takes effect only in sessions that run Claude Code v2.1.257 or later. If the app cannot install its current Claude Code engine, and a session runs an engine older than v2.1.257 that is still on the device, that session runs without the block and the app logs a warning.
 
 * **Claude's file tools**: they refuse to read outside the working directories in every permission mode. In a local session Claude also cannot read a file attached or `@`-mentioned from outside the working directories, so users should move such files into the session's folder or an allowed folder first.
-* **Shell commands where the sandbox from `allowedWorkspaceFolders` or `coworkEgressAllowedHosts` is running**: the key also hides the user's home directory and similar locations, such as other users' home folders and mounted volumes. A sandboxed command can't read a hidden location, even after the user approves the command.
+* **Shell commands where the sandbox from `allowedWorkspaceFolders` or `allowedEgressHosts` is running**: the key also hides the user's home directory and similar locations, such as other users' home folders and mounted volumes. A sandboxed command can't read a hidden location, even after the user approves the command.
 * **Shell commands without a running sandbox**: a shell command needs approval if Claude Code recognizes it as reading outside the working directories, or can't analyze its command line.
   * **In Auto mode with the [Claude API](https://claude.com/docs/third-party/claude-desktop/claude-api.md) as your provider**: in Claude Desktop 19.39161.0 or later, the safety classifier can approve the command without asking the user. The classifier can also do so in **Plan** mode. To have Claude Code ask the user, [turn off Auto mode](https://claude.com/docs/third-party/claude-desktop/auto-mode.md#turn-auto-mode-on-or-off).
   * **Otherwise**: Claude Code asks the user first, even in bypass permissions mode.
@@ -199,18 +199,18 @@ A `Read(…)` rule in [`disabledBuiltinTools`](https://claude.com/docs/third-par
 A skill can tell Claude to read reference files from its plugin's install folder. When that folder is outside the folders that [`allowedWorkspaceFolders`](https://claude.com/docs/third-party/claude-desktop/configuration#allowedworkspacefolders) lists, Claude's Read, Grep, and Glob tools can still read it for these plugins:
 
 * **Local session, [`disableSideloadFlags`](https://code.claude.com/docs/en/settings-reference#disablesideloadflags) unset or `false`**: plugins and skills that Claude Desktop delivers, plugins that users install from marketplaces, and plugins that the Claude Code managed settings on the device turn on
-* **Local session, `disableSideloadFlags` set to `true`**: plugins that the Claude Code managed settings on the device turn on, each set to `true` under [`enabledPlugins`](https://code.claude.com/docs/en/settings-reference#enabledplugins)
+* **Local session, `disableSideloadFlags` set to `true`**: plugins that the Claude Code managed settings on the device set to `true` under [`enabledPlugins`](https://code.claude.com/docs/en/settings-reference#enabledplugins), and plugins that users install from marketplaces, other than marketplaces in [`allowedPluginMarketplaces`](https://claude.com/docs/third-party/claude-desktop/configuration#allowedpluginmarketplaces) and marketplaces added from a local folder or file
 * **Session over SSH**: plugins that Claude Desktop copies to the host
 
 Claude's Write and Edit tools are still refused in these folders. For shell commands, see [Network and file limits](#network-and-file-limits).
 
-For a plugin that a Claude Code managed-settings file turns on, these reads require Claude Desktop 4.23118.0 or later. For a plugin that a macOS configuration profile for Claude Code or an `HKLM` registry policy turns on, they require Claude Desktop 5.1231.0 or later.
+For a plugin that a Claude Code managed-settings file turns on, these reads require Claude Desktop 4.23118.0 or later. For a plugin that a macOS configuration profile for Claude Code or an `HKLM` registry policy turns on, they require Claude Desktop 5.1231.0 or later. Where `disableSideloadFlags` is `true`, for a plugin that a user installs from a marketplace, they require Claude Desktop 7.37095.0 or later.
 
 Keep plugin folders out of `allowedWorkspaceFolders`, which is for the folders that Claude works in. A plugin's folder holds hooks and commands that Claude Code runs.
 
 ### Allow reads of plugin files
 
-Claude can report `Path is outside the workspace folders allowed by your administrator` in a local session when it tries to read a plugin's files under `~/.claude/plugins/cache`. If the Claude Code managed settings on the device set `disableSideloadFlags` to `true`, turn that plugin on for the device:
+Claude can report `Path is outside the workspace folders allowed by your administrator` in a local session when it tries to read a plugin's files under `~/.claude/plugins/cache`. If the Claude Code managed settings on the device set `disableSideloadFlags` to `true`, update the device to Claude Desktop 7.37095.0 or later. If Claude still reports the message, turn that plugin on for the device:
 
 1. In the managed-settings file, profile, or `HKLM` registry policy that sets `disableSideloadFlags`, add the plugin under `enabledPlugins` as `plugin-name@marketplace-name`, set to `true`. The marketplace's name is the `name` in its `marketplace.json` file. Claude Code then installs the plugin and keeps it on for everyone who receives those settings. Review the plugin first, because its hooks then run for those users even where [`allowManagedHooksOnly`](https://code.claude.com/docs/en/settings-reference#what-runs-under-allowmanagedhooksonly) is `true`.
 2. If those settings don't register the plugin's marketplace yet, add it under [`extraKnownMarketplaces`](https://code.claude.com/docs/en/settings-reference#extraknownmarketplaces). For an example of both keys, and for what to add if you restrict marketplaces, see [Turn off user hooks](https://claude.com/docs/third-party/claude-desktop/hooks.md#turn-off-user-hooks). The example also sets `allowManagedHooksOnly`, which stops users' own hooks; these steps don't need it.

@@ -524,6 +524,44 @@ await foreach (var item in page.Paginate())
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Models;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+ModelListParams parameters = new();
+
+var page = await client.Beta.Models.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Models;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+ModelListParams parameters = new();
+
+var page = await client.Beta.Models.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
 ## Get a Model
 
 `BetaModelInfo Beta.Models.Retrieve(parameters, cancellationToken = default)`
@@ -1008,6 +1046,40 @@ Console.WriteLine(betaModelInfo);
   "retires_at": "2019-12-27T18:11:19.117Z",
   "type": "model"
 }
+```
+
+### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Models;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+ModelRetrieveParams parameters = new() { ModelID = "model_id" };
+
+var betaModelInfo = await client.Beta.Models.Retrieve(parameters);
+
+Console.WriteLine(betaModelInfo);
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Models;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+ModelRetrieveParams parameters = new() { ModelID = "model_id" };
+
+var betaModelInfo = await client.Beta.Models.Retrieve(parameters);
+
+Console.WriteLine(betaModelInfo);
 ```
 
 ## Domain types

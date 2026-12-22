@@ -155,6 +155,8 @@ Retrieve a Memory
 
   - `:"user-profiles-billing-2026-10-01"`
 
+  - `:"resumption-2026-10-08"`
+
 - `workspace_id: optional String` (header parameter)
 
   Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`).
@@ -255,4 +257,34 @@ puts(beta_managed_agents_memory)
   "updated_at": "2019-12-27T18:11:19.117Z",
   "content": "content"
 }
+```
+
+## Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_managed_agents_memory = anthropic.beta.memory_stores.memories.retrieve(
+  "memory_id",
+  memory_store_id: "memory_store_id"
+)
+
+puts(beta_managed_agents_memory)
+```
+
+## Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_managed_agents_memory = anthropic.beta.memory_stores.memories.retrieve(
+  "memory_id",
+  memory_store_id: "memory_store_id"
+)
+
+puts(beta_managed_agents_memory)
 ```

@@ -660,6 +660,8 @@ A thread is append-only, and each response `id` can be continued once. Always co
 
 If a response stops with [`stop_reason: "pause_turn"`](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons#pause-turn), resume it with a continue request from that response’s `id` and an empty `messages` list (`"messages": []`). If that request returns a 404 error, replay the full conversation, including the paused response, in a new create request. Don’t send a new `user` message while the turn is paused: the API rejects it. With the SDK thread helper, call `send()` (go, csharp: `Send()`; ruby: `send_message()`) with no messages: the helper sends this request and replays on a 404 error.
 
+If the request enables Resumable Messages, which are in beta, other steps apply after a `max_tokens`, `server_timeout`, or `pause_turn` stop. Follow [Message threads](https://platform.claude.com/docs/en/build-with-claude/resumption-special-cases#message-threads) in Resumable Messages with other features.
+
 ### Change a create-only or fixed field
 
 To change a create-only or fixed field, start a new thread: send the full conversation in a create request with the new values.
@@ -700,6 +702,7 @@ A continue request returns a 404 error with `error.details.error_code` set to `t
 * The previous response is still generating.
 * The request comes from a different organization or workspace.
 * The request comes from a different user or service account from the one that created the thread. A thread created with a [workspace key (legacy)](https://platform.claude.com/docs/en/manage-claude/api-keys#key-types) stays with that key, so use the same key for the whole thread.
+* The request adds, changes, or leaves out a `passthrough` user profile ID compared with the create request. If that was a mistake, correct the ID and retry, because a replay [can lose earlier thinking blocks](https://platform.claude.com/docs/en/manage-claude/user-profiles/attribute-requests#if-the-id-changes-during-a-conversation).
 * The new messages add something that the stored conversation can’t take. For example, the first image in a conversation that had none can return this error. With [async tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools), so can a `tool_result` block with `status: "running"` or a later `tool_result` block for such a call. [Async tools on a message thread](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools-with-other-features#async-tools-on-a-message-thread) lists the cases.
 * The previous response contains a `compaction` block, or the new messages contain one that has a summary. See [Message threads in Compaction at a token threshold](https://platform.claude.com/docs/en/build-with-claude/compaction-threshold#message-threads).
 
@@ -715,7 +718,7 @@ If a fallback model wrote the previous response, see [Use fallbacks with a threa
 
 With async tools, the new messages might have a `tool_result` block with `status: "running"` or a later block for such a call. If so, send them with the conversation in step 2 because a create request accepts every result that a request without `thread` accepts. Such a block in a later request can return the error again even right after a replay. That doesn’t always mean that the API couldn’t store the conversation: [Async tools on a message thread](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools-with-other-features#async-tools-on-a-message-thread) lists the cases.
 
-Some of these causes depend on who sends the request. To rule them out, use the same workspace and the same API key, user, or service account for every request of a thread. On Claude Platform on AWS, sign every request of a thread with credentials for the IAM role or IAM user that created the thread.
+Some of these causes depend on who sends the request. To rule them out, use the same workspace and the same API key, user, or service account for every request of a thread. Send the same `passthrough` user profile ID on all of those requests or on none. On Claude Platform on AWS, sign every request of a thread with credentials for the IAM role or IAM user that created the thread.
 
 A request for a model that does not exist also returns a 404 error, so check `error.details.error_code` before you replay.
 

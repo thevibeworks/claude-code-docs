@@ -26,7 +26,7 @@ These settings reach the host:
 * **OpenTelemetry export**: `otlpEndpoint`, `otlpProtocol`, `otlpHeaders`, `otlpResourceAttributes`, and `otlpContentCapture`, unless the collector's address is `localhost` on the device. Remote sessions use the same `service.name` as local Code sessions. An `otlpHeadersHelper` runs on the device at session start, and the remote session keeps those headers for its lifetime.
 * **Tools and permission modes**: `disabledBuiltinTools`, `builtinToolPolicy`, `autoModeEnabled`, and `disableBypassPermissionsMode`.
 * **Files and folders**: [`allowedWorkspaceFolders`](#workspace-folders-on-the-remote-host) and [`blockReadsOutsideWorkingDirectories`](#reads-outside-working-directories-on-the-remote-host), both evaluated on the host.
-* **Network access**: `coworkEgressAllowedHosts`, as Claude Code managed settings. The network and filesystem sandbox that this key and `allowedWorkspaceFolders` produce needs Claude Code's [sandbox dependencies](https://code.claude.com/docs/en/sandbox-setup#set-up-linux-and-wsl2) on the host. Without them, commands run unsandboxed, unless you [refuse such sessions](#refuse-sessions-on-a-host-without-a-working-sandbox).
+* **Network access**: `allowedEgressHosts`, as Claude Code managed settings. The network and filesystem sandbox that this key and `allowedWorkspaceFolders` produce needs Claude Code's [sandbox dependencies](https://code.claude.com/docs/en/sandbox-setup#set-up-linux-and-wsl2) on the host. Without them, commands run unsandboxed, unless you [refuse such sessions](#refuse-sessions-on-a-host-without-a-working-sandbox).
 * **MCP servers**: `managedMcpServers`, as the Claude Code managed setting that keeps the session from loading MCP servers that users define in Claude Code's own configuration on the host. The managed servers themselves are [reached from the device](https://claude.com/docs/third-party/claude-desktop/ssh-plugins.md#where-mcp-servers-run-in-a-remote-session).
 * **Plugins**: Claude Desktop copies plugins from your [allowed marketplaces](https://claude.com/docs/third-party/claude-desktop/extensions.md) to the host. It copies their `hooks` directories too, within the [limits on plugin hooks](https://claude.com/docs/third-party/claude-desktop/ssh-plugins.md#plugin-hooks-on-the-remote-host). For a hook that has to run on every host, see [Run a hook for every user](https://claude.com/docs/third-party/claude-desktop/hooks.md#run-a-hook-for-every-user).
 
@@ -90,7 +90,7 @@ Find the session's message, or the `reason` that [your collector receives](#sand
 | - | - | - | - |
 | Shell commands on `<host>` are running outside your organization's sandbox, which couldn't start | `cannot_start` | The sandbox is turned on but isn't running, for example because a Linux host lacks the dependencies | [Check the host first](https://claude.com/docs/third-party/claude-desktop/code-sandbox.md#user-namespaces). Then install the [dependencies](https://code.claude.com/docs/en/sandbox-setup#set-up-linux-and-wsl2) on it and start a new session |
 | Your organization's sandbox isn't running on `<host>`. Claude Code has no sandbox for that operating system | `unsupported` | The host runs Windows, for example | Use a macOS or Linux host |
-| Your organization's sandbox policy isn't fully applied on `<host>`, so shell commands there may go beyond its limits | `overridden` | Claude Code managed settings on the host replace your policy, even when they don't mention the sandbox, or they turn the sandbox off or loosen it. Under `refuse`, entries in `sandbox.excludedCommands` are also a cause | In the host's managed settings, set `parentSettingsBehavior` to `"merge"` and remove `sandbox` values that conflict with your policy. For excluded commands, see [What refuse leaves out](#what-refuse-leaves-out) |
+| Your organization's sandbox policy isn't fully applied on `<host>`, so shell commands there may go beyond its limits | `overridden` | Claude Code managed settings on the host replace your policy, even when they don't mention the sandbox, or they turn the sandbox off or loosen it. Under `refuse`, entries in `sandbox.excludedCommands` are also a cause | In the host's managed settings, set `parentSettingsBehavior` to `"merge"` and remove `sandbox` values that conflict with your policy. If a policy helper supplies those settings, add your policy's sandbox settings to what the helper returns instead. For excluded commands, see [What refuse leaves out](#what-refuse-leaves-out) |
 | No message | `unknown` | Claude Code gives no answer that Claude Desktop can read | In a session on that host, ask Claude to run the two commands under [Check that sandboxing works](https://code.claude.com/docs/en/sandbox-setup#confirm-commands-run-inside-the-sandbox) |
 
 With Claude Desktop 3.6556.1 or later, a session that shows the `overridden` message or the [policy message](#policy-status-on-the-remote-host) doesn't add the other until the first no longer applies. Your collector still receives the event of the check whose message is held back, and the **Sandbox** row of `/status` still shows the sandbox's state.
@@ -118,7 +118,7 @@ If the row is missing, have the user send a message and enter `/status` again af
 
 ### Sandbox from the host's managed settings
 
-Where your policy has no sandbox, Claude Desktop 4.16336.0 or later reports a sandbox that the host's managed settings turn on but that isn't running. Your policy has no sandbox if `coworkEgressAllowedHosts` contains `*` and `allowedWorkspaceFolders` is unset. For an unset `coworkEgressAllowedHosts`, see [Unset allowlist in Code sessions](https://claude.com/docs/third-party/claude-desktop/web-tools.md#unset-allowlist-in-code-sessions).
+Where your policy has no sandbox, Claude Desktop 4.16336.0 or later reports a sandbox that the host's managed settings turn on but that isn't running. Your policy has no sandbox if `allowedEgressHosts` contains `*` and `allowedWorkspaceFolders` is unset. For an unset `allowedEgressHosts`, see [Unset allowlist in Code sessions](https://claude.com/docs/third-party/claude-desktop/web-tools.md#unset-allowlist-in-code-sessions).
 
 After such a report, the session continues and shell commands run outside the sandbox. To keep Claude Code from starting instead, set [`sandbox.failIfUnavailable`](https://code.claude.com/docs/en/sandbox-admin-config#enforce-sandboxing-with-managed-settings) to `true` in the host's managed settings.
 
@@ -150,7 +150,7 @@ Claude Code on the host checks the sandbox each time it starts for a session, an
 
 Check your policy, devices, and hosts for these cases:
 
-* **Your configuration asks for no sandbox**: this is the case where [`coworkEgressAllowedHosts`](https://claude.com/docs/third-party/claude-desktop/configuration#coworkegressallowedhosts) contains `*` and [`allowedWorkspaceFolders`](https://claude.com/docs/third-party/claude-desktop/configuration#allowedworkspacefolders) is unset. On a device whose only configuration is the local configuration file, [an unset `coworkEgressAllowedHosts` doesn't turn on the sandbox by itself](https://claude.com/docs/third-party/claude-desktop/web-tools#unset-allowlist-in-code-sessions) either. Both keys reach well beyond SSH, so read their entries before you change them.
+* **Your configuration asks for no sandbox**: this is the case where [`allowedEgressHosts`](https://claude.com/docs/third-party/claude-desktop/configuration#allowedegresshosts) contains `*` and [`allowedWorkspaceFolders`](https://claude.com/docs/third-party/claude-desktop/configuration#allowedworkspacefolders) is unset. On a device whose only configuration is the local configuration file, [an unset `allowedEgressHosts` doesn't turn on the sandbox by itself](https://claude.com/docs/third-party/claude-desktop/web-tools#unset-allowlist-in-code-sessions) either. Both keys reach well beyond SSH, so read their entries before you change them.
 
 * **The device [moves to an admin console organization](https://claude.com/docs/third-party/claude-desktop/ssh-access.md#devices-that-move-to-an-admin-console-organization)**: `refuse` from the device's profile, or from the profile's bootstrap server, then doesn't apply.
 
@@ -199,7 +199,10 @@ Don't count on `refuse` to keep everything on the host inside the sandbox:
 
 ## Policy status on the remote host
 
-Claude Desktop 3.6556.1 or later asks Claude Code on the host which permission rules apply there. The check fails if Claude Code lists none of the deny and ask rules sent with your policy as managed policy, or reports that it left out your policy.
+Claude Desktop 3.6556.1 or later asks Claude Code on the host which permission rules apply there. The check fails in either of these cases:
+
+* Claude Code lists none of the deny and ask rules sent with your policy as managed policy.
+* Claude Code reports that it left out your policy, and [a limit from your policy is missing](https://claude.com/docs/third-party/claude-desktop/code-policy-status.md#how-claude-desktop-reports-a-replaced-policy) from the managed settings that Claude Code applies instead.
 
 After a failed check, [your collector can receive an event](#policy-events-in-your-collector). The session continues and shows this message, unless it already shows the sandbox's [`overridden` message](#sandbox-status-on-the-remote-host):
 
@@ -207,9 +210,11 @@ After a failed check, [your collector can receive an event](#policy-events-in-yo
 Your organization's policy isn't fully applied on <host>. Ask your admin or whoever manages that machine to check its Claude Code managed settings. Setting "parentSettingsBehavior": "merge" there usually fixes this, unless it's already set.
 ```
 
+If Claude Code says which settings it applies, the message also names the missing limits.
+
 On a device that uses the local configuration file, the message can start with `The policy set in Setup` instead.
 
-To fix the host, set `parentSettingsBehavior` to `"merge"` in its Claude Code managed settings, which otherwise replace your policy. Once the check passes, a session that still shows the message adds "Your organization's policy applies on `<host>` again."
+To fix the host, set `parentSettingsBehavior` to `"merge"` in its Claude Code managed settings, which otherwise replace your policy. If a [`policyHelper`](https://code.claude.com/docs/en/settings-reference#policyhelper) supplies those settings, [add the missing limits to what the helper returns](https://claude.com/docs/third-party/claude-desktop/code-policy-status.md#apply-your-policy-on-the-device) instead. Once the check passes, a session that still shows the message adds "Your organization's policy applies on `<host>` again."
 
 Settings that produce deny and ask rules include:
 

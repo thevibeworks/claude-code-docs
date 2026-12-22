@@ -262,6 +262,6 @@ Admins can learn more about **[restricting verified-domain connectors to your En
 
 ### Custom connector not connecting or timing out?
 
-Custom connectors (remote MCP servers) are reached from Anthropic's cloud infrastructure, not from your local machine. This is true even if you're using Cowork or Claude Desktop, which run locally on your computer. If your MCP server is behind a corporate firewall, on a private network, or not reachable over the public internet, the connection will fail unless it uses an MCP tunnel.
+Custom connectors (remote MCP servers) are reached from Anthropic's cloud infrastructure, not from your local machine. This is true even if you're using Claude Desktop, which runs locally on your computer. If your MCP server is behind a corporate firewall, on a private network, or not reachable over the public internet, the connection will fail unless it uses an MCP tunnel.
 
 To resolve this, you can allowlist Anthropic's IP ranges in your firewall. On Enterprise plans, you can use an MCP tunnel instead. Learn more about **[MCP tunnels](https://support.claude.com/en/articles/14290952)**. For detailed guidance, see the network requirements section in **[Get started with custom connectors using remote MCP](https://support.claude.com/en/articles/11175166)**.

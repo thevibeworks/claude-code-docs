@@ -73,7 +73,7 @@ If you create a managed-settings file on Windows, users lose Windows Subsystem f
 
 ## Turn off scripts in HTML previews
 
-To keep HTML previews in SSH remote sessions from running the scripts in the previewed file, set [`disableRemotePreviewScripts`](https://code.claude.com/docs/en/desktop#turn-off-scripts-in-ssh-and-wsl-previews-for-your-organization) to `true` on the device. Follow [Add a key to Claude Code managed settings](#add-a-key-to-claude-code-managed-settings).
+In Claude Desktop 19.56994.0 or later, most HTML files open as a preview by default, so a page's scripts run as soon as the user opens the file. To keep HTML previews in SSH remote sessions from running the scripts in the previewed file, set [`disableRemotePreviewScripts`](https://code.claude.com/docs/en/desktop#turn-off-scripts-in-ssh-and-wsl-previews-for-your-organization) to `true` on the device. Follow [Add a key to Claude Code managed settings](#add-a-key-to-claude-code-managed-settings).
 
 ## Change the allowlist
 

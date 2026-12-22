@@ -1,5 +1,7 @@
 # Claude Team plan for scientists
 
+**Note:** Our promotional pricing has reached capacity for labs in the following fields: Computer Science, AI/ML, Data Science and Informatics, and Software, Computer and Electrical Engineering. We encourage you to check back soon as we continue to make updates to this program. Promotional pricing has limited availability and is not guaranteed; final pricing is confirmed after verification at sign up, and **[terms apply](https://www.anthropic.com/legal/team-plan-for-scientists-terms)**.
+
 ## What is the Claude Team plan for scientists?
 
 The **[Claude Team plan for scientists](https://claude.com/programs/team-plan-for-scientists)** gives academic and non-profit research groups and labs discounted access to a Claude Team subscription plan. Standard seats are free, and Premium seats are $15 per user per month. This discounted pricing is for verified research groups, available for 12 months and offered to a limited number of groups. Final pricing is confirmed after verification at sign up; **[terms apply](https://anthropic.com/legal/team-plan-for-scientists-terms)**.
@@ -33,6 +35,8 @@ This discounted pricing is available for 12 months from when you sign up. After 
 ## Who is eligible?
 
 Principal investigators (PIs) or equivalent at accredited universities and nonprofit research institutes working in the natural sciences, mathematics, computer science, engineering, and related fields are eligible to apply. Once verified, PIs can add additional group members including postdocs, graduate students, and researchers. Eligibility as PI is verified when you sign up.
+
+**Note:** Our promotional pricing has reached capacity for labs in the following fields: Computer Science, AI/ML, Data Science and Informatics, and Software, Computer and Electrical Engineering. We encourage you to check back soon as we continue to make updates to this program.
 
 If you’re at a for-profit company, contract research organization, or industry R&D team, this plan isn’t the right fit—see our standard Team and Enterprise plans. Visit **[our pricing page](https://claude.com/pricing)** to compare.
 

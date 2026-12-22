@@ -4767,3 +4767,79 @@ message = client.messages.create(
 )
 print(message.id)
 ```
+
+## Example (Claude Platform on AWS)
+
+```python
+from anthropic import AnthropicAWS
+
+client = AnthropicAWS()
+message = client.messages.create(
+    max_tokens=1024,
+    messages=[
+        {
+            "content": "Hello, world",
+            "role": "user",
+        }
+    ],
+    model="claude-opus-5-5",
+)
+print(message.id)
+```
+
+## Example (Google Cloud, Anthropic managed)
+
+```python
+from anthropic import AnthropicGoogleCloud
+
+client = AnthropicGoogleCloud()
+message = client.messages.create(
+    max_tokens=1024,
+    messages=[
+        {
+            "content": "Hello, world",
+            "role": "user",
+        }
+    ],
+    model="claude-opus-5-5",
+)
+print(message.id)
+```
+
+## Example (Microsoft Foundry)
+
+```python
+from anthropic import AnthropicFoundry
+
+client = AnthropicFoundry()
+message = client.messages.create(
+    max_tokens=1024,
+    messages=[
+        {
+            "content": "Hello, world",
+            "role": "user",
+        }
+    ],
+    model="claude-opus-5-5",
+)
+print(message.id)
+```
+
+## Example (Google Cloud, Google managed)
+
+```python
+from anthropic import AnthropicVertex
+
+client = AnthropicVertex(region="global")
+message = client.messages.create(
+    max_tokens=1024,
+    messages=[
+        {
+            "content": "Hello, world",
+            "role": "user",
+        }
+    ],
+    model="claude-opus-5-5",
+)
+print(message.id)
+```

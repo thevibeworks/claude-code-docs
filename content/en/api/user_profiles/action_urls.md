@@ -89,6 +89,20 @@ curl https://api.anthropic.com/v1/user_profiles/$USER_PROFILE_ID/action_urls \
 }
 ```
 
+### Example (Google Cloud, Anthropic managed)
+
+```bash
+curl https://claude.googleapis.com/v1/projects/$ANTHROPIC_GOOGLE_CLOUD_PROJECT/locations/global/claudeOrganization/invoke/v1/user_profiles/$USER_PROFILE_ID/action_urls \
+    -H 'Content-Type: application/json' \
+    -H 'anthropic-version: 2026-10-21' \
+    -H "Authorization: Bearer $(gcloud auth application-default print-access-token)" \
+    -d '{
+          "action": {
+            "type": "enroll_end_user"
+          }
+        }'
+```
+
 ## Domain types
 
 ### User Profile Action

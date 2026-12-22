@@ -374,7 +374,11 @@ To install the egress gateway, follow these steps:
   </Step>
 
   <Step title="Remove the sandboxes of earlier sessions">
-    If the environment has run no sessions, skip this step. A sandbox from before the change can’t start its worker afterward. These commands also delete each sandbox’s workspace:
+    <Warning>
+      This step permanently deletes the `/workspace` files of every session in the environment, including finished ones. First, [copy the files that you need](https://platform.claude.com/docs/en/managed-agents/self-hosted/restore-a-backup#copy-files).
+    </Warning>
+
+    If the environment has run no sessions, skip this step. Sandboxes from before the change can’t start their workers afterward, so delete them all:
 
     ```bash
     kubectl -n cma scale deployment cma-dispatcher --replicas=0

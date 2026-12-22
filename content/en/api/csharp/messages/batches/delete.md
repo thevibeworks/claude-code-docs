@@ -83,3 +83,37 @@ Console.WriteLine(deletedMessageBatch);
   "type": "message_batch_deleted"
 }
 ```
+
+## Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Messages.Batches;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+BatchDeleteParams parameters = new() { MessageBatchID = "message_batch_id" };
+
+var deletedMessageBatch = await client.Messages.Batches.Delete(parameters);
+
+Console.WriteLine(deletedMessageBatch);
+```
+
+## Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Messages.Batches;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+BatchDeleteParams parameters = new() { MessageBatchID = "message_batch_id" };
+
+var deletedMessageBatch = await client.Messages.Batches.Delete(parameters);
+
+Console.WriteLine(deletedMessageBatch);
+```

@@ -245,6 +245,8 @@ Create a new environment with the specified configuration.
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
 
+    - `Resumption2026_10_08("resumption-2026-10-08")`
+
   - `string workspaceID` (header parameter)
 
     Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`).
@@ -447,4 +449,38 @@ Console.WriteLine(betaEnvironment);
   "updated_at": "2026-03-15T10:00:00Z",
   "scope": "organization"
 }
+```
+
+## Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Environments;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+EnvironmentCreateParams parameters = new() { Name = "python-data-analysis" };
+
+var betaEnvironment = await client.Beta.Environments.Create(parameters);
+
+Console.WriteLine(betaEnvironment);
+```
+
+## Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Environments;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+EnvironmentCreateParams parameters = new() { Name = "python-data-analysis" };
+
+var betaEnvironment = await client.Beta.Environments.Create(parameters);
+
+Console.WriteLine(betaEnvironment);
 ```

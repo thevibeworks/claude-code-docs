@@ -155,6 +155,8 @@ List the set-up Slack workspaces the organization owns, newest first by `created
 
   - `"user-profiles-billing-2026-10-01"`
 
+  - `"resumption-2026-10-08"`
+
 ## Returns
 
 - `data: array of BetaClaudeTagSlackWorkspace`

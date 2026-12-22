@@ -380,3 +380,41 @@ await foreach (var item in page.Paginate())
   "last_id": "last_id"
 }
 ```
+
+## Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Models;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+ModelListParams parameters = new();
+
+var page = await client.Models.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
+## Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Models;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+ModelListParams parameters = new();
+
+var page = await client.Models.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```

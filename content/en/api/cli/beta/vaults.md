@@ -208,6 +208,22 @@ ant beta:vaults create \
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:vaults create \
+  --display-name 'Example vault'
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:vaults create \
+  --display-name 'Example vault'
+```
+
 ## List Vaults
 
 `$ ant beta:vaults list`
@@ -427,6 +443,20 @@ ant beta:vaults list
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:vaults list
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:vaults list
+```
+
 ## Retrieve a Vault
 
 `$ ant beta:vaults retrieve`
@@ -622,6 +652,22 @@ ant beta:vaults retrieve \
   "type": "vault",
   "updated_at": "2026-03-15T10:00:00Z"
 }
+```
+
+### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:vaults retrieve \
+  --vault-id vlt_011CZkZDLs7fYzm1hXNPeRjv
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:vaults retrieve \
+  --vault-id vlt_011CZkZDLs7fYzm1hXNPeRjv
 ```
 
 ## Update a Vault
@@ -831,6 +877,22 @@ ant beta:vaults update \
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:vaults update \
+  --vault-id vlt_011CZkZDLs7fYzm1hXNPeRjv
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:vaults update \
+  --vault-id vlt_011CZkZDLs7fYzm1hXNPeRjv
+```
+
 ## Delete a Vault
 
 `$ ant beta:vaults delete`
@@ -1000,6 +1062,22 @@ ant beta:vaults delete \
   "type": "vault_deleted",
   "vault_id": "vlt_011CZkZDLs7fYzm1hXNPeRjv"
 }
+```
+
+### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:vaults delete \
+  --vault-id vlt_011CZkZDLs7fYzm1hXNPeRjv
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:vaults delete \
+  --vault-id vlt_011CZkZDLs7fYzm1hXNPeRjv
 ```
 
 ## Archive a Vault
@@ -1197,6 +1275,22 @@ ant beta:vaults archive \
   "type": "vault",
   "updated_at": "2026-03-15T10:00:00Z"
 }
+```
+
+### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:vaults archive \
+  --vault-id vlt_011CZkZDLs7fYzm1hXNPeRjv
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:vaults archive \
+  --vault-id vlt_011CZkZDLs7fYzm1hXNPeRjv
 ```
 
 ## Domain types
@@ -1756,6 +1850,24 @@ ant beta:vaults:credentials create \
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:vaults:credentials create \
+  --vault-id vlt_011CZkZDLs7fYzm1hXNPeRjv \
+  --auth '{token: bearer_exampletoken, mcp_server_url: https://example-server.modelcontextprotocol.io/sse, type: static_bearer}'
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:vaults:credentials create \
+  --vault-id vlt_011CZkZDLs7fYzm1hXNPeRjv \
+  --auth '{token: bearer_exampletoken, mcp_server_url: https://example-server.modelcontextprotocol.io/sse, type: static_bearer}'
+```
+
 ### List Credentials
 
 `$ ant beta:vaults:credentials list`
@@ -2103,6 +2215,22 @@ ant beta:vaults:credentials list \
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:vaults:credentials list \
+  --vault-id vlt_011CZkZDLs7fYzm1hXNPeRjv
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:vaults:credentials list \
+  --vault-id vlt_011CZkZDLs7fYzm1hXNPeRjv
+```
+
 ### Retrieve a Credential
 
 `$ ant beta:vaults:credentials retrieve`
@@ -2426,6 +2554,24 @@ ant beta:vaults:credentials retrieve \
   "vault_id": "vlt_011CZkZDLs7fYzm1hXNPeRjv",
   "display_name": "Example credential"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:vaults:credentials retrieve \
+  --vault-id vlt_011CZkZDLs7fYzm1hXNPeRjv \
+  --credential-id vcrd_011CZkZEMt8gZan2iYPQfSkw
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:vaults:credentials retrieve \
+  --vault-id vlt_011CZkZDLs7fYzm1hXNPeRjv \
+  --credential-id vcrd_011CZkZEMt8gZan2iYPQfSkw
 ```
 
 ### Update a Credential
@@ -2893,6 +3039,24 @@ ant beta:vaults:credentials update \
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:vaults:credentials update \
+  --vault-id vlt_011CZkZDLs7fYzm1hXNPeRjv \
+  --credential-id vcrd_011CZkZEMt8gZan2iYPQfSkw
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:vaults:credentials update \
+  --vault-id vlt_011CZkZDLs7fYzm1hXNPeRjv \
+  --credential-id vcrd_011CZkZEMt8gZan2iYPQfSkw
+```
+
 ### Delete a Credential
 
 `$ ant beta:vaults:credentials delete`
@@ -3067,6 +3231,24 @@ ant beta:vaults:credentials delete \
   "type": "vault_credential_deleted",
   "vault_credential_id": "vcrd_011CZkZEMt8gZan2iYPQfSkw"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:vaults:credentials delete \
+  --vault-id vlt_011CZkZDLs7fYzm1hXNPeRjv \
+  --credential-id vcrd_011CZkZEMt8gZan2iYPQfSkw
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:vaults:credentials delete \
+  --vault-id vlt_011CZkZDLs7fYzm1hXNPeRjv \
+  --credential-id vcrd_011CZkZEMt8gZan2iYPQfSkw
 ```
 
 ### Archive a Credential
@@ -3394,6 +3576,24 @@ ant beta:vaults:credentials archive \
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:vaults:credentials archive \
+  --vault-id vlt_011CZkZDLs7fYzm1hXNPeRjv \
+  --credential-id vcrd_011CZkZEMt8gZan2iYPQfSkw
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:vaults:credentials archive \
+  --vault-id vlt_011CZkZDLs7fYzm1hXNPeRjv \
+  --credential-id vcrd_011CZkZEMt8gZan2iYPQfSkw
+```
+
 ### Validate an MCP OAuth Credential
 
 `$ ant beta:vaults:credentials mcp-oauth-validate`
@@ -3655,4 +3855,22 @@ ant beta:vaults:credentials mcp-oauth-validate \
   "validated_at": "2026-03-15T10:00:00Z",
   "vault_id": "vlt_011CZkZDLs7fYzm1hXNPeRjv"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:vaults:credentials mcp-oauth-validate \
+  --vault-id vlt_011CZkZDLs7fYzm1hXNPeRjv \
+  --credential-id vcrd_011CZkZEMt8gZan2iYPQfSkw
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:vaults:credentials mcp-oauth-validate \
+  --vault-id vlt_011CZkZDLs7fYzm1hXNPeRjv \
+  --credential-id vcrd_011CZkZEMt8gZan2iYPQfSkw
 ```

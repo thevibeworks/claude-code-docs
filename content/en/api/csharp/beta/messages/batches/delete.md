@@ -139,6 +139,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
 
+    - `Resumption2026_10_08("resumption-2026-10-08")`
+
   - `string workspaceID` (header parameter)
 
     Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`).
@@ -198,4 +200,38 @@ Console.WriteLine(betaDeletedMessageBatch);
   "message_batch_id": "msgbatch_013Zva2CMHLNnXjNJJKqJ2EF",
   "type": "message_batch_deleted"
 }
+```
+
+## Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Messages.Batches;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+BatchDeleteParams parameters = new() { MessageBatchID = "message_batch_id" };
+
+var betaDeletedMessageBatch = await client.Beta.Messages.Batches.Delete(parameters);
+
+Console.WriteLine(betaDeletedMessageBatch);
+```
+
+## Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Messages.Batches;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+BatchDeleteParams parameters = new() { MessageBatchID = "message_batch_id" };
+
+var betaDeletedMessageBatch = await client.Beta.Messages.Batches.Delete(parameters);
+
+Console.WriteLine(betaDeletedMessageBatch);
 ```

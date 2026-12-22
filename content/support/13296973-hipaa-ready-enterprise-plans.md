@@ -58,11 +58,13 @@ Only the **Primary Owner** of the organization can accept the BAA and enable HIP
 
 ### Before you begin
 
-Two things to know up front:
+Three things to know up front:
 
 - **Enabling HIPAA resets certain settings across your organization.** Some configurations return to defaults as part of the transition to a HIPAA-ready state. The onboarding modal and the Implementation Guide (downloadable during the flow) detail what changes.
 
 - **This is a one-way decision.** Once HIPAA is enabled and the BAA is accepted, the change can't be reversed from organization settings.
+
+- **Some files may not be available afterward.** Before you enable HIPAA, ask members to save any files they need from chats, Cowork tasks, and Claude Code cloud sessions.
 
 You must review the BAA and the Implementation Guide before accepting, as this is an irreversible organization transition.
 

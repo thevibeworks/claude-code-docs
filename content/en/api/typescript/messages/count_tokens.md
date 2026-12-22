@@ -46,6 +46,66 @@ const messageTokensCount = await client.messages.countTokens({
 console.log(messageTokensCount.input_tokens);
 ```
 
+## Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const messageTokensCount = await client.messages.countTokens({
+  messages: [{ content: "Hello, world", role: "user" }],
+  model: "claude-opus-5-5"
+});
+
+console.log(messageTokensCount.input_tokens);
+```
+
+## Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const messageTokensCount = await client.messages.countTokens({
+  messages: [{ content: "Hello, world", role: "user" }],
+  model: "claude-opus-5-5"
+});
+
+console.log(messageTokensCount.input_tokens);
+```
+
+## Example request (Microsoft Foundry)
+
+```ts
+import { AnthropicFoundry } from "@anthropic-ai/foundry-sdk";
+
+const client = new AnthropicFoundry();
+
+const messageTokensCount = await client.messages.countTokens({
+  messages: [{ content: "Hello, world", role: "user" }],
+  model: "claude-opus-5-5"
+});
+
+console.log(messageTokensCount.input_tokens);
+```
+
+## Example request (Google Cloud, Google managed)
+
+```ts
+import { AnthropicVertex } from "@anthropic-ai/vertex-sdk";
+
+const client = new AnthropicVertex({ region: "global" });
+
+const messageTokensCount = await client.messages.countTokens({
+  messages: [{ content: "Hello, world", role: "user" }],
+  model: "claude-opus-5-5"
+});
+
+console.log(messageTokensCount.input_tokens);
+```
+
 ## Example response (200)
 
 ```json

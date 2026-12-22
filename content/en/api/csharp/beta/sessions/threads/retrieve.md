@@ -137,6 +137,8 @@ Get Session Thread
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
 
+    - `Resumption2026_10_08("resumption-2026-10-08")`
+
   - `string workspaceID` (header parameter)
 
     Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`).
@@ -1090,4 +1092,46 @@ Console.WriteLine(betaManagedAgentsSessionThread);
   },
   "workflow_run_id": null
 }
+```
+
+## Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Sessions.Threads;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+ThreadRetrieveParams parameters = new()
+{
+    SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7",
+    ThreadID = "sthr_011CZkZVWa6oJjw1rgXZpnBt",
+};
+
+var betaManagedAgentsSessionThread = await client.Beta.Sessions.Threads.Retrieve(parameters);
+
+Console.WriteLine(betaManagedAgentsSessionThread);
+```
+
+## Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Sessions.Threads;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+ThreadRetrieveParams parameters = new()
+{
+    SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7",
+    ThreadID = "sthr_011CZkZVWa6oJjw1rgXZpnBt",
+};
+
+var betaManagedAgentsSessionThread = await client.Beta.Sessions.Threads.Retrieve(parameters);
+
+Console.WriteLine(betaManagedAgentsSessionThread);
 ```

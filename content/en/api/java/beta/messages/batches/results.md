@@ -139,6 +139,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
+    - `RESUMPTION_2026_10_08("resumption-2026-10-08")`
+
   - `Optional<String> workspaceId` (header parameter)
 
     Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`).
@@ -3355,98 +3357,93 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
           This will always be `"assistant"`.
 
-        - `Optional<BetaRefusalStopDetails> stopDetails`
+        - `Optional<BetaStopDetails> stopDetails`
 
           Structured information about why model output stopped.
 
           This is `null` when the `stop_reason` has no additional detail to report.
 
-          - `JsonValue type = "refusal"`
+          - `class BetaRefusalStopDetails`
 
-          - `Optional<Category> category`
+            Structured information about a refusal.
 
-            The policy category that triggered the refusal.
+          - `class BetaPauseStopDetails`
 
-            `null` when the refusal doesn't map to a named category.
+            The server paused the turn. The caller continues it by sending the request again with the response's content at the end of `messages` in an `assistant` message. That request also sends the token, or disables `resumption`.
 
-            - `CYBER("cyber")`
+            - `JsonValue type = "pause_turn"`
 
-              The request could enable cyber harm, such as malware or exploit development. Benign cybersecurity work can also trigger this category.
+            - `BetaStopDetailsResumption resumption`
 
-            - `BIO("bio")`
+              Whether this stop has a token.
 
-              The request could enable biological harm, such as dangerous lab methods. Beneficial life sciences work can also trigger this category.
+              - `class BetaResumptionAvailable`
 
-            - `FRONTIER_LLM("frontier_llm")`
+                This stop has a token.
 
-              The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
+                - `JsonValue type = "available"`
 
-            - `REASONING_EXTRACTION("reasoning_extraction")`
+                - `String token`
 
-              The request asks the model to reproduce its internal reasoning in the response text. To get reasoning in a structured form instead, use [adaptive thinking](https://platform.claude.com/docs/en/build-with-claude/adaptive-thinking?sdk_languages=java).
+                  Opaque token that continues the turn. Send the request again with the response's content at the end of `messages` in an `assistant` message, and `resumption` set to `{"type": "enabled", "token": "..."}`, using this value as the token.
 
-            - `GENERAL_HARMS("general_harms")`
+                  Store the token and send it back unchanged, within 24 hours. It can be far larger than the rest of the response, and its size and encoding can change.
 
-              The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
+              - `class BetaResumptionUnavailable`
 
-            - `CRYPTANALYSIS("cryptanalysis")`
+                This stop has no token.
 
-              The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
+                - `JsonValue type = "unavailable"`
 
-          - `Optional<String> explanation`
+          - `class BetaMaxTokensStopDetails`
 
-            Human-readable explanation of the refusal.
+            The response reached `max_tokens`.
 
-            This text is not guaranteed to be stable. `null` when no explanation is available for the category.
+            - `JsonValue type = "max_tokens"`
 
-          - `Optional<String> fallbackCreditToken`
+            - `BetaStopDetailsResumption resumption`
 
-            Opaque code that refunds the cache-miss cost when retrying this refused
-            request on the fallback model. Pass it as `fallback_credit_token` on the
-            retry request. Expires 5 minutes after the refusal.
+              Whether this stop has a token.
 
-            The retry is sent either with the same request body (`system`, `messages`,
-            `tools`, and other render-shaping fields), or with the same body plus one
-            appended `assistant` message whose content is the partial text (with any
-            trailing whitespace stripped from the final text block) and paired
-            server-tool blocks from this refusal — which also authorizes that
-            appended turn as an assistant-prefill continuation on models that otherwise
-            disallow prefill. A token minted mid-server-tool-loop whose partial content
-            was continuable may only be redeemed the second way — if a same-body retry
-            is rejected with a 400 saying the token must be redeemed by continuing the
-            partial response, retry the second way instead. Either way: same workspace,
-            same platform; a mismatch is a 400. Resending a token for an already-warm
-            prefix is permitted but yields no additional credit.
+          - `class BetaServerTimeoutStopDetails`
 
-            `null` when the refused model isn't eligible for a fallback credit.
+            The response reached the server timeout.
 
-          - `Optional<Boolean> fallbackHasPrefillClaim`
+            - `JsonValue type = "server_timeout"`
 
-            Whether the accompanying `fallback_credit_token` may be redeemed with the
-            appended-assistant retry form. Only set when `fallback_credit_token` is
-            present.
+            - `BetaStopDetailsResumption resumption`
 
-            `true`: retry by resending the same request body plus one appended
-            `assistant` message whose content is this response's `content` with any
-            trailing whitespace stripped from the final text block and unpaired
-            `tool_use` blocks omitted (the same appended-turn shape described on
-            `fallback_credit_token`), with the token attached. `false`: retry by
-            resending the original request body unchanged, with the token attached —
-            the appended-assistant form is not available for this refusal (no
-            continuable partial content, or the request uses `output_format` or a
-            `tool_choice` that forces tool use). One exception: when the request used
-            `output_format` or a forced `tool_choice` and the refusal arrived after
-            server tools (including MCP connector tools) had already executed, the
-            token may not be redeemable by either retry form; if the exact-body retry
-            is then rejected with a 400 saying the token must be redeemed by
-            continuing the partial response, discard the token and retry without it.
+              Whether this stop has a token.
 
-            Advisory: if an appended-assistant retry is rejected with a 400 despite
-            `true`, fall back to resending the original request body with the token.
+          - `class BetaEndTurnStopDetails`
 
-          - `Optional<String> recommendedModel`
+            The model reached a natural stopping point.
 
-            The server's suggested retry target for this refusal. Populated when a fallback attempt could not be made (the fallback model's rate limit was exhausted, or it was overloaded); names the fallback model the caller can retry directly. Null otherwise.
+            - `JsonValue type = "end_turn"`
+
+          - `class BetaToolUseStopDetails`
+
+            The model called one or more tools.
+
+            - `JsonValue type = "tool_use"`
+
+          - `class BetaStopSequenceStopDetails`
+
+            The model wrote a stop sequence.
+
+            - `JsonValue type = "stop_sequence"`
+
+          - `class BetaCompactionStopDetails`
+
+            The server compacted the conversation.
+
+            - `JsonValue type = "compaction"`
+
+          - `class BetaModelContextWindowExceededStopDetails`
+
+            The turn filled the model's context window.
+
+            - `JsonValue type = "model_context_window_exceeded"`
 
         - `Optional<BetaStopReason> stopReason`
 
@@ -3474,6 +3471,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
           - `TOOL_USE("tool_use")`
 
           - `PAUSE_TURN("pause_turn")`
+
+          - `SERVER_TIMEOUT("server_timeout")`
 
           - `COMPACTION("compaction")`
 
@@ -3852,6 +3851,92 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
             - `FAST("fast")`
 
+        - `Optional<List<BetaIncompleteContentBlock>> incompleteContent`
+
+          The block that was left out of `content` because the response stopped before the block finished. `[]` when no block was left out or the block is not shown, and in `message_start`: a streaming client builds the list from the block that closes with `incomplete: true`. Do not send an item back in a request.
+
+          - `class BetaIncompleteTextBlock`
+
+            - `JsonValue type = "incomplete_text"`
+
+            - `Optional<List<BetaTextCitation>> citations`
+
+              - `class BetaCitationCharLocation`
+
+              - `class BetaCitationPageLocation`
+
+              - `class BetaCitationContentBlockLocation`
+
+              - `class BetaCitationsWebSearchResultLocation`
+
+              - `class BetaCitationSearchResultLocation`
+
+            - `String text`
+
+          - `class BetaIncompleteThinkingBlock`
+
+            - `JsonValue type = "incomplete_thinking"`
+
+            - `String thinking`
+
+          - `class BetaIncompleteToolUseBlock`
+
+            - `JsonValue type = "incomplete_tool_use"`
+
+            - `String name`
+
+            - `String partialJson`
+
+              The input so far. It can be empty, and it can be invalid JSON.
+
+            - `String toolUseId`
+
+            - `Optional<String> toolsetName`
+
+            - `Optional<BetaToolUseCaller> caller`
+
+              Which party invoked the tool call: the model directly, or a server tool on its behalf.
+
+              - `class BetaDirectCaller`
+
+                Tool invocation directly from the model.
+
+              - `class BetaServerToolCaller`
+
+                Tool invocation generated by a server-side tool.
+
+              - `class BetaServerToolCaller20260120`
+
+          - `class BetaIncompleteServerToolUseBlock`
+
+            - `JsonValue type = "incomplete_server_tool_use"`
+
+            - `String name`
+
+            - `String partialJson`
+
+              The input so far. It can be empty, and it can be invalid JSON.
+
+            - `String toolUseId`
+
+            - `Optional<BetaToolUseCaller> caller`
+
+              Which party invoked the tool call: the model directly, or a server tool on its behalf.
+
+          - `class BetaIncompleteMcpToolUseBlock`
+
+            - `JsonValue type = "incomplete_mcp_tool_use"`
+
+            - `String name`
+
+            - `String partialJson`
+
+              The input so far. It can be empty, and it can be invalid JSON.
+
+            - `String serverName`
+
+            - `String toolUseId`
+
         - `Optional<List<BetaInputTransformation>> inputTransformations`
 
           Changes the API made to the request's input before showing it to the model,
@@ -4086,6 +4171,56 @@ public final class Main {
 
     public static void main(String[] args) {
         AnthropicClient client = AnthropicOkHttpClient.fromEnv();
+
+        StreamResponse<BetaMessageBatchIndividualResponse> betaMessageBatchIndividualResponse = client.beta().messages().batches().resultsStreaming("message_batch_id");
+    }
+}
+```
+
+## Example (Claude Platform on AWS)
+
+```java
+package com.anthropic.example;
+
+import com.anthropic.aws.backends.AwsBackend;
+import com.anthropic.client.AnthropicClient;
+import com.anthropic.client.okhttp.AnthropicOkHttpClient;
+import com.anthropic.core.http.StreamResponse;
+import com.anthropic.models.beta.messages.batches.BatchResultsParams;
+import com.anthropic.models.beta.messages.batches.BetaMessageBatchIndividualResponse;
+
+public final class Main {
+    private Main() {}
+
+    public static void main(String[] args) {
+        AnthropicClient client = AnthropicOkHttpClient.builder()
+            .backend(AwsBackend.fromEnv())
+            .build();
+
+        StreamResponse<BetaMessageBatchIndividualResponse> betaMessageBatchIndividualResponse = client.beta().messages().batches().resultsStreaming("message_batch_id");
+    }
+}
+```
+
+## Example (Google Cloud, Anthropic managed)
+
+```java
+package com.anthropic.example;
+
+import com.anthropic.client.AnthropicClient;
+import com.anthropic.client.okhttp.AnthropicOkHttpClient;
+import com.anthropic.core.http.StreamResponse;
+import com.anthropic.googlecloud.backends.GoogleCloudBackend;
+import com.anthropic.models.beta.messages.batches.BatchResultsParams;
+import com.anthropic.models.beta.messages.batches.BetaMessageBatchIndividualResponse;
+
+public final class Main {
+    private Main() {}
+
+    public static void main(String[] args) {
+        AnthropicClient client = AnthropicOkHttpClient.builder()
+            .backend(GoogleCloudBackend.fromEnv())
+            .build();
 
         StreamResponse<BetaMessageBatchIndividualResponse> betaMessageBatchIndividualResponse = client.beta().messages().batches().resultsStreaming("message_batch_id");
     }

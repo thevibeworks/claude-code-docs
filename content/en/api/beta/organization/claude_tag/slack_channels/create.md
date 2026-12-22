@@ -135,6 +135,8 @@ Set a Slack channel up for Claude Tag and return it with its identifier. If the 
 
   - `"user-profiles-billing-2026-10-01"`
 
+  - `"resumption-2026-10-08"`
+
 ## Body parameters
 
 - `slack: BetaClaudeTagSlackChannelIdentifiers`

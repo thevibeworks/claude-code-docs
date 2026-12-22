@@ -44,7 +44,7 @@ With the [Claude apps gateway](https://code.claude.com/docs/en/claude-apps-gatew
 
 > [!NOTE]
 >
-> `coworkEgressAllowedHosts` doesn't limit web search, whether your provider runs it or the built-in `websearch` server does. To let the agent fetch pages that it finds, add their hosts to `coworkEgressAllowedHosts` or set it to `["*"]`. In your perimeter firewall and proxy, provider-side search needs no host beyond the inference endpoint. The built-in server needs its search provider's host: `api.search.brave.com`, `api.tavily.com`, `api.exa.ai`, or the host of your `customUrl`. The **Egress** section of the in-app configuration window lists that host.
+> `allowedEgressHosts` doesn't limit web search, whether your provider runs it or the built-in `websearch` server does. To let the agent fetch pages that it finds, add their hosts to `allowedEgressHosts` or set it to `["*"]`. In your perimeter firewall and proxy, provider-side search needs no host beyond the inference endpoint. The built-in server needs its search provider's host: `api.search.brave.com`, `api.tavily.com`, `api.exa.ai`, or the host of your `customUrl`. The **Egress** section of the in-app configuration window lists that host.
 
 ### Web search options
 
@@ -156,11 +156,13 @@ In the Claude tab, Web Fetch runs in the Claude Desktop main process on the user
 
 ### Set the egress allowlist
 
-In the Claude tab, the app checks every fetch, including redirect targets, against `coworkEgressAllowedHosts` before it sends the request. For Code sessions, see [How the egress allowlist applies in Code sessions](#how-the-egress-allowlist-applies-in-code-sessions). If you [route Web Fetch through your own MCP server](#route-web-fetch-through-your-own-mcp-server), that server makes the requests instead, and `coworkEgressAllowedHosts` doesn't limit them.
+In the Claude tab, the app checks every fetch, including redirect targets, against `allowedEgressHosts` before it sends the request. For Code sessions, see [How the egress allowlist applies in Code sessions](#how-the-egress-allowlist-applies-in-code-sessions). If you [route Web Fetch through your own MCP server](#route-web-fetch-through-your-own-mcp-server), that server makes the requests instead, and `allowedEgressHosts` doesn't limit them.
 
-Unless you route Web Fetch through your own MCP server, the Claude tab refuses every fetch while the key is unset or empty. To permit fetches:
+Unless you route Web Fetch through your own MCP server, the Claude tab refuses every fetch while the key is unset or empty. On a [Claude apps gateway](https://code.claude.com/docs/en/claude-apps-gateway), and before Claude Desktop 19.28495.0, use the key's [earlier name](https://claude.com/docs/third-party/claude-desktop/configuration.md#earlier-names-of-six-keys), `coworkEgressAllowedHosts`, here and in the rest of this page.
 
-| Goal | Set `coworkEgressAllowedHosts` to |
+To permit fetches:
+
+| Goal | Set `allowedEgressHosts` to |
 | - | - |
 | Allow specific domains | `["docs.example.com", "*.example.corp"]` |
 | Allow all hosts (no sandbox filtering) | `["*"]` |
@@ -170,13 +172,13 @@ Wildcards match one or more leading subdomain labels (`*.example.com` matches `a
 
 > [!NOTE]
 >
-> Your perimeter firewall is a separate, outer layer from `coworkEgressAllowedHosts`, so a host allowed by this key still won't be reachable if your corporate network blocks it. See [Perimeter firewall versus agent egress allowlist](https://claude.com/docs/third-party/claude-desktop/firewall.md#perimeter-firewall-versus-agent-egress-allowlist) for the distinction.
+> Your perimeter firewall is a separate, outer layer from `allowedEgressHosts`, so a host allowed by this key still won't be reachable if your corporate network blocks it. See [Perimeter firewall versus agent egress allowlist](https://claude.com/docs/third-party/claude-desktop/firewall.md#perimeter-firewall-versus-agent-egress-allowlist) for the distinction.
 
 ### What else the egress allowlist covers
 
 The [egress allowlist](#set-the-egress-allowlist) governs other in-sandbox network activity (for example, `curl` or `pip install` from the agent's shell), not just the Web Fetch tool. A command-line tool that a [plugin](https://claude.com/docs/third-party/claude-desktop/extensions.md#controlling-user-extensions) adds to the sandbox of Claude's virtual machine can also reach the hosts its plugin declares, whatever the list holds. The list doesn't limit the sandbox virtual machine's [own update checks](https://claude.com/docs/third-party/claude-desktop/firewall.md#updates-inside-the-virtual-machine) either. Claude Desktop's own connections for inference, sign-in, model discovery, telemetry export, and MCP servers aren't checked against it and need no entry.
 
-If a shell command or a Claude Code [HTTP hook](https://code.claude.com/docs/en/hooks#http-hook-fields) calls your gateway, inference provider, OTLP collector, or `api.anthropic.com`, add that host to `coworkEgressAllowedHosts`.
+If a shell command or a Claude Code [HTTP hook](https://code.claude.com/docs/en/hooks#http-hook-fields) calls your gateway, inference provider, OTLP collector, or `api.anthropic.com`, add that host to `allowedEgressHosts`.
 
 ### Domain check in Code sessions
 
@@ -188,7 +190,7 @@ To have your own server fetch every page that Web Fetch reads for Claude, add `r
 
 Claude and users still see Web Fetch in the Claude and Code tabs. Older versions of Claude Desktop either ignore the key or turn Web Fetch off.
 
-* **What limits a fetch**: your server decides which hosts it reaches, including private addresses and redirect targets. `coworkEgressAllowedHosts` and the sandbox don't limit these fetches, even while the list is unset or empty.
+* **What limits a fetch**: your server decides which hosts it reaches, including private addresses and redirect targets. `allowedEgressHosts` and the sandbox don't limit these fetches, even while the list is unset or empty.
 * **What still applies**: a `WebFetch` entry in [`builtinToolPolicy`](https://claude.com/docs/third-party/claude-desktop/configuration#builtintoolpolicy), each [user's setting for Web Fetch](#user-settings-for-web-tools), and Claude Code permission rules and hooks for `WebFetch`. Claude Code runs no hook under your tool's name. In the server entry's `toolPolicy`, `"ask"` for your tool makes Web Fetch ask, and `"blocked"` turns Web Fetch off. If a deny or ask rule names a site, such as `WebFetch(domain:example.com)`, every fetch fails unless your tool returns the page's final address as `destination_url` in its structured content.
 * **Also add `"WebFetch"` to `disabledBuiltinTools`**: sessions that use your tool keep Web Fetch despite this entry. The entry removes Web Fetch where Claude would otherwise fetch pages directly, which covers versions that ignore the key, Claude Code in the terminal when it [follows your console settings](https://claude.com/docs/third-party/claude-desktop/admin-console-claude-code-reference.md#console-settings-that-claude-code-follows), and users whose [permission policy](https://claude.com/docs/third-party/claude-desktop/admin-console.md#per-group-permission-policies) leaves the server out. A permission policy that sets its own `disabledBuiltinTools` must list `"WebFetch"` too.
 * **When Web Fetch stops**: Web Fetch is off while more than one entry has `replacesBuiltinTools`, while the value can't be read, and for a user while the server's connector is switched off in that user's app. A fetch fails while the server isn't connected. In each case, Web Fetch doesn't request the page directly.
@@ -196,7 +198,7 @@ Claude and users still see Web Fetch in the Claude and Code tabs. Older versions
 
 ### How the egress allowlist applies in Code sessions
 
-In [Code](https://claude.com/docs/third-party/claude-desktop/code.md) sessions, `coworkEgressAllowedHosts` reaches Claude Code's own Web Fetch tool and shell sandbox as managed settings, unless [Claude Code managed settings that you deploy separately](https://claude.com/docs/third-party/claude-desktop/code.md#interaction-with-claude-code%E2%80%99s-own-managed-settings) take precedence:
+In [Code](https://claude.com/docs/third-party/claude-desktop/code.md) sessions, `allowedEgressHosts` reaches Claude Code's own Web Fetch tool and shell sandbox as managed settings, unless [Claude Code managed settings that you deploy separately](https://claude.com/docs/third-party/claude-desktop/code.md#interaction-with-claude-code%E2%80%99s-own-managed-settings) take precedence:
 
 * **Web Fetch**: each host you list becomes a Claude Code `WebFetch` allow rule. The key doesn't block a fetch to another host. In Auto mode, which new Code sessions start in by default, and in bypass permissions mode, Claude Code doesn't ask the user before that fetch. For the other modes, see [WebFetch tool behavior](https://code.claude.com/docs/en/tools-reference#webfetch-tool-behavior).
 * **Web Fetch controls**: to require approval for every fetch that Claude makes, set `WebFetch` to `"ask"` in [`builtinToolPolicy`](https://claude.com/docs/third-party/claude-desktop/configuration#builtintoolpolicy), which also applies in the Claude tab. To remove the tool, see [Disabling web tools](#disabling-web-tools).
@@ -208,15 +210,15 @@ In [Code](https://claude.com/docs/third-party/claude-desktop/code.md) sessions, 
 
 #### Unset allowlist in Code sessions
 
-An unset `coworkEgressAllowedHosts` can act differently from an empty list (`[]`). Neither limits shell commands where [Claude Code's sandbox doesn't run](#how-the-egress-allowlist-applies-in-code-sessions), such as on Windows.
+An unset `allowedEgressHosts` can act differently from an empty list (`[]`). Neither limits shell commands where [Claude Code's sandbox doesn't run](#how-the-egress-allowlist-applies-in-code-sessions), such as on Windows.
 
-When you deliver configuration through the Enterprise Admin Console, a bootstrap server, or a [managed source](https://claude.com/docs/third-party/claude-desktop/configuration-format.md#where-claude-desktop-reads-configuration-on-a-device) such as an MDM profile, an unset key turns on Claude Code's sandbox. Where the sandbox runs, shell commands in it reach no host, and the **Local sandbox** and **Strict sandbox mode** toggles under **Settings > Code** are on and locked. To let shell commands reach a host, add it to `coworkEgressAllowedHosts` in your configuration.
+When you deliver configuration through the Enterprise Admin Console, a bootstrap server, or a [managed source](https://claude.com/docs/third-party/claude-desktop/configuration-format.md#where-claude-desktop-reads-configuration-on-a-device) such as an MDM profile, an unset key turns on Claude Code's sandbox. Where the sandbox runs, shell commands in it reach no host, and the **Local sandbox** and **Strict sandbox mode** toggles under **Settings > Code** are on and locked. To let shell commands reach a host, add it to `allowedEgressHosts` in your configuration.
 
 > [!WARNING]
 >
 > On a device whose only configuration is the local configuration file, including a file that you copy to the device with a script, an unset key doesn't turn on the sandbox by itself. Unless [`blockReadsOutsideWorkingDirectories`](https://claude.com/docs/third-party/claude-desktop/configuration#blockreadsoutsideworkingdirectories) is `true`, Claude Desktop doesn't limit the hosts that shell commands in Code sessions reach. Enrolling the device in MDM doesn't change that. What counts is a [managed source](https://claude.com/docs/third-party/claude-desktop/configuration-format.md#where-claude-desktop-reads-configuration-on-a-device) for Claude Desktop itself.
 >
-> To turn the sandbox on with no host allowed, set `coworkEgressAllowedHosts` to `[]` in the file. The device's user can edit the file, so to keep the user from changing the setting, deliver the configuration from a managed source.
+> To turn the sandbox on with no host allowed, set `allowedEgressHosts` to `[]` in the file. Before Claude Desktop 19.28495.0, set `coworkEgressAllowedHosts` instead, because an earlier version ignores the newer name. The device's user can edit the file, so to keep the user from changing the setting, deliver the configuration from a managed source.
 
 To change the list in the [in-app configuration window](https://claude.com/docs/third-party/claude-desktop/in-app-configuration.md), go to **Capabilities**, edit **Allowed egress hosts**, click **Apply Changes**, and then click **Save & Restart**. Removing the last host leaves an empty list, which allows no host except those that a plugin declares for [its command-line tool in the sandbox of Claude's virtual machine](#web-fetch). The window shows an empty list as **None, except plugins’ hosts** (**Allow none** before Claude Desktop 19.9903.0). To unset the key again, select **Not set** once the list is empty.
 
@@ -241,7 +243,7 @@ To remove a web tool from one part of the app and keep it in the other, write th
 * **Keep one plain name in the list**: if every entry is an object, an earlier version turns off every built-in tool. `mcp__none__none` matches no tool, so it changes nothing else
 * **Without JSON**: in the [in-app configuration window](https://claude.com/docs/third-party/claude-desktop/in-app-configuration.md), the row for `WebSearch` or `WebFetch` under **Disabled built-in tools** has a menu with **Everywhere**, **Claude only**, and **Code only**. The window adds `mcp__none__none` where the list needs it
 
-With the web tools removed and `coworkEgressAllowedHosts` empty, commands in the agent's sandboxed shell reach no host other than those a [plugin declares for its command-line tool](#web-fetch). In Code sessions where [Claude Code's sandbox doesn't run](#how-the-egress-allowlist-applies-in-code-sessions), shell commands can reach any host your network allows.
+With the web tools removed and `allowedEgressHosts` empty, commands in the agent's sandboxed shell reach no host other than those a [plugin declares for its command-line tool](#web-fetch). In Code sessions where [Claude Code's sandbox doesn't run](#how-the-egress-allowlist-applies-in-code-sessions), shell commands can reach any host your network allows.
 
 The agent can still read and write local files, run code against them, and call any MCP servers you've provisioned. See the [Locked down profile](https://claude.com/docs/third-party/claude-desktop/configuration.md#recommended-security-profiles).
 

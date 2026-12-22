@@ -143,6 +143,8 @@ Retrieve a federation rule by its ID (`fdrl_...`).
 
   - `"user-profiles-billing-2026-10-01"`
 
+  - `"resumption-2026-10-08"`
+
 ## Returns
 
 - `BetaFederationRule object`

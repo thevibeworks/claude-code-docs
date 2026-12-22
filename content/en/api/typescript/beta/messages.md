@@ -50,6 +50,70 @@ const betaMessage = await client.beta.messages.create({
 console.log(betaMessage.id);
 ```
 
+### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaMessage = await client.beta.messages.create({
+  max_tokens: 1024,
+  messages: [{ content: "Hello, world", role: "user" }],
+  model: "claude-opus-5-5"
+});
+
+console.log(betaMessage.id);
+```
+
+### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const betaMessage = await client.beta.messages.create({
+  max_tokens: 1024,
+  messages: [{ content: "Hello, world", role: "user" }],
+  model: "claude-opus-5-5"
+});
+
+console.log(betaMessage.id);
+```
+
+### Example request (Microsoft Foundry)
+
+```ts
+import { AnthropicFoundry } from "@anthropic-ai/foundry-sdk";
+
+const client = new AnthropicFoundry();
+
+const betaMessage = await client.beta.messages.create({
+  max_tokens: 1024,
+  messages: [{ content: "Hello, world", role: "user" }],
+  model: "claude-opus-5-5"
+});
+
+console.log(betaMessage.id);
+```
+
+### Example request (Google Cloud, Google managed)
+
+```ts
+import { AnthropicVertex } from "@anthropic-ai/vertex-sdk";
+
+const client = new AnthropicVertex({ region: "global" });
+
+const betaMessage = await client.beta.messages.create({
+  max_tokens: 1024,
+  messages: [{ content: "Hello, world", role: "user" }],
+  model: "claude-opus-5-5"
+});
+
+console.log(betaMessage.id);
+```
+
 ### Example response (200)
 
 ```json
@@ -3679,6 +3743,66 @@ const betaMessageTokensCount = await client.beta.messages.countTokens({
 console.log(betaMessageTokensCount.context_management);
 ```
 
+### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaMessageTokensCount = await client.beta.messages.countTokens({
+  messages: [{ content: "Hello, world", role: "user" }],
+  model: "claude-opus-5-5"
+});
+
+console.log(betaMessageTokensCount.context_management);
+```
+
+### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const betaMessageTokensCount = await client.beta.messages.countTokens({
+  messages: [{ content: "Hello, world", role: "user" }],
+  model: "claude-opus-5-5"
+});
+
+console.log(betaMessageTokensCount.context_management);
+```
+
+### Example request (Microsoft Foundry)
+
+```ts
+import { AnthropicFoundry } from "@anthropic-ai/foundry-sdk";
+
+const client = new AnthropicFoundry();
+
+const betaMessageTokensCount = await client.beta.messages.countTokens({
+  messages: [{ content: "Hello, world", role: "user" }],
+  model: "claude-opus-5-5"
+});
+
+console.log(betaMessageTokensCount.context_management);
+```
+
+### Example request (Google Cloud, Google managed)
+
+```ts
+import { AnthropicVertex } from "@anthropic-ai/vertex-sdk";
+
+const client = new AnthropicVertex({ region: "global" });
+
+const betaMessageTokensCount = await client.beta.messages.countTokens({
+  messages: [{ content: "Hello, world", role: "user" }],
+  model: "claude-opus-5-5"
+});
+
+console.log(betaMessageTokensCount.context_management);
+```
+
 ### Example response (200)
 
 ```json
@@ -4006,6 +4130,52 @@ const betaMessageBatch = await client.beta.messages.batches.create({
 console.log(betaMessageBatch.id);
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaMessageBatch = await client.beta.messages.batches.create({
+  requests: [
+    {
+      custom_id: "my-custom-id-1",
+      params: {
+        max_tokens: 1024,
+        messages: [{ content: "Hello, world", role: "user" }],
+        model: "claude-opus-5-5"
+      }
+    }
+  ]
+});
+
+console.log(betaMessageBatch.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const betaMessageBatch = await client.beta.messages.batches.create({
+  requests: [
+    {
+      custom_id: "my-custom-id-1",
+      params: {
+        max_tokens: 1024,
+        messages: [{ content: "Hello, world", role: "user" }],
+        model: "claude-opus-5-5"
+      }
+    }
+  ]
+});
+
+console.log(betaMessageBatch.id);
+```
+
 #### Example response (200)
 
 ```json
@@ -4313,6 +4483,30 @@ const betaMessageBatch = await client.beta.messages.batches.retrieve("message_ba
 console.log(betaMessageBatch.id);
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaMessageBatch = await client.beta.messages.batches.retrieve("message_batch_id");
+
+console.log(betaMessageBatch.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const betaMessageBatch = await client.beta.messages.batches.retrieve("message_batch_id");
+
+console.log(betaMessageBatch.id);
+```
+
 #### Example response (200)
 
 ```json
@@ -4379,6 +4573,32 @@ import Anthropic from "@anthropic-ai/sdk";
 const client = new Anthropic({
   apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
 });
+
+// Automatically fetches more pages as needed.
+for await (const betaMessageBatch of client.beta.messages.batches.list()) {
+  console.log(betaMessageBatch.id);
+}
+```
+
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+// Automatically fetches more pages as needed.
+for await (const betaMessageBatch of client.beta.messages.batches.list()) {
+  console.log(betaMessageBatch.id);
+}
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
 
 // Automatically fetches more pages as needed.
 for await (const betaMessageBatch of client.beta.messages.batches.list()) {
@@ -4470,6 +4690,30 @@ const betaMessageBatch = await client.beta.messages.batches.cancel("message_batc
 console.log(betaMessageBatch.id);
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaMessageBatch = await client.beta.messages.batches.cancel("message_batch_id");
+
+console.log(betaMessageBatch.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const betaMessageBatch = await client.beta.messages.batches.cancel("message_batch_id");
+
+console.log(betaMessageBatch.id);
+```
+
 #### Example response (200)
 
 ```json
@@ -4538,6 +4782,30 @@ import Anthropic from "@anthropic-ai/sdk";
 const client = new Anthropic({
   apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
 });
+
+const betaDeletedMessageBatch = await client.beta.messages.batches.delete("message_batch_id");
+
+console.log(betaDeletedMessageBatch.id);
+```
+
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaDeletedMessageBatch = await client.beta.messages.batches.delete("message_batch_id");
+
+console.log(betaDeletedMessageBatch.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
 
 const betaDeletedMessageBatch = await client.beta.messages.batches.delete("message_batch_id");
 
@@ -4615,6 +4883,32 @@ import Anthropic from "@anthropic-ai/sdk";
 const client = new Anthropic({
   apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
 });
+
+const stream = await client.beta.messages.batches.results("message_batch_id");
+for await (const betaMessageBatchIndividualResponse of stream) {
+  console.log(betaMessageBatchIndividualResponse.custom_id);
+}
+```
+
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const stream = await client.beta.messages.batches.results("message_batch_id");
+for await (const betaMessageBatchIndividualResponse of stream) {
+  console.log(betaMessageBatchIndividualResponse.custom_id);
+}
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
 
 const stream = await client.beta.messages.batches.results("message_batch_id");
 for await (const betaMessageBatchIndividualResponse of stream) {

@@ -27,7 +27,9 @@ With Claude Science, Claude runs code in Anthropic's cloud by default, or on [yo
 
 Claude writes and runs Python code, R code, and shell commands. In the cloud, NumPy, pandas, SciPy, Matplotlib, and other common scientific packages are ready to use. To check for a package, ask Claude in a chat. To use R or install more packages, turn on **Use the internet while making files** (in some accounts, **Allow network egress**). On Team and Enterprise plans, an Owner controls this setting.
 
-On your own computer, Claude can use Python and R with common packages. R downloads the first time you use it, and Claude can install other Python, conda, CRAN, and Bioconductor packages your task needs. Bioconductor data packages, such as GO.db, don't work there yet. Code there can download packages but can't reach other websites.
+On your own computer, Claude can use Python and R with common packages. R downloads the first time you use it, and Claude can install other Python, conda, CRAN, and Bioconductor packages your task needs. Bioconductor data packages, such as GO.db, don't work there yet. Code there can download packages when the same setting is on.
+
+To let code in the [virtual machine](https://claude.com/docs/claude-science-in-claude/your-own-compute.md#on-your-own-computer) reach another website, add it in [**Settings > Capabilities**](https://claude.ai/settings/capabilities), then start a new chat. On Team and Enterprise plans, an Owner adds it in [**Organization settings > Capabilities**](https://claude.ai/admin-settings/capabilities). Adding sites needs Claude desktop app version 19.9903.1 or later. In a chat, **Any website** and **All domains** let the virtual machine reach only package sites, so list the sites you need instead. In a Cowork task, they open other sites too.
 
 If you [run code directly on Windows](https://claude.com/docs/claude-science-in-claude/your-own-compute.md#run-code-directly-on-windows), Claude can run R scripts with the R you've installed. Conda packages and Claude Science's built-in R don't work yet, and malicious code could reach other websites.
 

@@ -106,3 +106,59 @@ var_dump($betaManagedAgentsCredentialValidation);
   "vault_id": "vlt_011CZkZDLs7fYzm1hXNPeRjv"
 }
 ```
+
+## Example (Claude Platform on AWS)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\Aws;
+
+$client = new Aws\Client();
+
+$betaManagedAgentsCredentialValidation = $client
+  ->beta
+  ->vaults
+  ->credentials
+  ->mcpOAuthValidate(
+    'vcrd_011CZkZEMt8gZan2iYPQfSkw',
+    vaultID: 'vlt_011CZkZDLs7fYzm1hXNPeRjv',
+    betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+    workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+  )
+;
+
+var_dump($betaManagedAgentsCredentialValidation);
+```
+
+## Example (Google Cloud, Anthropic managed)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\GoogleCloud;
+
+$client = new GoogleCloud\Client();
+
+$betaManagedAgentsCredentialValidation = $client
+  ->beta
+  ->vaults
+  ->credentials
+  ->mcpOAuthValidate(
+    'vcrd_011CZkZEMt8gZan2iYPQfSkw',
+    vaultID: 'vlt_011CZkZDLs7fYzm1hXNPeRjv',
+    betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+    workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+  )
+;
+
+var_dump($betaManagedAgentsCredentialValidation);
+```

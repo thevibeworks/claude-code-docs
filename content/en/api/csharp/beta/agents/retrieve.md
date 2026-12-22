@@ -143,6 +143,8 @@ Get Agent
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
 
+    - `Resumption2026_10_08("resumption-2026-10-08")`
+
   - `string workspaceID` (header parameter)
 
     Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`).
@@ -1030,4 +1032,38 @@ Console.WriteLine(betaManagedAgentsAgent);
   "updated_at": "2026-03-15T10:00:00Z",
   "version": 1
 }
+```
+
+## Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Agents;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+AgentRetrieveParams parameters = new() { AgentID = "agent_011CZkYpogX7uDKUyvBTophP" };
+
+var betaManagedAgentsAgent = await client.Beta.Agents.Retrieve(parameters);
+
+Console.WriteLine(betaManagedAgentsAgent);
+```
+
+## Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Agents;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+AgentRetrieveParams parameters = new() { AgentID = "agent_011CZkYpogX7uDKUyvBTophP" };
+
+var betaManagedAgentsAgent = await client.Beta.Agents.Retrieve(parameters);
+
+Console.WriteLine(betaManagedAgentsAgent);
 ```

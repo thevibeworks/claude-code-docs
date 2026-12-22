@@ -145,7 +145,7 @@ No setting turns these on after you apply:
 
 - The plugin directory, team memory, and memory sync in Claude Code, and export of Cowork and local sessions
 
-Chat, Projects in chat, web search, and Research keep working. Claude Code in the terminal stays available, with the limits above.
+Chat, web search, and Research keep working. Projects in chat keep working only while **Chat and Cowork unified** is off. Claude Code in the terminal stays available, with the limits above.
 
 ### Do these first
 
@@ -214,7 +214,7 @@ Everything in **[Move from chat only](#h_8fa7e371d8)** applies, with these diffe
 
 - **Also unavailable:** Computer use, feedback, ratings and surveys, sharing chats outside your organization, and some other features.
 
-Enabling HIPAA can't be undone from organization settings. Before you enable it, download and review the BAA and the Implementation Guide, and follow the steps in **[Do these first](#h_b88fe29411)**.
+Enabling HIPAA can't be undone from organization settings. Before you enable it, download and review the BAA and the Implementation Guide, and follow the steps in **[Do these first](#h_b88fe29411)**. Also ask members to save any files they need from chats, Cowork tasks, and Claude Code cloud sessions. Some of those files may not be available afterward.
 
 ---
 
@@ -271,7 +271,7 @@ Keep PHI out of these features, even after an Owner turns them on:
 
 - Claude Code extensions for VS Code and JetBrains
 
-- Claude Code through a cloud provider, LLM gateway, or custom base URL
+- Claude Code or Cowork through a cloud provider, or Claude Code through an LLM gateway or custom base URL
 
 - Claude Code with a Claude Console API key, unless that Console organization has ZDR
 
@@ -327,7 +327,7 @@ If the button is grayed out, check that you're the Primary Owner and that your e
 
 Turn on only what your policies allow. To restore a setting that turned off, use the table for your path. For new cloud features, wait one hour after you apply, then use this order. If you use custom roles, also check that each role includes the feature.
 
-1. **Unified Claude:** Go to **[Organization settings](https://claude.ai/admin-settings/capabilities)**[> **Capabilities**](https://claude.ai/admin-settings/capabilities). Make sure chat and code execution are on, then turn on **Chat and Cowork unified**.
+1. **Unified Claude:** Go to **[Organization settings](https://claude.ai/admin-settings/capabilities)**[> **Capabilities**](https://claude.ai/admin-settings/capabilities). Make sure chat and code execution are on, then turn on **Chat and Cowork unified**. If members rely on projects, leave this off for now. While it's on, Claude can't use a project's instructions or files in chats. If it's already on, ask members to download any files they need from their chats and tasks before you turn it off. While it's off, those chats are read-only and cloud tasks are hidden. Files kept only in a chat or task are deleted about 30 days after it started.
 
 2. **Cloud sessions and Remote Control:** Go to **[Organization settings](https://claude.ai/admin-settings/claude-code)**[> **Claude Code**](https://claude.ai/admin-settings/claude-code). Turn on cloud sessions before Remote Control.
 

@@ -14,6 +14,8 @@ Usage credits allow Team and seat-based Enterprise plan members on Standard and 
 
 After an organization Owner or Primary Owner configures your account for usage credits, you'll start using them as soon as you reach your seat's usage limit. Your subsequent usage will be billed at standard API pricing rates as you continue working.
 
+Some Team plans also have shared daily and weekly limits on the whole team's total usage. If your team reaches one, you'll continue on usage credits if they're turned on. Otherwise, you'll need to wait until the limit resets, even if you have usage left on your own limits.
+
 **For Team plans:** Owners can pre-purchase usage credits that they can control using spend limits.
 
 **For seat-based Enterprise plans:** Usage credits are billed at the end of each month based on your actual usage during the billing period.

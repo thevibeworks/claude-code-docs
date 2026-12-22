@@ -796,6 +796,354 @@ $message = $client->messages->create(
 var_dump($message);
 ```
 
+### Example (Claude Platform on AWS)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Messages\Model;
+
+use Anthropic\Aws;
+
+$client = new Aws\Client();
+
+$message = $client->messages->create(
+  maxTokens: 1024,
+  messages: [['content' => 'Hello, world', 'role' => 'user']],
+  model: Model::CLAUDE_OPUS_5_5,
+  cacheControl: ['type' => 'ephemeral', 'ttl' => '5m'],
+  container: [
+    'id' => 'id',
+    'skills' => [
+      ['skillID' => 'pdf', 'type' => 'anthropic', 'version' => 'latest'],
+    ],
+  ],
+  diagnostics: ['previousMessageID' => 'previous_message_id'],
+  inferenceGeo: 'inference_geo',
+  metadata: ['userID' => '13803d75-b4b5-4c3e-b2a2-6f21399b021b'],
+  outputConfig: [
+    'effort' => 'low',
+    'format' => ['schema' => ['foo' => 'bar'], 'type' => 'json_schema'],
+  ],
+  serviceTier: 'auto',
+  speed: 'standard',
+  stopSequences: ['string'],
+  system: [
+    [
+      'text' => 'Today\'s date is 2024-06-01.',
+      'type' => 'text',
+      'cacheControl' => ['type' => 'ephemeral', 'ttl' => '5m'],
+      'citations' => [
+        [
+          'citedText' => 'The grass is green. The sky is blue.',
+          'documentIndex' => 0,
+          'documentTitle' => 'x',
+          'endCharIndex' => 0,
+          'startCharIndex' => 0,
+          'type' => 'char_location',
+        ],
+      ],
+    ],
+  ],
+  thinking: ['type' => 'adaptive', 'display' => 'summarized'],
+  toolChoice: ['type' => 'auto', 'disableParallelToolUse' => true],
+  tools: [
+    [
+      'inputSchema' => [
+        'type' => 'object',
+        'properties' => [
+          'location' => [
+            'description' => 'The city and state, e.g. San Francisco, CA',
+            'type' => 'string',
+          ],
+          'unit' => [
+            'description' => 'Unit for the output - one of (celsius, fahrenheit)',
+            'type' => 'string',
+          ],
+        ],
+        'required' => ['location'],
+      ],
+      'name' => 'name',
+      'allowedCallers' => ['direct'],
+      'cacheControl' => ['type' => 'ephemeral', 'ttl' => '5m'],
+      'deferLoading' => true,
+      'description' => 'Get the current weather in a given location',
+      'eagerInputStreaming' => true,
+      'inputExamples' => [['foo' => 'bar']],
+      'strict' => true,
+      'type' => 'custom',
+    ],
+  ],
+  userProfileID: 'anthropic-user-profile-id',
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($message);
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Messages\Model;
+
+use Anthropic\GoogleCloud;
+
+$client = new GoogleCloud\Client();
+
+$message = $client->messages->create(
+  maxTokens: 1024,
+  messages: [['content' => 'Hello, world', 'role' => 'user']],
+  model: Model::CLAUDE_OPUS_5_5,
+  cacheControl: ['type' => 'ephemeral', 'ttl' => '5m'],
+  container: [
+    'id' => 'id',
+    'skills' => [
+      ['skillID' => 'pdf', 'type' => 'anthropic', 'version' => 'latest'],
+    ],
+  ],
+  diagnostics: ['previousMessageID' => 'previous_message_id'],
+  inferenceGeo: 'inference_geo',
+  metadata: ['userID' => '13803d75-b4b5-4c3e-b2a2-6f21399b021b'],
+  outputConfig: [
+    'effort' => 'low',
+    'format' => ['schema' => ['foo' => 'bar'], 'type' => 'json_schema'],
+  ],
+  serviceTier: 'auto',
+  speed: 'standard',
+  stopSequences: ['string'],
+  system: [
+    [
+      'text' => 'Today\'s date is 2024-06-01.',
+      'type' => 'text',
+      'cacheControl' => ['type' => 'ephemeral', 'ttl' => '5m'],
+      'citations' => [
+        [
+          'citedText' => 'The grass is green. The sky is blue.',
+          'documentIndex' => 0,
+          'documentTitle' => 'x',
+          'endCharIndex' => 0,
+          'startCharIndex' => 0,
+          'type' => 'char_location',
+        ],
+      ],
+    ],
+  ],
+  thinking: ['type' => 'adaptive', 'display' => 'summarized'],
+  toolChoice: ['type' => 'auto', 'disableParallelToolUse' => true],
+  tools: [
+    [
+      'inputSchema' => [
+        'type' => 'object',
+        'properties' => [
+          'location' => [
+            'description' => 'The city and state, e.g. San Francisco, CA',
+            'type' => 'string',
+          ],
+          'unit' => [
+            'description' => 'Unit for the output - one of (celsius, fahrenheit)',
+            'type' => 'string',
+          ],
+        ],
+        'required' => ['location'],
+      ],
+      'name' => 'name',
+      'allowedCallers' => ['direct'],
+      'cacheControl' => ['type' => 'ephemeral', 'ttl' => '5m'],
+      'deferLoading' => true,
+      'description' => 'Get the current weather in a given location',
+      'eagerInputStreaming' => true,
+      'inputExamples' => [['foo' => 'bar']],
+      'strict' => true,
+      'type' => 'custom',
+    ],
+  ],
+  userProfileID: 'anthropic-user-profile-id',
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($message);
+```
+
+### Example (Microsoft Foundry)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Messages\Model;
+
+use Anthropic\Foundry;
+
+$client = Foundry\Client::fromEnvironment();
+
+$message = $client->messages->create(
+  maxTokens: 1024,
+  messages: [['content' => 'Hello, world', 'role' => 'user']],
+  model: Model::CLAUDE_OPUS_5_5,
+  cacheControl: ['type' => 'ephemeral', 'ttl' => '5m'],
+  container: [
+    'id' => 'id',
+    'skills' => [
+      ['skillID' => 'pdf', 'type' => 'anthropic', 'version' => 'latest'],
+    ],
+  ],
+  diagnostics: ['previousMessageID' => 'previous_message_id'],
+  inferenceGeo: 'inference_geo',
+  metadata: ['userID' => '13803d75-b4b5-4c3e-b2a2-6f21399b021b'],
+  outputConfig: [
+    'effort' => 'low',
+    'format' => ['schema' => ['foo' => 'bar'], 'type' => 'json_schema'],
+  ],
+  serviceTier: 'auto',
+  speed: 'standard',
+  stopSequences: ['string'],
+  system: [
+    [
+      'text' => 'Today\'s date is 2024-06-01.',
+      'type' => 'text',
+      'cacheControl' => ['type' => 'ephemeral', 'ttl' => '5m'],
+      'citations' => [
+        [
+          'citedText' => 'The grass is green. The sky is blue.',
+          'documentIndex' => 0,
+          'documentTitle' => 'x',
+          'endCharIndex' => 0,
+          'startCharIndex' => 0,
+          'type' => 'char_location',
+        ],
+      ],
+    ],
+  ],
+  thinking: ['type' => 'adaptive', 'display' => 'summarized'],
+  toolChoice: ['type' => 'auto', 'disableParallelToolUse' => true],
+  tools: [
+    [
+      'inputSchema' => [
+        'type' => 'object',
+        'properties' => [
+          'location' => [
+            'description' => 'The city and state, e.g. San Francisco, CA',
+            'type' => 'string',
+          ],
+          'unit' => [
+            'description' => 'Unit for the output - one of (celsius, fahrenheit)',
+            'type' => 'string',
+          ],
+        ],
+        'required' => ['location'],
+      ],
+      'name' => 'name',
+      'allowedCallers' => ['direct'],
+      'cacheControl' => ['type' => 'ephemeral', 'ttl' => '5m'],
+      'deferLoading' => true,
+      'description' => 'Get the current weather in a given location',
+      'eagerInputStreaming' => true,
+      'inputExamples' => [['foo' => 'bar']],
+      'strict' => true,
+      'type' => 'custom',
+    ],
+  ],
+  userProfileID: 'anthropic-user-profile-id',
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($message);
+```
+
+### Example (Google Cloud, Google managed)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Messages\Model;
+
+use Anthropic\Vertex;
+
+$client = Vertex\Client::fromEnvironment(region: 'global');
+
+$message = $client->messages->create(
+  maxTokens: 1024,
+  messages: [['content' => 'Hello, world', 'role' => 'user']],
+  model: Model::CLAUDE_OPUS_5_5,
+  cacheControl: ['type' => 'ephemeral', 'ttl' => '5m'],
+  container: [
+    'id' => 'id',
+    'skills' => [
+      ['skillID' => 'pdf', 'type' => 'anthropic', 'version' => 'latest'],
+    ],
+  ],
+  diagnostics: ['previousMessageID' => 'previous_message_id'],
+  inferenceGeo: 'inference_geo',
+  metadata: ['userID' => '13803d75-b4b5-4c3e-b2a2-6f21399b021b'],
+  outputConfig: [
+    'effort' => 'low',
+    'format' => ['schema' => ['foo' => 'bar'], 'type' => 'json_schema'],
+  ],
+  serviceTier: 'auto',
+  speed: 'standard',
+  stopSequences: ['string'],
+  system: [
+    [
+      'text' => 'Today\'s date is 2024-06-01.',
+      'type' => 'text',
+      'cacheControl' => ['type' => 'ephemeral', 'ttl' => '5m'],
+      'citations' => [
+        [
+          'citedText' => 'The grass is green. The sky is blue.',
+          'documentIndex' => 0,
+          'documentTitle' => 'x',
+          'endCharIndex' => 0,
+          'startCharIndex' => 0,
+          'type' => 'char_location',
+        ],
+      ],
+    ],
+  ],
+  thinking: ['type' => 'adaptive', 'display' => 'summarized'],
+  toolChoice: ['type' => 'auto', 'disableParallelToolUse' => true],
+  tools: [
+    [
+      'inputSchema' => [
+        'type' => 'object',
+        'properties' => [
+          'location' => [
+            'description' => 'The city and state, e.g. San Francisco, CA',
+            'type' => 'string',
+          ],
+          'unit' => [
+            'description' => 'Unit for the output - one of (celsius, fahrenheit)',
+            'type' => 'string',
+          ],
+        ],
+        'required' => ['location'],
+      ],
+      'name' => 'name',
+      'allowedCallers' => ['direct'],
+      'cacheControl' => ['type' => 'ephemeral', 'ttl' => '5m'],
+      'deferLoading' => true,
+      'description' => 'Get the current weather in a given location',
+      'eagerInputStreaming' => true,
+      'inputExamples' => [['foo' => 'bar']],
+      'strict' => true,
+      'type' => 'custom',
+    ],
+  ],
+  userProfileID: 'anthropic-user-profile-id',
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($message);
+```
+
 ## Count tokens in a Message
 
 `$client->messages->countTokens(list<MessageParam> messages, Model model, ?CacheControlEphemeral cacheControl, ?OutputConfig outputConfig, ?Speed speed, ?System system, ?ThinkingConfigParam thinking, ?ToolChoice toolChoice, ?list<MessageCountTokensTool> tools, ?string userProfileID, ?string workspaceID): MessageTokensCount`
@@ -1165,6 +1513,306 @@ $client = new Bedrock\MantleClient();
 $messageTokensCount = $client->messages->countTokens(
   messages: [['content' => 'Hello, world', 'role' => 'user']],
   model: 'anthropic.claude-opus-5-5',
+  cacheControl: ['type' => 'ephemeral', 'ttl' => '5m'],
+  outputConfig: [
+    'effort' => 'low',
+    'format' => ['schema' => ['foo' => 'bar'], 'type' => 'json_schema'],
+  ],
+  speed: 'standard',
+  system: [
+    [
+      'text' => 'Today\'s date is 2024-06-01.',
+      'type' => 'text',
+      'cacheControl' => ['type' => 'ephemeral', 'ttl' => '5m'],
+      'citations' => [
+        [
+          'citedText' => 'The grass is green. The sky is blue.',
+          'documentIndex' => 0,
+          'documentTitle' => 'x',
+          'endCharIndex' => 0,
+          'startCharIndex' => 0,
+          'type' => 'char_location',
+        ],
+      ],
+    ],
+  ],
+  thinking: ['type' => 'adaptive', 'display' => 'summarized'],
+  toolChoice: ['type' => 'auto', 'disableParallelToolUse' => true],
+  tools: [
+    [
+      'inputSchema' => [
+        'type' => 'object',
+        'properties' => [
+          'location' => [
+            'description' => 'The city and state, e.g. San Francisco, CA',
+            'type' => 'string',
+          ],
+          'unit' => [
+            'description' => 'Unit for the output - one of (celsius, fahrenheit)',
+            'type' => 'string',
+          ],
+        ],
+        'required' => ['location'],
+      ],
+      'name' => 'name',
+      'allowedCallers' => ['direct'],
+      'cacheControl' => ['type' => 'ephemeral', 'ttl' => '5m'],
+      'deferLoading' => true,
+      'description' => 'Get the current weather in a given location',
+      'eagerInputStreaming' => true,
+      'inputExamples' => [['foo' => 'bar']],
+      'strict' => true,
+      'type' => 'custom',
+    ],
+  ],
+  userProfileID: 'anthropic-user-profile-id',
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($messageTokensCount);
+```
+
+### Example (Claude Platform on AWS)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Messages\Model;
+
+use Anthropic\Aws;
+
+$client = new Aws\Client();
+
+$messageTokensCount = $client->messages->countTokens(
+  messages: [['content' => 'Hello, world', 'role' => 'user']],
+  model: Model::CLAUDE_OPUS_5_5,
+  cacheControl: ['type' => 'ephemeral', 'ttl' => '5m'],
+  outputConfig: [
+    'effort' => 'low',
+    'format' => ['schema' => ['foo' => 'bar'], 'type' => 'json_schema'],
+  ],
+  speed: 'standard',
+  system: [
+    [
+      'text' => 'Today\'s date is 2024-06-01.',
+      'type' => 'text',
+      'cacheControl' => ['type' => 'ephemeral', 'ttl' => '5m'],
+      'citations' => [
+        [
+          'citedText' => 'The grass is green. The sky is blue.',
+          'documentIndex' => 0,
+          'documentTitle' => 'x',
+          'endCharIndex' => 0,
+          'startCharIndex' => 0,
+          'type' => 'char_location',
+        ],
+      ],
+    ],
+  ],
+  thinking: ['type' => 'adaptive', 'display' => 'summarized'],
+  toolChoice: ['type' => 'auto', 'disableParallelToolUse' => true],
+  tools: [
+    [
+      'inputSchema' => [
+        'type' => 'object',
+        'properties' => [
+          'location' => [
+            'description' => 'The city and state, e.g. San Francisco, CA',
+            'type' => 'string',
+          ],
+          'unit' => [
+            'description' => 'Unit for the output - one of (celsius, fahrenheit)',
+            'type' => 'string',
+          ],
+        ],
+        'required' => ['location'],
+      ],
+      'name' => 'name',
+      'allowedCallers' => ['direct'],
+      'cacheControl' => ['type' => 'ephemeral', 'ttl' => '5m'],
+      'deferLoading' => true,
+      'description' => 'Get the current weather in a given location',
+      'eagerInputStreaming' => true,
+      'inputExamples' => [['foo' => 'bar']],
+      'strict' => true,
+      'type' => 'custom',
+    ],
+  ],
+  userProfileID: 'anthropic-user-profile-id',
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($messageTokensCount);
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Messages\Model;
+
+use Anthropic\GoogleCloud;
+
+$client = new GoogleCloud\Client();
+
+$messageTokensCount = $client->messages->countTokens(
+  messages: [['content' => 'Hello, world', 'role' => 'user']],
+  model: Model::CLAUDE_OPUS_5_5,
+  cacheControl: ['type' => 'ephemeral', 'ttl' => '5m'],
+  outputConfig: [
+    'effort' => 'low',
+    'format' => ['schema' => ['foo' => 'bar'], 'type' => 'json_schema'],
+  ],
+  speed: 'standard',
+  system: [
+    [
+      'text' => 'Today\'s date is 2024-06-01.',
+      'type' => 'text',
+      'cacheControl' => ['type' => 'ephemeral', 'ttl' => '5m'],
+      'citations' => [
+        [
+          'citedText' => 'The grass is green. The sky is blue.',
+          'documentIndex' => 0,
+          'documentTitle' => 'x',
+          'endCharIndex' => 0,
+          'startCharIndex' => 0,
+          'type' => 'char_location',
+        ],
+      ],
+    ],
+  ],
+  thinking: ['type' => 'adaptive', 'display' => 'summarized'],
+  toolChoice: ['type' => 'auto', 'disableParallelToolUse' => true],
+  tools: [
+    [
+      'inputSchema' => [
+        'type' => 'object',
+        'properties' => [
+          'location' => [
+            'description' => 'The city and state, e.g. San Francisco, CA',
+            'type' => 'string',
+          ],
+          'unit' => [
+            'description' => 'Unit for the output - one of (celsius, fahrenheit)',
+            'type' => 'string',
+          ],
+        ],
+        'required' => ['location'],
+      ],
+      'name' => 'name',
+      'allowedCallers' => ['direct'],
+      'cacheControl' => ['type' => 'ephemeral', 'ttl' => '5m'],
+      'deferLoading' => true,
+      'description' => 'Get the current weather in a given location',
+      'eagerInputStreaming' => true,
+      'inputExamples' => [['foo' => 'bar']],
+      'strict' => true,
+      'type' => 'custom',
+    ],
+  ],
+  userProfileID: 'anthropic-user-profile-id',
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($messageTokensCount);
+```
+
+### Example (Microsoft Foundry)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Messages\Model;
+
+use Anthropic\Foundry;
+
+$client = Foundry\Client::fromEnvironment();
+
+$messageTokensCount = $client->messages->countTokens(
+  messages: [['content' => 'Hello, world', 'role' => 'user']],
+  model: Model::CLAUDE_OPUS_5_5,
+  cacheControl: ['type' => 'ephemeral', 'ttl' => '5m'],
+  outputConfig: [
+    'effort' => 'low',
+    'format' => ['schema' => ['foo' => 'bar'], 'type' => 'json_schema'],
+  ],
+  speed: 'standard',
+  system: [
+    [
+      'text' => 'Today\'s date is 2024-06-01.',
+      'type' => 'text',
+      'cacheControl' => ['type' => 'ephemeral', 'ttl' => '5m'],
+      'citations' => [
+        [
+          'citedText' => 'The grass is green. The sky is blue.',
+          'documentIndex' => 0,
+          'documentTitle' => 'x',
+          'endCharIndex' => 0,
+          'startCharIndex' => 0,
+          'type' => 'char_location',
+        ],
+      ],
+    ],
+  ],
+  thinking: ['type' => 'adaptive', 'display' => 'summarized'],
+  toolChoice: ['type' => 'auto', 'disableParallelToolUse' => true],
+  tools: [
+    [
+      'inputSchema' => [
+        'type' => 'object',
+        'properties' => [
+          'location' => [
+            'description' => 'The city and state, e.g. San Francisco, CA',
+            'type' => 'string',
+          ],
+          'unit' => [
+            'description' => 'Unit for the output - one of (celsius, fahrenheit)',
+            'type' => 'string',
+          ],
+        ],
+        'required' => ['location'],
+      ],
+      'name' => 'name',
+      'allowedCallers' => ['direct'],
+      'cacheControl' => ['type' => 'ephemeral', 'ttl' => '5m'],
+      'deferLoading' => true,
+      'description' => 'Get the current weather in a given location',
+      'eagerInputStreaming' => true,
+      'inputExamples' => [['foo' => 'bar']],
+      'strict' => true,
+      'type' => 'custom',
+    ],
+  ],
+  userProfileID: 'anthropic-user-profile-id',
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($messageTokensCount);
+```
+
+### Example (Google Cloud, Google managed)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Messages\Model;
+
+use Anthropic\Vertex;
+
+$client = Vertex\Client::fromEnvironment(region: 'global');
+
+$messageTokensCount = $client->messages->countTokens(
+  messages: [['content' => 'Hello, world', 'role' => 'user']],
+  model: Model::CLAUDE_OPUS_5_5,
   cacheControl: ['type' => 'ephemeral', 'ttl' => '5m'],
   outputConfig: [
     'effort' => 'low',
@@ -11774,6 +12422,196 @@ var_dump($messageBatch);
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Messages\Model;
+
+use Anthropic\Aws;
+
+$client = new Aws\Client();
+
+$messageBatch = $client->messages->batches->create(
+  requests: [
+    [
+      'customID' => 'my-custom-id-1',
+      'params' => [
+        'maxTokens' => 1024,
+        'messages' => [['content' => 'Hello, world', 'role' => 'user']],
+        'model' => Model::CLAUDE_OPUS_5_5,
+        'cacheControl' => ['type' => 'ephemeral', 'ttl' => '5m'],
+        'container' => [
+          'id' => 'id',
+          'skills' => [
+            ['skillID' => 'pdf', 'type' => 'anthropic', 'version' => 'latest'],
+          ],
+        ],
+        'diagnostics' => ['previousMessageID' => 'previous_message_id'],
+        'inferenceGeo' => 'inference_geo',
+        'metadata' => ['userID' => '13803d75-b4b5-4c3e-b2a2-6f21399b021b'],
+        'outputConfig' => [
+          'effort' => 'low',
+          'format' => ['schema' => ['foo' => 'bar'], 'type' => 'json_schema'],
+        ],
+        'serviceTier' => 'auto',
+        'speed' => 'standard',
+        'stopSequences' => ['string'],
+        'stream' => false,
+        'system' => [
+          [
+            'text' => 'Today\'s date is 2024-06-01.',
+            'type' => 'text',
+            'cacheControl' => ['type' => 'ephemeral', 'ttl' => '5m'],
+            'citations' => [
+              [
+                'citedText' => 'The grass is green. The sky is blue.',
+                'documentIndex' => 0,
+                'documentTitle' => 'x',
+                'endCharIndex' => 0,
+                'startCharIndex' => 0,
+                'type' => 'char_location',
+              ],
+            ],
+          ],
+        ],
+        'thinking' => ['type' => 'adaptive', 'display' => 'summarized'],
+        'toolChoice' => ['type' => 'auto', 'disableParallelToolUse' => true],
+        'tools' => [
+          [
+            'inputSchema' => [
+              'type' => 'object',
+              'properties' => [
+                'location' => [
+                  'description' => 'The city and state, e.g. San Francisco, CA',
+                  'type' => 'string',
+                ],
+                'unit' => [
+                  'description' => 'Unit for the output - one of (celsius, fahrenheit)',
+                  'type' => 'string',
+                ],
+              ],
+              'required' => ['location'],
+            ],
+            'name' => 'name',
+            'allowedCallers' => ['direct'],
+            'cacheControl' => ['type' => 'ephemeral', 'ttl' => '5m'],
+            'deferLoading' => true,
+            'description' => 'Get the current weather in a given location',
+            'eagerInputStreaming' => true,
+            'inputExamples' => [['foo' => 'bar']],
+            'strict' => true,
+            'type' => 'custom',
+          ],
+        ],
+      ],
+    ],
+  ],
+  userProfileID: 'anthropic-user-profile-id',
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($messageBatch);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Messages\Model;
+
+use Anthropic\GoogleCloud;
+
+$client = new GoogleCloud\Client();
+
+$messageBatch = $client->messages->batches->create(
+  requests: [
+    [
+      'customID' => 'my-custom-id-1',
+      'params' => [
+        'maxTokens' => 1024,
+        'messages' => [['content' => 'Hello, world', 'role' => 'user']],
+        'model' => Model::CLAUDE_OPUS_5_5,
+        'cacheControl' => ['type' => 'ephemeral', 'ttl' => '5m'],
+        'container' => [
+          'id' => 'id',
+          'skills' => [
+            ['skillID' => 'pdf', 'type' => 'anthropic', 'version' => 'latest'],
+          ],
+        ],
+        'diagnostics' => ['previousMessageID' => 'previous_message_id'],
+        'inferenceGeo' => 'inference_geo',
+        'metadata' => ['userID' => '13803d75-b4b5-4c3e-b2a2-6f21399b021b'],
+        'outputConfig' => [
+          'effort' => 'low',
+          'format' => ['schema' => ['foo' => 'bar'], 'type' => 'json_schema'],
+        ],
+        'serviceTier' => 'auto',
+        'speed' => 'standard',
+        'stopSequences' => ['string'],
+        'stream' => false,
+        'system' => [
+          [
+            'text' => 'Today\'s date is 2024-06-01.',
+            'type' => 'text',
+            'cacheControl' => ['type' => 'ephemeral', 'ttl' => '5m'],
+            'citations' => [
+              [
+                'citedText' => 'The grass is green. The sky is blue.',
+                'documentIndex' => 0,
+                'documentTitle' => 'x',
+                'endCharIndex' => 0,
+                'startCharIndex' => 0,
+                'type' => 'char_location',
+              ],
+            ],
+          ],
+        ],
+        'thinking' => ['type' => 'adaptive', 'display' => 'summarized'],
+        'toolChoice' => ['type' => 'auto', 'disableParallelToolUse' => true],
+        'tools' => [
+          [
+            'inputSchema' => [
+              'type' => 'object',
+              'properties' => [
+                'location' => [
+                  'description' => 'The city and state, e.g. San Francisco, CA',
+                  'type' => 'string',
+                ],
+                'unit' => [
+                  'description' => 'Unit for the output - one of (celsius, fahrenheit)',
+                  'type' => 'string',
+                ],
+              ],
+              'required' => ['location'],
+            ],
+            'name' => 'name',
+            'allowedCallers' => ['direct'],
+            'cacheControl' => ['type' => 'ephemeral', 'ttl' => '5m'],
+            'deferLoading' => true,
+            'description' => 'Get the current weather in a given location',
+            'eagerInputStreaming' => true,
+            'inputExamples' => [['foo' => 'bar']],
+            'strict' => true,
+            'type' => 'custom',
+          ],
+        ],
+      ],
+    ],
+  ],
+  userProfileID: 'anthropic-user-profile-id',
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($messageBatch);
+```
+
 ### Retrieve a Message Batch
 
 `$client->messages->batches->retrieve(string messageBatchID, ?string workspaceID): MessageBatch`
@@ -11902,6 +12740,44 @@ var_dump($messageBatch);
   "results_url": "https://api.anthropic.com/v1/messages/batches/msgbatch_013Zva2CMHLNnXjNJJKqJ2EF/results",
   "type": "message_batch"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Aws;
+
+$client = new Aws\Client();
+
+$messageBatch = $client->messages->batches->retrieve(
+  'message_batch_id',
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($messageBatch);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\GoogleCloud;
+
+$client = new GoogleCloud\Client();
+
+$messageBatch = $client->messages->batches->retrieve(
+  'message_batch_id',
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($messageBatch);
 ```
 
 ### List Message Batches
@@ -12055,6 +12931,48 @@ var_dump($page);
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Aws;
+
+$client = new Aws\Client();
+
+$page = $client->messages->batches->list(
+  afterID: 'after_id',
+  beforeID: 'before_id',
+  limit: 1,
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($page);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\GoogleCloud;
+
+$client = new GoogleCloud\Client();
+
+$page = $client->messages->batches->list(
+  afterID: 'after_id',
+  beforeID: 'before_id',
+  limit: 1,
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($page);
+```
+
 ### Cancel a Message Batch
 
 `$client->messages->batches->cancel(string messageBatchID, ?string workspaceID): MessageBatch`
@@ -12187,6 +13105,44 @@ var_dump($messageBatch);
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Aws;
+
+$client = new Aws\Client();
+
+$messageBatch = $client->messages->batches->cancel(
+  'message_batch_id',
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($messageBatch);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\GoogleCloud;
+
+$client = new GoogleCloud\Client();
+
+$messageBatch = $client->messages->batches->cancel(
+  'message_batch_id',
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($messageBatch);
+```
+
 ### Delete a Message Batch
 
 `$client->messages->batches->delete(string messageBatchID, ?string workspaceID): DeletedMessageBatch`
@@ -12272,6 +13228,44 @@ var_dump($deletedMessageBatch);
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Aws;
+
+$client = new Aws\Client();
+
+$deletedMessageBatch = $client->messages->batches->delete(
+  'message_batch_id',
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($deletedMessageBatch);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\GoogleCloud;
+
+$client = new GoogleCloud\Client();
+
+$deletedMessageBatch = $client->messages->batches->delete(
+  'message_batch_id',
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($deletedMessageBatch);
+```
+
 ### Retrieve Message Batch results
 
 `$client->messages->batches->resultsStream(string messageBatchID, ?string workspaceID): BaseStream<MessageBatchIndividualResponse>`
@@ -12338,6 +13332,44 @@ require_once dirname(__DIR__).'/vendor/autoload.php';
 use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
+
+$messageBatchIndividualResponse = $client->messages->batches->resultsStream(
+  'message_batch_id',
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($messageBatchIndividualResponse);
+```
+
+#### Example (Claude Platform on AWS)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Aws;
+
+$client = new Aws\Client();
+
+$messageBatchIndividualResponse = $client->messages->batches->resultsStream(
+  'message_batch_id',
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($messageBatchIndividualResponse);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\GoogleCloud;
+
+$client = new GoogleCloud\Client();
 
 $messageBatchIndividualResponse = $client->messages->batches->resultsStream(
   'message_batch_id',

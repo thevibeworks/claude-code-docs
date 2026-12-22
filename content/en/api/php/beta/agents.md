@@ -257,6 +257,164 @@ var_dump($betaManagedAgentsAgent);
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\Agents\BetaManagedAgentsModel;
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\Aws;
+
+$client = new Aws\Client();
+
+$betaManagedAgentsAgent = $client->beta->agents->create(
+  model: [
+    'id' => BetaManagedAgentsModel::CLAUDE_OPUS_5_5,
+    'effort' => 'high',
+    'inferenceGeo' => 'inference_geo',
+    'speed' => 'standard',
+  ],
+  name: 'My First Agent',
+  description: 'A general-purpose starter agent.',
+  executionIdentity: [
+    'roleARN' => 'arn:aws:iam::228601553692:role/T', 'type' => 'aws_role',
+  ],
+  mcpServers: [
+    [
+      'name' => 'example-mcp',
+      'type' => 'url',
+      'url' => 'https://example-server.modelcontextprotocol.io/sse',
+    ],
+  ],
+  metadata: ['foo' => 'bar'],
+  multiagent: [
+    'type' => 'multiagent_20261001',
+    'advisor' => ['type' => 'disabled'],
+    'subagents' => [
+      'type' => 'enabled',
+      'inlineAgents' => ['type' => 'disabled'],
+      'predefinedAgents' => ['agent_011CZkYqphY8vELVzwCUpqiQ'],
+    ],
+    'workflows' => [
+      'type' => 'enabled',
+      'inlineAgents' => ['type' => 'disabled'],
+      'predefinedAgents' => [
+        [
+          'id' => 'agent_011CZkYqphY8vELVzwCUpqiQ',
+          'type' => 'agent',
+          'version' => 1,
+        ],
+      ],
+    ],
+  ],
+  skills: [['skillID' => 'xlsx', 'type' => 'anthropic', 'version' => '1']],
+  system: 'You are a general-purpose agent that can research, write code, run commands, and use connected tools to complete the user\'s task end to end.',
+  tools: [
+    [
+      'type' => 'agent_toolset_20260401',
+      'configs' => [
+        [
+          'name' => 'bash',
+          'enabled' => true,
+          'permissionPolicy' => ['type' => 'always_allow'],
+          'type' => 'bash',
+        ],
+      ],
+      'defaultConfig' => [
+        'enabled' => true, 'permissionPolicy' => ['type' => 'always_allow'],
+      ],
+    ],
+  ],
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($betaManagedAgentsAgent);
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\Agents\BetaManagedAgentsModel;
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\GoogleCloud;
+
+$client = new GoogleCloud\Client();
+
+$betaManagedAgentsAgent = $client->beta->agents->create(
+  model: [
+    'id' => BetaManagedAgentsModel::CLAUDE_OPUS_5_5,
+    'effort' => 'high',
+    'inferenceGeo' => 'inference_geo',
+    'speed' => 'standard',
+  ],
+  name: 'My First Agent',
+  description: 'A general-purpose starter agent.',
+  executionIdentity: [
+    'roleARN' => 'arn:aws:iam::228601553692:role/T', 'type' => 'aws_role',
+  ],
+  mcpServers: [
+    [
+      'name' => 'example-mcp',
+      'type' => 'url',
+      'url' => 'https://example-server.modelcontextprotocol.io/sse',
+    ],
+  ],
+  metadata: ['foo' => 'bar'],
+  multiagent: [
+    'type' => 'multiagent_20261001',
+    'advisor' => ['type' => 'disabled'],
+    'subagents' => [
+      'type' => 'enabled',
+      'inlineAgents' => ['type' => 'disabled'],
+      'predefinedAgents' => ['agent_011CZkYqphY8vELVzwCUpqiQ'],
+    ],
+    'workflows' => [
+      'type' => 'enabled',
+      'inlineAgents' => ['type' => 'disabled'],
+      'predefinedAgents' => [
+        [
+          'id' => 'agent_011CZkYqphY8vELVzwCUpqiQ',
+          'type' => 'agent',
+          'version' => 1,
+        ],
+      ],
+    ],
+  ],
+  skills: [['skillID' => 'xlsx', 'type' => 'anthropic', 'version' => '1']],
+  system: 'You are a general-purpose agent that can research, write code, run commands, and use connected tools to complete the user\'s task end to end.',
+  tools: [
+    [
+      'type' => 'agent_toolset_20260401',
+      'configs' => [
+        [
+          'name' => 'bash',
+          'enabled' => true,
+          'permissionPolicy' => ['type' => 'always_allow'],
+          'type' => 'bash',
+        ],
+      ],
+      'defaultConfig' => [
+        'enabled' => true, 'permissionPolicy' => ['type' => 'always_allow'],
+      ],
+    ],
+  ],
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($betaManagedAgentsAgent);
+```
+
 ## List Agents
 
 `$client->beta->agents->list(?\Datetime createdAtGte, ?\Datetime createdAtLte, ?bool includeArchived, ?int limit, ?string page, ?list<AnthropicBeta> betas, ?string workspaceID): PageCursor<BetaManagedAgentsAgent>`
@@ -439,6 +597,58 @@ var_dump($page);
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\Aws;
+
+$client = new Aws\Client();
+
+$page = $client->beta->agents->list(
+  createdAtGte: new \DateTimeImmutable('2019-12-27T18:11:19.117Z'),
+  createdAtLte: new \DateTimeImmutable('2019-12-27T18:11:19.117Z'),
+  includeArchived: true,
+  limit: 0,
+  page: 'page',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($page);
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\GoogleCloud;
+
+$client = new GoogleCloud\Client();
+
+$page = $client->beta->agents->list(
+  createdAtGte: new \DateTimeImmutable('2019-12-27T18:11:19.117Z'),
+  createdAtLte: new \DateTimeImmutable('2019-12-27T18:11:19.117Z'),
+  includeArchived: true,
+  limit: 0,
+  page: 'page',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($page);
+```
+
 ## Get Agent
 
 `$client->beta->agents->retrieve(string agentID, ?int version, ?list<AnthropicBeta> betas, ?string workspaceID): BetaManagedAgentsAgent`
@@ -599,6 +809,52 @@ var_dump($betaManagedAgentsAgent);
   "updated_at": "2026-03-15T10:00:00Z",
   "version": 1
 }
+```
+
+### Example (Claude Platform on AWS)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\Aws;
+
+$client = new Aws\Client();
+
+$betaManagedAgentsAgent = $client->beta->agents->retrieve(
+  'agent_011CZkYpogX7uDKUyvBTophP',
+  version: 0,
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($betaManagedAgentsAgent);
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\GoogleCloud;
+
+$client = new GoogleCloud\Client();
+
+$betaManagedAgentsAgent = $client->beta->agents->retrieve(
+  'agent_011CZkYpogX7uDKUyvBTophP',
+  version: 0,
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($betaManagedAgentsAgent);
 ```
 
 ## Update Agent
@@ -845,6 +1101,136 @@ var_dump($betaManagedAgentsAgent);
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\Agents\BetaManagedAgentsModel;
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\Aws;
+
+$client = new Aws\Client();
+
+$betaManagedAgentsAgent = $client->beta->agents->update(
+  'agent_011CZkYpogX7uDKUyvBTophP',
+  description: 'updated',
+  executionIdentity: [
+    'roleARN' => 'arn:aws:iam::228601553692:role/T', 'type' => 'aws_role',
+  ],
+  mcpServers: [
+    [
+      'name' => 'example-mcp',
+      'type' => 'url',
+      'url' => 'https://example-server.modelcontextprotocol.io/sse',
+    ],
+  ],
+  metadata: ['foo' => 'string'],
+  model: [
+    'id' => BetaManagedAgentsModel::CLAUDE_OPUS_5_5,
+    'effort' => 'low',
+    'inferenceGeo' => 'inference_geo',
+    'speed' => 'standard',
+  ],
+  multiagent: [
+    'agents' => ['agent_011CZkYqphY8vELVzwCUpqiQ', ['type' => 'self']],
+    'type' => 'coordinator',
+  ],
+  name: 'name',
+  skills: [['skillID' => 'xlsx', 'type' => 'anthropic', 'version' => '1']],
+  system: 'You are a general-purpose agent that can research, write code, run commands, and use connected tools to complete the user\'s task end to end.',
+  tools: [
+    [
+      'type' => 'agent_toolset_20260401',
+      'configs' => [
+        [
+          'name' => 'bash',
+          'enabled' => true,
+          'permissionPolicy' => ['type' => 'always_allow'],
+          'type' => 'bash',
+        ],
+      ],
+      'defaultConfig' => [
+        'enabled' => true, 'permissionPolicy' => ['type' => 'always_allow'],
+      ],
+    ],
+  ],
+  version: 1,
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($betaManagedAgentsAgent);
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\Agents\BetaManagedAgentsModel;
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\GoogleCloud;
+
+$client = new GoogleCloud\Client();
+
+$betaManagedAgentsAgent = $client->beta->agents->update(
+  'agent_011CZkYpogX7uDKUyvBTophP',
+  description: 'updated',
+  executionIdentity: [
+    'roleARN' => 'arn:aws:iam::228601553692:role/T', 'type' => 'aws_role',
+  ],
+  mcpServers: [
+    [
+      'name' => 'example-mcp',
+      'type' => 'url',
+      'url' => 'https://example-server.modelcontextprotocol.io/sse',
+    ],
+  ],
+  metadata: ['foo' => 'string'],
+  model: [
+    'id' => BetaManagedAgentsModel::CLAUDE_OPUS_5_5,
+    'effort' => 'low',
+    'inferenceGeo' => 'inference_geo',
+    'speed' => 'standard',
+  ],
+  multiagent: [
+    'agents' => ['agent_011CZkYqphY8vELVzwCUpqiQ', ['type' => 'self']],
+    'type' => 'coordinator',
+  ],
+  name: 'name',
+  skills: [['skillID' => 'xlsx', 'type' => 'anthropic', 'version' => '1']],
+  system: 'You are a general-purpose agent that can research, write code, run commands, and use connected tools to complete the user\'s task end to end.',
+  tools: [
+    [
+      'type' => 'agent_toolset_20260401',
+      'configs' => [
+        [
+          'name' => 'bash',
+          'enabled' => true,
+          'permissionPolicy' => ['type' => 'always_allow'],
+          'type' => 'bash',
+        ],
+      ],
+      'defaultConfig' => [
+        'enabled' => true, 'permissionPolicy' => ['type' => 'always_allow'],
+      ],
+    ],
+  ],
+  version: 1,
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($betaManagedAgentsAgent);
+```
+
 ## Archive Agent
 
 `$client->beta->agents->archive(string agentID, ?list<AnthropicBeta> betas, ?string workspaceID): BetaManagedAgentsAgent`
@@ -1000,6 +1386,50 @@ var_dump($betaManagedAgentsAgent);
   "updated_at": "2026-03-15T10:00:00Z",
   "version": 1
 }
+```
+
+### Example (Claude Platform on AWS)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\Aws;
+
+$client = new Aws\Client();
+
+$betaManagedAgentsAgent = $client->beta->agents->archive(
+  'agent_011CZkYpogX7uDKUyvBTophP',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($betaManagedAgentsAgent);
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\GoogleCloud;
+
+$client = new GoogleCloud\Client();
+
+$betaManagedAgentsAgent = $client->beta->agents->archive(
+  'agent_011CZkYpogX7uDKUyvBTophP',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($betaManagedAgentsAgent);
 ```
 
 ## Domain types
@@ -3024,4 +3454,52 @@ var_dump($page);
   ],
   "next_page": "next_page"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\Aws;
+
+$client = new Aws\Client();
+
+$page = $client->beta->agents->versions->list(
+  'agent_011CZkYpogX7uDKUyvBTophP',
+  limit: 0,
+  page: 'page',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($page);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\GoogleCloud;
+
+$client = new GoogleCloud\Client();
+
+$page = $client->beta->agents->versions->list(
+  'agent_011CZkYpogX7uDKUyvBTophP',
+  limit: 0,
+  page: 'page',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($page);
 ```

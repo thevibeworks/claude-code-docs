@@ -270,6 +270,63 @@ Console.WriteLine(betaFileMetadata);
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using System.Text;
+using Anthropic.Models.Beta.Files;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+FileUploadParams parameters = new() { File = Encoding.UTF8.GetBytes("Example data") };
+
+var betaFileMetadata = await client.Beta.Files.Upload(parameters);
+
+Console.WriteLine(betaFileMetadata);
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using System.Text;
+using Anthropic.Models.Beta.Files;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+FileUploadParams parameters = new() { File = Encoding.UTF8.GetBytes("Example data") };
+
+var betaFileMetadata = await client.Beta.Files.Upload(parameters);
+
+Console.WriteLine(betaFileMetadata);
+```
+
+### Example (Microsoft Foundry)
+
+```csharp
+using System;
+using System.Text;
+using Anthropic.Models.Beta.Files;
+
+using Anthropic.Foundry;
+
+var client = new AnthropicFoundryClient(
+    DefaultAnthropicFoundryCredentials.FromEnv()
+        ?? throw new InvalidOperationException("Set ANTHROPIC_FOUNDRY_RESOURCE and ANTHROPIC_FOUNDRY_API_KEY.")
+);
+
+FileUploadParams parameters = new() { File = Encoding.UTF8.GetBytes("Example data") };
+
+var betaFileMetadata = await client.Beta.Files.Upload(parameters);
+
+Console.WriteLine(betaFileMetadata);
+```
+
 ## List Files
 
 `FileListPage Beta.Files.List(parameters, cancellationToken = default)`
@@ -545,6 +602,66 @@ await foreach (var item in page.Paginate())
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Files;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+FileListParams parameters = new();
+
+var page = await client.Beta.Files.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Files;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+FileListParams parameters = new();
+
+var page = await client.Beta.Files.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
+### Example (Microsoft Foundry)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Files;
+
+using Anthropic.Foundry;
+
+var client = new AnthropicFoundryClient(
+    DefaultAnthropicFoundryCredentials.FromEnv()
+        ?? throw new InvalidOperationException("Set ANTHROPIC_FOUNDRY_RESOURCE and ANTHROPIC_FOUNDRY_API_KEY.")
+);
+
+FileListParams parameters = new();
+
+var page = await client.Beta.Files.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
 ## Download File
 
 `HttpResponse Beta.Files.Download(parameters, cancellationToken = default)`
@@ -716,6 +833,60 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```csharp
 using System;
 using Anthropic.Models.Beta.Files;
+
+FileDownloadParams parameters = new() { FileID = "file_id" };
+
+var response = await client.Beta.Files.Download(parameters);
+
+Console.WriteLine(response);
+```
+
+### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Files;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+FileDownloadParams parameters = new() { FileID = "file_id" };
+
+var response = await client.Beta.Files.Download(parameters);
+
+Console.WriteLine(response);
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Files;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+FileDownloadParams parameters = new() { FileID = "file_id" };
+
+var response = await client.Beta.Files.Download(parameters);
+
+Console.WriteLine(response);
+```
+
+### Example (Microsoft Foundry)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Files;
+
+using Anthropic.Foundry;
+
+var client = new AnthropicFoundryClient(
+    DefaultAnthropicFoundryCredentials.FromEnv()
+        ?? throw new InvalidOperationException("Set ANTHROPIC_FOUNDRY_RESOURCE and ANTHROPIC_FOUNDRY_API_KEY.")
+);
 
 FileDownloadParams parameters = new() { FileID = "file_id" };
 
@@ -976,6 +1147,60 @@ Console.WriteLine(betaFileMetadata);
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Files;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+FileRetrieveMetadataParams parameters = new() { FileID = "file_id" };
+
+var betaFileMetadata = await client.Beta.Files.RetrieveMetadata(parameters);
+
+Console.WriteLine(betaFileMetadata);
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Files;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+FileRetrieveMetadataParams parameters = new() { FileID = "file_id" };
+
+var betaFileMetadata = await client.Beta.Files.RetrieveMetadata(parameters);
+
+Console.WriteLine(betaFileMetadata);
+```
+
+### Example (Microsoft Foundry)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Files;
+
+using Anthropic.Foundry;
+
+var client = new AnthropicFoundryClient(
+    DefaultAnthropicFoundryCredentials.FromEnv()
+        ?? throw new InvalidOperationException("Set ANTHROPIC_FOUNDRY_RESOURCE and ANTHROPIC_FOUNDRY_API_KEY.")
+);
+
+FileRetrieveMetadataParams parameters = new() { FileID = "file_id" };
+
+var betaFileMetadata = await client.Beta.Files.RetrieveMetadata(parameters);
+
+Console.WriteLine(betaFileMetadata);
+```
+
 ## Delete File
 
 `BetaDeletedFile Beta.Files.Delete(parameters, cancellationToken = default)`
@@ -1168,6 +1393,60 @@ Console.WriteLine(betaDeletedFile);
   "id": "file_011CNha8iCJcU1wXNR6q4V8w",
   "type": "file_deleted"
 }
+```
+
+### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Files;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+FileDeleteParams parameters = new() { FileID = "file_id" };
+
+var betaDeletedFile = await client.Beta.Files.Delete(parameters);
+
+Console.WriteLine(betaDeletedFile);
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Files;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+FileDeleteParams parameters = new() { FileID = "file_id" };
+
+var betaDeletedFile = await client.Beta.Files.Delete(parameters);
+
+Console.WriteLine(betaDeletedFile);
+```
+
+### Example (Microsoft Foundry)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Files;
+
+using Anthropic.Foundry;
+
+var client = new AnthropicFoundryClient(
+    DefaultAnthropicFoundryCredentials.FromEnv()
+        ?? throw new InvalidOperationException("Set ANTHROPIC_FOUNDRY_RESOURCE and ANTHROPIC_FOUNDRY_API_KEY.")
+);
+
+FileDeleteParams parameters = new() { FileID = "file_id" };
+
+var betaDeletedFile = await client.Beta.Files.Delete(parameters);
+
+Console.WriteLine(betaDeletedFile);
 ```
 
 ## Domain types

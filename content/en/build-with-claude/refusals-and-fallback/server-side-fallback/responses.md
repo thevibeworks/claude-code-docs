@@ -21,6 +21,8 @@ featureMetadata:
     Claude Models on Google Cloud (Anthropic managed): beta
 ---
 
+If the request enables Resumable Messages, different rules decide which blocks stay in `content`. See [Server-side fallback rules](https://platform.claude.com/docs/en/build-with-claude/resumption-refusals#server-side-fallback) in Refusals and fallback with Resumable Messages.
+
 ## Which model answered
 
 The top-level `model` names the model that produced the returned message. A `fallback_message` entry in `usage.iterations` is the signal that a fallback model ran.

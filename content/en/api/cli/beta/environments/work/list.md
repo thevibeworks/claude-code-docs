@@ -143,6 +143,8 @@ This endpoint accepts the environment key as a bearer token. It rejects a Claude
 
   - `"user-profiles-billing-2026-10-01"`
 
+  - `"resumption-2026-10-08"`
+
 ## Returns
 
 - `beta_self_hosted_work_list_response: object`
@@ -262,4 +264,20 @@ ant beta:environments:work list \
   ],
   "next_page": "next_page"
 }
+```
+
+## Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:environments:work list \
+  --environment-id env_011CZkZ9X2dpNyB7HsEFoRfW
+```
+
+## Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:environments:work list \
+  --environment-id env_011CZkZ9X2dpNyB7HsEFoRfW
 ```

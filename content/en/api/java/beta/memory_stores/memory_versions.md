@@ -387,6 +387,54 @@ public final class Main {
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```java
+package com.anthropic.example;
+
+import com.anthropic.aws.backends.AwsBackend;
+import com.anthropic.client.AnthropicClient;
+import com.anthropic.client.okhttp.AnthropicOkHttpClient;
+import com.anthropic.models.beta.memorystores.memoryversions.MemoryVersionListPage;
+import com.anthropic.models.beta.memorystores.memoryversions.MemoryVersionListParams;
+
+public final class Main {
+    private Main() {}
+
+    public static void main(String[] args) {
+        AnthropicClient client = AnthropicOkHttpClient.builder()
+            .backend(AwsBackend.fromEnv())
+            .build();
+
+        MemoryVersionListPage page = client.beta().memoryStores().memoryVersions().list("memory_store_id");
+    }
+}
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```java
+package com.anthropic.example;
+
+import com.anthropic.client.AnthropicClient;
+import com.anthropic.client.okhttp.AnthropicOkHttpClient;
+import com.anthropic.googlecloud.backends.GoogleCloudBackend;
+import com.anthropic.models.beta.memorystores.memoryversions.MemoryVersionListPage;
+import com.anthropic.models.beta.memorystores.memoryversions.MemoryVersionListParams;
+
+public final class Main {
+    private Main() {}
+
+    public static void main(String[] args) {
+        AnthropicClient client = AnthropicOkHttpClient.builder()
+            .backend(GoogleCloudBackend.fromEnv())
+            .build();
+
+        MemoryVersionListPage page = client.beta().memoryStores().memoryVersions().list("memory_store_id");
+    }
+}
+```
+
 ## Retrieve a Memory Version
 
 `BetaManagedAgentsMemoryVersion beta().memoryStores().memoryVersions().retrieve(params, requestOptions = RequestOptions.none())`
@@ -724,6 +772,62 @@ public final class Main {
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```java
+package com.anthropic.example;
+
+import com.anthropic.aws.backends.AwsBackend;
+import com.anthropic.client.AnthropicClient;
+import com.anthropic.client.okhttp.AnthropicOkHttpClient;
+import com.anthropic.models.beta.memorystores.memoryversions.BetaManagedAgentsMemoryVersion;
+import com.anthropic.models.beta.memorystores.memoryversions.MemoryVersionRetrieveParams;
+
+public final class Main {
+    private Main() {}
+
+    public static void main(String[] args) {
+        AnthropicClient client = AnthropicOkHttpClient.builder()
+            .backend(AwsBackend.fromEnv())
+            .build();
+
+        MemoryVersionRetrieveParams params = MemoryVersionRetrieveParams.builder()
+            .memoryStoreId("memory_store_id")
+            .memoryVersionId("memory_version_id")
+            .build();
+        BetaManagedAgentsMemoryVersion betaManagedAgentsMemoryVersion = client.beta().memoryStores().memoryVersions().retrieve(params);
+    }
+}
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```java
+package com.anthropic.example;
+
+import com.anthropic.client.AnthropicClient;
+import com.anthropic.client.okhttp.AnthropicOkHttpClient;
+import com.anthropic.googlecloud.backends.GoogleCloudBackend;
+import com.anthropic.models.beta.memorystores.memoryversions.BetaManagedAgentsMemoryVersion;
+import com.anthropic.models.beta.memorystores.memoryversions.MemoryVersionRetrieveParams;
+
+public final class Main {
+    private Main() {}
+
+    public static void main(String[] args) {
+        AnthropicClient client = AnthropicOkHttpClient.builder()
+            .backend(GoogleCloudBackend.fromEnv())
+            .build();
+
+        MemoryVersionRetrieveParams params = MemoryVersionRetrieveParams.builder()
+            .memoryStoreId("memory_store_id")
+            .memoryVersionId("memory_version_id")
+            .build();
+        BetaManagedAgentsMemoryVersion betaManagedAgentsMemoryVersion = client.beta().memoryStores().memoryVersions().retrieve(params);
+    }
+}
+```
+
 ## Redact a Memory Version
 
 `BetaManagedAgentsMemoryVersion beta().memoryStores().memoryVersions().redact(params, requestOptions = RequestOptions.none())`
@@ -1052,6 +1156,62 @@ public final class Main {
     "session_id": "x",
     "type": "session_actor"
   }
+}
+```
+
+### Example (Claude Platform on AWS)
+
+```java
+package com.anthropic.example;
+
+import com.anthropic.aws.backends.AwsBackend;
+import com.anthropic.client.AnthropicClient;
+import com.anthropic.client.okhttp.AnthropicOkHttpClient;
+import com.anthropic.models.beta.memorystores.memoryversions.BetaManagedAgentsMemoryVersion;
+import com.anthropic.models.beta.memorystores.memoryversions.MemoryVersionRedactParams;
+
+public final class Main {
+    private Main() {}
+
+    public static void main(String[] args) {
+        AnthropicClient client = AnthropicOkHttpClient.builder()
+            .backend(AwsBackend.fromEnv())
+            .build();
+
+        MemoryVersionRedactParams params = MemoryVersionRedactParams.builder()
+            .memoryStoreId("memory_store_id")
+            .memoryVersionId("memory_version_id")
+            .build();
+        BetaManagedAgentsMemoryVersion betaManagedAgentsMemoryVersion = client.beta().memoryStores().memoryVersions().redact(params);
+    }
+}
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```java
+package com.anthropic.example;
+
+import com.anthropic.client.AnthropicClient;
+import com.anthropic.client.okhttp.AnthropicOkHttpClient;
+import com.anthropic.googlecloud.backends.GoogleCloudBackend;
+import com.anthropic.models.beta.memorystores.memoryversions.BetaManagedAgentsMemoryVersion;
+import com.anthropic.models.beta.memorystores.memoryversions.MemoryVersionRedactParams;
+
+public final class Main {
+    private Main() {}
+
+    public static void main(String[] args) {
+        AnthropicClient client = AnthropicOkHttpClient.builder()
+            .backend(GoogleCloudBackend.fromEnv())
+            .build();
+
+        MemoryVersionRedactParams params = MemoryVersionRedactParams.builder()
+            .memoryStoreId("memory_store_id")
+            .memoryVersionId("memory_version_id")
+            .build();
+        BetaManagedAgentsMemoryVersion betaManagedAgentsMemoryVersion = client.beta().memoryStores().memoryVersions().redact(params);
+    }
 }
 ```
 

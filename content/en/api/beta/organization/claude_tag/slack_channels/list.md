@@ -159,6 +159,8 @@ List the set-up Slack channels of one Slack workspace, newest first by `created_
 
   - `"user-profiles-billing-2026-10-01"`
 
+  - `"resumption-2026-10-08"`
+
 ## Returns
 
 - `data: array of BetaClaudeTagSlackChannel`

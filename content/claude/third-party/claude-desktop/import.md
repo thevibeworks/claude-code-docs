@@ -49,6 +49,8 @@ The member data export toggle in claude.ai organization settings. Only workspace
 
 Members of the workspace can then export their own conversations. The toggle does not expose one member's data to another; each member can download only their own history.
 
+If your claude.ai organization uses customer-managed encryption keys, its members can't import with **Sign in to claude.ai**. Some of these organizations can still export from claude.ai, and their members can then choose the downloaded file in the wizard. That works only if [`allowedOrganizationUuids`](https://claude.com/docs/third-party/claude-desktop/configuration#claudeaiimport) isn't set, because the setting turns the file option off.
+
 ## Open the import wizard
 
 In Claude Desktop, go to **Settings > Import & export** and click **Import…** to open the **Import from Claude** wizard.

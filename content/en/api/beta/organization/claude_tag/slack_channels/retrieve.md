@@ -147,6 +147,8 @@ Get one Slack channel and its settings. By default `settings` holds what the cha
 
   - `"user-profiles-billing-2026-10-01"`
 
+  - `"resumption-2026-10-08"`
+
 ## Returns
 
 - `BetaClaudeTagSlackChannel object`

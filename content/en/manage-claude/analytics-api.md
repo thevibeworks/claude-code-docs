@@ -136,6 +136,10 @@ On `/v1/organizations/analytics/projects`, `project_id` starts with `chan_` inst
 
 **Amount fields are decimal strings in cents.** Currency amounts are returned as decimal strings such as `"41280.000000"` (which represents $412.80 USD). To convert to dollars, parse as a decimal and divide by 100. Avoid binary floating-point parsing for values that might exceed several million dollars.
 
+**Some rows have no model.** When you group a cost or usage report by `model`, rows for usage or cost that isn’t attributed to a model have `model: null`. They can have `context_window: null` too. Examples are code execution and some flat fees. Before November 1, 2026 (UTC), some of these rows have `model: "no-model"` instead. Treat both values the same.
+
+**Some rows have no product.** When you group a cost or usage report by `product`, rows for usage or cost that isn’t attributed to a known product have `product: null`. Some usage and cost from the most recent hours can be in these rows. That recent usage and cost also has no user, so `user_usage_report` and `user_cost_report` leave it out. A later data refresh assigns the product, and the user if there is one. When you request recent days again, replace your stored rows instead of merging them, so that you don’t count the same cost twice.
+
 **Rate limits apply at the organization level**, not for each key, with a default of 60 requests per minute across all endpoints in this API. If that is not sufficient for your use case, contact your Anthropic account team to discuss adjusting the limit.
 
 ## Versioning

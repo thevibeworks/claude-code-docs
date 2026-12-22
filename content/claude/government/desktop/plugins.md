@@ -34,7 +34,9 @@ Claude for Government does not include a public plugin marketplace; your adminis
 
 A plugin your administrators set to install automatically is already installed. A plugin they offer for you to choose stays available until you install it. If a plugin you expect is missing, ask your organization's owner.
 
-If your administrators let you add your own plugins, go to **Plugins** and click **Add** to install a plugin from its `.zip` file or have Claude build one. If those options are missing, your administrators haven't allowed them. A plugin you upload or create is added only on the device you are using. Claude Desktop shows a notice reminding you to install only plugins you trust, since uploaded plugins are not controlled by Anthropic.
+If your administrators let you add your own plugins, go to **Plugins** and click **Add** to install a plugin from its `.zip` file or have Claude build one. A plugin you upload or create is added only on the device you are using. Claude Desktop shows a notice reminding you to install only plugins you trust, since uploaded plugins are not controlled by Anthropic.
+
+If your administrators let you create skills but not add your own plugins, the upload and create options under **Add** [add skills](https://claude.com/docs/government/desktop/skills.md#create-and-manage-skills) only.
 
 If your administrators let you add plugin marketplaces, which are catalogs of plugins from other sources, go to **Plugins** and select **Add > Add marketplace** to add one. Whether a marketplace you add can be downloaded depends on your agency's network and on the settings your administrators choose.
 

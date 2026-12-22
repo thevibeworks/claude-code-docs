@@ -515,6 +515,44 @@ puts(beta_managed_agents_credential)
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_managed_agents_credential = anthropic.beta.vaults.credentials.create(
+  "vlt_011CZkZDLs7fYzm1hXNPeRjv",
+  auth: {
+    token: "bearer_exampletoken",
+    mcp_server_url: "https://example-server.modelcontextprotocol.io/sse",
+    type: :static_bearer
+  }
+)
+
+puts(beta_managed_agents_credential)
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_managed_agents_credential = anthropic.beta.vaults.credentials.create(
+  "vlt_011CZkZDLs7fYzm1hXNPeRjv",
+  auth: {
+    token: "bearer_exampletoken",
+    mcp_server_url: "https://example-server.modelcontextprotocol.io/sse",
+    type: :static_bearer
+  }
+)
+
+puts(beta_managed_agents_credential)
+```
+
 ## List Credentials
 
 `beta.vaults.credentials.list(vault_id, **kwargs) -> PageCursor<BetaManagedAgentsCredential>`
@@ -861,6 +899,30 @@ puts(page)
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+page = anthropic.beta.vaults.credentials.list("vlt_011CZkZDLs7fYzm1hXNPeRjv")
+
+puts(page)
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+page = anthropic.beta.vaults.credentials.list("vlt_011CZkZDLs7fYzm1hXNPeRjv")
+
+puts(page)
+```
+
 ## Retrieve a Credential
 
 `beta.vaults.credentials.retrieve(credential_id, **kwargs) -> BetaManagedAgentsCredential`
@@ -1193,6 +1255,36 @@ puts(beta_managed_agents_credential)
   "vault_id": "vlt_011CZkZDLs7fYzm1hXNPeRjv",
   "display_name": "Example credential"
 }
+```
+
+### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_managed_agents_credential = anthropic.beta.vaults.credentials.retrieve(
+  "vcrd_011CZkZEMt8gZan2iYPQfSkw",
+  vault_id: "vlt_011CZkZDLs7fYzm1hXNPeRjv"
+)
+
+puts(beta_managed_agents_credential)
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_managed_agents_credential = anthropic.beta.vaults.credentials.retrieve(
+  "vcrd_011CZkZEMt8gZan2iYPQfSkw",
+  vault_id: "vlt_011CZkZDLs7fYzm1hXNPeRjv"
+)
+
+puts(beta_managed_agents_credential)
 ```
 
 ## Update a Credential
@@ -1669,6 +1761,36 @@ puts(beta_managed_agents_credential)
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_managed_agents_credential = anthropic.beta.vaults.credentials.update(
+  "vcrd_011CZkZEMt8gZan2iYPQfSkw",
+  vault_id: "vlt_011CZkZDLs7fYzm1hXNPeRjv"
+)
+
+puts(beta_managed_agents_credential)
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_managed_agents_credential = anthropic.beta.vaults.credentials.update(
+  "vcrd_011CZkZEMt8gZan2iYPQfSkw",
+  vault_id: "vlt_011CZkZDLs7fYzm1hXNPeRjv"
+)
+
+puts(beta_managed_agents_credential)
+```
+
 ## Delete a Credential
 
 `beta.vaults.credentials.delete(credential_id, **kwargs) -> BetaManagedAgentsDeletedCredential`
@@ -1852,6 +1974,36 @@ puts(beta_managed_agents_deleted_credential)
   "type": "vault_credential_deleted",
   "vault_credential_id": "vcrd_011CZkZEMt8gZan2iYPQfSkw"
 }
+```
+
+### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_managed_agents_deleted_credential = anthropic.beta.vaults.credentials.delete(
+  "vcrd_011CZkZEMt8gZan2iYPQfSkw",
+  vault_id: "vlt_011CZkZDLs7fYzm1hXNPeRjv"
+)
+
+puts(beta_managed_agents_deleted_credential)
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_managed_agents_deleted_credential = anthropic.beta.vaults.credentials.delete(
+  "vcrd_011CZkZEMt8gZan2iYPQfSkw",
+  vault_id: "vlt_011CZkZDLs7fYzm1hXNPeRjv"
+)
+
+puts(beta_managed_agents_deleted_credential)
 ```
 
 ## Archive a Credential
@@ -2188,6 +2340,36 @@ puts(beta_managed_agents_credential)
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_managed_agents_credential = anthropic.beta.vaults.credentials.archive(
+  "vcrd_011CZkZEMt8gZan2iYPQfSkw",
+  vault_id: "vlt_011CZkZDLs7fYzm1hXNPeRjv"
+)
+
+puts(beta_managed_agents_credential)
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_managed_agents_credential = anthropic.beta.vaults.credentials.archive(
+  "vcrd_011CZkZEMt8gZan2iYPQfSkw",
+  vault_id: "vlt_011CZkZDLs7fYzm1hXNPeRjv"
+)
+
+puts(beta_managed_agents_credential)
+```
+
 ## Validate an MCP OAuth Credential
 
 `beta.vaults.credentials.mcp_oauth_validate(credential_id, **kwargs) -> BetaManagedAgentsCredentialValidation`
@@ -2458,6 +2640,36 @@ puts(beta_managed_agents_credential_validation)
   "validated_at": "2026-03-15T10:00:00Z",
   "vault_id": "vlt_011CZkZDLs7fYzm1hXNPeRjv"
 }
+```
+
+### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_managed_agents_credential_validation = anthropic.beta.vaults.credentials.mcp_oauth_validate(
+  "vcrd_011CZkZEMt8gZan2iYPQfSkw",
+  vault_id: "vlt_011CZkZDLs7fYzm1hXNPeRjv"
+)
+
+puts(beta_managed_agents_credential_validation)
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_managed_agents_credential_validation = anthropic.beta.vaults.credentials.mcp_oauth_validate(
+  "vcrd_011CZkZEMt8gZan2iYPQfSkw",
+  vault_id: "vlt_011CZkZDLs7fYzm1hXNPeRjv"
+)
+
+puts(beta_managed_agents_credential_validation)
 ```
 
 ## Domain types

@@ -234,6 +234,50 @@ var_dump($page);
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Aws;
+
+$client = new Aws\Client();
+
+$page = $client->models->list(
+  afterID: 'after_id',
+  beforeID: 'before_id',
+  lifecycle: ['active'],
+  limit: 1,
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($page);
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\GoogleCloud;
+
+$client = new GoogleCloud\Client();
+
+$page = $client->models->list(
+  afterID: 'after_id',
+  beforeID: 'before_id',
+  lifecycle: ['active'],
+  limit: 1,
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($page);
+```
+
 ## Get a Model
 
 `$client->models->retrieve(string modelID, ?string workspaceID): ModelInfo`
@@ -435,6 +479,44 @@ var_dump($modelInfo);
   "retires_at": "2019-12-27T18:11:19.117Z",
   "type": "model"
 }
+```
+
+### Example (Claude Platform on AWS)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Aws;
+
+$client = new Aws\Client();
+
+$modelInfo = $client->models->retrieve(
+  'model_id',
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($modelInfo);
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\GoogleCloud;
+
+$client = new GoogleCloud\Client();
+
+$modelInfo = $client->models->retrieve(
+  'model_id',
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($modelInfo);
 ```
 
 ## Domain types

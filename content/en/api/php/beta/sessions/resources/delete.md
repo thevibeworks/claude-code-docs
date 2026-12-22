@@ -77,3 +77,59 @@ var_dump($betaManagedAgentsDeleteSessionResource);
   "type": "session_resource_deleted"
 }
 ```
+
+## Example (Claude Platform on AWS)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\Aws;
+
+$client = new Aws\Client();
+
+$betaManagedAgentsDeleteSessionResource = $client
+  ->beta
+  ->sessions
+  ->resources
+  ->delete(
+    'sesrsc_011CZkZBJq5dWxk9fVLNcPht',
+    sessionID: 'sesn_011CZkZAtmR3yMPDzynEDxu7',
+    betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+    workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+  )
+;
+
+var_dump($betaManagedAgentsDeleteSessionResource);
+```
+
+## Example (Google Cloud, Anthropic managed)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\GoogleCloud;
+
+$client = new GoogleCloud\Client();
+
+$betaManagedAgentsDeleteSessionResource = $client
+  ->beta
+  ->sessions
+  ->resources
+  ->delete(
+    'sesrsc_011CZkZBJq5dWxk9fVLNcPht',
+    sessionID: 'sesn_011CZkZAtmR3yMPDzynEDxu7',
+    betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+    workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+  )
+;
+
+var_dump($betaManagedAgentsDeleteSessionResource);
+```

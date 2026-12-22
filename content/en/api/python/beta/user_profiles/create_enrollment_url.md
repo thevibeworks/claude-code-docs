@@ -137,6 +137,8 @@ On the Claude API, create an action URL instead. See [Send an end customer a lin
 
   - `"user-profiles-billing-2026-10-01"`
 
+  - `"resumption-2026-10-08"`
+
 - `workspace_id: Optional[str]` (header parameter)
 
   Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`).
@@ -188,4 +190,28 @@ print(beta_user_profile_enrollment_url.expires_at)
   "type": "enrollment_url",
   "url": "https://platform.claude.com/user-profiles/enrollment/M3J0bGJxZ2ppMnptbnB1"
 }
+```
+
+## Example (Claude Platform on AWS)
+
+```python
+from anthropic import AnthropicAWS
+
+client = AnthropicAWS()
+beta_user_profile_enrollment_url = client.beta.user_profiles.create_enrollment_url(
+    user_profile_id="uprof_011CZkZCu8hGbp5mYRQgUmz9",
+)
+print(beta_user_profile_enrollment_url.expires_at)
+```
+
+## Example (Google Cloud, Anthropic managed)
+
+```python
+from anthropic import AnthropicGoogleCloud
+
+client = AnthropicGoogleCloud()
+beta_user_profile_enrollment_url = client.beta.user_profiles.create_enrollment_url(
+    user_profile_id="uprof_011CZkZCu8hGbp5mYRQgUmz9",
+)
+print(beta_user_profile_enrollment_url.expires_at)
 ```

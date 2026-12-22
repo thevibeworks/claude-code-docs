@@ -55,6 +55,56 @@ url: https://platform.claude.com/docs/en/api/cli/beta
 
   - `error_code: "cmek_operation_unsupported"`
 
+### Beta Credential Already Exists Error Details
+
+- `beta_credential_already_exists_error_details: object`
+
+  - `credential_id: string`
+
+    That credential's identifier, starting with `apc_`.
+
+  - `error_code: "credential_already_exists"`
+
+### Beta Credential Auth Required Error Details
+
+- `beta_credential_auth_required_error_details: object`
+
+  - `error_code: "credential_auth_required"`
+
+### Beta Credential Host In Use Error Details
+
+- `beta_credential_host_in_use_error_details: object`
+
+  - `credential_id: string`
+
+    That credential's identifier, starting with `apc_`.
+
+  - `error_code: "credential_host_in_use"`
+
+### Beta Credential Host Not Allowed Error Details
+
+- `beta_credential_host_not_allowed_error_details: object`
+
+  - `error_code: "credential_host_not_allowed"`
+
+### Beta Credential Host Restricted Error Details
+
+- `beta_credential_host_restricted_error_details: object`
+
+  - `error_code: "credential_host_restricted"`
+
+### Beta Credential Limit Exceeded Error Details
+
+- `beta_credential_limit_exceeded_error_details: object`
+
+  - `error_code: "credential_limit_exceeded"`
+
+### Beta Credential Read Only Error Details
+
+- `beta_credential_read_only_error_details: object`
+
+  - `error_code: "credential_read_only"`
+
 ### Beta Currency
 
 - `beta_currency: "USD"`
@@ -447,6 +497,66 @@ HTTP status 400
 
     - `error_code: "cmek_operation_unsupported"`
 
+### credential_auth_required
+
+HTTP status 400
+
+- `error_code: "credential_auth_required"`
+
+  The update lets the credential match a request that it did not match before, or changes a setting in `auth`, and leaves the secret out.
+
+  - `details: object`
+
+    - `error_code: "credential_auth_required"`
+
+### credential_host_not_allowed
+
+HTTP status 400
+
+- `error_code: "credential_host_not_allowed"`
+
+  The request includes a host that no credential may reach.
+
+  - `details: object`
+
+    - `error_code: "credential_host_not_allowed"`
+
+### credential_host_restricted
+
+HTTP status 400
+
+- `error_code: "credential_host_restricted"`
+
+  The organization has a network rule that blocks requests to a host in the request or requires approval for them.
+
+  - `details: object`
+
+    - `error_code: "credential_host_restricted"`
+
+### credential_limit_exceeded
+
+HTTP status 400
+
+- `error_code: "credential_limit_exceeded"`
+
+  The Bundle holds as many credentials as it can. Only a create returns this.
+
+  - `details: object`
+
+    - `error_code: "credential_limit_exceeded"`
+
+### credential_read_only
+
+HTTP status 400
+
+- `error_code: "credential_read_only"`
+
+  The credential is read-only: it is changed in claude.ai.
+
+  - `details: object`
+
+    - `error_code: "credential_read_only"`
+
 ### external_key_not_found
 
 HTTP status 400
@@ -578,6 +688,38 @@ HTTP status 403
   - `details: object`
 
     - `error_code: "remote_sessions_not_enabled"`
+
+### credential_already_exists
+
+HTTP status 409
+
+- `error_code: "credential_already_exists"`
+
+  Another credential of the Bundle has the same `allowed_hosts` and `path_prefixes`.
+
+  - `details: object`
+
+    - `credential_id: string`
+
+      That credential's identifier, starting with `apc_`.
+
+    - `error_code: "credential_already_exists"`
+
+### credential_host_in_use
+
+HTTP status 409
+
+- `error_code: "credential_host_in_use"`
+
+  `allowed_hosts` covers a host that a read-only credential of the Bundle also covers.
+
+  - `details: object`
+
+    - `credential_id: string`
+
+      That credential's identifier, starting with `apc_`.
+
+    - `error_code: "credential_host_in_use"`
 
 ### gcp_project_controlled_by_another_organization
 
@@ -1129,6 +1271,20 @@ ant beta:models list
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:models list
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:models list
+```
+
 ### Get a Model
 
 `$ ant beta:models retrieve`
@@ -1607,6 +1763,22 @@ ant beta:models retrieve \
   "retires_at": "2019-12-27T18:11:19.117Z",
   "type": "model"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:models retrieve \
+  --model-id model_id
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:models retrieve \
+  --model-id model_id
 ```
 
 ## Beta › Messages
@@ -10319,6 +10491,40 @@ ant beta:messages create \
 
 There's no CLI example for this platform. This method's HTTP page has a cURL one.
 
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:messages create \
+  --max-tokens 1024 \
+  --message '{content: [{text: x, type: text}], role: user}' \
+  --model claude-opus-5-5
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:messages create \
+  --max-tokens 1024 \
+  --message '{content: [{text: x, type: text}], role: user}' \
+  --model claude-opus-5-5
+```
+
+#### Example (Microsoft Foundry)
+
+```bash
+# Uses ANTHROPIC_FOUNDRY_RESOURCE and ANTHROPIC_FOUNDRY_API_KEY. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:messages create \
+  --max-tokens 1024 \
+  --message '{content: [{text: x, type: text}], role: user}' \
+  --model claude-opus-5-5
+```
+
+#### Example (Google Cloud, Google managed)
+
+There's no CLI example for this platform. This method's HTTP page has a cURL one.
+
 ### Count tokens in a Message
 
 `$ ant beta:messages count-tokens`
@@ -14588,6 +14794,37 @@ ant beta:messages count-tokens \
 ```
 
 #### Example (Amazon Bedrock)
+
+There's no CLI example for this platform. This method's HTTP page has a cURL one.
+
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:messages count-tokens \
+  --message '{content: [{text: x, type: text}], role: user}' \
+  --model claude-opus-5-5
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:messages count-tokens \
+  --message '{content: [{text: x, type: text}], role: user}' \
+  --model claude-opus-5-5
+```
+
+#### Example (Microsoft Foundry)
+
+```bash
+# Uses ANTHROPIC_FOUNDRY_RESOURCE and ANTHROPIC_FOUNDRY_API_KEY. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:messages count-tokens \
+  --message '{content: [{text: x, type: text}], role: user}' \
+  --model claude-opus-5-5
+```
+
+#### Example (Google Cloud, Google managed)
 
 There's no CLI example for this platform. This method's HTTP page has a cURL one.
 
@@ -19141,6 +19378,22 @@ ant beta:messages:batches create \
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:messages:batches create \
+  --request '{custom_id: my-custom-id-1, params: {max_tokens: 1024, messages: [{content: [{text: x, type: text}], role: user}], model: claude-opus-5-5}}'
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:messages:batches create \
+  --request '{custom_id: my-custom-id-1, params: {max_tokens: 1024, messages: [{content: [{text: x, type: text}], role: user}], model: claude-opus-5-5}}'
+```
+
 ### Retrieve a Message Batch
 
 `$ ant beta:messages:batches retrieve`
@@ -19419,6 +19672,22 @@ ant beta:messages:batches retrieve \
   "results_url": "https://api.anthropic.com/v1/messages/batches/msgbatch_013Zva2CMHLNnXjNJJKqJ2EF/results",
   "type": "message_batch"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:messages:batches retrieve \
+  --message-batch-id message_batch_id
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:messages:batches retrieve \
+  --message-batch-id message_batch_id
 ```
 
 ### List Message Batches
@@ -19733,6 +20002,20 @@ ant beta:messages:batches list
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:messages:batches list
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:messages:batches list
+```
+
 ### Cancel a Message Batch
 
 `$ ant beta:messages:batches cancel`
@@ -20015,6 +20298,22 @@ ant beta:messages:batches cancel \
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:messages:batches cancel \
+  --message-batch-id message_batch_id
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:messages:batches cancel \
+  --message-batch-id message_batch_id
+```
+
 ### Delete a Message Batch
 
 `$ ant beta:messages:batches delete`
@@ -20204,6 +20503,22 @@ ant beta:messages:batches delete \
   "message_batch_id": "msgbatch_013Zva2CMHLNnXjNJJKqJ2EF",
   "type": "message_batch_deleted"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:messages:batches delete \
+  --message-batch-id message_batch_id
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:messages:batches delete \
+  --message-batch-id message_batch_id
 ```
 
 ### Retrieve Message Batch results
@@ -24278,6 +24593,22 @@ ant beta:messages:batches results \
   --message-batch-id message_batch_id
 ```
 
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:messages:batches results \
+  --message-batch-id message_batch_id
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:messages:batches results \
+  --message-batch-id message_batch_id
+```
+
 ## Beta › Agents
 
 ### Create Agent
@@ -26330,6 +26661,24 @@ ant beta:agents create \
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:agents create \
+  --model '{id: claude-opus-5-5}' \
+  --name 'My First Agent'
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:agents create \
+  --model '{id: claude-opus-5-5}' \
+  --name 'My First Agent'
+```
+
 ### List Agents
 
 `$ ant beta:agents list`
@@ -27377,6 +27726,20 @@ ant beta:agents list
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:agents list
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:agents list
+```
+
 ### Get Agent
 
 `$ ant beta:agents retrieve`
@@ -28394,6 +28757,22 @@ ant beta:agents retrieve \
   "updated_at": "2026-03-15T10:00:00Z",
   "version": 1
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:agents retrieve \
+  --agent-id agent_011CZkYpogX7uDKUyvBTophP
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:agents retrieve \
+  --agent-id agent_011CZkYpogX7uDKUyvBTophP
 ```
 
 ### Update Agent
@@ -30455,6 +30834,22 @@ ant beta:agents update \
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:agents update \
+  --agent-id agent_011CZkYpogX7uDKUyvBTophP
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:agents update \
+  --agent-id agent_011CZkYpogX7uDKUyvBTophP
+```
+
 ### Archive Agent
 
 `$ ant beta:agents archive`
@@ -31466,6 +31861,22 @@ ant beta:agents archive \
   "updated_at": "2026-03-15T10:00:00Z",
   "version": 1
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:agents archive \
+  --agent-id agent_011CZkYpogX7uDKUyvBTophP
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:agents archive \
+  --agent-id agent_011CZkYpogX7uDKUyvBTophP
 ```
 
 ## Beta › Agents › Versions
@@ -32506,6 +32917,22 @@ ant beta:agents:versions list \
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:agents:versions list \
+  --agent-id agent_011CZkYpogX7uDKUyvBTophP
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:agents:versions list \
+  --agent-id agent_011CZkYpogX7uDKUyvBTophP
+```
+
 ## Beta › Environments
 
 ### Create Environment
@@ -32948,6 +33375,22 @@ ant beta:environments create \
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:environments create \
+  --name python-data-analysis
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:environments create \
+  --name python-data-analysis
+```
+
 ### List Environments
 
 `$ ant beta:environments list`
@@ -33299,6 +33742,20 @@ ant beta:environments list
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:environments list
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:environments list
+```
+
 ### Get Environment
 
 `$ ant beta:environments retrieve`
@@ -33621,6 +34078,22 @@ ant beta:environments retrieve \
   "updated_at": "2026-03-15T10:00:00Z",
   "scope": "organization"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:environments retrieve \
+  --environment-id env_011CZkZ9X2dpNyB7HsEFoRfW
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:environments retrieve \
+  --environment-id env_011CZkZ9X2dpNyB7HsEFoRfW
 ```
 
 ### Update Environment
@@ -34073,6 +34546,22 @@ ant beta:environments update \
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:environments update \
+  --environment-id env_011CZkZ9X2dpNyB7HsEFoRfW
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:environments update \
+  --environment-id env_011CZkZ9X2dpNyB7HsEFoRfW
+```
+
 ### Delete Environment
 
 `$ ant beta:environments delete`
@@ -34256,6 +34745,22 @@ ant beta:environments delete \
   "environment_id": "env_011CZkZ9X2dpNyB7HsEFoRfW",
   "type": "environment_deleted"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:environments delete \
+  --environment-id env_011CZkZ9X2dpNyB7HsEFoRfW
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:environments delete \
+  --environment-id env_011CZkZ9X2dpNyB7HsEFoRfW
 ```
 
 ### Archive Environment
@@ -34582,6 +35087,22 @@ ant beta:environments archive \
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:environments archive \
+  --environment-id env_011CZkZ9X2dpNyB7HsEFoRfW
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:environments archive \
+  --environment-id env_011CZkZ9X2dpNyB7HsEFoRfW
+```
+
 ## Beta › Environments › Work
 
 ### Get Work Item
@@ -34849,6 +35370,24 @@ ant beta:environments:work retrieve \
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:environments:work retrieve \
+  --environment-id env_011CZkZ9X2dpNyB7HsEFoRfW \
+  --work-id work_id
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:environments:work retrieve \
+  --environment-id env_011CZkZ9X2dpNyB7HsEFoRfW \
+  --work-id work_id
+```
+
 ### Poll for Work
 
 `$ ant beta:environments:work poll`
@@ -35107,6 +35646,22 @@ ant beta:environments:work poll \
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:environments:work poll \
+  --environment-id env_011CZkZ9X2dpNyB7HsEFoRfW
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:environments:work poll \
+  --environment-id env_011CZkZ9X2dpNyB7HsEFoRfW
+```
+
 ### Acknowledge Work
 
 `$ ant beta:environments:work ack`
@@ -35352,6 +35907,24 @@ ant beta:environments:work ack \
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:environments:work ack \
+  --environment-id env_011CZkZ9X2dpNyB7HsEFoRfW \
+  --work-id work_id
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:environments:work ack \
+  --environment-id env_011CZkZ9X2dpNyB7HsEFoRfW \
+  --work-id work_id
+```
+
 ### Record Heartbeat
 
 `$ ant beta:environments:work heartbeat`
@@ -35556,6 +36129,24 @@ ant beta:environments:work heartbeat \
   "ttl_seconds": 0,
   "type": "work_heartbeat"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:environments:work heartbeat \
+  --environment-id env_011CZkZ9X2dpNyB7HsEFoRfW \
+  --work-id work_id
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:environments:work heartbeat \
+  --environment-id env_011CZkZ9X2dpNyB7HsEFoRfW \
+  --work-id work_id
 ```
 
 ### Stop Work
@@ -35825,6 +36416,24 @@ ant beta:environments:work stop \
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:environments:work stop \
+  --environment-id env_011CZkZ9X2dpNyB7HsEFoRfW \
+  --work-id work_id
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:environments:work stop \
+  --environment-id env_011CZkZ9X2dpNyB7HsEFoRfW \
+  --work-id work_id
+```
+
 ### List Work Items
 
 `$ ant beta:environments:work list`
@@ -36084,6 +36693,22 @@ ant beta:environments:work list \
   ],
   "next_page": "next_page"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:environments:work list \
+  --environment-id env_011CZkZ9X2dpNyB7HsEFoRfW
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:environments:work list \
+  --environment-id env_011CZkZ9X2dpNyB7HsEFoRfW
 ```
 
 ### Update Work Item
@@ -36360,6 +36985,26 @@ ant beta:environments:work update \
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:environments:work update \
+  --environment-id env_011CZkZ9X2dpNyB7HsEFoRfW \
+  --work-id work_id \
+  --metadata '{foo: string}'
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:environments:work update \
+  --environment-id env_011CZkZ9X2dpNyB7HsEFoRfW \
+  --work-id work_id \
+  --metadata '{foo: string}'
+```
+
 ### Get Queue Statistics
 
 `$ ant beta:environments:work stats`
@@ -36551,6 +37196,22 @@ ant beta:environments:work stats \
   "type": "work_queue_stats",
   "workers_polling": 0
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:environments:work stats \
+  --environment-id env_011CZkZ9X2dpNyB7HsEFoRfW
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:environments:work stats \
+  --environment-id env_011CZkZ9X2dpNyB7HsEFoRfW
 ```
 
 ## Beta › Sessions
@@ -39245,6 +39906,24 @@ ant beta:sessions create \
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:sessions create \
+  --agent agent_011CZkYpogX7uDKUyvBTophP \
+  --environment-id env_011CZkZ9X2dpNyB7HsEFoRfW
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:sessions create \
+  --agent agent_011CZkYpogX7uDKUyvBTophP \
+  --environment-id env_011CZkZ9X2dpNyB7HsEFoRfW
+```
+
 ### List Sessions
 
 `$ ant beta:sessions list`
@@ -40797,6 +41476,20 @@ ant beta:sessions list
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:sessions list
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:sessions list
+```
+
 ### Get Session
 
 `$ ant beta:sessions retrieve`
@@ -42248,6 +42941,22 @@ ant beta:sessions retrieve \
   ],
   "deployment_id": "deployment_id"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:sessions retrieve \
+  --session-id sesn_011CZkZAtmR3yMPDzynEDxu7
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:sessions retrieve \
+  --session-id sesn_011CZkZAtmR3yMPDzynEDxu7
 ```
 
 ### Update Session
@@ -44303,6 +45012,22 @@ ant beta:sessions update \
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:sessions update \
+  --session-id sesn_011CZkZAtmR3yMPDzynEDxu7
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:sessions update \
+  --session-id sesn_011CZkZAtmR3yMPDzynEDxu7
+```
+
 ### Delete Session
 
 `$ ant beta:sessions delete`
@@ -44461,6 +45186,22 @@ ant beta:sessions delete \
   "id": "sesn_011CZkZAtmR3yMPDzynEDxu7",
   "type": "session_deleted"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:sessions delete \
+  --session-id sesn_011CZkZAtmR3yMPDzynEDxu7
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:sessions delete \
+  --session-id sesn_011CZkZAtmR3yMPDzynEDxu7
 ```
 
 ### Archive Session
@@ -45914,6 +46655,22 @@ ant beta:sessions archive \
   ],
   "deployment_id": "deployment_id"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:sessions archive \
+  --session-id sesn_011CZkZAtmR3yMPDzynEDxu7
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:sessions archive \
+  --session-id sesn_011CZkZAtmR3yMPDzynEDxu7
 ```
 
 ## Beta › Sessions › Events
@@ -49415,6 +50172,22 @@ ant beta:sessions:events list \
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:sessions:events list \
+  --session-id sesn_011CZkZAtmR3yMPDzynEDxu7
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:sessions:events list \
+  --session-id sesn_011CZkZAtmR3yMPDzynEDxu7
+```
+
 ### Send Events
 
 `$ ant beta:sessions:events send`
@@ -50383,6 +51156,24 @@ ant beta:sessions:events send \
     }
   ]
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:sessions:events send \
+  --session-id sesn_011CZkZAtmR3yMPDzynEDxu7 \
+  --event '{content: [{text: "Where is my order #1234?", type: text}], type: user.message}'
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:sessions:events send \
+  --session-id sesn_011CZkZAtmR3yMPDzynEDxu7 \
+  --event '{content: [{text: "Where is my order #1234?", type: text}], type: user.message}'
 ```
 
 ### Stream Events
@@ -53790,6 +54581,22 @@ ant beta:sessions:events stream \
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:sessions:events stream \
+  --session-id sesn_011CZkZAtmR3yMPDzynEDxu7
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:sessions:events stream \
+  --session-id sesn_011CZkZAtmR3yMPDzynEDxu7
+```
+
 ## Beta › Sessions › Resources
 
 ### Add Session Resource
@@ -53984,6 +54791,26 @@ ant beta:sessions:resources add \
   "type": "file",
   "updated_at": "2026-03-15T10:00:00Z"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:sessions:resources add \
+  --session-id sesn_011CZkZAtmR3yMPDzynEDxu7 \
+  --file-id file_011CNha8iCJcU1wXNR6q4V8w \
+  --type file
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:sessions:resources add \
+  --session-id sesn_011CZkZAtmR3yMPDzynEDxu7 \
+  --file-id file_011CNha8iCJcU1wXNR6q4V8w \
+  --type file
 ```
 
 ### List Session Resources
@@ -54285,6 +55112,22 @@ ant beta:sessions:resources list \
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:sessions:resources list \
+  --session-id sesn_011CZkZAtmR3yMPDzynEDxu7
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:sessions:resources list \
+  --session-id sesn_011CZkZAtmR3yMPDzynEDxu7
+```
+
 ### Get Session Resource
 
 `$ ant beta:sessions:resources retrieve`
@@ -54554,6 +55397,24 @@ ant beta:sessions:resources retrieve \
     "type": "branch"
   }
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:sessions:resources retrieve \
+  --session-id sesn_011CZkZAtmR3yMPDzynEDxu7 \
+  --resource-id sesrsc_011CZkZBJq5dWxk9fVLNcPht
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:sessions:resources retrieve \
+  --session-id sesn_011CZkZAtmR3yMPDzynEDxu7 \
+  --resource-id sesrsc_011CZkZBJq5dWxk9fVLNcPht
 ```
 
 ### Update Session Resource
@@ -54834,6 +55695,26 @@ ant beta:sessions:resources update \
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:sessions:resources update \
+  --session-id sesn_011CZkZAtmR3yMPDzynEDxu7 \
+  --resource-id sesrsc_011CZkZBJq5dWxk9fVLNcPht \
+  --authorization-token ghp_exampletoken
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:sessions:resources update \
+  --session-id sesn_011CZkZAtmR3yMPDzynEDxu7 \
+  --resource-id sesrsc_011CZkZBJq5dWxk9fVLNcPht \
+  --authorization-token ghp_exampletoken
+```
+
 ### Delete Session Resource
 
 `$ ant beta:sessions:resources delete`
@@ -55002,6 +55883,24 @@ ant beta:sessions:resources delete \
   "session_resource_id": "sesrsc_011CZkZBJq5dWxk9fVLNcPht",
   "type": "session_resource_deleted"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:sessions:resources delete \
+  --session-id sesn_011CZkZAtmR3yMPDzynEDxu7 \
+  --resource-id sesrsc_011CZkZBJq5dWxk9fVLNcPht
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:sessions:resources delete \
+  --session-id sesn_011CZkZAtmR3yMPDzynEDxu7 \
+  --resource-id sesrsc_011CZkZBJq5dWxk9fVLNcPht
 ```
 
 ## Beta › Sessions › Threads
@@ -56116,6 +57015,22 @@ ant beta:sessions:threads list \
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:sessions:threads list \
+  --session-id sesn_011CZkZAtmR3yMPDzynEDxu7
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:sessions:threads list \
+  --session-id sesn_011CZkZAtmR3yMPDzynEDxu7
+```
+
 ### Get Session Thread
 
 `$ ant beta:sessions:threads retrieve`
@@ -57192,6 +58107,24 @@ ant beta:sessions:threads retrieve \
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:sessions:threads retrieve \
+  --session-id sesn_011CZkZAtmR3yMPDzynEDxu7 \
+  --thread-id sthr_011CZkZVWa6oJjw1rgXZpnBt
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:sessions:threads retrieve \
+  --session-id sesn_011CZkZAtmR3yMPDzynEDxu7 \
+  --thread-id sthr_011CZkZVWa6oJjw1rgXZpnBt
+```
+
 ### Archive Session Thread
 
 `$ ant beta:sessions:threads archive`
@@ -58266,6 +59199,24 @@ ant beta:sessions:threads archive \
   },
   "workflow_run_id": null
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:sessions:threads archive \
+  --session-id sesn_011CZkZAtmR3yMPDzynEDxu7 \
+  --thread-id sthr_011CZkZVWa6oJjw1rgXZpnBt
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:sessions:threads archive \
+  --session-id sesn_011CZkZAtmR3yMPDzynEDxu7 \
+  --thread-id sthr_011CZkZVWa6oJjw1rgXZpnBt
 ```
 
 ## Beta › Sessions › Threads › Events
@@ -61648,6 +62599,24 @@ ant beta:sessions:threads:events list \
   ],
   "next_page": "page_MjAyNS0wNS0xNFQwMDowMDowMFo="
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:sessions:threads:events list \
+  --session-id sesn_011CZkZAtmR3yMPDzynEDxu7 \
+  --thread-id sthr_011CZkZVWa6oJjw1rgXZpnBt
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:sessions:threads:events list \
+  --session-id sesn_011CZkZAtmR3yMPDzynEDxu7 \
+  --thread-id sthr_011CZkZVWa6oJjw1rgXZpnBt
 ```
 
 ### Stream Session Thread Events
@@ -65058,6 +66027,24 @@ ant beta:sessions:threads:events stream \
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:sessions:threads:events stream \
+  --session-id sesn_011CZkZAtmR3yMPDzynEDxu7 \
+  --thread-id sthr_011CZkZVWa6oJjw1rgXZpnBt
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:sessions:threads:events stream \
+  --session-id sesn_011CZkZAtmR3yMPDzynEDxu7 \
+  --thread-id sthr_011CZkZVWa6oJjw1rgXZpnBt
+```
+
 ## Beta › Deployments
 
 ### Create Deployment
@@ -66218,6 +67205,28 @@ ant beta:deployments create \
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:deployments create \
+  --agent '{id: agent_011CZkYpogX7uDKUyvBTophP, type: agent}' \
+  --environment-id env_011CZkZ9X2dpNyB7HsEFoRfW \
+  --initial-event '{content: [{text: Compile yesterday'\''s orders into report.md., type: text}], type: user.message}' \
+  --name 'Daily order report'
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:deployments create \
+  --agent '{id: agent_011CZkYpogX7uDKUyvBTophP, type: agent}' \
+  --environment-id env_011CZkZ9X2dpNyB7HsEFoRfW \
+  --initial-event '{content: [{text: Compile yesterday'\''s orders into report.md., type: text}], type: user.message}' \
+  --name 'Daily order report'
+```
+
 ### List Deployments
 
 `$ ant beta:deployments list`
@@ -67007,6 +68016,20 @@ ant beta:deployments list
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:deployments list
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:deployments list
+```
+
 ### Get Deployment
 
 `$ ant beta:deployments retrieve`
@@ -67744,6 +68767,22 @@ ant beta:deployments retrieve \
     "type": "limit"
   }
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:deployments retrieve \
+  --deployment-id depl_011CZkZcDH3vPqd7xnEfwTai
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:deployments retrieve \
+  --deployment-id depl_011CZkZcDH3vPqd7xnEfwTai
 ```
 
 ### Update Deployment
@@ -68905,6 +69944,22 @@ ant beta:deployments update \
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:deployments update \
+  --deployment-id depl_011CZkZcDH3vPqd7xnEfwTai
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:deployments update \
+  --deployment-id depl_011CZkZcDH3vPqd7xnEfwTai
+```
+
 ### Archive Deployment
 
 `$ ant beta:deployments archive`
@@ -69644,6 +70699,22 @@ ant beta:deployments archive \
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:deployments archive \
+  --deployment-id depl_011CZkZcDH3vPqd7xnEfwTai
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:deployments archive \
+  --deployment-id depl_011CZkZcDH3vPqd7xnEfwTai
+```
+
 ### Run Deployment Now
 
 `$ ant beta:deployments run`
@@ -70034,6 +71105,22 @@ ant beta:deployments run \
   },
   "type": "deployment_run"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:deployments run \
+  --deployment-id depl_011CZkZcDH3vPqd7xnEfwTai
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:deployments run \
+  --deployment-id depl_011CZkZcDH3vPqd7xnEfwTai
 ```
 
 ### Pause Deployment
@@ -70775,6 +71862,22 @@ ant beta:deployments pause \
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:deployments pause \
+  --deployment-id depl_011CZkZcDH3vPqd7xnEfwTai
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:deployments pause \
+  --deployment-id depl_011CZkZcDH3vPqd7xnEfwTai
+```
+
 ### Unpause Deployment
 
 `$ ant beta:deployments unpause`
@@ -71514,6 +72617,22 @@ ant beta:deployments unpause \
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:deployments unpause \
+  --deployment-id depl_011CZkZcDH3vPqd7xnEfwTai
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:deployments unpause \
+  --deployment-id depl_011CZkZcDH3vPqd7xnEfwTai
+```
+
 ## Beta › Deployment Runs
 
 ### List Deployment Runs
@@ -71970,6 +73089,20 @@ ant beta:deployment-runs list
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:deployment-runs list
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:deployment-runs list
+```
+
 ### Get Deployment Run
 
 `$ ant beta:deployment-runs retrieve`
@@ -72362,6 +73495,22 @@ ant beta:deployment-runs retrieve \
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:deployment-runs retrieve \
+  --deployment-run-id deployment_run_id
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:deployment-runs retrieve \
+  --deployment-run-id deployment_run_id
+```
+
 ## Beta › Vaults
 
 ### Create a Vault
@@ -72565,6 +73714,22 @@ ant beta:vaults create \
   "type": "vault",
   "updated_at": "2026-03-15T10:00:00Z"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:vaults create \
+  --display-name 'Example vault'
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:vaults create \
+  --display-name 'Example vault'
 ```
 
 ### List Vaults
@@ -72786,6 +73951,20 @@ ant beta:vaults list
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:vaults list
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:vaults list
+```
+
 ### Retrieve a Vault
 
 `$ ant beta:vaults retrieve`
@@ -72981,6 +74160,22 @@ ant beta:vaults retrieve \
   "type": "vault",
   "updated_at": "2026-03-15T10:00:00Z"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:vaults retrieve \
+  --vault-id vlt_011CZkZDLs7fYzm1hXNPeRjv
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:vaults retrieve \
+  --vault-id vlt_011CZkZDLs7fYzm1hXNPeRjv
 ```
 
 ### Update a Vault
@@ -73190,6 +74385,22 @@ ant beta:vaults update \
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:vaults update \
+  --vault-id vlt_011CZkZDLs7fYzm1hXNPeRjv
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:vaults update \
+  --vault-id vlt_011CZkZDLs7fYzm1hXNPeRjv
+```
+
 ### Delete a Vault
 
 `$ ant beta:vaults delete`
@@ -73359,6 +74570,22 @@ ant beta:vaults delete \
   "type": "vault_deleted",
   "vault_id": "vlt_011CZkZDLs7fYzm1hXNPeRjv"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:vaults delete \
+  --vault-id vlt_011CZkZDLs7fYzm1hXNPeRjv
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:vaults delete \
+  --vault-id vlt_011CZkZDLs7fYzm1hXNPeRjv
 ```
 
 ### Archive a Vault
@@ -73556,6 +74783,22 @@ ant beta:vaults archive \
   "type": "vault",
   "updated_at": "2026-03-15T10:00:00Z"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:vaults archive \
+  --vault-id vlt_011CZkZDLs7fYzm1hXNPeRjv
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:vaults archive \
+  --vault-id vlt_011CZkZDLs7fYzm1hXNPeRjv
 ```
 
 ## Beta › Vaults › Credentials
@@ -74057,6 +75300,24 @@ ant beta:vaults:credentials create \
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:vaults:credentials create \
+  --vault-id vlt_011CZkZDLs7fYzm1hXNPeRjv \
+  --auth '{token: bearer_exampletoken, mcp_server_url: https://example-server.modelcontextprotocol.io/sse, type: static_bearer}'
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:vaults:credentials create \
+  --vault-id vlt_011CZkZDLs7fYzm1hXNPeRjv \
+  --auth '{token: bearer_exampletoken, mcp_server_url: https://example-server.modelcontextprotocol.io/sse, type: static_bearer}'
+```
+
 ### List Credentials
 
 `$ ant beta:vaults:credentials list`
@@ -74404,6 +75665,22 @@ ant beta:vaults:credentials list \
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:vaults:credentials list \
+  --vault-id vlt_011CZkZDLs7fYzm1hXNPeRjv
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:vaults:credentials list \
+  --vault-id vlt_011CZkZDLs7fYzm1hXNPeRjv
+```
+
 ### Retrieve a Credential
 
 `$ ant beta:vaults:credentials retrieve`
@@ -74727,6 +76004,24 @@ ant beta:vaults:credentials retrieve \
   "vault_id": "vlt_011CZkZDLs7fYzm1hXNPeRjv",
   "display_name": "Example credential"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:vaults:credentials retrieve \
+  --vault-id vlt_011CZkZDLs7fYzm1hXNPeRjv \
+  --credential-id vcrd_011CZkZEMt8gZan2iYPQfSkw
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:vaults:credentials retrieve \
+  --vault-id vlt_011CZkZDLs7fYzm1hXNPeRjv \
+  --credential-id vcrd_011CZkZEMt8gZan2iYPQfSkw
 ```
 
 ### Update a Credential
@@ -75194,6 +76489,24 @@ ant beta:vaults:credentials update \
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:vaults:credentials update \
+  --vault-id vlt_011CZkZDLs7fYzm1hXNPeRjv \
+  --credential-id vcrd_011CZkZEMt8gZan2iYPQfSkw
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:vaults:credentials update \
+  --vault-id vlt_011CZkZDLs7fYzm1hXNPeRjv \
+  --credential-id vcrd_011CZkZEMt8gZan2iYPQfSkw
+```
+
 ### Delete a Credential
 
 `$ ant beta:vaults:credentials delete`
@@ -75368,6 +76681,24 @@ ant beta:vaults:credentials delete \
   "type": "vault_credential_deleted",
   "vault_credential_id": "vcrd_011CZkZEMt8gZan2iYPQfSkw"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:vaults:credentials delete \
+  --vault-id vlt_011CZkZDLs7fYzm1hXNPeRjv \
+  --credential-id vcrd_011CZkZEMt8gZan2iYPQfSkw
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:vaults:credentials delete \
+  --vault-id vlt_011CZkZDLs7fYzm1hXNPeRjv \
+  --credential-id vcrd_011CZkZEMt8gZan2iYPQfSkw
 ```
 
 ### Archive a Credential
@@ -75695,6 +77026,24 @@ ant beta:vaults:credentials archive \
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:vaults:credentials archive \
+  --vault-id vlt_011CZkZDLs7fYzm1hXNPeRjv \
+  --credential-id vcrd_011CZkZEMt8gZan2iYPQfSkw
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:vaults:credentials archive \
+  --vault-id vlt_011CZkZDLs7fYzm1hXNPeRjv \
+  --credential-id vcrd_011CZkZEMt8gZan2iYPQfSkw
+```
+
 ### Validate an MCP OAuth Credential
 
 `$ ant beta:vaults:credentials mcp-oauth-validate`
@@ -75958,6 +77307,24 @@ ant beta:vaults:credentials mcp-oauth-validate \
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:vaults:credentials mcp-oauth-validate \
+  --vault-id vlt_011CZkZDLs7fYzm1hXNPeRjv \
+  --credential-id vcrd_011CZkZEMt8gZan2iYPQfSkw
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:vaults:credentials mcp-oauth-validate \
+  --vault-id vlt_011CZkZDLs7fYzm1hXNPeRjv \
+  --credential-id vcrd_011CZkZEMt8gZan2iYPQfSkw
+```
+
 ## Beta › Memory Stores
 
 ### Create a Memory Store
@@ -76186,6 +77553,22 @@ ant beta:memory-stores create \
   "type": "memory_store",
   "updated_at": "2019-12-27T18:11:19.117Z"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:memory-stores create \
+  --name x
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:memory-stores create \
+  --name x
 ```
 
 ### List Memory Stores
@@ -76430,6 +77813,20 @@ ant beta:memory-stores list
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:memory-stores list
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:memory-stores list
+```
+
 ### Retrieve a Memory Store
 
 `$ ant beta:memory-stores retrieve`
@@ -76638,6 +78035,22 @@ ant beta:memory-stores retrieve \
   "type": "memory_store",
   "updated_at": "2019-12-27T18:11:19.117Z"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:memory-stores retrieve \
+  --memory-store-id memory_store_id
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:memory-stores retrieve \
+  --memory-store-id memory_store_id
 ```
 
 ### Update a Memory Store
@@ -76872,6 +78285,22 @@ ant beta:memory-stores update \
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:memory-stores update \
+  --memory-store-id memory_store_id
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:memory-stores update \
+  --memory-store-id memory_store_id
+```
+
 ### Delete a Memory Store
 
 `$ ant beta:memory-stores delete`
@@ -77036,6 +78465,22 @@ ant beta:memory-stores delete \
   "id": "id",
   "type": "memory_store_deleted"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:memory-stores delete \
+  --memory-store-id memory_store_id
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:memory-stores delete \
+  --memory-store-id memory_store_id
 ```
 
 ### Archive a Memory Store
@@ -77248,6 +78693,22 @@ ant beta:memory-stores archive \
   "type": "memory_store",
   "updated_at": "2019-12-27T18:11:19.117Z"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:memory-stores archive \
+  --memory-store-id memory_store_id
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:memory-stores archive \
+  --memory-store-id memory_store_id
 ```
 
 ## Beta › Memory Stores › Memories
@@ -77504,6 +78965,26 @@ ant beta:memory-stores:memories create \
   "updated_at": "2019-12-27T18:11:19.117Z",
   "content": "content"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:memory-stores:memories create \
+  --memory-store-id memory_store_id \
+  --content content \
+  --path /P
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:memory-stores:memories create \
+  --memory-store-id memory_store_id \
+  --content content \
+  --path /P
 ```
 
 ### List Memories
@@ -77799,6 +79280,22 @@ ant beta:memory-stores:memories list \
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:memory-stores:memories list \
+  --memory-store-id memory_store_id
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:memory-stores:memories list \
+  --memory-store-id memory_store_id
+```
+
 ### Retrieve a Memory
 
 `$ ant beta:memory-stores:memories retrieve`
@@ -78040,6 +79537,24 @@ ant beta:memory-stores:memories retrieve \
   "updated_at": "2019-12-27T18:11:19.117Z",
   "content": "content"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:memory-stores:memories retrieve \
+  --memory-store-id memory_store_id \
+  --memory-id memory_id
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:memory-stores:memories retrieve \
+  --memory-store-id memory_store_id \
+  --memory-id memory_id
 ```
 
 ### Update a Memory
@@ -78311,6 +79826,24 @@ ant beta:memory-stores:memories update \
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:memory-stores:memories update \
+  --memory-store-id memory_store_id \
+  --memory-id memory_id
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:memory-stores:memories update \
+  --memory-store-id memory_store_id \
+  --memory-id memory_id
+```
+
 ### Delete a Memory
 
 `$ ant beta:memory-stores:memories delete`
@@ -78488,6 +80021,24 @@ ant beta:memory-stores:memories delete \
   "id": "id",
   "type": "memory_deleted"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:memory-stores:memories delete \
+  --memory-store-id memory_store_id \
+  --memory-id memory_id
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:memory-stores:memories delete \
+  --memory-store-id memory_store_id \
+  --memory-id memory_id
 ```
 
 ## Beta › Memory Stores › Memory Versions
@@ -78878,6 +80429,22 @@ ant beta:memory-stores:memory-versions list \
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:memory-stores:memory-versions list \
+  --memory-store-id memory_store_id
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:memory-stores:memory-versions list \
+  --memory-store-id memory_store_id
+```
+
 ### Retrieve a Memory Version
 
 `$ ant beta:memory-stores:memory-versions retrieve`
@@ -79204,6 +80771,24 @@ ant beta:memory-stores:memory-versions retrieve \
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:memory-stores:memory-versions retrieve \
+  --memory-store-id memory_store_id \
+  --memory-version-id memory_version_id
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:memory-stores:memory-versions retrieve \
+  --memory-store-id memory_store_id \
+  --memory-version-id memory_version_id
+```
+
 ### Redact a Memory Version
 
 `$ ant beta:memory-stores:memory-versions redact`
@@ -79516,6 +81101,24 @@ ant beta:memory-stores:memory-versions redact \
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:memory-stores:memory-versions redact \
+  --memory-store-id memory_store_id \
+  --memory-version-id memory_version_id
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:memory-stores:memory-versions redact \
+  --memory-store-id memory_store_id \
+  --memory-version-id memory_version_id
+```
+
 ## Beta › Files
 
 ### Upload File
@@ -79774,6 +81377,30 @@ ant beta:files upload \
     "type": "session"
   }
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:files upload \
+  --file path/to/file
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:files upload \
+  --file path/to/file
+```
+
+#### Example (Microsoft Foundry)
+
+```bash
+# Uses ANTHROPIC_FOUNDRY_RESOURCE and ANTHROPIC_FOUNDRY_API_KEY. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:files upload \
+  --file path/to/file
 ```
 
 ### List Files
@@ -80050,6 +81677,27 @@ ant beta:files list
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:files list
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:files list
+```
+
+#### Example (Microsoft Foundry)
+
+```bash
+# Uses ANTHROPIC_FOUNDRY_RESOURCE and ANTHROPIC_FOUNDRY_API_KEY. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:files list
+```
+
 ### Download File
 
 `$ ant beta:files download`
@@ -80223,6 +81871,30 @@ Each code below is the value of `error.details.error_code` in the response body.
 #### Example
 
 ```bash
+ant beta:files download \
+  --file-id file_id
+```
+
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:files download \
+  --file-id file_id
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:files download \
+  --file-id file_id
+```
+
+#### Example (Microsoft Foundry)
+
+```bash
+# Uses ANTHROPIC_FOUNDRY_RESOURCE and ANTHROPIC_FOUNDRY_API_KEY. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
 ant beta:files download \
   --file-id file_id
 ```
@@ -80473,6 +82145,30 @@ ant beta:files retrieve-metadata \
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:files retrieve-metadata \
+  --file-id file_id
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:files retrieve-metadata \
+  --file-id file_id
+```
+
+#### Example (Microsoft Foundry)
+
+```bash
+# Uses ANTHROPIC_FOUNDRY_RESOURCE and ANTHROPIC_FOUNDRY_API_KEY. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:files retrieve-metadata \
+  --file-id file_id
+```
+
 ### Delete File
 
 `$ ant beta:files delete`
@@ -80659,6 +82355,30 @@ ant beta:files delete \
   "id": "file_011CNha8iCJcU1wXNR6q4V8w",
   "type": "file_deleted"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:files delete \
+  --file-id file_id
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:files delete \
+  --file-id file_id
+```
+
+#### Example (Microsoft Foundry)
+
+```bash
+# Uses ANTHROPIC_FOUNDRY_RESOURCE and ANTHROPIC_FOUNDRY_API_KEY. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:files delete \
+  --file-id file_id
 ```
 
 ## Beta › Skills
@@ -80926,6 +82646,30 @@ ant beta:skills create \
   "type": "skill",
   "updated_at": "2024-10-30T23:58:27.427722Z"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:skills create \
+  --file path/to/file
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:skills create \
+  --file path/to/file
+```
+
+#### Example (Microsoft Foundry)
+
+```bash
+# Uses ANTHROPIC_FOUNDRY_RESOURCE and ANTHROPIC_FOUNDRY_API_KEY. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:skills create \
+  --file path/to/file
 ```
 
 ### List Skills
@@ -81202,6 +82946,27 @@ ant beta:skills list
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:skills list
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:skills list
+```
+
+#### Example (Microsoft Foundry)
+
+```bash
+# Uses ANTHROPIC_FOUNDRY_RESOURCE and ANTHROPIC_FOUNDRY_API_KEY. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:skills list
+```
+
 ### Get Skill
 
 `$ ant beta:skills retrieve`
@@ -81445,6 +83210,30 @@ ant beta:skills retrieve \
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:skills retrieve \
+  --skill-id skill_id
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:skills retrieve \
+  --skill-id skill_id
+```
+
+#### Example (Microsoft Foundry)
+
+```bash
+# Uses ANTHROPIC_FOUNDRY_RESOURCE and ANTHROPIC_FOUNDRY_API_KEY. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:skills retrieve \
+  --skill-id skill_id
+```
+
 ### Delete Skill
 
 `$ ant beta:skills delete`
@@ -81634,6 +83423,30 @@ ant beta:skills delete \
   "skill_id": "skill_01JAbcdefghijklmnopqrstuvw",
   "type": "skill_deleted"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:skills delete \
+  --skill-id skill_id
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:skills delete \
+  --skill-id skill_id
+```
+
+#### Example (Microsoft Foundry)
+
+```bash
+# Uses ANTHROPIC_FOUNDRY_RESOURCE and ANTHROPIC_FOUNDRY_API_KEY. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:skills delete \
+  --skill-id skill_id
 ```
 
 ## Beta › Skills › Versions
@@ -81871,6 +83684,33 @@ ant beta:skills:versions create \
   "skill_id": "skill_01JAbcdefghijklmnopqrstuvw",
   "type": "skill_version"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:skills:versions create \
+  --skill-id skill_id \
+  --file path/to/file
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:skills:versions create \
+  --skill-id skill_id \
+  --file path/to/file
+```
+
+#### Example (Microsoft Foundry)
+
+```bash
+# Uses ANTHROPIC_FOUNDRY_RESOURCE and ANTHROPIC_FOUNDRY_API_KEY. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:skills:versions create \
+  --skill-id skill_id \
+  --file path/to/file
 ```
 
 ### List Skill Versions
@@ -82112,6 +83952,30 @@ ant beta:skills:versions list \
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:skills:versions list \
+  --skill-id skill_id
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:skills:versions list \
+  --skill-id skill_id
+```
+
+#### Example (Microsoft Foundry)
+
+```bash
+# Uses ANTHROPIC_FOUNDRY_RESOURCE and ANTHROPIC_FOUNDRY_API_KEY. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:skills:versions list \
+  --skill-id skill_id
+```
+
 ### Download Skill Version Content
 
 `$ ant beta:skills:versions download`
@@ -82263,6 +84127,33 @@ Download a skill version's content as a zip archive.
 #### Example
 
 ```bash
+ant beta:skills:versions download \
+  --skill-id skill_id \
+  --version version
+```
+
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:skills:versions download \
+  --skill-id skill_id \
+  --version version
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:skills:versions download \
+  --skill-id skill_id \
+  --version version
+```
+
+#### Example (Microsoft Foundry)
+
+```bash
+# Uses ANTHROPIC_FOUNDRY_RESOURCE and ANTHROPIC_FOUNDRY_API_KEY. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
 ant beta:skills:versions download \
   --skill-id skill_id \
   --version version
@@ -82487,6 +84378,33 @@ ant beta:skills:versions retrieve \
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:skills:versions retrieve \
+  --skill-id skill_id \
+  --version version
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:skills:versions retrieve \
+  --skill-id skill_id \
+  --version version
+```
+
+#### Example (Microsoft Foundry)
+
+```bash
+# Uses ANTHROPIC_FOUNDRY_RESOURCE and ANTHROPIC_FOUNDRY_API_KEY. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:skills:versions retrieve \
+  --skill-id skill_id \
+  --version version
+```
+
 ### Delete Skill Version
 
 `$ ant beta:skills:versions delete`
@@ -82682,6 +84600,33 @@ ant beta:skills:versions delete \
   "skill_version_id": "skill_version_id",
   "type": "skill_version_deleted"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:skills:versions delete \
+  --skill-id skill_id \
+  --version version
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:skills:versions delete \
+  --skill-id skill_id \
+  --version version
+```
+
+#### Example (Microsoft Foundry)
+
+```bash
+# Uses ANTHROPIC_FOUNDRY_RESOURCE and ANTHROPIC_FOUNDRY_API_KEY. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:skills:versions delete \
+  --skill-id skill_id \
+  --version version
 ```
 
 ## Beta › User Profiles
@@ -83260,6 +85205,20 @@ ant beta:user-profiles create
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:user-profiles create
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:user-profiles create
+```
+
 ### List User Profiles
 
 `$ ant beta:user-profiles list`
@@ -83777,6 +85736,20 @@ ant beta:user-profiles list
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:user-profiles list
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:user-profiles list
+```
+
 ### Get User Profile
 
 `$ ant beta:user-profiles retrieve`
@@ -84248,6 +86221,22 @@ ant beta:user-profiles retrieve \
   "type": "user_profile",
   "updated_at": "2026-03-15T10:00:00Z"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:user-profiles retrieve \
+  --user-profile-id uprof_011CZkZCu8hGbp5mYRQgUmz9
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:user-profiles retrieve \
+  --user-profile-id uprof_011CZkZCu8hGbp5mYRQgUmz9
 ```
 
 ### Update User Profile
@@ -84827,6 +86816,22 @@ ant beta:user-profiles update \
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:user-profiles update \
+  --user-profile-id uprof_011CZkZCu8hGbp5mYRQgUmz9
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:user-profiles update \
+  --user-profile-id uprof_011CZkZCu8hGbp5mYRQgUmz9
+```
+
 ### Delete User Profile
 
 `$ ant beta:user-profiles delete`
@@ -84998,6 +87003,22 @@ ant beta:user-profiles delete \
   "type": "user_profile_deleted",
   "user_profile_id": "uprof_011CZkZCu8hGbp5mYRQgUmz9"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:user-profiles delete \
+  --user-profile-id uprof_011CZkZCu8hGbp5mYRQgUmz9
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:user-profiles delete \
+  --user-profile-id uprof_011CZkZCu8hGbp5mYRQgUmz9
 ```
 
 ### Create Enrollment URL
@@ -85173,6 +87194,22 @@ ant beta:user-profiles create-enrollment-url \
   "type": "enrollment_url",
   "url": "https://platform.claude.com/user-profiles/enrollment/M3J0bGJxZ2ppMnptbnB1"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:user-profiles create-enrollment-url \
+  --user-profile-id uprof_011CZkZCu8hGbp5mYRQgUmz9
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:user-profiles create-enrollment-url \
+  --user-profile-id uprof_011CZkZCu8hGbp5mYRQgUmz9
 ```
 
 ## Beta › User Profiles › Action URLs
@@ -85357,6 +87394,15 @@ ant beta:user-profiles:action-urls create \
   "type": "user_profile_action_url",
   "url": "https://platform.claude.com/user-profiles/enrollment/M3J0bGJxZ2ppMnptbnB1"
 }
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:user-profiles:action-urls create \
+  --user-profile-id uprof_011CZkZCu8hGbp5mYRQgUmz9 \
+  --action '{type: enroll_end_user}'
 ```
 
 ## Beta › User Profiles › Eligibility Lists
@@ -85592,6 +87638,22 @@ ant beta:user-profiles:eligibility-lists list \
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:user-profiles:eligibility-lists list \
+  --policy policy
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:user-profiles:eligibility-lists list \
+  --policy policy
+```
+
 ### Get Eligibility List
 
 `$ ant beta:user-profiles:eligibility-lists retrieve`
@@ -85802,6 +87864,22 @@ ant beta:user-profiles:eligibility-lists retrieve \
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:user-profiles:eligibility-lists retrieve \
+  --eligibility-list-id elst_011CZkZEw1jJdr7oATSiWoB2
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:user-profiles:eligibility-lists retrieve \
+  --eligibility-list-id elst_011CZkZEw1jJdr7oATSiWoB2
+```
+
 ### Download Eligibility List
 
 `$ ant beta:user-profiles:eligibility-lists download`
@@ -85963,6 +88041,22 @@ Each code below is the value of `error.details.error_code` in the response body.
 #### Example
 
 ```bash
+ant beta:user-profiles:eligibility-lists download \
+  --eligibility-list-id elst_011CZkZEw1jJdr7oATSiWoB2
+```
+
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:user-profiles:eligibility-lists download \
+  --eligibility-list-id elst_011CZkZEw1jJdr7oATSiWoB2
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
 ant beta:user-profiles:eligibility-lists download \
   --eligibility-list-id elst_011CZkZEw1jJdr7oATSiWoB2
 ```
@@ -87645,6 +89739,24 @@ ant beta:dreams create \
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:dreams create \
+  --input '{memory_store_id: x, type: memory_store}' \
+  --model string
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:dreams create \
+  --input '{memory_store_id: x, type: memory_store}' \
+  --model string
+```
+
 ### List Dreams
 
 `$ ant beta:dreams list`
@@ -88124,6 +90236,20 @@ ant beta:dreams list
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:dreams list
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:dreams list
+```
+
 ### Get a Dream
 
 `$ ant beta:dreams retrieve`
@@ -88535,6 +90661,22 @@ ant beta:dreams retrieve \
     "output_tokens": 0
   }
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:dreams retrieve \
+  --dream-id dream_id
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:dreams retrieve \
+  --dream-id dream_id
 ```
 
 ### Cancel a Dream
@@ -88950,6 +91092,22 @@ ant beta:dreams cancel \
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:dreams cancel \
+  --dream-id dream_id
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:dreams cancel \
+  --dream-id dream_id
+```
+
 ### Archive a Dream
 
 `$ ant beta:dreams archive`
@@ -89361,6 +91519,22 @@ ant beta:dreams archive \
     "output_tokens": 0
   }
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:dreams archive \
+  --dream-id dream_id
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:dreams archive \
+  --dream-id dream_id
 ```
 
 ## Beta › Tunnels
@@ -91733,6 +93907,20 @@ ant beta:compliance:review:cases list
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:compliance:review:cases list
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:compliance:review:cases list
+```
+
 ### Get Review Case
 
 `$ ant beta:compliance:review:cases retrieve`
@@ -92024,6 +94212,22 @@ ant beta:compliance:review:cases retrieve \
   "updated_at": "2019-12-27T18:11:19.117Z",
   "workspace_id": "workspace_id"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:compliance:review:cases retrieve \
+  --case-id case_id
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:compliance:review:cases retrieve \
+  --case-id case_id
 ```
 
 ### Respond to Review Case
@@ -92422,6 +94626,24 @@ ant beta:compliance:review:cases respond \
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:compliance:review:cases respond \
+  --case-id case_id \
+  --determination no_violation
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:compliance:review:cases respond \
+  --case-id case_id \
+  --determination no_violation
+```
+
 ## Beta › Compliance › Review › Notices
 
 ### List Review Notices
@@ -92692,6 +94914,20 @@ ant beta:compliance:review:notices list
   ],
   "next_page": "next_page"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:compliance:review:notices list
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:compliance:review:notices list
 ```
 
 ## Beta › Compliance › Review › Items
@@ -96852,6 +99088,22 @@ ant beta:compliance:review:items retrieve \
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:compliance:review:items retrieve \
+  --item-id item_id
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:compliance:review:items retrieve \
+  --item-id item_id
+```
+
 ## Beta › Organization
 
 ### Get Current Organization
@@ -97753,6 +100005,22 @@ ant beta:organization:external-keys create \
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:organization:external-keys create \
+  --provider-config '{kms_arn: arn:aws:kms:us-east-1:111122223333:key/abcd1234-5678-90ab-cdef-000011112222, type: aws}'
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:organization:external-keys create \
+  --provider-config '{kms_arn: arn:aws:kms:us-east-1:111122223333:key/abcd1234-5678-90ab-cdef-000011112222, type: aws}'
+```
+
 ### List External Keys
 
 `$ ant beta:organization:external-keys list`
@@ -97912,6 +100180,20 @@ ant beta:organization:external-keys list
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:organization:external-keys list
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:organization:external-keys list
+```
+
 ### Get External Key
 
 `$ ant beta:organization:external-keys retrieve`
@@ -98056,6 +100338,22 @@ ant beta:organization:external-keys retrieve \
   "updated_at": "2024-10-30T23:58:27.427722Z",
   "user_profile_id": "uprof_01SDCCSbTxrXDpWc1phhtcfK"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:organization:external-keys retrieve \
+  --external-key-id external_key_id
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:organization:external-keys retrieve \
+  --external-key-id external_key_id
 ```
 
 ### Update External Key
@@ -98286,6 +100584,22 @@ ant beta:organization:external-keys update \
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:organization:external-keys update \
+  --external-key-id external_key_id
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:organization:external-keys update \
+  --external-key-id external_key_id
+```
+
 ### Delete External Key
 
 `$ ant beta:organization:external-keys delete`
@@ -98349,6 +100663,22 @@ ant beta:organization:external-keys delete \
   "external_key_id": "ekey_01AbCdEfGhIjKlMnOpQrStUv",
   "type": "external_key_deleted"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:organization:external-keys delete \
+  --external-key-id external_key_id
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:organization:external-keys delete \
+  --external-key-id external_key_id
 ```
 
 ### Validate External Key
@@ -98420,6 +100750,14 @@ ant beta:organization:external-keys validate \
   "status": "failure",
   "type": "external_key_validation"
 }
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:organization:external-keys validate \
+  --external-key-id external_key_id
 ```
 
 ## Beta › Organization › Federation › Issuers
@@ -105291,6 +107629,14 @@ ant beta:organization:external-storage create \
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:organization:external-storage create \
+  --provider-config '{account_id: "111122223333", bucket_name: acme-safety-retention, region: us-east-1, type: aws}'
+```
+
 ### List External Storage
 
 `$ ant beta:organization:external-storage list`
@@ -105605,6 +107951,13 @@ ant beta:organization:external-storage list
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:organization:external-storage list
+```
+
 ### Get External Storage
 
 `$ ant beta:organization:external-storage retrieve`
@@ -105906,6 +108259,14 @@ ant beta:organization:external-storage retrieve \
   "updated_at": "2024-10-30T23:58:27.427722Z",
   "user_profile_id": "uprof_01SDCCSbTxrXDpWc1phhtcfK"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:organization:external-storage retrieve \
+  --external-storage-id external_storage_id
 ```
 
 ### Update External Storage
@@ -106222,6 +108583,15 @@ ant beta:organization:external-storage update \
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:organization:external-storage update \
+  --external-storage-id external_storage_id \
+  --display-name x
+```
+
 ### Delete External Storage
 
 `$ ant beta:organization:external-storage delete`
@@ -106409,6 +108779,14 @@ ant beta:organization:external-storage delete \
   "external_storage_id": "estrg_01SDCCSbTxrXDpWc1phhtcfK",
   "type": "external_storage_deleted"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:organization:external-storage delete \
+  --external-storage-id external_storage_id
 ```
 
 ### Activate External Storage
@@ -106742,6 +109120,14 @@ ant beta:organization:external-storage activate \
   "updated_at": "2024-10-30T23:58:27.427722Z",
   "user_profile_id": "uprof_01SDCCSbTxrXDpWc1phhtcfK"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:organization:external-storage activate \
+  --external-storage-id external_storage_id
 ```
 
 ## Beta › Organization › Providers › Google › Projects › Data Controls
@@ -108869,7 +111255,7 @@ List Workspaces
 
     - `inference_data_privacy: optional object`
 
-      Where the Workspace's retained inference data and transcript copies go, and whether Anthropic's human review applies. Returned only to requests that send the `efs-2026-10-01` `anthropic-beta` value, and each member only to organizations enabled for it.
+      Where the Workspace's retained inference data and transcript copies go, and whether Anthropic's human review applies. The API returns this object only if you send `efs-2026-10-01` in the `anthropic-beta` header. The object includes `safeguards_storage` even if your organization doesn't have External Storage enabled. Each of the object's other fields appears only if the corresponding feature is enabled.
 
       - `human_review: optional object`
 
@@ -108883,7 +111269,7 @@ List Workspaces
 
       - `safeguards_storage: optional BetaInternalStorage or BetaExternalStorageMember or BetaNoStorage`
 
-        Where the data Anthropic's safeguards systems retain for the Workspace goes. `external` sends it to the External Storage that `external_storage_id` names. `internal` means no External Storage: it goes to Anthropic's storage or, on a cloud provider's platform, to that provider's storage. `none` means that the organization's zero data retention applies. A recent change may not have taken effect yet.
+        Where the data Anthropic's safeguards systems retain for the Workspace goes. `external` sends it to the External Storage that `external_storage_id` names. `internal` means no External Storage: it goes to Anthropic's storage or, on a cloud provider's platform, to that provider's storage. `none` means that the organization's zero data retention applies, even if External Storage is still attached. A recent change may not have taken effect yet.
 
         - `beta_internal_storage: object`
 
@@ -108972,6 +111358,20 @@ ant beta:organization:workspaces list
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:organization:workspaces list
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:organization:workspaces list
+```
+
 ### Create Workspace
 
 `$ ant beta:organization:workspaces create`
@@ -109039,7 +111439,7 @@ Create Workspace
 
 - `--inference-data-privacy: optional BetaInferenceDataPrivacyCreateParam`
 
-  Where the Workspace's retained inference data and transcript copies go, and whether Anthropic's human review applies. Requires `efs-2026-10-01` in the `anthropic-beta` header. The field can't be null. If you omit it, `human_review` defaults to `enabled`, and both `safeguards_storage` and `transcripts_storage` default to `internal`. With zero data retention, `safeguards_storage` defaults to `none` instead. An Admin API key can't set this field, because it doesn't belong to a user or a service account. Use an API key that belongs to one, or an OAuth token.
+  Where the Workspace's retained inference data and transcript copies go, and whether Anthropic's human review applies. Requires `efs-2026-10-01` in the `anthropic-beta` header. The field can't be null. If you omit it, `human_review` defaults to `enabled`, and both `safeguards_storage` and `transcripts_storage` default to `internal`. With zero data retention, `safeguards_storage` defaults to `none` instead. To set this field, use an OAuth token or an API key that belongs to a user or a service account. An Admin API key can only set `safeguards_storage` to `none`, and only if the organization is on zero data retention and the change doesn't detach storage.
 
   - `human_review: optional object`
 
@@ -109306,7 +111706,7 @@ Create Workspace
 
   - `inference_data_privacy: optional object`
 
-    Where the Workspace's retained inference data and transcript copies go, and whether Anthropic's human review applies. Returned only to requests that send the `efs-2026-10-01` `anthropic-beta` value, and each member only to organizations enabled for it.
+    Where the Workspace's retained inference data and transcript copies go, and whether Anthropic's human review applies. The API returns this object only if you send `efs-2026-10-01` in the `anthropic-beta` header. The object includes `safeguards_storage` even if your organization doesn't have External Storage enabled. Each of the object's other fields appears only if the corresponding feature is enabled.
 
     - `human_review: optional object`
 
@@ -109320,7 +111720,7 @@ Create Workspace
 
     - `safeguards_storage: optional BetaInternalStorage or BetaExternalStorageMember or BetaNoStorage`
 
-      Where the data Anthropic's safeguards systems retain for the Workspace goes. `external` sends it to the External Storage that `external_storage_id` names. `internal` means no External Storage: it goes to Anthropic's storage or, on a cloud provider's platform, to that provider's storage. `none` means that the organization's zero data retention applies. A recent change may not have taken effect yet.
+      Where the data Anthropic's safeguards systems retain for the Workspace goes. `external` sends it to the External Storage that `external_storage_id` names. `internal` means no External Storage: it goes to Anthropic's storage or, on a cloud provider's platform, to that provider's storage. `none` means that the organization's zero data retention applies, even if External Storage is still attached. A recent change may not have taken effect yet.
 
       - `beta_internal_storage: object`
 
@@ -109483,6 +111883,22 @@ ant beta:organization:workspaces create \
     }
   }
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:organization:workspaces create \
+  --name 'Workspace Name'
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:organization:workspaces create \
+  --name 'Workspace Name'
 ```
 
 ### Get Workspace
@@ -109716,7 +112132,7 @@ Get Workspace
 
   - `inference_data_privacy: optional object`
 
-    Where the Workspace's retained inference data and transcript copies go, and whether Anthropic's human review applies. Returned only to requests that send the `efs-2026-10-01` `anthropic-beta` value, and each member only to organizations enabled for it.
+    Where the Workspace's retained inference data and transcript copies go, and whether Anthropic's human review applies. The API returns this object only if you send `efs-2026-10-01` in the `anthropic-beta` header. The object includes `safeguards_storage` even if your organization doesn't have External Storage enabled. Each of the object's other fields appears only if the corresponding feature is enabled.
 
     - `human_review: optional object`
 
@@ -109730,7 +112146,7 @@ Get Workspace
 
     - `safeguards_storage: optional BetaInternalStorage or BetaExternalStorageMember or BetaNoStorage`
 
-      Where the data Anthropic's safeguards systems retain for the Workspace goes. `external` sends it to the External Storage that `external_storage_id` names. `internal` means no External Storage: it goes to Anthropic's storage or, on a cloud provider's platform, to that provider's storage. `none` means that the organization's zero data retention applies. A recent change may not have taken effect yet.
+      Where the data Anthropic's safeguards systems retain for the Workspace goes. `external` sends it to the External Storage that `external_storage_id` names. `internal` means no External Storage: it goes to Anthropic's storage or, on a cloud provider's platform, to that provider's storage. `none` means that the organization's zero data retention applies, even if External Storage is still attached. A recent change may not have taken effect yet.
 
       - `beta_internal_storage: object`
 
@@ -109801,6 +112217,22 @@ ant beta:organization:workspaces retrieve \
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:organization:workspaces retrieve \
+  --workspace-id workspace_id
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:organization:workspaces retrieve \
+  --workspace-id workspace_id
+```
+
 ### Update Workspace
 
 `$ ant beta:organization:workspaces update`
@@ -109860,7 +112292,7 @@ Update Workspace
 
 - `--inference-data-privacy: optional BetaInferenceDataPrivacyUpdateParam`
 
-  Changes to where the Workspace's retained inference data and transcript copies go, and to whether Anthropic's human review applies. Requires the `efs-2026-10-01` `anthropic-beta` value. An omitted member is unchanged. Cannot be null. An Admin API key can't set this field, because it doesn't belong to a user or a service account. Use an API key that belongs to one, or an OAuth token.
+  Changes to where the Workspace's retained inference data and transcript copies go, and to whether Anthropic's human review applies. Requires the `efs-2026-10-01` `anthropic-beta` value. An omitted member is unchanged. Cannot be null. To set this field, use an OAuth token or an API key that belongs to a user or a service account. An Admin API key can only set `safeguards_storage` to `none`, and only if the organization is on zero data retention and the change doesn't detach storage.
 
   - `human_review: optional object`
 
@@ -110133,7 +112565,7 @@ Update Workspace
 
   - `inference_data_privacy: optional object`
 
-    Where the Workspace's retained inference data and transcript copies go, and whether Anthropic's human review applies. Returned only to requests that send the `efs-2026-10-01` `anthropic-beta` value, and each member only to organizations enabled for it.
+    Where the Workspace's retained inference data and transcript copies go, and whether Anthropic's human review applies. The API returns this object only if you send `efs-2026-10-01` in the `anthropic-beta` header. The object includes `safeguards_storage` even if your organization doesn't have External Storage enabled. Each of the object's other fields appears only if the corresponding feature is enabled.
 
     - `human_review: optional object`
 
@@ -110147,7 +112579,7 @@ Update Workspace
 
     - `safeguards_storage: optional BetaInternalStorage or BetaExternalStorageMember or BetaNoStorage`
 
-      Where the data Anthropic's safeguards systems retain for the Workspace goes. `external` sends it to the External Storage that `external_storage_id` names. `internal` means no External Storage: it goes to Anthropic's storage or, on a cloud provider's platform, to that provider's storage. `none` means that the organization's zero data retention applies. A recent change may not have taken effect yet.
+      Where the data Anthropic's safeguards systems retain for the Workspace goes. `external` sends it to the External Storage that `external_storage_id` names. `internal` means no External Storage: it goes to Anthropic's storage or, on a cloud provider's platform, to that provider's storage. `none` means that the organization's zero data retention applies, even if External Storage is still attached. A recent change may not have taken effect yet.
 
       - `beta_internal_storage: object`
 
@@ -110330,6 +112762,22 @@ ant beta:organization:workspaces update \
     }
   }
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:organization:workspaces update \
+  --workspace-id workspace_id
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:organization:workspaces update \
+  --workspace-id workspace_id
 ```
 
 ### Archive Workspace
@@ -110561,7 +113009,7 @@ Archive Workspace
 
   - `inference_data_privacy: optional object`
 
-    Where the Workspace's retained inference data and transcript copies go, and whether Anthropic's human review applies. Returned only to requests that send the `efs-2026-10-01` `anthropic-beta` value, and each member only to organizations enabled for it.
+    Where the Workspace's retained inference data and transcript copies go, and whether Anthropic's human review applies. The API returns this object only if you send `efs-2026-10-01` in the `anthropic-beta` header. The object includes `safeguards_storage` even if your organization doesn't have External Storage enabled. Each of the object's other fields appears only if the corresponding feature is enabled.
 
     - `human_review: optional object`
 
@@ -110575,7 +113023,7 @@ Archive Workspace
 
     - `safeguards_storage: optional BetaInternalStorage or BetaExternalStorageMember or BetaNoStorage`
 
-      Where the data Anthropic's safeguards systems retain for the Workspace goes. `external` sends it to the External Storage that `external_storage_id` names. `internal` means no External Storage: it goes to Anthropic's storage or, on a cloud provider's platform, to that provider's storage. `none` means that the organization's zero data retention applies. A recent change may not have taken effect yet.
+      Where the data Anthropic's safeguards systems retain for the Workspace goes. `external` sends it to the External Storage that `external_storage_id` names. `internal` means no External Storage: it goes to Anthropic's storage or, on a cloud provider's platform, to that provider's storage. `none` means that the organization's zero data retention applies, even if External Storage is still attached. A recent change may not have taken effect yet.
 
       - `beta_internal_storage: object`
 
@@ -110658,6 +113106,22 @@ ant beta:organization:workspaces archive \
     }
   }
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:organization:workspaces archive \
+  --workspace-id workspace_id
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:organization:workspaces archive \
+  --workspace-id workspace_id
 ```
 
 ## Beta › Organization › Workspaces › Rate Limits
@@ -110884,6 +113348,22 @@ ant beta:organization:workspaces:rate-limits list \
   ],
   "next_page": "next_page"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:organization:workspaces:rate-limits list \
+  --workspace-id workspace_id
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:organization:workspaces:rate-limits list \
+  --workspace-id workspace_id
 ```
 
 ### Set Workspace Rate Limits
@@ -111113,6 +113593,16 @@ ant beta:organization:workspaces:rate-limits update \
   "type": "workspace_rate_limit",
   "workspace_id": "workspace_id"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:organization:workspaces:rate-limits update \
+  --workspace-id workspace_id \
+  --rate-limit-id rate_limit_id \
+  --limit '{type: fast_itpmca, value: 0}'
 ```
 
 ## Beta › Organization › Workspaces › Members
@@ -112785,6 +115275,20 @@ ant beta:organization:rate-limits list
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:organization:rate-limits list
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:organization:rate-limits list
+```
+
 ## Beta › Organization › Compliance Settings
 
 ### Get Compliance Settings
@@ -112964,6 +115468,13 @@ ant beta:organization:compliance-settings retrieve
     "type": "disabled"
   }
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:organization:compliance-settings retrieve
 ```
 
 ### Update Compliance Settings
@@ -113180,6 +115691,14 @@ ant beta:organization:compliance-settings update \
     "type": "disabled"
   }
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:organization:compliance-settings update \
+  --state '{type: enabled}'
 ```
 
 ## Beta › Organization › IP Allowlist
@@ -116073,7 +118592,7 @@ returns a 400 error.
 
 - `--ending-at: optional string` (query parameter)
 
-  End of range, exclusive. Required when `time_bucket_width` is set. Without `time_bucket_width`, defaults to the earlier of now and `starting_at` + 31 days. The range may span at most 31 days. With `claude_project_id` or a tag in `group_by[]`, the limit can be lower and `ending_at` can be required: see the `claude_project_id` row field and `group_by[]`.
+  End of range, exclusive. Required when `time_bucket_width` is set. Without `time_bucket_width`, defaults to the earlier of now and `starting_at` + 31 days. The range may span at most 31 days. With `claude_project_id` or a tag in `group_by[]`, the limit can be lower and `ending_at` can be required: see the `claude_project_id` row field and `group_by[]`. A `starting_at` or `ending_at` in the last second of a minute, such as 23:59:59, counts as the start of the next minute.
 
   format: date-time
 
@@ -116447,15 +118966,15 @@ returns a 400 error.
 
           - `deleted: boolean`
 
-            True when the account has been deleted, or when the user is no longer a member of the organization or its associated organizations (for example, their membership was removed or they were deprovisioned via your identity provider). `email_address` stays populated for removed users and is null when the account has been deleted. `name` follows the rules described on that field. The `user_id` is still populated for reconciliation.
+            True when the account has been deleted, or when the user is no longer a member of the organization or its associated organizations (for example, their membership was removed or they were deprovisioned via your identity provider). `email_address` and `name` follow the rules described on those fields. The `user_id` is still populated for reconciliation.
 
           - `email_address: string`
 
-            The user's current email address, including for users who are no longer members of the organization. Null when the account has been deleted and for system-minted service accounts.
+            The user's current email address, including for most users who are no longer members of the organization. Null when the account has been deleted and for system-minted service accounts. Can also be withheld (null) for a user who is no longer a member.
 
           - `name: string`
 
-            The user's current full name. Null when the user has not set one. `"Deleted User"` when the account has been deleted, or when the user is no longer a member and the organization hides removed users' names.
+            The user's current full name. `"Deleted User"` when the account has been deleted, or when the user is no longer a member and the organization hides removed users' names. Otherwise null when the user has not set one, or when `email_address` is withheld.
 
           - `user_id: string`
 
@@ -116790,6 +119309,22 @@ ant beta:organization:analytics:usage list \
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:organization:analytics:usage list \
+  --starting-at ''\''2026-09-01T00:00:00Z'\'''
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:organization:analytics:usage list \
+  --starting-at ''\''2026-09-01T00:00:00Z'\'''
+```
+
 ## Beta › Organization › Analytics › Cost
 
 ### Get Cost By Dimension
@@ -116900,7 +119435,7 @@ returns a 400 error.
 
 - `--ending-at: optional string` (query parameter)
 
-  End of range, exclusive. Required when `time_bucket_width` is set. Without `time_bucket_width`, defaults to the earlier of now and `starting_at` + 31 days. The range may span at most 31 days. With `claude_project_id` or a tag in `group_by[]`, the limit can be lower and `ending_at` can be required: see the `claude_project_id` row field and `group_by[]`.
+  End of range, exclusive. Required when `time_bucket_width` is set. Without `time_bucket_width`, defaults to the earlier of now and `starting_at` + 31 days. The range may span at most 31 days. With `claude_project_id` or a tag in `group_by[]`, the limit can be lower and `ending_at` can be required: see the `claude_project_id` row field and `group_by[]`. A `starting_at` or `ending_at` in the last second of a minute, such as 23:59:59, counts as the start of the next minute.
 
   format: date-time
 
@@ -117294,15 +119829,15 @@ returns a 400 error.
 
           - `deleted: boolean`
 
-            True when the account has been deleted, or when the user is no longer a member of the organization or its associated organizations (for example, their membership was removed or they were deprovisioned via your identity provider). `email_address` stays populated for removed users and is null when the account has been deleted. `name` follows the rules described on that field. The `user_id` is still populated for reconciliation.
+            True when the account has been deleted, or when the user is no longer a member of the organization or its associated organizations (for example, their membership was removed or they were deprovisioned via your identity provider). `email_address` and `name` follow the rules described on those fields. The `user_id` is still populated for reconciliation.
 
           - `email_address: string`
 
-            The user's current email address, including for users who are no longer members of the organization. Null when the account has been deleted and for system-minted service accounts.
+            The user's current email address, including for most users who are no longer members of the organization. Null when the account has been deleted and for system-minted service accounts. Can also be withheld (null) for a user who is no longer a member.
 
           - `name: string`
 
-            The user's current full name. Null when the user has not set one. `"Deleted User"` when the account has been deleted, or when the user is no longer a member and the organization hides removed users' names.
+            The user's current full name. `"Deleted User"` when the account has been deleted, or when the user is no longer a member and the organization hides removed users' names. Otherwise null when the user has not set one, or when `email_address` is withheld.
 
           - `user_id: string`
 
@@ -117609,6 +120144,22 @@ ant beta:organization:analytics:cost list \
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:organization:analytics:cost list \
+  --starting-at ''\''2026-09-01T00:00:00Z'\'''
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:organization:analytics:cost list \
+  --starting-at ''\''2026-09-01T00:00:00Z'\'''
+```
+
 ## Beta › Organization › Analytics › Usage Report
 
 ### Get Token Usage Over Time
@@ -117675,7 +120226,7 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 
 - `--ending-at: optional string` (query parameter)
 
-  End of range, exclusive. When omitted, defaults to the earlier of now and `starting_at` + 31 days. The range may span at most 31 days.
+  End of range, exclusive. When omitted, defaults to the earlier of now and `starting_at` + 31 days. The range may span at most 31 days. A `starting_at` or `ending_at` in the last second of a minute, such as 23:59:59, counts as the start of the next minute.
 
   format: date-time
 
@@ -117997,7 +120548,7 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 
 - `--bucket-width: optional "1d" or "1h" or "1m"` (query parameter)
 
-  Time-bucket granularity. When set, each row's `starting_at` and `ending_at` are populated and one actor may span several rows (one per time bucket with usage). The time bucket counts toward `limit`, so one page can return multiple rows for the same actor. `ending_at` is required when `bucket_width` is set, and with `bucket_width="1m"` the range may span at most 24 hours. When omitted, each row aggregates the full `[starting_at, ending_at)` range.
+  Time-bucket granularity. When set, each row's `starting_at` and `ending_at` are populated and one actor may span several rows (one per time bucket with usage). The time bucket counts toward `limit`, so one page can return multiple rows for the same actor. `ending_at` is required when `bucket_width` is set, and with `bucket_width="1m"` the range may span at most 24 hours. When omitted, each row aggregates the requested range with `starting_at` and `ending_at` each rounded down to the hour.
 
   - `"1d"`
 
@@ -118039,7 +120590,7 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 
 - `--ending-at: optional string` (query parameter)
 
-  End of range, exclusive. When omitted, defaults to the earlier of now and `starting_at` + 31 days. The range may span at most 31 days.
+  End of range, exclusive. When omitted, defaults to the earlier of now and `starting_at` + 31 days. The range may span at most 31 days. A `starting_at` or `ending_at` in the last second of a minute, such as 23:59:59, counts as the start of the next minute.
 
   format: date-time
 
@@ -118191,15 +120742,15 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 
       - `deleted: boolean`
 
-        True when the account has been deleted, or when the user is no longer a member of the organization or its associated organizations (for example, their membership was removed or they were deprovisioned via your identity provider). `email_address` stays populated for removed users and is null when the account has been deleted. `name` follows the rules described on that field. The `user_id` is still populated for reconciliation.
+        True when the account has been deleted, or when the user is no longer a member of the organization or its associated organizations (for example, their membership was removed or they were deprovisioned via your identity provider). `email_address` and `name` follow the rules described on those fields. The `user_id` is still populated for reconciliation.
 
       - `email_address: string`
 
-        The user's email address, including for users who are no longer members of the organization or its associated organizations. Null when the account has been deleted (check `deleted`) and for system-minted service accounts, which have no person's mailbox behind them (check `name`).
+        The user's email address, including for most users who are no longer members of the organization or its associated organizations. Null when the account has been deleted and for system-minted service accounts, which have no person's mailbox behind them (check `name`). Can also be withheld (null) for a user who is no longer a member.
 
       - `name: string`
 
-        The user's full name. Null when the user has not set a name. Returns `"Deleted User"` when the account itself has been deleted, or when the user is no longer a member of the organization or its associated organizations and the organization has chosen to hide the names of removed users. Otherwise, the name stays populated for removed users. Rows for system-minted service accounts render the service name (for example, `"Claude Security"`) or null.
+        The user's full name. Null when the user has not set a name. Returns `"Deleted User"` when the account itself has been deleted, or when the user is no longer a member of the organization or its associated organizations and the organization has chosen to hide the names of removed users. Otherwise, the name stays populated for removed users, unless `email_address` is withheld. The name is then null too. Rows for system-minted service accounts render the service name (for example, `"Claude Security"`) or null.
 
       - `user_id: string`
 
@@ -118307,7 +120858,7 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 
     - `starting_at: string`
 
-      Start of the row's UTC time bucket (inclusive), as an RFC 3339 timestamp. Null unless `bucket_width` is set; without `bucket_width`, each row aggregates the full requested range.
+      Start of the row's UTC time bucket (inclusive), as an RFC 3339 timestamp. Null unless `bucket_width` is set; without `bucket_width`, each row aggregates the requested range with `starting_at` and `ending_at` each rounded down to the hour.
 
       format: date-time
 
@@ -118455,7 +121006,7 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 
 - `--ending-at: optional string` (query parameter)
 
-  End of range, exclusive. When omitted, defaults to the earlier of now and `starting_at` + 31 days. The range may span at most 31 days.
+  End of range, exclusive. When omitted, defaults to the earlier of now and `starting_at` + 31 days. The range may span at most 31 days. A `starting_at` or `ending_at` in the last second of a minute, such as 23:59:59, counts as the start of the next minute.
 
   format: date-time
 
@@ -118776,7 +121327,7 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 
 - `--bucket-width: optional "1d" or "1h" or "1m"` (query parameter)
 
-  Time-bucket granularity. When set, each row's `starting_at` and `ending_at` are populated and one actor may span several rows (one per time bucket with usage). The time bucket counts toward `limit`, so one page can return multiple rows for the same actor. `ending_at` is required when `bucket_width` is set, and with `bucket_width="1m"` the range may span at most 24 hours. When omitted, each row aggregates the full `[starting_at, ending_at)` range.
+  Time-bucket granularity. When set, each row's `starting_at` and `ending_at` are populated and one actor may span several rows (one per time bucket with usage). The time bucket counts toward `limit`, so one page can return multiple rows for the same actor. `ending_at` is required when `bucket_width` is set, and with `bucket_width="1m"` the range may span at most 24 hours. When omitted, each row aggregates the requested range with `starting_at` and `ending_at` each rounded down to the hour.
 
   - `"1d"`
 
@@ -118818,7 +121369,7 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 
 - `--ending-at: optional string` (query parameter)
 
-  End of range, exclusive. When omitted, defaults to the earlier of now and `starting_at` + 31 days. The range may span at most 31 days.
+  End of range, exclusive. When omitted, defaults to the earlier of now and `starting_at` + 31 days. The range may span at most 31 days. A `starting_at` or `ending_at` in the last second of a minute, such as 23:59:59, counts as the start of the next minute.
 
   format: date-time
 
@@ -118970,15 +121521,15 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 
       - `deleted: boolean`
 
-        True when the account has been deleted, or when the user is no longer a member of the organization or its associated organizations (for example, their membership was removed or they were deprovisioned via your identity provider). `email_address` stays populated for removed users and is null when the account has been deleted. `name` follows the rules described on that field. The `user_id` is still populated for reconciliation.
+        True when the account has been deleted, or when the user is no longer a member of the organization or its associated organizations (for example, their membership was removed or they were deprovisioned via your identity provider). `email_address` and `name` follow the rules described on those fields. The `user_id` is still populated for reconciliation.
 
       - `email_address: string`
 
-        The user's email address, including for users who are no longer members of the organization or its associated organizations. Null when the account has been deleted (check `deleted`) and for system-minted service accounts, which have no person's mailbox behind them (check `name`).
+        The user's email address, including for most users who are no longer members of the organization or its associated organizations. Null when the account has been deleted and for system-minted service accounts, which have no person's mailbox behind them (check `name`). Can also be withheld (null) for a user who is no longer a member.
 
       - `name: string`
 
-        The user's full name. Null when the user has not set a name. Returns `"Deleted User"` when the account itself has been deleted, or when the user is no longer a member of the organization or its associated organizations and the organization has chosen to hide the names of removed users. Otherwise, the name stays populated for removed users. Rows for system-minted service accounts render the service name (for example, `"Claude Security"`) or null.
+        The user's full name. Null when the user has not set a name. Returns `"Deleted User"` when the account itself has been deleted, or when the user is no longer a member of the organization or its associated organizations and the organization has chosen to hide the names of removed users. Otherwise, the name stays populated for removed users, unless `email_address` is withheld. The name is then null too. Rows for system-minted service accounts render the service name (for example, `"Claude Security"`) or null.
 
       - `user_id: string`
 
@@ -119076,7 +121627,7 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 
     - `starting_at: string`
 
-      Start of the row's UTC time bucket (inclusive), as an RFC 3339 timestamp. Null unless `bucket_width` is set; without `bucket_width`, each row aggregates the full requested range.
+      Start of the row's UTC time bucket (inclusive), as an RFC 3339 timestamp. Null unless `bucket_width` is set; without `bucket_width`, each row aggregates the requested range with `starting_at` and `ending_at` each rounded down to the hour.
 
       format: date-time
 
@@ -133379,6 +135930,24 @@ ant beta:organization:telemetry-destinations create \
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:organization:telemetry-destinations create \
+  --endpoint-url https://gateway.example.com \
+  --workspaces '{type: all}'
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:organization:telemetry-destinations create \
+  --endpoint-url https://gateway.example.com \
+  --workspaces '{type: all}'
+```
+
 ### List Telemetry Destinations
 
 `$ ant beta:organization:telemetry-destinations list`
@@ -133751,6 +136320,20 @@ ant beta:organization:telemetry-destinations list
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:organization:telemetry-destinations list
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:organization:telemetry-destinations list
+```
+
 ### Retrieve a Telemetry Destination
 
 `$ ant beta:organization:telemetry-destinations retrieve`
@@ -134097,6 +136680,22 @@ ant beta:organization:telemetry-destinations retrieve \
     "type": "all"
   }
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:organization:telemetry-destinations retrieve \
+  --destination-id destination_id
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:organization:telemetry-destinations retrieve \
+  --destination-id destination_id
 ```
 
 ### Update a Telemetry Destination
@@ -134583,6 +137182,22 @@ ant beta:organization:telemetry-destinations update \
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:organization:telemetry-destinations update \
+  --destination-id destination_id
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:organization:telemetry-destinations update \
+  --destination-id destination_id
+```
+
 ### Delete a Telemetry Destination
 
 `$ ant beta:organization:telemetry-destinations delete`
@@ -134743,6 +137358,22 @@ ant beta:organization:telemetry-destinations delete \
   "telemetry_destination_id": "telemetry_destination_id",
   "type": "telemetry_destination_deleted"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:organization:telemetry-destinations delete \
+  --destination-id destination_id
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:organization:telemetry-destinations delete \
+  --destination-id destination_id
 ```
 
 ### Test a Telemetry Destination
@@ -134919,6 +137550,22 @@ ant beta:organization:telemetry-destinations test \
   },
   "type": "telemetry_destination_test"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:organization:telemetry-destinations test \
+  --destination-id destination_id
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:organization:telemetry-destinations test \
+  --destination-id destination_id
 ```
 
 ## Beta › Organization › Telemetry Destinations › Workspaces
@@ -135120,6 +137767,22 @@ ant beta:organization:telemetry-destinations:workspaces list \
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:organization:telemetry-destinations:workspaces list \
+  --destination-id destination_id
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:organization:telemetry-destinations:workspaces list \
+  --destination-id destination_id
+```
+
 ### Add a Telemetry Destination Workspace
 
 `$ ant beta:organization:telemetry-destinations:workspaces add`
@@ -135303,6 +137966,24 @@ ant beta:organization:telemetry-destinations:workspaces add \
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:organization:telemetry-destinations:workspaces add \
+  --destination-id destination_id \
+  --workspace-id workspace_id
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:organization:telemetry-destinations:workspaces add \
+  --destination-id destination_id \
+  --workspace-id workspace_id
+```
+
 ### Remove a Telemetry Destination Workspace
 
 `$ ant beta:organization:telemetry-destinations:workspaces remove`
@@ -135475,6 +138156,24 @@ ant beta:organization:telemetry-destinations:workspaces remove \
   "type": "telemetry_destination_workspace_deleted",
   "workspace_id": "workspace_id"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:organization:telemetry-destinations:workspaces remove \
+  --destination-id destination_id \
+  --workspace-id workspace_id
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:organization:telemetry-destinations:workspaces remove \
+  --destination-id destination_id \
+  --workspace-id workspace_id
 ```
 
 ## Beta › Organization › Webhooks
@@ -143553,11 +146252,11 @@ List the organization's Bundles, newest first by `created_at`. A Bundle that Cla
 
     - `description: string`
 
-      What the Bundle is for. Null when it has none. Read-only.
+      What the Bundle is for. Null when it has none.
 
     - `display_name: string`
 
-      The Bundle's name. Always set. Read-only.
+      The Bundle's name. Always set.
 
     - `instructions: string`
 
@@ -143620,13 +146319,246 @@ ant beta:organization:claude-tag:bundles list
 }
 ```
 
+### Create Bundle
+
+`$ ant beta:organization:claude-tag:bundles create`
+
+**POST** `/v1/organizations/claude_tag/bundles`
+
+Create a Bundle. The new Bundle grants nothing and is not attached to anything. Two Bundles can have the same `display_name`, so sending the request again creates a second Bundle. After a timeout or a 5xx error, wait briefly, then list the Bundles before you send the request again. The request returns 400 if the organization already has 400 or more Bundles.
+
+#### Parameters
+
+- `--display-name: string`
+
+  The Bundle's name: a single line of up to 200 bytes (UTF-8) that is not blank. Another Bundle can have the same name.
+
+- `--description: optional string`
+
+  What the Bundle is for, up to 2,000 bytes (UTF-8). Leading and trailing white space is removed. If null or blank, the Bundle has no description.
+
+- `--instructions: optional string`
+
+  Instructions for Claude, up to 10,000 bytes (UTF-8), added to the instructions of every session that can use the Bundle. If null or empty, the Bundle has no instructions.
+
+- `--beta: optional array of AnthropicBeta` (header parameter)
+
+  This endpoint is in beta: requests must send `experimental-claude-tag-2026-10-21` in this header.
+
+  - `"computer-use-2024-10-22"`
+
+  - `"computer-use-2025-01-24"`
+
+  - `"output-128k-2025-02-19"`
+
+  - `"mcp-client-2025-04-04"`
+
+  - `"mcp-client-2025-11-20"`
+
+  - `"dev-full-thinking-2025-05-14"`
+
+  - `"interleaved-thinking-2025-05-14"`
+
+  - `"code-execution-2025-05-22"`
+
+  - `"context-1m-2025-08-07"`
+
+  - `"context-management-2025-06-27"`
+
+  - `"model-context-window-exceeded-2025-08-26"`
+
+  - `"fast-mode-2026-02-01"`
+
+  - `"output-300k-2026-03-24"`
+
+  - `"user-profiles-2026-03-24"`
+
+  - `"user-profiles-2026-08-18"`
+
+  - `"user-profiles-2026-09-04"`
+
+  - `"advisor-tool-2026-03-01"`
+
+  - `"managed-agents-2026-04-01"`
+
+  - `"dreaming-2026-04-21"`
+
+  - `"thinking-token-count-2026-05-13"`
+
+  - `"server-side-fallback-2026-06-01"`
+
+  - `"server-side-fallback-2026-07-01"`
+
+  - `"fallback-credit-2026-06-01"`
+
+  - `"fallback-credit-2026-07-01"`
+
+  - `"agent-memory-2026-07-22"`
+
+  - `"mid-conversation-tool-changes-2026-07-01"`
+
+  - `"compact-2026-01-12"`
+
+  - `"computer-use-2025-11-24"`
+
+  - `"mcp-tunnels-2026-06-22"`
+
+  - `"structured-outputs-2025-11-13"`
+
+  - `"task-budgets-2026-03-13"`
+
+  - `"thinking-display-updates-2026-08-18"`
+
+  - `"mid-conversation-output-config-2026-07-01"`
+
+  - `"thinking-binding-controls-2026-08-01"`
+
+  - `"mid-conversation-system-clear-at-2026-08-21"`
+
+  - `"compact-2026-09-04"`
+
+  - `"inline-tools-2026-09-15"`
+
+  - `"mcp-client-2026-09-15"`
+
+  - `"ce-plugins-2026-09-01"`
+
+  - `"spend-limit-reads-2026-09-26"`
+
+  - `"telemetry-destinations-2026-08-11"`
+
+  - `"webhooks-2026-10-07"`
+
+  - `"admin-user-sign-out-2026-10-08"`
+
+  - `"message-threads-2026-08-12"`
+
+  - `"analytics-usage-cost-2026-08-24"`
+
+  - `"experimental-claude-tag-2026-10-21"`
+
+  - `"admin-ip-allowlist-2026-10-22"`
+
+  - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
+
+  - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
+
+  - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
+
+  - `"user-profiles-billing-2026-10-01"`
+
+#### Returns
+
+- `beta_claude_tag_bundle: object`
+
+  A named set of access that Claude can use in a Slack channel or a Slack workspace: connectors, Plugins, repositories, credentials, and domains. You can create and edit a Bundle in claude.ai or through this API. You can change its connectors or delete the Bundle only in claude.ai.
+
+  - `type: "bundle"`
+
+  - `id: string`
+
+    The Bundle's identifier. Starts with `capp_`.
+
+  - `created_at: string`
+
+    Time the Bundle was created.
+
+    format: date-time
+
+  - `description: string`
+
+    What the Bundle is for. Null when it has none.
+
+  - `display_name: string`
+
+    The Bundle's name. Always set.
+
+  - `instructions: string`
+
+    Instructions for Claude, added to the instructions of every session that can use the Bundle. Null when it has none.
+
+  - `updated_at: string`
+
+    Time of the last change to the Bundle.
+
+    format: date-time
+
+#### Errors
+
+Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=cli).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+- `bundle_limit_exceeded` (HTTP status 400)
+
+  The organization has reached the limit on Bundles.
+
+- `cmek_not_ruled_out` (HTTP status 400)
+
+  The request is not supported for an organization that may use customer-managed encryption keys.
+
+- `cmek_operation_unsupported` (HTTP status 400)
+
+  The request is not supported for an organization that uses customer-managed encryption keys.
+
+- `api_key_scope_missing` (HTTP status 403)
+
+  The API key lacks the scope the request needs: `read:claude_tag` for a read, `write:claude_tag` for a change.
+
+- `claude_tag_writes_not_enabled` (HTTP status 403)
+
+  Changes through the Claude Tag API are not enabled for the organization.
+
+- `compliance_configuration_restricted` (HTTP status 403)
+
+  The organization's compliance configuration does not let Claude Tag store anything new.
+
+- `organization_level_scoped_api_key_required` (HTTP status 403)
+
+  The credential is not a scoped API key that is bound at the organization level.
+
+- `remote_sessions_not_enabled` (HTTP status 403)
+
+  Remote sessions are not enabled for the organization.
+
+#### Example
+
+```bash
+ant beta:organization:claude-tag:bundles create \
+  --display-name display_name
+```
+
+##### Response (200)
+
+```json
+{
+  "id": "id",
+  "created_at": "2019-12-27T18:11:19.117Z",
+  "description": "description",
+  "display_name": "display_name",
+  "instructions": "instructions",
+  "type": "bundle",
+  "updated_at": "2019-12-27T18:11:19.117Z"
+}
+```
+
 ### Get Bundle
 
 `$ ant beta:organization:claude-tag:bundles retrieve`
 
 **GET** `/v1/organizations/claude_tag/bundles/{bundle_id}`
 
-Get one Bundle. What the Bundle grants is not returned. Get Bundle Plugins and Get Bundle Repositories return its Plugins and repositories.
+Get one Bundle. What the Bundle grants is not returned. Get Bundle Plugins, Get Bundle Repositories, List Bundle Credentials, and List Bundle Domains return its Plugins, repositories, credentials (without any secret), and domains.
 
 #### Parameters
 
@@ -143754,7 +146686,7 @@ Get one Bundle. What the Bundle grants is not returned. Get Bundle Plugins and G
 
 - `beta_claude_tag_bundle: object`
 
-  A named set of access that Claude can use in a Slack channel or a Slack workspace: connectors, Plugins, repositories and credentials. Created and edited in claude.ai; this API also changes its instructions, Plugins and repositories.
+  A named set of access that Claude can use in a Slack channel or a Slack workspace: connectors, Plugins, repositories, credentials, and domains. You can create and edit a Bundle in claude.ai or through this API. You can change its connectors or delete the Bundle only in claude.ai.
 
   - `type: "bundle"`
 
@@ -143770,11 +146702,11 @@ Get one Bundle. What the Bundle grants is not returned. Get Bundle Plugins and G
 
   - `description: string`
 
-    What the Bundle is for. Null when it has none. Read-only.
+    What the Bundle is for. Null when it has none.
 
   - `display_name: string`
 
-    The Bundle's name. Always set. Read-only.
+    The Bundle's name. Always set.
 
   - `instructions: string`
 
@@ -143835,13 +146767,21 @@ ant beta:organization:claude-tag:bundles retrieve \
 
 **POST** `/v1/organizations/claude_tag/bundles/{bundle_id}`
 
-Change a Bundle's instructions. The update is partial: a field left out is unchanged, and `instructions` sent as null or as an empty string clears them. The later of two updates wins. Sessions that start after the change use the new instructions; sessions already running keep the ones they started with. Some Bundles are managed in claude.ai, and an update of one returns 400.
+Change a Bundle's name, description, or instructions. The update is partial: a field left out is unchanged. To clear `description` or `instructions`, send null or an empty string. The later of two updates wins. Sessions that start after the change use the new instructions; sessions already running keep the ones they started with. Some Bundles are managed in claude.ai, and an update of one returns 400.
 
 #### Parameters
 
 - `--bundle-id: string` (path parameter)
 
   The Bundle's identifier, starting with `capp_`.
+
+- `--description: optional string`
+
+  What the Bundle is for, up to 2,000 bytes (UTF-8). Leading and trailing white space is removed. Null or blank clears it.
+
+- `--display-name: optional string`
+
+  The Bundle's name: a single line of up to 200 bytes (UTF-8) that is not blank. Another Bundle can have the same name.
 
 - `--instructions: optional string`
 
@@ -143967,7 +146907,7 @@ Change a Bundle's instructions. The update is partial: a field left out is uncha
 
 - `beta_claude_tag_bundle: object`
 
-  A named set of access that Claude can use in a Slack channel or a Slack workspace: connectors, Plugins, repositories and credentials. Created and edited in claude.ai; this API also changes its instructions, Plugins and repositories.
+  A named set of access that Claude can use in a Slack channel or a Slack workspace: connectors, Plugins, repositories, credentials, and domains. You can create and edit a Bundle in claude.ai or through this API. You can change its connectors or delete the Bundle only in claude.ai.
 
   - `type: "bundle"`
 
@@ -143983,11 +146923,11 @@ Change a Bundle's instructions. The update is partial: a field left out is uncha
 
   - `description: string`
 
-    What the Bundle is for. Null when it has none. Read-only.
+    What the Bundle is for. Null when it has none.
 
   - `display_name: string`
 
-    The Bundle's name. Always set. Read-only.
+    The Bundle's name. Always set.
 
   - `instructions: string`
 
@@ -144013,6 +146953,14 @@ Each code below is the value of `error.details.error_code` in the response body.
 
   This Bundle is managed in claude.ai and can't be changed through the API.
 
+- `cmek_not_ruled_out` (HTTP status 400)
+
+  The request is not supported for an organization that may use customer-managed encryption keys.
+
+- `cmek_operation_unsupported` (HTTP status 400)
+
+  The request is not supported for an organization that uses customer-managed encryption keys.
+
 - `api_key_scope_missing` (HTTP status 403)
 
   The API key lacks the scope the request needs: `read:claude_tag` for a read, `write:claude_tag` for a change.
@@ -144028,6 +146976,10 @@ Each code below is the value of `error.details.error_code` in the response body.
 - `organization_level_scoped_api_key_required` (HTTP status 403)
 
   The credential is not a scoped API key that is bound at the organization level.
+
+- `remote_sessions_not_enabled` (HTTP status 403)
+
+  Remote sessions are not enabled for the organization.
 
 - `slack_channel_set_up_settings_conflict` (HTTP status 409)
 
@@ -144907,6 +147859,3467 @@ ant beta:organization:claude-tag:bundles:repositories update \
     "acme-labs/*"
   ],
   "type": "bundle_repositories"
+}
+```
+
+## Beta › Organization › Claude Tag › Bundles › Credentials
+
+### List Bundle Credentials
+
+`$ ant beta:organization:claude-tag:bundles:credentials list`
+
+**GET** `/v1/organizations/claude_tag/bundles/{bundle_id}/credentials`
+
+List the credentials a Bundle holds, newest first by `created_at`. No secret is returned.
+
+#### Parameters
+
+- `--bundle-id: string` (path parameter)
+
+  The Bundle's identifier, starting with `capp_`.
+
+- `--limit: optional number` (query parameter)
+
+  Number of items to return per page, between 1 and 100. Defaults to 20.
+
+  format: int32
+
+- `--page: optional string` (query parameter)
+
+  Opaque cursor from a previous response's `next_page`.
+
+- `--beta: optional array of AnthropicBeta` (header parameter)
+
+  This endpoint is in beta: requests must send `experimental-claude-tag-2026-10-21` in this header.
+
+  - `"computer-use-2024-10-22"`
+
+  - `"computer-use-2025-01-24"`
+
+  - `"output-128k-2025-02-19"`
+
+  - `"mcp-client-2025-04-04"`
+
+  - `"mcp-client-2025-11-20"`
+
+  - `"dev-full-thinking-2025-05-14"`
+
+  - `"interleaved-thinking-2025-05-14"`
+
+  - `"code-execution-2025-05-22"`
+
+  - `"context-1m-2025-08-07"`
+
+  - `"context-management-2025-06-27"`
+
+  - `"model-context-window-exceeded-2025-08-26"`
+
+  - `"fast-mode-2026-02-01"`
+
+  - `"output-300k-2026-03-24"`
+
+  - `"user-profiles-2026-03-24"`
+
+  - `"user-profiles-2026-08-18"`
+
+  - `"user-profiles-2026-09-04"`
+
+  - `"advisor-tool-2026-03-01"`
+
+  - `"managed-agents-2026-04-01"`
+
+  - `"dreaming-2026-04-21"`
+
+  - `"thinking-token-count-2026-05-13"`
+
+  - `"server-side-fallback-2026-06-01"`
+
+  - `"server-side-fallback-2026-07-01"`
+
+  - `"fallback-credit-2026-06-01"`
+
+  - `"fallback-credit-2026-07-01"`
+
+  - `"agent-memory-2026-07-22"`
+
+  - `"mid-conversation-tool-changes-2026-07-01"`
+
+  - `"compact-2026-01-12"`
+
+  - `"computer-use-2025-11-24"`
+
+  - `"mcp-tunnels-2026-06-22"`
+
+  - `"structured-outputs-2025-11-13"`
+
+  - `"task-budgets-2026-03-13"`
+
+  - `"thinking-display-updates-2026-08-18"`
+
+  - `"mid-conversation-output-config-2026-07-01"`
+
+  - `"thinking-binding-controls-2026-08-01"`
+
+  - `"mid-conversation-system-clear-at-2026-08-21"`
+
+  - `"compact-2026-09-04"`
+
+  - `"inline-tools-2026-09-15"`
+
+  - `"mcp-client-2026-09-15"`
+
+  - `"ce-plugins-2026-09-01"`
+
+  - `"spend-limit-reads-2026-09-26"`
+
+  - `"telemetry-destinations-2026-08-11"`
+
+  - `"webhooks-2026-10-07"`
+
+  - `"admin-user-sign-out-2026-10-08"`
+
+  - `"message-threads-2026-08-12"`
+
+  - `"analytics-usage-cost-2026-08-24"`
+
+  - `"experimental-claude-tag-2026-10-21"`
+
+  - `"admin-ip-allowlist-2026-10-22"`
+
+  - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
+
+  - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
+
+  - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
+
+  - `"user-profiles-billing-2026-10-01"`
+
+#### Returns
+
+- `BetaClaudeTagListBundleCredentialsResponse: object`
+
+  - `data: array of BetaClaudeTagBundleCredential`
+
+    Credentials on this page, newest first.
+
+    - `type: "bundle_credential"`
+
+    - `id: string`
+
+      The credential's identifier. Starts with `apc_`.
+
+    - `allowed_hosts: array of string`
+
+      The hosts the credential is sent to. An entry is a hostname, or `*.` followed by a domain, which covers the hosts under that domain and not the domain itself. Never empty.
+
+    - `auth: BetaClaudeTagBundleCredentialBearerAuth or BetaClaudeTagBundleCredentialBasicAuth or BetaClaudeTagBundleCredentialAnthropicOIDCAuth or 8 more`
+
+      How the credential authenticates.
+
+      - `beta_claude_tag_bundle_credential_bearer_auth: object`
+
+        The credential sends fixed headers.
+
+        - `type: "bearer"`
+
+        - `headers: array of BetaClaudeTagBundleCredentialHeader`
+
+          The headers it sends. Their values are never returned.
+
+          - `name: string`
+
+            The header's name.
+
+      - `beta_claude_tag_bundle_credential_basic_auth: object`
+
+        The credential sends a username and password by HTTP Basic authentication. Neither is returned.
+
+        - `type: "basic"`
+
+      - `beta_claude_tag_bundle_credential_anthropic_oidc_auth: object`
+
+        A credential of the type `anthropic_oidc`, which is managed in claude.ai.
+
+        - `type: "anthropic_oidc"`
+
+      - `beta_claude_tag_bundle_credential_aws_sigv4_auth: object`
+
+        A credential of the type `aws_sigv4`, which is managed in claude.ai.
+
+        - `type: "aws_sigv4"`
+
+      - `beta_claude_tag_bundle_credential_body_param_auth: object`
+
+        A credential of the type `body_param`, which is managed in claude.ai.
+
+        - `type: "body_param"`
+
+      - `beta_claude_tag_bundle_credential_gcp_service_account_key_auth: object`
+
+        An access token that Claude Tag gets with a Google Cloud service-account key.
+
+        - `type: "gcp_service_account_key"`
+
+        - `scope: string`
+
+          The scope of its access tokens.
+
+        - `subject: string`
+
+          The email address of the Google Workspace user it acts as. Null when it acts as the service account.
+
+      - `beta_claude_tag_bundle_credential_mcp_oauth_auth: object`
+
+        A credential of the type `mcp_oauth`, which is managed in claude.ai.
+
+        - `type: "mcp_oauth"`
+
+      - `beta_claude_tag_bundle_credential_oauth2_authorization_code_auth: object`
+
+        A credential of the type `oauth2_authorization_code`, which is managed in claude.ai.
+
+        - `type: "oauth2_authorization_code"`
+
+      - `beta_claude_tag_bundle_credential_oauth2_client_credentials_auth: object`
+
+        A credential of the type `oauth2_client_credentials`, which is managed in claude.ai.
+
+        - `type: "oauth2_client_credentials"`
+
+      - `beta_claude_tag_bundle_credential_oauth2_jwt_bearer_auth: object`
+
+        An access token that Claude Tag gets with a signed JWT (RFC 7523).
+
+        - `type: "oauth2_jwt_bearer"`
+
+        - `audience: string`
+
+          The JWT's `aud` claim.
+
+        - `issuer: string`
+
+          The JWT's `iss` claim.
+
+        - `jwt_lifetime_seconds: number`
+
+          How many seconds each JWT is valid.
+
+          format: int32
+
+        - `scope: string`
+
+          The JWT's `scope` claim. Null when it has none.
+
+        - `subject: string`
+
+          The JWT's `sub` claim. Null when it has none.
+
+        - `token_endpoint: string`
+
+          The URL that exchanges the JWT for an access token.
+
+      - `beta_claude_tag_bundle_credential_gcp_iap_auth: object`
+
+        A credential of the type `gcp_iap`, which is managed in claude.ai.
+
+        - `type: "gcp_iap"`
+
+    - `bundle_id: string`
+
+      The Bundle's identifier. Starts with `capp_`.
+
+    - `created_at: string`
+
+      Time the credential was created.
+
+      format: date-time
+
+    - `display_name: string`
+
+      The credential's name. Always set.
+
+    - `last_used_at: string`
+
+      Time the credential was last sent. Null when it never was. It can trail the last use.
+
+      format: date-time
+
+    - `path_prefixes: array of string`
+
+      The starts of the paths the credential is sent to. Empty when every path is allowed. Null when `read_only` is true.
+
+    - `read_only: boolean`
+
+      True when this API cannot update or delete the credential. A person changes it in claude.ai.
+
+    - `updated_at: string`
+
+      Time of the last change to the credential.
+
+      format: date-time
+
+  - `next_page: string`
+
+    Cursor for the next page. Null on the last page.
+
+#### Errors
+
+Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=cli).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+- `api_key_scope_missing` (HTTP status 403)
+
+  The API key lacks the scope the request needs: `read:claude_tag` for a read, `write:claude_tag` for a change.
+
+- `claude_tag_writes_not_enabled` (HTTP status 403)
+
+  Changes through the Claude Tag API are not enabled for the organization.
+
+- `compliance_configuration_restricted` (HTTP status 403)
+
+  The organization's compliance configuration does not let Claude Tag store anything new.
+
+- `organization_level_scoped_api_key_required` (HTTP status 403)
+
+  The credential is not a scoped API key that is bound at the organization level.
+
+#### Example
+
+```bash
+ant beta:organization:claude-tag:bundles:credentials list \
+  --bundle-id capp_011CZkZjLP1cWxj5EtMmdgbq
+```
+
+##### Response (200)
+
+```json
+{
+  "data": [
+    {
+      "id": "apc_01SvpyRQK3nN6eH9uhRA7n1q",
+      "allowed_hosts": [
+        "api.example.com"
+      ],
+      "auth": {
+        "headers": [
+          {
+            "name": "Authorization"
+          }
+        ],
+        "type": "bearer"
+      },
+      "bundle_id": "capp_011CZkZjLP1cWxj5EtMmdgbq",
+      "created_at": "2026-12-09T18:00:00Z",
+      "display_name": "Internal billing API",
+      "last_used_at": null,
+      "path_prefixes": [
+        "/api/v1/"
+      ],
+      "read_only": false,
+      "type": "bundle_credential",
+      "updated_at": "2026-12-09T18:00:00Z"
+    }
+  ],
+  "next_page": "next_page"
+}
+```
+
+### Create Bundle Credential
+
+`$ ant beta:organization:claude-tag:bundles:credentials create`
+
+**POST** `/v1/organizations/claude_tag/bundles/{bundle_id}/credentials`
+
+Add a credential to a Bundle. Sessions that use the Bundle can then reach the credential's hosts and paths with any HTTP method. Claude Tag adds the credential to those requests. In an Anthropic-hosted environment, this does not apply to Claude's fetch tool or to API requests and Git operations on GitHub. The secret is not tried against the service, and no response returns it. The request can be sent again after a timeout or a 5xx: it returns 409 if the credential was stored.
+
+#### Parameters
+
+- `--bundle-id: string` (path parameter)
+
+  The Bundle's identifier, starting with `capp_`.
+
+- `--allowed-host: array of string`
+
+  The hosts to send the credential to. 1 to 100 entries. An entry is a hostname, or `*.` followed by a domain.
+
+- `--auth: BetaClaudeTagBundleCredentialAuthParam`
+
+  How the credential authenticates.
+
+  - `beta_claude_tag_bundle_credential_bearer_auth_param: object`
+
+    Send fixed headers. Each replaces a header of the same name that the session sent.
+
+    - `type: "bearer"`
+
+    - `headers: array of BetaClaudeTagBundleCredentialHeaderParam`
+
+      The headers to send, 1 to 16.
+
+      - `name: string`
+
+        An HTTP header name, up to 128 bytes.
+
+      - `value: string`
+
+        The header's whole value, with any scheme, as in `Bearer sk_...`. Up to 8,192 bytes. Never returned.
+
+  - `beta_claude_tag_bundle_credential_basic_auth_param: object`
+
+    Send a username and password by HTTP Basic authentication.
+
+    - `type: "basic"`
+
+    - `password: string`
+
+      The password, up to 8,192 bytes. It can be empty. Never returned.
+
+    - `username: string`
+
+      The username, 1 to 512 bytes. Never returned.
+
+  - `beta_claude_tag_bundle_credential_gcp_service_account_key_auth_param: object`
+
+    Send an access token that Claude Tag gets with a Google Cloud service-account key.
+
+    - `type: "gcp_service_account_key"`
+
+    - `key: string`
+
+      The JSON key file of a Google Cloud service account. Never returned.
+
+    - `scope: string`
+
+      One or more OAuth scopes, separated by spaces.
+
+    - `subject: optional string`
+
+      The email address of the Google Workspace user to act as. Null acts as the service account.
+
+  - `beta_claude_tag_bundle_credential_oauth2_jwt_bearer_auth_param: object`
+
+    Send an access token that Claude Tag gets with a signed JWT (RFC 7523).
+
+    - `type: "oauth2_jwt_bearer"`
+
+    - `audience: string`
+
+      The JWT's `aud` claim.
+
+    - `issuer: string`
+
+      The JWT's `iss` claim.
+
+    - `private_key: string`
+
+      An unencrypted RSA private key in PEM format. Never returned.
+
+    - `token_endpoint: string`
+
+      The HTTPS URL that exchanges the JWT for an access token.
+
+    - `jwt_lifetime_seconds: optional number`
+
+      How many seconds each JWT is valid, 1 to 3,600. Defaults to 300.
+
+      format: int32
+
+    - `scope: optional string`
+
+      The JWT's `scope` claim. Null sends none.
+
+    - `subject: optional string`
+
+      The JWT's `sub` claim. Null sends none.
+
+- `--display-name: string`
+
+  A single-line name, up to 255 characters.
+
+- `--path-prefix: optional array of string`
+
+  The starts of the paths to send the credential to. Up to 8 entries of up to 128 bytes, each starting with `/`. Null or an empty list allows every path.
+
+- `--beta: optional array of AnthropicBeta` (header parameter)
+
+  This endpoint is in beta: requests must send `experimental-claude-tag-2026-10-21` in this header.
+
+  - `"computer-use-2024-10-22"`
+
+  - `"computer-use-2025-01-24"`
+
+  - `"output-128k-2025-02-19"`
+
+  - `"mcp-client-2025-04-04"`
+
+  - `"mcp-client-2025-11-20"`
+
+  - `"dev-full-thinking-2025-05-14"`
+
+  - `"interleaved-thinking-2025-05-14"`
+
+  - `"code-execution-2025-05-22"`
+
+  - `"context-1m-2025-08-07"`
+
+  - `"context-management-2025-06-27"`
+
+  - `"model-context-window-exceeded-2025-08-26"`
+
+  - `"fast-mode-2026-02-01"`
+
+  - `"output-300k-2026-03-24"`
+
+  - `"user-profiles-2026-03-24"`
+
+  - `"user-profiles-2026-08-18"`
+
+  - `"user-profiles-2026-09-04"`
+
+  - `"advisor-tool-2026-03-01"`
+
+  - `"managed-agents-2026-04-01"`
+
+  - `"dreaming-2026-04-21"`
+
+  - `"thinking-token-count-2026-05-13"`
+
+  - `"server-side-fallback-2026-06-01"`
+
+  - `"server-side-fallback-2026-07-01"`
+
+  - `"fallback-credit-2026-06-01"`
+
+  - `"fallback-credit-2026-07-01"`
+
+  - `"agent-memory-2026-07-22"`
+
+  - `"mid-conversation-tool-changes-2026-07-01"`
+
+  - `"compact-2026-01-12"`
+
+  - `"computer-use-2025-11-24"`
+
+  - `"mcp-tunnels-2026-06-22"`
+
+  - `"structured-outputs-2025-11-13"`
+
+  - `"task-budgets-2026-03-13"`
+
+  - `"thinking-display-updates-2026-08-18"`
+
+  - `"mid-conversation-output-config-2026-07-01"`
+
+  - `"thinking-binding-controls-2026-08-01"`
+
+  - `"mid-conversation-system-clear-at-2026-08-21"`
+
+  - `"compact-2026-09-04"`
+
+  - `"inline-tools-2026-09-15"`
+
+  - `"mcp-client-2026-09-15"`
+
+  - `"ce-plugins-2026-09-01"`
+
+  - `"spend-limit-reads-2026-09-26"`
+
+  - `"telemetry-destinations-2026-08-11"`
+
+  - `"webhooks-2026-10-07"`
+
+  - `"admin-user-sign-out-2026-10-08"`
+
+  - `"message-threads-2026-08-12"`
+
+  - `"analytics-usage-cost-2026-08-24"`
+
+  - `"experimental-claude-tag-2026-10-21"`
+
+  - `"admin-ip-allowlist-2026-10-22"`
+
+  - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
+
+  - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
+
+  - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
+
+  - `"user-profiles-billing-2026-10-01"`
+
+#### Returns
+
+- `beta_claude_tag_bundle_credential: object`
+
+  A secret a Bundle holds for an outside service. Claude Tag adds it to the requests that a session sends to that service, and does not give it to the session.
+
+  - `type: "bundle_credential"`
+
+  - `id: string`
+
+    The credential's identifier. Starts with `apc_`.
+
+  - `allowed_hosts: array of string`
+
+    The hosts the credential is sent to. An entry is a hostname, or `*.` followed by a domain, which covers the hosts under that domain and not the domain itself. Never empty.
+
+  - `auth: BetaClaudeTagBundleCredentialBearerAuth or BetaClaudeTagBundleCredentialBasicAuth or BetaClaudeTagBundleCredentialAnthropicOIDCAuth or 8 more`
+
+    How the credential authenticates.
+
+    - `beta_claude_tag_bundle_credential_bearer_auth: object`
+
+      The credential sends fixed headers.
+
+      - `type: "bearer"`
+
+      - `headers: array of BetaClaudeTagBundleCredentialHeader`
+
+        The headers it sends. Their values are never returned.
+
+        - `name: string`
+
+          The header's name.
+
+    - `beta_claude_tag_bundle_credential_basic_auth: object`
+
+      The credential sends a username and password by HTTP Basic authentication. Neither is returned.
+
+      - `type: "basic"`
+
+    - `beta_claude_tag_bundle_credential_anthropic_oidc_auth: object`
+
+      A credential of the type `anthropic_oidc`, which is managed in claude.ai.
+
+      - `type: "anthropic_oidc"`
+
+    - `beta_claude_tag_bundle_credential_aws_sigv4_auth: object`
+
+      A credential of the type `aws_sigv4`, which is managed in claude.ai.
+
+      - `type: "aws_sigv4"`
+
+    - `beta_claude_tag_bundle_credential_body_param_auth: object`
+
+      A credential of the type `body_param`, which is managed in claude.ai.
+
+      - `type: "body_param"`
+
+    - `beta_claude_tag_bundle_credential_gcp_service_account_key_auth: object`
+
+      An access token that Claude Tag gets with a Google Cloud service-account key.
+
+      - `type: "gcp_service_account_key"`
+
+      - `scope: string`
+
+        The scope of its access tokens.
+
+      - `subject: string`
+
+        The email address of the Google Workspace user it acts as. Null when it acts as the service account.
+
+    - `beta_claude_tag_bundle_credential_mcp_oauth_auth: object`
+
+      A credential of the type `mcp_oauth`, which is managed in claude.ai.
+
+      - `type: "mcp_oauth"`
+
+    - `beta_claude_tag_bundle_credential_oauth2_authorization_code_auth: object`
+
+      A credential of the type `oauth2_authorization_code`, which is managed in claude.ai.
+
+      - `type: "oauth2_authorization_code"`
+
+    - `beta_claude_tag_bundle_credential_oauth2_client_credentials_auth: object`
+
+      A credential of the type `oauth2_client_credentials`, which is managed in claude.ai.
+
+      - `type: "oauth2_client_credentials"`
+
+    - `beta_claude_tag_bundle_credential_oauth2_jwt_bearer_auth: object`
+
+      An access token that Claude Tag gets with a signed JWT (RFC 7523).
+
+      - `type: "oauth2_jwt_bearer"`
+
+      - `audience: string`
+
+        The JWT's `aud` claim.
+
+      - `issuer: string`
+
+        The JWT's `iss` claim.
+
+      - `jwt_lifetime_seconds: number`
+
+        How many seconds each JWT is valid.
+
+        format: int32
+
+      - `scope: string`
+
+        The JWT's `scope` claim. Null when it has none.
+
+      - `subject: string`
+
+        The JWT's `sub` claim. Null when it has none.
+
+      - `token_endpoint: string`
+
+        The URL that exchanges the JWT for an access token.
+
+    - `beta_claude_tag_bundle_credential_gcp_iap_auth: object`
+
+      A credential of the type `gcp_iap`, which is managed in claude.ai.
+
+      - `type: "gcp_iap"`
+
+  - `bundle_id: string`
+
+    The Bundle's identifier. Starts with `capp_`.
+
+  - `created_at: string`
+
+    Time the credential was created.
+
+    format: date-time
+
+  - `display_name: string`
+
+    The credential's name. Always set.
+
+  - `last_used_at: string`
+
+    Time the credential was last sent. Null when it never was. It can trail the last use.
+
+    format: date-time
+
+  - `path_prefixes: array of string`
+
+    The starts of the paths the credential is sent to. Empty when every path is allowed. Null when `read_only` is true.
+
+  - `read_only: boolean`
+
+    True when this API cannot update or delete the credential. A person changes it in claude.ai.
+
+  - `updated_at: string`
+
+    Time of the last change to the credential.
+
+    format: date-time
+
+#### Errors
+
+Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=cli).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+- `bundle_attachment_not_supported` (HTTP status 400)
+
+  The Bundle has an attachment this API does not support editing, so the Bundle can be changed only in claude.ai.
+
+- `bundle_on_call` (HTTP status 400)
+
+  This Bundle is managed in claude.ai and can't be changed through the API.
+
+- `cmek_not_ruled_out` (HTTP status 400)
+
+  The request is not supported for an organization that may use customer-managed encryption keys.
+
+- `cmek_operation_unsupported` (HTTP status 400)
+
+  The request is not supported for an organization that uses customer-managed encryption keys.
+
+- `credential_auth_required` (HTTP status 400)
+
+  The update lets the credential match a request that it did not match before, or changes a setting in `auth`, and leaves the secret out.
+
+- `credential_host_not_allowed` (HTTP status 400)
+
+  The request includes a host that no credential may reach.
+
+- `credential_host_restricted` (HTTP status 400)
+
+  The organization has a network rule that blocks requests to a host in the request or requires approval for them.
+
+- `credential_limit_exceeded` (HTTP status 400)
+
+  The Bundle holds as many credentials as it can. Only a create returns this.
+
+- `api_key_scope_missing` (HTTP status 403)
+
+  The API key lacks the scope the request needs: `read:claude_tag` for a read, `write:claude_tag` for a change.
+
+- `claude_tag_writes_not_enabled` (HTTP status 403)
+
+  Changes through the Claude Tag API are not enabled for the organization.
+
+- `compliance_configuration_restricted` (HTTP status 403)
+
+  The organization's compliance configuration does not let Claude Tag store anything new.
+
+- `organization_level_scoped_api_key_required` (HTTP status 403)
+
+  The credential is not a scoped API key that is bound at the organization level.
+
+- `remote_sessions_not_enabled` (HTTP status 403)
+
+  Remote sessions are not enabled for the organization.
+
+- `credential_already_exists` (HTTP status 409)
+
+  Another credential of the Bundle has the same `allowed_hosts` and `path_prefixes`.
+
+- `credential_host_in_use` (HTTP status 409)
+
+  `allowed_hosts` covers a host that a read-only credential of the Bundle also covers.
+
+#### Example
+
+```bash
+ant beta:organization:claude-tag:bundles:credentials create \
+  --bundle-id capp_011CZkZjLP1cWxj5EtMmdgbq \
+  --allowed-host api.example.com \
+  --auth '{headers: [{name: Authorization, value: Bearer YOUR_TOKEN}], type: bearer}' \
+  --display-name 'Internal billing API'
+```
+
+##### Response (200)
+
+```json
+{
+  "id": "apc_01SvpyRQK3nN6eH9uhRA7n1q",
+  "allowed_hosts": [
+    "api.example.com"
+  ],
+  "auth": {
+    "headers": [
+      {
+        "name": "Authorization"
+      }
+    ],
+    "type": "bearer"
+  },
+  "bundle_id": "capp_011CZkZjLP1cWxj5EtMmdgbq",
+  "created_at": "2026-12-09T18:00:00Z",
+  "display_name": "Internal billing API",
+  "last_used_at": null,
+  "path_prefixes": [
+    "/api/v1/"
+  ],
+  "read_only": false,
+  "type": "bundle_credential",
+  "updated_at": "2026-12-09T18:00:00Z"
+}
+```
+
+### Get Bundle Credential
+
+`$ ant beta:organization:claude-tag:bundles:credentials retrieve`
+
+**GET** `/v1/organizations/claude_tag/bundles/{bundle_id}/credentials/{credential_id}`
+
+Get one credential of a Bundle. No secret is returned.
+
+#### Parameters
+
+- `--bundle-id: string` (path parameter)
+
+  The Bundle's identifier, starting with `capp_`.
+
+- `--credential-id: string` (path parameter)
+
+  The credential's identifier, starting with `apc_`.
+
+- `--beta: optional array of AnthropicBeta` (header parameter)
+
+  This endpoint is in beta: requests must send `experimental-claude-tag-2026-10-21` in this header.
+
+  - `"computer-use-2024-10-22"`
+
+  - `"computer-use-2025-01-24"`
+
+  - `"output-128k-2025-02-19"`
+
+  - `"mcp-client-2025-04-04"`
+
+  - `"mcp-client-2025-11-20"`
+
+  - `"dev-full-thinking-2025-05-14"`
+
+  - `"interleaved-thinking-2025-05-14"`
+
+  - `"code-execution-2025-05-22"`
+
+  - `"context-1m-2025-08-07"`
+
+  - `"context-management-2025-06-27"`
+
+  - `"model-context-window-exceeded-2025-08-26"`
+
+  - `"fast-mode-2026-02-01"`
+
+  - `"output-300k-2026-03-24"`
+
+  - `"user-profiles-2026-03-24"`
+
+  - `"user-profiles-2026-08-18"`
+
+  - `"user-profiles-2026-09-04"`
+
+  - `"advisor-tool-2026-03-01"`
+
+  - `"managed-agents-2026-04-01"`
+
+  - `"dreaming-2026-04-21"`
+
+  - `"thinking-token-count-2026-05-13"`
+
+  - `"server-side-fallback-2026-06-01"`
+
+  - `"server-side-fallback-2026-07-01"`
+
+  - `"fallback-credit-2026-06-01"`
+
+  - `"fallback-credit-2026-07-01"`
+
+  - `"agent-memory-2026-07-22"`
+
+  - `"mid-conversation-tool-changes-2026-07-01"`
+
+  - `"compact-2026-01-12"`
+
+  - `"computer-use-2025-11-24"`
+
+  - `"mcp-tunnels-2026-06-22"`
+
+  - `"structured-outputs-2025-11-13"`
+
+  - `"task-budgets-2026-03-13"`
+
+  - `"thinking-display-updates-2026-08-18"`
+
+  - `"mid-conversation-output-config-2026-07-01"`
+
+  - `"thinking-binding-controls-2026-08-01"`
+
+  - `"mid-conversation-system-clear-at-2026-08-21"`
+
+  - `"compact-2026-09-04"`
+
+  - `"inline-tools-2026-09-15"`
+
+  - `"mcp-client-2026-09-15"`
+
+  - `"ce-plugins-2026-09-01"`
+
+  - `"spend-limit-reads-2026-09-26"`
+
+  - `"telemetry-destinations-2026-08-11"`
+
+  - `"webhooks-2026-10-07"`
+
+  - `"admin-user-sign-out-2026-10-08"`
+
+  - `"message-threads-2026-08-12"`
+
+  - `"analytics-usage-cost-2026-08-24"`
+
+  - `"experimental-claude-tag-2026-10-21"`
+
+  - `"admin-ip-allowlist-2026-10-22"`
+
+  - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
+
+  - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
+
+  - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
+
+  - `"user-profiles-billing-2026-10-01"`
+
+#### Returns
+
+- `beta_claude_tag_bundle_credential: object`
+
+  A secret a Bundle holds for an outside service. Claude Tag adds it to the requests that a session sends to that service, and does not give it to the session.
+
+  - `type: "bundle_credential"`
+
+  - `id: string`
+
+    The credential's identifier. Starts with `apc_`.
+
+  - `allowed_hosts: array of string`
+
+    The hosts the credential is sent to. An entry is a hostname, or `*.` followed by a domain, which covers the hosts under that domain and not the domain itself. Never empty.
+
+  - `auth: BetaClaudeTagBundleCredentialBearerAuth or BetaClaudeTagBundleCredentialBasicAuth or BetaClaudeTagBundleCredentialAnthropicOIDCAuth or 8 more`
+
+    How the credential authenticates.
+
+    - `beta_claude_tag_bundle_credential_bearer_auth: object`
+
+      The credential sends fixed headers.
+
+      - `type: "bearer"`
+
+      - `headers: array of BetaClaudeTagBundleCredentialHeader`
+
+        The headers it sends. Their values are never returned.
+
+        - `name: string`
+
+          The header's name.
+
+    - `beta_claude_tag_bundle_credential_basic_auth: object`
+
+      The credential sends a username and password by HTTP Basic authentication. Neither is returned.
+
+      - `type: "basic"`
+
+    - `beta_claude_tag_bundle_credential_anthropic_oidc_auth: object`
+
+      A credential of the type `anthropic_oidc`, which is managed in claude.ai.
+
+      - `type: "anthropic_oidc"`
+
+    - `beta_claude_tag_bundle_credential_aws_sigv4_auth: object`
+
+      A credential of the type `aws_sigv4`, which is managed in claude.ai.
+
+      - `type: "aws_sigv4"`
+
+    - `beta_claude_tag_bundle_credential_body_param_auth: object`
+
+      A credential of the type `body_param`, which is managed in claude.ai.
+
+      - `type: "body_param"`
+
+    - `beta_claude_tag_bundle_credential_gcp_service_account_key_auth: object`
+
+      An access token that Claude Tag gets with a Google Cloud service-account key.
+
+      - `type: "gcp_service_account_key"`
+
+      - `scope: string`
+
+        The scope of its access tokens.
+
+      - `subject: string`
+
+        The email address of the Google Workspace user it acts as. Null when it acts as the service account.
+
+    - `beta_claude_tag_bundle_credential_mcp_oauth_auth: object`
+
+      A credential of the type `mcp_oauth`, which is managed in claude.ai.
+
+      - `type: "mcp_oauth"`
+
+    - `beta_claude_tag_bundle_credential_oauth2_authorization_code_auth: object`
+
+      A credential of the type `oauth2_authorization_code`, which is managed in claude.ai.
+
+      - `type: "oauth2_authorization_code"`
+
+    - `beta_claude_tag_bundle_credential_oauth2_client_credentials_auth: object`
+
+      A credential of the type `oauth2_client_credentials`, which is managed in claude.ai.
+
+      - `type: "oauth2_client_credentials"`
+
+    - `beta_claude_tag_bundle_credential_oauth2_jwt_bearer_auth: object`
+
+      An access token that Claude Tag gets with a signed JWT (RFC 7523).
+
+      - `type: "oauth2_jwt_bearer"`
+
+      - `audience: string`
+
+        The JWT's `aud` claim.
+
+      - `issuer: string`
+
+        The JWT's `iss` claim.
+
+      - `jwt_lifetime_seconds: number`
+
+        How many seconds each JWT is valid.
+
+        format: int32
+
+      - `scope: string`
+
+        The JWT's `scope` claim. Null when it has none.
+
+      - `subject: string`
+
+        The JWT's `sub` claim. Null when it has none.
+
+      - `token_endpoint: string`
+
+        The URL that exchanges the JWT for an access token.
+
+    - `beta_claude_tag_bundle_credential_gcp_iap_auth: object`
+
+      A credential of the type `gcp_iap`, which is managed in claude.ai.
+
+      - `type: "gcp_iap"`
+
+  - `bundle_id: string`
+
+    The Bundle's identifier. Starts with `capp_`.
+
+  - `created_at: string`
+
+    Time the credential was created.
+
+    format: date-time
+
+  - `display_name: string`
+
+    The credential's name. Always set.
+
+  - `last_used_at: string`
+
+    Time the credential was last sent. Null when it never was. It can trail the last use.
+
+    format: date-time
+
+  - `path_prefixes: array of string`
+
+    The starts of the paths the credential is sent to. Empty when every path is allowed. Null when `read_only` is true.
+
+  - `read_only: boolean`
+
+    True when this API cannot update or delete the credential. A person changes it in claude.ai.
+
+  - `updated_at: string`
+
+    Time of the last change to the credential.
+
+    format: date-time
+
+#### Errors
+
+Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=cli).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+- `api_key_scope_missing` (HTTP status 403)
+
+  The API key lacks the scope the request needs: `read:claude_tag` for a read, `write:claude_tag` for a change.
+
+- `claude_tag_writes_not_enabled` (HTTP status 403)
+
+  Changes through the Claude Tag API are not enabled for the organization.
+
+- `compliance_configuration_restricted` (HTTP status 403)
+
+  The organization's compliance configuration does not let Claude Tag store anything new.
+
+- `organization_level_scoped_api_key_required` (HTTP status 403)
+
+  The credential is not a scoped API key that is bound at the organization level.
+
+#### Example
+
+```bash
+ant beta:organization:claude-tag:bundles:credentials retrieve \
+  --bundle-id capp_011CZkZjLP1cWxj5EtMmdgbq \
+  --credential-id apc_01SvpyRQK3nN6eH9uhRA7n1q
+```
+
+##### Response (200)
+
+```json
+{
+  "id": "apc_01SvpyRQK3nN6eH9uhRA7n1q",
+  "allowed_hosts": [
+    "api.example.com"
+  ],
+  "auth": {
+    "headers": [
+      {
+        "name": "Authorization"
+      }
+    ],
+    "type": "bearer"
+  },
+  "bundle_id": "capp_011CZkZjLP1cWxj5EtMmdgbq",
+  "created_at": "2026-12-09T18:00:00Z",
+  "display_name": "Internal billing API",
+  "last_used_at": null,
+  "path_prefixes": [
+    "/api/v1/"
+  ],
+  "read_only": false,
+  "type": "bundle_credential",
+  "updated_at": "2026-12-09T18:00:00Z"
+}
+```
+
+### Update Bundle Credential
+
+`$ ant beta:organization:claude-tag:bundles:credentials update`
+
+**POST** `/v1/organizations/claude_tag/bundles/{bundle_id}/credentials/{credential_id}`
+
+Change a credential of a Bundle. It keeps its identifier. If any field is refused, no field is stored. A field left out is unchanged. You must include the secret if the update lets the credential match requests that it did not match before or changes a setting in `auth`. A credential whose `read_only` is true is changed in claude.ai.
+
+#### Parameters
+
+- `--bundle-id: string` (path parameter)
+
+  The Bundle's identifier, starting with `capp_`.
+
+- `--credential-id: string` (path parameter)
+
+  The credential's identifier, starting with `apc_`.
+
+- `--allowed-host: optional array of string`
+
+  The hosts to send the credential to, as the whole list. 1 to 100 entries. An entry is a hostname, or `*.` followed by a domain.
+
+- `--auth: optional BetaClaudeTagBundleCredentialAuthUpdate`
+
+  How the credential authenticates. Its `type` must match the credential's. For `bearer` and `basic`, it replaces the whole object. For `gcp_service_account_key` and `oauth2_jwt_bearer`, a field left out is unchanged.
+
+  - `beta_claude_tag_bundle_credential_bearer_auth_param: object`
+
+    Send fixed headers. Each replaces a header of the same name that the session sent.
+
+    - `type: "bearer"`
+
+    - `headers: array of BetaClaudeTagBundleCredentialHeaderParam`
+
+      The headers to send, 1 to 16.
+
+      - `name: string`
+
+        An HTTP header name, up to 128 bytes.
+
+      - `value: string`
+
+        The header's whole value, with any scheme, as in `Bearer sk_...`. Up to 8,192 bytes. Never returned.
+
+  - `beta_claude_tag_bundle_credential_basic_auth_param: object`
+
+    Send a username and password by HTTP Basic authentication.
+
+    - `type: "basic"`
+
+    - `password: string`
+
+      The password, up to 8,192 bytes. It can be empty. Never returned.
+
+    - `username: string`
+
+      The username, 1 to 512 bytes. Never returned.
+
+  - `beta_claude_tag_bundle_credential_gcp_service_account_key_auth_update: object`
+
+    Send an access token that Claude Tag gets with a Google Cloud service-account key. A field left out is unchanged.
+
+    - `type: "gcp_service_account_key"`
+
+    - `key: optional string`
+
+      The JSON key file of a Google Cloud service account. Required when the update changes another field of `auth` or lets the credential match requests that it did not match before. Never returned.
+
+    - `scope: optional string`
+
+      One or more OAuth scopes, separated by spaces.
+
+    - `subject: optional string`
+
+      The email address of the Google Workspace user to act as. Null acts as the service account.
+
+  - `beta_claude_tag_bundle_credential_oauth2_jwt_bearer_auth_update: object`
+
+    Send an access token that Claude Tag gets with a signed JWT (RFC 7523). A field left out is unchanged.
+
+    - `type: "oauth2_jwt_bearer"`
+
+    - `audience: optional string`
+
+      The JWT's `aud` claim.
+
+    - `issuer: optional string`
+
+      The JWT's `iss` claim.
+
+    - `jwt_lifetime_seconds: optional number`
+
+      How many seconds each JWT is valid, 1 to 3,600. Null resets it to 300.
+
+      format: int32
+
+    - `private_key: optional string`
+
+      An unencrypted RSA private key in PEM format. Required when the update changes another field of `auth` or lets the credential match requests that it did not match before. A new key sent alone keeps the current `token_endpoint`, so check that URL first. Never returned.
+
+    - `scope: optional string`
+
+      The JWT's `scope` claim. Null sends none.
+
+    - `subject: optional string`
+
+      The JWT's `sub` claim. Null sends none.
+
+    - `token_endpoint: optional string`
+
+      The HTTPS URL that exchanges the JWT for an access token.
+
+- `--display-name: optional string`
+
+  A single-line name, up to 255 characters.
+
+- `--path-prefix: optional array of string`
+
+  The starts of the paths to send the credential to, as the whole list. Up to 8 entries of up to 128 bytes, each starting with `/`. Null or an empty list allows every path.
+
+- `--beta: optional array of AnthropicBeta` (header parameter)
+
+  This endpoint is in beta: requests must send `experimental-claude-tag-2026-10-21` in this header.
+
+  - `"computer-use-2024-10-22"`
+
+  - `"computer-use-2025-01-24"`
+
+  - `"output-128k-2025-02-19"`
+
+  - `"mcp-client-2025-04-04"`
+
+  - `"mcp-client-2025-11-20"`
+
+  - `"dev-full-thinking-2025-05-14"`
+
+  - `"interleaved-thinking-2025-05-14"`
+
+  - `"code-execution-2025-05-22"`
+
+  - `"context-1m-2025-08-07"`
+
+  - `"context-management-2025-06-27"`
+
+  - `"model-context-window-exceeded-2025-08-26"`
+
+  - `"fast-mode-2026-02-01"`
+
+  - `"output-300k-2026-03-24"`
+
+  - `"user-profiles-2026-03-24"`
+
+  - `"user-profiles-2026-08-18"`
+
+  - `"user-profiles-2026-09-04"`
+
+  - `"advisor-tool-2026-03-01"`
+
+  - `"managed-agents-2026-04-01"`
+
+  - `"dreaming-2026-04-21"`
+
+  - `"thinking-token-count-2026-05-13"`
+
+  - `"server-side-fallback-2026-06-01"`
+
+  - `"server-side-fallback-2026-07-01"`
+
+  - `"fallback-credit-2026-06-01"`
+
+  - `"fallback-credit-2026-07-01"`
+
+  - `"agent-memory-2026-07-22"`
+
+  - `"mid-conversation-tool-changes-2026-07-01"`
+
+  - `"compact-2026-01-12"`
+
+  - `"computer-use-2025-11-24"`
+
+  - `"mcp-tunnels-2026-06-22"`
+
+  - `"structured-outputs-2025-11-13"`
+
+  - `"task-budgets-2026-03-13"`
+
+  - `"thinking-display-updates-2026-08-18"`
+
+  - `"mid-conversation-output-config-2026-07-01"`
+
+  - `"thinking-binding-controls-2026-08-01"`
+
+  - `"mid-conversation-system-clear-at-2026-08-21"`
+
+  - `"compact-2026-09-04"`
+
+  - `"inline-tools-2026-09-15"`
+
+  - `"mcp-client-2026-09-15"`
+
+  - `"ce-plugins-2026-09-01"`
+
+  - `"spend-limit-reads-2026-09-26"`
+
+  - `"telemetry-destinations-2026-08-11"`
+
+  - `"webhooks-2026-10-07"`
+
+  - `"admin-user-sign-out-2026-10-08"`
+
+  - `"message-threads-2026-08-12"`
+
+  - `"analytics-usage-cost-2026-08-24"`
+
+  - `"experimental-claude-tag-2026-10-21"`
+
+  - `"admin-ip-allowlist-2026-10-22"`
+
+  - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
+
+  - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
+
+  - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
+
+  - `"user-profiles-billing-2026-10-01"`
+
+#### Returns
+
+- `beta_claude_tag_bundle_credential: object`
+
+  A secret a Bundle holds for an outside service. Claude Tag adds it to the requests that a session sends to that service, and does not give it to the session.
+
+  - `type: "bundle_credential"`
+
+  - `id: string`
+
+    The credential's identifier. Starts with `apc_`.
+
+  - `allowed_hosts: array of string`
+
+    The hosts the credential is sent to. An entry is a hostname, or `*.` followed by a domain, which covers the hosts under that domain and not the domain itself. Never empty.
+
+  - `auth: BetaClaudeTagBundleCredentialBearerAuth or BetaClaudeTagBundleCredentialBasicAuth or BetaClaudeTagBundleCredentialAnthropicOIDCAuth or 8 more`
+
+    How the credential authenticates.
+
+    - `beta_claude_tag_bundle_credential_bearer_auth: object`
+
+      The credential sends fixed headers.
+
+      - `type: "bearer"`
+
+      - `headers: array of BetaClaudeTagBundleCredentialHeader`
+
+        The headers it sends. Their values are never returned.
+
+        - `name: string`
+
+          The header's name.
+
+    - `beta_claude_tag_bundle_credential_basic_auth: object`
+
+      The credential sends a username and password by HTTP Basic authentication. Neither is returned.
+
+      - `type: "basic"`
+
+    - `beta_claude_tag_bundle_credential_anthropic_oidc_auth: object`
+
+      A credential of the type `anthropic_oidc`, which is managed in claude.ai.
+
+      - `type: "anthropic_oidc"`
+
+    - `beta_claude_tag_bundle_credential_aws_sigv4_auth: object`
+
+      A credential of the type `aws_sigv4`, which is managed in claude.ai.
+
+      - `type: "aws_sigv4"`
+
+    - `beta_claude_tag_bundle_credential_body_param_auth: object`
+
+      A credential of the type `body_param`, which is managed in claude.ai.
+
+      - `type: "body_param"`
+
+    - `beta_claude_tag_bundle_credential_gcp_service_account_key_auth: object`
+
+      An access token that Claude Tag gets with a Google Cloud service-account key.
+
+      - `type: "gcp_service_account_key"`
+
+      - `scope: string`
+
+        The scope of its access tokens.
+
+      - `subject: string`
+
+        The email address of the Google Workspace user it acts as. Null when it acts as the service account.
+
+    - `beta_claude_tag_bundle_credential_mcp_oauth_auth: object`
+
+      A credential of the type `mcp_oauth`, which is managed in claude.ai.
+
+      - `type: "mcp_oauth"`
+
+    - `beta_claude_tag_bundle_credential_oauth2_authorization_code_auth: object`
+
+      A credential of the type `oauth2_authorization_code`, which is managed in claude.ai.
+
+      - `type: "oauth2_authorization_code"`
+
+    - `beta_claude_tag_bundle_credential_oauth2_client_credentials_auth: object`
+
+      A credential of the type `oauth2_client_credentials`, which is managed in claude.ai.
+
+      - `type: "oauth2_client_credentials"`
+
+    - `beta_claude_tag_bundle_credential_oauth2_jwt_bearer_auth: object`
+
+      An access token that Claude Tag gets with a signed JWT (RFC 7523).
+
+      - `type: "oauth2_jwt_bearer"`
+
+      - `audience: string`
+
+        The JWT's `aud` claim.
+
+      - `issuer: string`
+
+        The JWT's `iss` claim.
+
+      - `jwt_lifetime_seconds: number`
+
+        How many seconds each JWT is valid.
+
+        format: int32
+
+      - `scope: string`
+
+        The JWT's `scope` claim. Null when it has none.
+
+      - `subject: string`
+
+        The JWT's `sub` claim. Null when it has none.
+
+      - `token_endpoint: string`
+
+        The URL that exchanges the JWT for an access token.
+
+    - `beta_claude_tag_bundle_credential_gcp_iap_auth: object`
+
+      A credential of the type `gcp_iap`, which is managed in claude.ai.
+
+      - `type: "gcp_iap"`
+
+  - `bundle_id: string`
+
+    The Bundle's identifier. Starts with `capp_`.
+
+  - `created_at: string`
+
+    Time the credential was created.
+
+    format: date-time
+
+  - `display_name: string`
+
+    The credential's name. Always set.
+
+  - `last_used_at: string`
+
+    Time the credential was last sent. Null when it never was. It can trail the last use.
+
+    format: date-time
+
+  - `path_prefixes: array of string`
+
+    The starts of the paths the credential is sent to. Empty when every path is allowed. Null when `read_only` is true.
+
+  - `read_only: boolean`
+
+    True when this API cannot update or delete the credential. A person changes it in claude.ai.
+
+  - `updated_at: string`
+
+    Time of the last change to the credential.
+
+    format: date-time
+
+#### Errors
+
+Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=cli).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+- `bundle_attachment_not_supported` (HTTP status 400)
+
+  The Bundle has an attachment this API does not support editing, so the Bundle can be changed only in claude.ai.
+
+- `bundle_on_call` (HTTP status 400)
+
+  This Bundle is managed in claude.ai and can't be changed through the API.
+
+- `cmek_not_ruled_out` (HTTP status 400)
+
+  The request is not supported for an organization that may use customer-managed encryption keys.
+
+- `cmek_operation_unsupported` (HTTP status 400)
+
+  The request is not supported for an organization that uses customer-managed encryption keys.
+
+- `credential_auth_required` (HTTP status 400)
+
+  The update lets the credential match a request that it did not match before, or changes a setting in `auth`, and leaves the secret out.
+
+- `credential_host_not_allowed` (HTTP status 400)
+
+  The request includes a host that no credential may reach.
+
+- `credential_host_restricted` (HTTP status 400)
+
+  The organization has a network rule that blocks requests to a host in the request or requires approval for them.
+
+- `credential_limit_exceeded` (HTTP status 400)
+
+  The Bundle holds as many credentials as it can. Only a create returns this.
+
+- `credential_read_only` (HTTP status 400)
+
+  The credential is read-only: it is changed in claude.ai.
+
+- `api_key_scope_missing` (HTTP status 403)
+
+  The API key lacks the scope the request needs: `read:claude_tag` for a read, `write:claude_tag` for a change.
+
+- `claude_tag_writes_not_enabled` (HTTP status 403)
+
+  Changes through the Claude Tag API are not enabled for the organization.
+
+- `compliance_configuration_restricted` (HTTP status 403)
+
+  The organization's compliance configuration does not let Claude Tag store anything new.
+
+- `organization_level_scoped_api_key_required` (HTTP status 403)
+
+  The credential is not a scoped API key that is bound at the organization level.
+
+- `remote_sessions_not_enabled` (HTTP status 403)
+
+  Remote sessions are not enabled for the organization.
+
+- `credential_already_exists` (HTTP status 409)
+
+  Another credential of the Bundle has the same `allowed_hosts` and `path_prefixes`.
+
+- `credential_host_in_use` (HTTP status 409)
+
+  `allowed_hosts` covers a host that a read-only credential of the Bundle also covers.
+
+- `slack_channel_set_up_settings_conflict` (HTTP status 409)
+
+  The request set the channel up, and something else then changed the channel or removed it. Nothing of `settings` was stored.
+
+#### Example
+
+```bash
+ant beta:organization:claude-tag:bundles:credentials update \
+  --bundle-id capp_011CZkZjLP1cWxj5EtMmdgbq \
+  --credential-id apc_01SvpyRQK3nN6eH9uhRA7n1q
+```
+
+##### Response (200)
+
+```json
+{
+  "id": "apc_01SvpyRQK3nN6eH9uhRA7n1q",
+  "allowed_hosts": [
+    "api.example.com"
+  ],
+  "auth": {
+    "headers": [
+      {
+        "name": "Authorization"
+      }
+    ],
+    "type": "bearer"
+  },
+  "bundle_id": "capp_011CZkZjLP1cWxj5EtMmdgbq",
+  "created_at": "2026-12-09T18:00:00Z",
+  "display_name": "Internal billing API",
+  "last_used_at": null,
+  "path_prefixes": [
+    "/api/v1/"
+  ],
+  "read_only": false,
+  "type": "bundle_credential",
+  "updated_at": "2026-12-09T18:00:00Z"
+}
+```
+
+### Delete Bundle Credential
+
+`$ ant beta:organization:claude-tag:bundles:credentials delete`
+
+**DELETE** `/v1/organizations/claude_tag/bundles/{bundle_id}/credentials/{credential_id}`
+
+Delete a credential and the access to hosts that it gave. Claude Tag stops sending it within about a minute. This does not revoke the secret at the service. You cannot undo a deletion.
+
+#### Parameters
+
+- `--bundle-id: string` (path parameter)
+
+  The Bundle's identifier, starting with `capp_`.
+
+- `--credential-id: string` (path parameter)
+
+  The credential's identifier, starting with `apc_`.
+
+- `--beta: optional array of AnthropicBeta` (header parameter)
+
+  This endpoint is in beta: requests must send `experimental-claude-tag-2026-10-21` in this header.
+
+  - `"computer-use-2024-10-22"`
+
+  - `"computer-use-2025-01-24"`
+
+  - `"output-128k-2025-02-19"`
+
+  - `"mcp-client-2025-04-04"`
+
+  - `"mcp-client-2025-11-20"`
+
+  - `"dev-full-thinking-2025-05-14"`
+
+  - `"interleaved-thinking-2025-05-14"`
+
+  - `"code-execution-2025-05-22"`
+
+  - `"context-1m-2025-08-07"`
+
+  - `"context-management-2025-06-27"`
+
+  - `"model-context-window-exceeded-2025-08-26"`
+
+  - `"fast-mode-2026-02-01"`
+
+  - `"output-300k-2026-03-24"`
+
+  - `"user-profiles-2026-03-24"`
+
+  - `"user-profiles-2026-08-18"`
+
+  - `"user-profiles-2026-09-04"`
+
+  - `"advisor-tool-2026-03-01"`
+
+  - `"managed-agents-2026-04-01"`
+
+  - `"dreaming-2026-04-21"`
+
+  - `"thinking-token-count-2026-05-13"`
+
+  - `"server-side-fallback-2026-06-01"`
+
+  - `"server-side-fallback-2026-07-01"`
+
+  - `"fallback-credit-2026-06-01"`
+
+  - `"fallback-credit-2026-07-01"`
+
+  - `"agent-memory-2026-07-22"`
+
+  - `"mid-conversation-tool-changes-2026-07-01"`
+
+  - `"compact-2026-01-12"`
+
+  - `"computer-use-2025-11-24"`
+
+  - `"mcp-tunnels-2026-06-22"`
+
+  - `"structured-outputs-2025-11-13"`
+
+  - `"task-budgets-2026-03-13"`
+
+  - `"thinking-display-updates-2026-08-18"`
+
+  - `"mid-conversation-output-config-2026-07-01"`
+
+  - `"thinking-binding-controls-2026-08-01"`
+
+  - `"mid-conversation-system-clear-at-2026-08-21"`
+
+  - `"compact-2026-09-04"`
+
+  - `"inline-tools-2026-09-15"`
+
+  - `"mcp-client-2026-09-15"`
+
+  - `"ce-plugins-2026-09-01"`
+
+  - `"spend-limit-reads-2026-09-26"`
+
+  - `"telemetry-destinations-2026-08-11"`
+
+  - `"webhooks-2026-10-07"`
+
+  - `"admin-user-sign-out-2026-10-08"`
+
+  - `"message-threads-2026-08-12"`
+
+  - `"analytics-usage-cost-2026-08-24"`
+
+  - `"experimental-claude-tag-2026-10-21"`
+
+  - `"admin-ip-allowlist-2026-10-22"`
+
+  - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
+
+  - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
+
+  - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
+
+  - `"user-profiles-billing-2026-10-01"`
+
+#### Returns
+
+- `beta_claude_tag_deleted_bundle_credential: object`
+
+  Confirms that a credential was deleted.
+
+  - `type: "bundle_credential_deleted"`
+
+  - `bundle_credential_id: string`
+
+    The identifier the credential had.
+
+#### Errors
+
+Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=cli).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+- `bundle_attachment_not_supported` (HTTP status 400)
+
+  The Bundle has an attachment this API does not support editing, so the Bundle can be changed only in claude.ai.
+
+- `bundle_on_call` (HTTP status 400)
+
+  This Bundle is managed in claude.ai and can't be changed through the API.
+
+- `credential_read_only` (HTTP status 400)
+
+  The credential is read-only: it is changed in claude.ai.
+
+- `api_key_scope_missing` (HTTP status 403)
+
+  The API key lacks the scope the request needs: `read:claude_tag` for a read, `write:claude_tag` for a change.
+
+- `claude_tag_credentials_not_enabled` (HTTP status 403)
+
+  Bundle Credentials are not enabled for the organization. An organization owner can delete the credential in claude.ai.
+
+- `claude_tag_writes_not_enabled` (HTTP status 403)
+
+  Changes through the Claude Tag API are not enabled for the organization.
+
+- `compliance_configuration_restricted` (HTTP status 403)
+
+  The organization's compliance configuration does not let Claude Tag store anything new.
+
+- `organization_level_scoped_api_key_required` (HTTP status 403)
+
+  The credential is not a scoped API key that is bound at the organization level.
+
+- `slack_channel_set_up_settings_conflict` (HTTP status 409)
+
+  The request set the channel up, and something else then changed the channel or removed it. Nothing of `settings` was stored.
+
+#### Example
+
+```bash
+ant beta:organization:claude-tag:bundles:credentials delete \
+  --bundle-id capp_011CZkZjLP1cWxj5EtMmdgbq \
+  --credential-id apc_01SvpyRQK3nN6eH9uhRA7n1q
+```
+
+##### Response (200)
+
+```json
+{
+  "bundle_credential_id": "bundle_credential_id",
+  "type": "bundle_credential_deleted"
+}
+```
+
+## Beta › Organization › Claude Tag › Bundles › Domains
+
+### List Bundle Domains
+
+`$ ant beta:organization:claude-tag:bundles:domains list`
+
+**GET** `/v1/organizations/claude_tag/bundles/{bundle_id}/domains`
+
+List the hosts that a Bundle allows or blocks, newest first by `created_at`.
+
+#### Parameters
+
+- `--bundle-id: string` (path parameter)
+
+  The Bundle's identifier, starting with `capp_`.
+
+- `--limit: optional number` (query parameter)
+
+  Number of items to return per page, between 1 and 100. Defaults to 20.
+
+  format: int32
+
+- `--page: optional string` (query parameter)
+
+  Opaque cursor from a previous response's `next_page`.
+
+- `--beta: optional array of AnthropicBeta` (header parameter)
+
+  This endpoint is in beta: requests must send `experimental-claude-tag-2026-10-21` in this header.
+
+  - `"computer-use-2024-10-22"`
+
+  - `"computer-use-2025-01-24"`
+
+  - `"output-128k-2025-02-19"`
+
+  - `"mcp-client-2025-04-04"`
+
+  - `"mcp-client-2025-11-20"`
+
+  - `"dev-full-thinking-2025-05-14"`
+
+  - `"interleaved-thinking-2025-05-14"`
+
+  - `"code-execution-2025-05-22"`
+
+  - `"context-1m-2025-08-07"`
+
+  - `"context-management-2025-06-27"`
+
+  - `"model-context-window-exceeded-2025-08-26"`
+
+  - `"fast-mode-2026-02-01"`
+
+  - `"output-300k-2026-03-24"`
+
+  - `"user-profiles-2026-03-24"`
+
+  - `"user-profiles-2026-08-18"`
+
+  - `"user-profiles-2026-09-04"`
+
+  - `"advisor-tool-2026-03-01"`
+
+  - `"managed-agents-2026-04-01"`
+
+  - `"dreaming-2026-04-21"`
+
+  - `"thinking-token-count-2026-05-13"`
+
+  - `"server-side-fallback-2026-06-01"`
+
+  - `"server-side-fallback-2026-07-01"`
+
+  - `"fallback-credit-2026-06-01"`
+
+  - `"fallback-credit-2026-07-01"`
+
+  - `"agent-memory-2026-07-22"`
+
+  - `"mid-conversation-tool-changes-2026-07-01"`
+
+  - `"compact-2026-01-12"`
+
+  - `"computer-use-2025-11-24"`
+
+  - `"mcp-tunnels-2026-06-22"`
+
+  - `"structured-outputs-2025-11-13"`
+
+  - `"task-budgets-2026-03-13"`
+
+  - `"thinking-display-updates-2026-08-18"`
+
+  - `"mid-conversation-output-config-2026-07-01"`
+
+  - `"thinking-binding-controls-2026-08-01"`
+
+  - `"mid-conversation-system-clear-at-2026-08-21"`
+
+  - `"compact-2026-09-04"`
+
+  - `"inline-tools-2026-09-15"`
+
+  - `"mcp-client-2026-09-15"`
+
+  - `"ce-plugins-2026-09-01"`
+
+  - `"spend-limit-reads-2026-09-26"`
+
+  - `"telemetry-destinations-2026-08-11"`
+
+  - `"webhooks-2026-10-07"`
+
+  - `"admin-user-sign-out-2026-10-08"`
+
+  - `"message-threads-2026-08-12"`
+
+  - `"analytics-usage-cost-2026-08-24"`
+
+  - `"experimental-claude-tag-2026-10-21"`
+
+  - `"admin-ip-allowlist-2026-10-22"`
+
+  - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
+
+  - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
+
+  - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
+
+  - `"user-profiles-billing-2026-10-01"`
+
+#### Returns
+
+- `BetaClaudeTagListBundleDomainsResponse: object`
+
+  - `data: array of BetaClaudeTagBundleDomain`
+
+    Bundle Domains on this page, newest first.
+
+    - `type: "bundle_domain"`
+
+    - `id: string`
+
+      The Bundle Domain's identifier. Starts with `apr_`.
+
+    - `action: BetaClaudeTagBundleDomainAllow or BetaClaudeTagBundleDomainBlock`
+
+      What happens to those requests.
+
+      - `beta_claude_tag_bundle_domain_allow: object`
+
+        Let the requests through.
+
+        - `type: "allow"`
+
+      - `beta_claude_tag_bundle_domain_block: object`
+
+        Refuse the requests.
+
+        - `type: "block"`
+
+    - `bundle_id: string`
+
+      The Bundle's identifier. Starts with `capp_`.
+
+    - `created_at: string`
+
+      Time the Bundle Domain was created.
+
+      format: date-time
+
+    - `match: object`
+
+      The requests it covers.
+
+      - `condition: string`
+
+        A CEL expression that the requests also fit. Null when there is none. This API cannot set it.
+
+      - `hosts: array of string`
+
+        The hosts. An entry is a hostname, or `*.` followed by a domain, which covers the hosts under that domain and not the domain itself. `["*"]` covers every host. Never empty.
+
+      - `methods: array of BetaClaudeTagBundleDomainMethod`
+
+        The HTTP methods. Null for every method.
+
+        - `"GET"`
+
+        - `"HEAD"`
+
+        - `"POST"`
+
+        - `"PUT"`
+
+        - `"PATCH"`
+
+        - `"DELETE"`
+
+        - `"OPTIONS"`
+
+      - `path_patterns: array of string`
+
+        RE2 regular expressions for the paths. Null for every path.
+
+      - `ports: array of number`
+
+        The ports. Null for every port.
+
+    - `read_only: boolean`
+
+      True when this API cannot update or delete the Bundle Domain.
+
+    - `updated_at: string`
+
+      Time of the last change to the Bundle Domain.
+
+      format: date-time
+
+  - `next_page: string`
+
+    Cursor for the next page. Null on the last page.
+
+#### Errors
+
+Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=cli).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+- `api_key_scope_missing` (HTTP status 403)
+
+  The API key lacks the scope the request needs: `read:claude_tag` for a read, `write:claude_tag` for a change.
+
+- `claude_tag_writes_not_enabled` (HTTP status 403)
+
+  Changes through the Claude Tag API are not enabled for the organization.
+
+- `compliance_configuration_restricted` (HTTP status 403)
+
+  The organization's compliance configuration does not let Claude Tag store anything new.
+
+- `organization_level_scoped_api_key_required` (HTTP status 403)
+
+  The credential is not a scoped API key that is bound at the organization level.
+
+#### Example
+
+```bash
+ant beta:organization:claude-tag:bundles:domains list \
+  --bundle-id capp_011CZkZjLP1cWxj5EtMmdgbq
+```
+
+##### Response (200)
+
+```json
+{
+  "data": [
+    {
+      "id": "apr_01SvpyRQK3nN6eH9uhRA7n1q",
+      "action": {
+        "type": "allow"
+      },
+      "bundle_id": "capp_011CZkZjLP1cWxj5EtMmdgbq",
+      "created_at": "2026-12-01T17:00:00Z",
+      "match": {
+        "condition": null,
+        "hosts": [
+          "example.com"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "OPTIONS"
+        ],
+        "path_patterns": [
+          "^/docs(/|$)"
+        ],
+        "ports": [
+          443
+        ]
+      },
+      "read_only": false,
+      "type": "bundle_domain",
+      "updated_at": "2026-12-01T17:00:00Z"
+    }
+  ],
+  "next_page": "next_page"
+}
+```
+
+### Create Bundle Domain
+
+`$ ant beta:organization:claude-tag:bundles:domains create`
+
+**POST** `/v1/organizations/claude_tag/bundles/{bundle_id}/domains`
+
+Allow or block requests in the sessions that can use a Bundle. In an Anthropic-hosted environment, this does not apply to Claude's fetch tool or to API requests and Git operations on GitHub. A Bundle attached closer to the channel can override a block. Allowing a named host covers only `GET`, `HEAD`, and `OPTIONS` by default and stops other methods that only the environment allowed. The request can be sent again after a timeout or a 5xx: it returns 409 if the Bundle Domain was stored.
+
+#### Parameters
+
+- `--bundle-id: string` (path parameter)
+
+  The Bundle's identifier, starting with `capp_`.
+
+- `--action: BetaClaudeTagBundleDomainAction`
+
+  What happens to those requests.
+
+  - `beta_claude_tag_bundle_domain_allow: object`
+
+    Let the requests through.
+
+    - `type: "allow"`
+
+  - `beta_claude_tag_bundle_domain_block: object`
+
+    Refuse the requests.
+
+    - `type: "block"`
+
+- `--match: BetaClaudeTagBundleDomainMatchParam`
+
+  The requests to cover.
+
+  - `hosts: array of string`
+
+    The hosts. An entry is a hostname, or `*.` followed by a domain. `*.example.com` does not cover `example.com` itself. To allow every host, send `["*"]`. You cannot use `*` in a block or with other hosts.
+
+  - `methods: optional array of BetaClaudeTagBundleDomainMethod`
+
+    The HTTP methods. Null covers every method, including `POST` and `DELETE`. Defaults to `GET`, `HEAD`, and `OPTIONS` for an allow and to every method for a block.
+
+    - `"GET"`
+
+    - `"HEAD"`
+
+    - `"POST"`
+
+    - `"PUT"`
+
+    - `"PATCH"`
+
+    - `"DELETE"`
+
+    - `"OPTIONS"`
+
+  - `path_patterns: optional array of string`
+
+    RE2 regular expressions for the paths. A pattern can match anywhere in the path. Null, the default, covers every path.
+
+  - `ports: optional array of number`
+
+    The port numbers. Defaults to `[443]` for an allow, and to null, which covers every port, for a block. It cannot be null for an allow.
+
+- `--beta: optional array of AnthropicBeta` (header parameter)
+
+  This endpoint is in beta: requests must send `experimental-claude-tag-2026-10-21` in this header.
+
+  - `"computer-use-2024-10-22"`
+
+  - `"computer-use-2025-01-24"`
+
+  - `"output-128k-2025-02-19"`
+
+  - `"mcp-client-2025-04-04"`
+
+  - `"mcp-client-2025-11-20"`
+
+  - `"dev-full-thinking-2025-05-14"`
+
+  - `"interleaved-thinking-2025-05-14"`
+
+  - `"code-execution-2025-05-22"`
+
+  - `"context-1m-2025-08-07"`
+
+  - `"context-management-2025-06-27"`
+
+  - `"model-context-window-exceeded-2025-08-26"`
+
+  - `"fast-mode-2026-02-01"`
+
+  - `"output-300k-2026-03-24"`
+
+  - `"user-profiles-2026-03-24"`
+
+  - `"user-profiles-2026-08-18"`
+
+  - `"user-profiles-2026-09-04"`
+
+  - `"advisor-tool-2026-03-01"`
+
+  - `"managed-agents-2026-04-01"`
+
+  - `"dreaming-2026-04-21"`
+
+  - `"thinking-token-count-2026-05-13"`
+
+  - `"server-side-fallback-2026-06-01"`
+
+  - `"server-side-fallback-2026-07-01"`
+
+  - `"fallback-credit-2026-06-01"`
+
+  - `"fallback-credit-2026-07-01"`
+
+  - `"agent-memory-2026-07-22"`
+
+  - `"mid-conversation-tool-changes-2026-07-01"`
+
+  - `"compact-2026-01-12"`
+
+  - `"computer-use-2025-11-24"`
+
+  - `"mcp-tunnels-2026-06-22"`
+
+  - `"structured-outputs-2025-11-13"`
+
+  - `"task-budgets-2026-03-13"`
+
+  - `"thinking-display-updates-2026-08-18"`
+
+  - `"mid-conversation-output-config-2026-07-01"`
+
+  - `"thinking-binding-controls-2026-08-01"`
+
+  - `"mid-conversation-system-clear-at-2026-08-21"`
+
+  - `"compact-2026-09-04"`
+
+  - `"inline-tools-2026-09-15"`
+
+  - `"mcp-client-2026-09-15"`
+
+  - `"ce-plugins-2026-09-01"`
+
+  - `"spend-limit-reads-2026-09-26"`
+
+  - `"telemetry-destinations-2026-08-11"`
+
+  - `"webhooks-2026-10-07"`
+
+  - `"admin-user-sign-out-2026-10-08"`
+
+  - `"message-threads-2026-08-12"`
+
+  - `"analytics-usage-cost-2026-08-24"`
+
+  - `"experimental-claude-tag-2026-10-21"`
+
+  - `"admin-ip-allowlist-2026-10-22"`
+
+  - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
+
+  - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
+
+  - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
+
+  - `"user-profiles-billing-2026-10-01"`
+
+#### Returns
+
+- `beta_claude_tag_bundle_domain: object`
+
+  A network rule of a Bundle. It allows or blocks requests in the sessions that can use the Bundle.
+
+  - `type: "bundle_domain"`
+
+  - `id: string`
+
+    The Bundle Domain's identifier. Starts with `apr_`.
+
+  - `action: BetaClaudeTagBundleDomainAllow or BetaClaudeTagBundleDomainBlock`
+
+    What happens to those requests.
+
+    - `beta_claude_tag_bundle_domain_allow: object`
+
+      Let the requests through.
+
+      - `type: "allow"`
+
+    - `beta_claude_tag_bundle_domain_block: object`
+
+      Refuse the requests.
+
+      - `type: "block"`
+
+  - `bundle_id: string`
+
+    The Bundle's identifier. Starts with `capp_`.
+
+  - `created_at: string`
+
+    Time the Bundle Domain was created.
+
+    format: date-time
+
+  - `match: object`
+
+    The requests it covers.
+
+    - `condition: string`
+
+      A CEL expression that the requests also fit. Null when there is none. This API cannot set it.
+
+    - `hosts: array of string`
+
+      The hosts. An entry is a hostname, or `*.` followed by a domain, which covers the hosts under that domain and not the domain itself. `["*"]` covers every host. Never empty.
+
+    - `methods: array of BetaClaudeTagBundleDomainMethod`
+
+      The HTTP methods. Null for every method.
+
+      - `"GET"`
+
+      - `"HEAD"`
+
+      - `"POST"`
+
+      - `"PUT"`
+
+      - `"PATCH"`
+
+      - `"DELETE"`
+
+      - `"OPTIONS"`
+
+    - `path_patterns: array of string`
+
+      RE2 regular expressions for the paths. Null for every path.
+
+    - `ports: array of number`
+
+      The ports. Null for every port.
+
+  - `read_only: boolean`
+
+    True when this API cannot update or delete the Bundle Domain.
+
+  - `updated_at: string`
+
+    Time of the last change to the Bundle Domain.
+
+    format: date-time
+
+#### Errors
+
+Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=cli).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+- `bundle_attachment_not_supported` (HTTP status 400)
+
+  The Bundle has an attachment this API does not support editing, so the Bundle can be changed only in claude.ai.
+
+- `bundle_on_call` (HTTP status 400)
+
+  This Bundle is managed in claude.ai and can't be changed through the API.
+
+- `cmek_not_ruled_out` (HTTP status 400)
+
+  The request is not supported for an organization that may use customer-managed encryption keys.
+
+- `cmek_operation_unsupported` (HTTP status 400)
+
+  The request is not supported for an organization that uses customer-managed encryption keys.
+
+- `credential_host_restricted` (HTTP status 400)
+
+  The organization has a network rule that blocks requests to a host in the request or requires approval for them.
+
+- `domain_limit_exceeded` (HTTP status 400)
+
+  The Bundle holds as many Bundle Domains as it can. Only a create returns this.
+
+- `api_key_scope_missing` (HTTP status 403)
+
+  The API key lacks the scope the request needs: `read:claude_tag` for a read, `write:claude_tag` for a change.
+
+- `claude_tag_writes_not_enabled` (HTTP status 403)
+
+  Changes through the Claude Tag API are not enabled for the organization.
+
+- `compliance_configuration_restricted` (HTTP status 403)
+
+  The organization's compliance configuration does not let Claude Tag store anything new.
+
+- `organization_level_scoped_api_key_required` (HTTP status 403)
+
+  The credential is not a scoped API key that is bound at the organization level.
+
+- `remote_sessions_not_enabled` (HTTP status 403)
+
+  Remote sessions are not enabled for the organization.
+
+- `domain_already_exists` (HTTP status 409)
+
+  Another Bundle Domain of the Bundle has the same `match` and `action`.
+
+#### Example
+
+```bash
+ant beta:organization:claude-tag:bundles:domains create \
+  --bundle-id capp_011CZkZjLP1cWxj5EtMmdgbq \
+  --action '{type: allow}' \
+  --match '{hosts: [example.com]}'
+```
+
+##### Response (200)
+
+```json
+{
+  "id": "apr_01SvpyRQK3nN6eH9uhRA7n1q",
+  "action": {
+    "type": "allow"
+  },
+  "bundle_id": "capp_011CZkZjLP1cWxj5EtMmdgbq",
+  "created_at": "2026-12-01T17:00:00Z",
+  "match": {
+    "condition": null,
+    "hosts": [
+      "example.com"
+    ],
+    "methods": [
+      "GET",
+      "HEAD",
+      "OPTIONS"
+    ],
+    "path_patterns": [
+      "^/docs(/|$)"
+    ],
+    "ports": [
+      443
+    ]
+  },
+  "read_only": false,
+  "type": "bundle_domain",
+  "updated_at": "2026-12-01T17:00:00Z"
+}
+```
+
+### Get Bundle Domain
+
+`$ ant beta:organization:claude-tag:bundles:domains retrieve`
+
+**GET** `/v1/organizations/claude_tag/bundles/{bundle_id}/domains/{domain_id}`
+
+Get one Bundle Domain.
+
+#### Parameters
+
+- `--bundle-id: string` (path parameter)
+
+  The Bundle's identifier, starting with `capp_`.
+
+- `--domain-id: string` (path parameter)
+
+  The Bundle Domain's identifier, starting with `apr_`.
+
+- `--beta: optional array of AnthropicBeta` (header parameter)
+
+  This endpoint is in beta: requests must send `experimental-claude-tag-2026-10-21` in this header.
+
+  - `"computer-use-2024-10-22"`
+
+  - `"computer-use-2025-01-24"`
+
+  - `"output-128k-2025-02-19"`
+
+  - `"mcp-client-2025-04-04"`
+
+  - `"mcp-client-2025-11-20"`
+
+  - `"dev-full-thinking-2025-05-14"`
+
+  - `"interleaved-thinking-2025-05-14"`
+
+  - `"code-execution-2025-05-22"`
+
+  - `"context-1m-2025-08-07"`
+
+  - `"context-management-2025-06-27"`
+
+  - `"model-context-window-exceeded-2025-08-26"`
+
+  - `"fast-mode-2026-02-01"`
+
+  - `"output-300k-2026-03-24"`
+
+  - `"user-profiles-2026-03-24"`
+
+  - `"user-profiles-2026-08-18"`
+
+  - `"user-profiles-2026-09-04"`
+
+  - `"advisor-tool-2026-03-01"`
+
+  - `"managed-agents-2026-04-01"`
+
+  - `"dreaming-2026-04-21"`
+
+  - `"thinking-token-count-2026-05-13"`
+
+  - `"server-side-fallback-2026-06-01"`
+
+  - `"server-side-fallback-2026-07-01"`
+
+  - `"fallback-credit-2026-06-01"`
+
+  - `"fallback-credit-2026-07-01"`
+
+  - `"agent-memory-2026-07-22"`
+
+  - `"mid-conversation-tool-changes-2026-07-01"`
+
+  - `"compact-2026-01-12"`
+
+  - `"computer-use-2025-11-24"`
+
+  - `"mcp-tunnels-2026-06-22"`
+
+  - `"structured-outputs-2025-11-13"`
+
+  - `"task-budgets-2026-03-13"`
+
+  - `"thinking-display-updates-2026-08-18"`
+
+  - `"mid-conversation-output-config-2026-07-01"`
+
+  - `"thinking-binding-controls-2026-08-01"`
+
+  - `"mid-conversation-system-clear-at-2026-08-21"`
+
+  - `"compact-2026-09-04"`
+
+  - `"inline-tools-2026-09-15"`
+
+  - `"mcp-client-2026-09-15"`
+
+  - `"ce-plugins-2026-09-01"`
+
+  - `"spend-limit-reads-2026-09-26"`
+
+  - `"telemetry-destinations-2026-08-11"`
+
+  - `"webhooks-2026-10-07"`
+
+  - `"admin-user-sign-out-2026-10-08"`
+
+  - `"message-threads-2026-08-12"`
+
+  - `"analytics-usage-cost-2026-08-24"`
+
+  - `"experimental-claude-tag-2026-10-21"`
+
+  - `"admin-ip-allowlist-2026-10-22"`
+
+  - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
+
+  - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
+
+  - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
+
+  - `"user-profiles-billing-2026-10-01"`
+
+#### Returns
+
+- `beta_claude_tag_bundle_domain: object`
+
+  A network rule of a Bundle. It allows or blocks requests in the sessions that can use the Bundle.
+
+  - `type: "bundle_domain"`
+
+  - `id: string`
+
+    The Bundle Domain's identifier. Starts with `apr_`.
+
+  - `action: BetaClaudeTagBundleDomainAllow or BetaClaudeTagBundleDomainBlock`
+
+    What happens to those requests.
+
+    - `beta_claude_tag_bundle_domain_allow: object`
+
+      Let the requests through.
+
+      - `type: "allow"`
+
+    - `beta_claude_tag_bundle_domain_block: object`
+
+      Refuse the requests.
+
+      - `type: "block"`
+
+  - `bundle_id: string`
+
+    The Bundle's identifier. Starts with `capp_`.
+
+  - `created_at: string`
+
+    Time the Bundle Domain was created.
+
+    format: date-time
+
+  - `match: object`
+
+    The requests it covers.
+
+    - `condition: string`
+
+      A CEL expression that the requests also fit. Null when there is none. This API cannot set it.
+
+    - `hosts: array of string`
+
+      The hosts. An entry is a hostname, or `*.` followed by a domain, which covers the hosts under that domain and not the domain itself. `["*"]` covers every host. Never empty.
+
+    - `methods: array of BetaClaudeTagBundleDomainMethod`
+
+      The HTTP methods. Null for every method.
+
+      - `"GET"`
+
+      - `"HEAD"`
+
+      - `"POST"`
+
+      - `"PUT"`
+
+      - `"PATCH"`
+
+      - `"DELETE"`
+
+      - `"OPTIONS"`
+
+    - `path_patterns: array of string`
+
+      RE2 regular expressions for the paths. Null for every path.
+
+    - `ports: array of number`
+
+      The ports. Null for every port.
+
+  - `read_only: boolean`
+
+    True when this API cannot update or delete the Bundle Domain.
+
+  - `updated_at: string`
+
+    Time of the last change to the Bundle Domain.
+
+    format: date-time
+
+#### Errors
+
+Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=cli).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+- `api_key_scope_missing` (HTTP status 403)
+
+  The API key lacks the scope the request needs: `read:claude_tag` for a read, `write:claude_tag` for a change.
+
+- `claude_tag_writes_not_enabled` (HTTP status 403)
+
+  Changes through the Claude Tag API are not enabled for the organization.
+
+- `compliance_configuration_restricted` (HTTP status 403)
+
+  The organization's compliance configuration does not let Claude Tag store anything new.
+
+- `organization_level_scoped_api_key_required` (HTTP status 403)
+
+  The credential is not a scoped API key that is bound at the organization level.
+
+#### Example
+
+```bash
+ant beta:organization:claude-tag:bundles:domains retrieve \
+  --bundle-id capp_011CZkZjLP1cWxj5EtMmdgbq \
+  --domain-id apr_01SvpyRQK3nN6eH9uhRA7n1q
+```
+
+##### Response (200)
+
+```json
+{
+  "id": "apr_01SvpyRQK3nN6eH9uhRA7n1q",
+  "action": {
+    "type": "allow"
+  },
+  "bundle_id": "capp_011CZkZjLP1cWxj5EtMmdgbq",
+  "created_at": "2026-12-01T17:00:00Z",
+  "match": {
+    "condition": null,
+    "hosts": [
+      "example.com"
+    ],
+    "methods": [
+      "GET",
+      "HEAD",
+      "OPTIONS"
+    ],
+    "path_patterns": [
+      "^/docs(/|$)"
+    ],
+    "ports": [
+      443
+    ]
+  },
+  "read_only": false,
+  "type": "bundle_domain",
+  "updated_at": "2026-12-01T17:00:00Z"
+}
+```
+
+### Update Bundle Domain
+
+`$ ant beta:organization:claude-tag:bundles:domains update`
+
+**POST** `/v1/organizations/claude_tag/bundles/{bundle_id}/domains/{domain_id}`
+
+Change a Bundle Domain. It keeps its identifier. A field left out is unchanged, also inside `match`. A change of `action` must also send `ports`, `methods`, and `path_patterns`.
+
+#### Parameters
+
+- `--bundle-id: string` (path parameter)
+
+  The Bundle's identifier, starting with `capp_`.
+
+- `--domain-id: string` (path parameter)
+
+  The Bundle Domain's identifier, starting with `apr_`.
+
+- `--action: optional BetaClaudeTagBundleDomainAction`
+
+  What happens to those requests.
+
+  - `beta_claude_tag_bundle_domain_allow: object`
+
+    Let the requests through.
+
+    - `type: "allow"`
+
+  - `beta_claude_tag_bundle_domain_block: object`
+
+    Refuse the requests.
+
+    - `type: "block"`
+
+- `--match: optional BetaClaudeTagBundleDomainMatchUpdate`
+
+  The requests to cover.
+
+  - `hosts: optional array of string`
+
+    The hosts, as the whole list. An entry is a hostname, or `*.` followed by a domain. `*.example.com` does not cover `example.com` itself. To allow every host, send `["*"]`. You cannot use `*` in a block or with other hosts.
+
+  - `methods: optional array of BetaClaudeTagBundleDomainMethod`
+
+    The HTTP methods, as the whole list. Null covers every method, including `POST` and `DELETE`.
+
+    - `"GET"`
+
+    - `"HEAD"`
+
+    - `"POST"`
+
+    - `"PUT"`
+
+    - `"PATCH"`
+
+    - `"DELETE"`
+
+    - `"OPTIONS"`
+
+  - `path_patterns: optional array of string`
+
+    RE2 regular expressions for the paths, as the whole list. A pattern can match anywhere in the path. Null covers every path.
+
+  - `ports: optional array of number`
+
+    The port numbers, as the whole list. Null covers every port. It cannot be null for an allow.
+
+- `--beta: optional array of AnthropicBeta` (header parameter)
+
+  This endpoint is in beta: requests must send `experimental-claude-tag-2026-10-21` in this header.
+
+  - `"computer-use-2024-10-22"`
+
+  - `"computer-use-2025-01-24"`
+
+  - `"output-128k-2025-02-19"`
+
+  - `"mcp-client-2025-04-04"`
+
+  - `"mcp-client-2025-11-20"`
+
+  - `"dev-full-thinking-2025-05-14"`
+
+  - `"interleaved-thinking-2025-05-14"`
+
+  - `"code-execution-2025-05-22"`
+
+  - `"context-1m-2025-08-07"`
+
+  - `"context-management-2025-06-27"`
+
+  - `"model-context-window-exceeded-2025-08-26"`
+
+  - `"fast-mode-2026-02-01"`
+
+  - `"output-300k-2026-03-24"`
+
+  - `"user-profiles-2026-03-24"`
+
+  - `"user-profiles-2026-08-18"`
+
+  - `"user-profiles-2026-09-04"`
+
+  - `"advisor-tool-2026-03-01"`
+
+  - `"managed-agents-2026-04-01"`
+
+  - `"dreaming-2026-04-21"`
+
+  - `"thinking-token-count-2026-05-13"`
+
+  - `"server-side-fallback-2026-06-01"`
+
+  - `"server-side-fallback-2026-07-01"`
+
+  - `"fallback-credit-2026-06-01"`
+
+  - `"fallback-credit-2026-07-01"`
+
+  - `"agent-memory-2026-07-22"`
+
+  - `"mid-conversation-tool-changes-2026-07-01"`
+
+  - `"compact-2026-01-12"`
+
+  - `"computer-use-2025-11-24"`
+
+  - `"mcp-tunnels-2026-06-22"`
+
+  - `"structured-outputs-2025-11-13"`
+
+  - `"task-budgets-2026-03-13"`
+
+  - `"thinking-display-updates-2026-08-18"`
+
+  - `"mid-conversation-output-config-2026-07-01"`
+
+  - `"thinking-binding-controls-2026-08-01"`
+
+  - `"mid-conversation-system-clear-at-2026-08-21"`
+
+  - `"compact-2026-09-04"`
+
+  - `"inline-tools-2026-09-15"`
+
+  - `"mcp-client-2026-09-15"`
+
+  - `"ce-plugins-2026-09-01"`
+
+  - `"spend-limit-reads-2026-09-26"`
+
+  - `"telemetry-destinations-2026-08-11"`
+
+  - `"webhooks-2026-10-07"`
+
+  - `"admin-user-sign-out-2026-10-08"`
+
+  - `"message-threads-2026-08-12"`
+
+  - `"analytics-usage-cost-2026-08-24"`
+
+  - `"experimental-claude-tag-2026-10-21"`
+
+  - `"admin-ip-allowlist-2026-10-22"`
+
+  - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
+
+  - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
+
+  - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
+
+  - `"user-profiles-billing-2026-10-01"`
+
+#### Returns
+
+- `beta_claude_tag_bundle_domain: object`
+
+  A network rule of a Bundle. It allows or blocks requests in the sessions that can use the Bundle.
+
+  - `type: "bundle_domain"`
+
+  - `id: string`
+
+    The Bundle Domain's identifier. Starts with `apr_`.
+
+  - `action: BetaClaudeTagBundleDomainAllow or BetaClaudeTagBundleDomainBlock`
+
+    What happens to those requests.
+
+    - `beta_claude_tag_bundle_domain_allow: object`
+
+      Let the requests through.
+
+      - `type: "allow"`
+
+    - `beta_claude_tag_bundle_domain_block: object`
+
+      Refuse the requests.
+
+      - `type: "block"`
+
+  - `bundle_id: string`
+
+    The Bundle's identifier. Starts with `capp_`.
+
+  - `created_at: string`
+
+    Time the Bundle Domain was created.
+
+    format: date-time
+
+  - `match: object`
+
+    The requests it covers.
+
+    - `condition: string`
+
+      A CEL expression that the requests also fit. Null when there is none. This API cannot set it.
+
+    - `hosts: array of string`
+
+      The hosts. An entry is a hostname, or `*.` followed by a domain, which covers the hosts under that domain and not the domain itself. `["*"]` covers every host. Never empty.
+
+    - `methods: array of BetaClaudeTagBundleDomainMethod`
+
+      The HTTP methods. Null for every method.
+
+      - `"GET"`
+
+      - `"HEAD"`
+
+      - `"POST"`
+
+      - `"PUT"`
+
+      - `"PATCH"`
+
+      - `"DELETE"`
+
+      - `"OPTIONS"`
+
+    - `path_patterns: array of string`
+
+      RE2 regular expressions for the paths. Null for every path.
+
+    - `ports: array of number`
+
+      The ports. Null for every port.
+
+  - `read_only: boolean`
+
+    True when this API cannot update or delete the Bundle Domain.
+
+  - `updated_at: string`
+
+    Time of the last change to the Bundle Domain.
+
+    format: date-time
+
+#### Errors
+
+Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=cli).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+- `bundle_attachment_not_supported` (HTTP status 400)
+
+  The Bundle has an attachment this API does not support editing, so the Bundle can be changed only in claude.ai.
+
+- `bundle_on_call` (HTTP status 400)
+
+  This Bundle is managed in claude.ai and can't be changed through the API.
+
+- `cmek_not_ruled_out` (HTTP status 400)
+
+  The request is not supported for an organization that may use customer-managed encryption keys.
+
+- `cmek_operation_unsupported` (HTTP status 400)
+
+  The request is not supported for an organization that uses customer-managed encryption keys.
+
+- `credential_host_restricted` (HTTP status 400)
+
+  The organization has a network rule that blocks requests to a host in the request or requires approval for them.
+
+- `domain_limit_exceeded` (HTTP status 400)
+
+  The Bundle holds as many Bundle Domains as it can. Only a create returns this.
+
+- `domain_read_only` (HTTP status 400)
+
+  The Bundle Domain is read-only.
+
+- `api_key_scope_missing` (HTTP status 403)
+
+  The API key lacks the scope the request needs: `read:claude_tag` for a read, `write:claude_tag` for a change.
+
+- `claude_tag_writes_not_enabled` (HTTP status 403)
+
+  Changes through the Claude Tag API are not enabled for the organization.
+
+- `compliance_configuration_restricted` (HTTP status 403)
+
+  The organization's compliance configuration does not let Claude Tag store anything new.
+
+- `organization_level_scoped_api_key_required` (HTTP status 403)
+
+  The credential is not a scoped API key that is bound at the organization level.
+
+- `remote_sessions_not_enabled` (HTTP status 403)
+
+  Remote sessions are not enabled for the organization.
+
+- `domain_already_exists` (HTTP status 409)
+
+  Another Bundle Domain of the Bundle has the same `match` and `action`.
+
+- `slack_channel_set_up_settings_conflict` (HTTP status 409)
+
+  The request set the channel up, and something else then changed the channel or removed it. Nothing of `settings` was stored.
+
+#### Example
+
+```bash
+ant beta:organization:claude-tag:bundles:domains update \
+  --bundle-id capp_011CZkZjLP1cWxj5EtMmdgbq \
+  --domain-id apr_01SvpyRQK3nN6eH9uhRA7n1q
+```
+
+##### Response (200)
+
+```json
+{
+  "id": "apr_01SvpyRQK3nN6eH9uhRA7n1q",
+  "action": {
+    "type": "allow"
+  },
+  "bundle_id": "capp_011CZkZjLP1cWxj5EtMmdgbq",
+  "created_at": "2026-12-01T17:00:00Z",
+  "match": {
+    "condition": null,
+    "hosts": [
+      "example.com"
+    ],
+    "methods": [
+      "GET",
+      "HEAD",
+      "OPTIONS"
+    ],
+    "path_patterns": [
+      "^/docs(/|$)"
+    ],
+    "ports": [
+      443
+    ]
+  },
+  "read_only": false,
+  "type": "bundle_domain",
+  "updated_at": "2026-12-01T17:00:00Z"
+}
+```
+
+### Delete Bundle Domain
+
+`$ ant beta:organization:claude-tag:bundles:domains delete`
+
+**DELETE** `/v1/organizations/claude_tag/bundles/{bundle_id}/domains/{domain_id}`
+
+Delete a Bundle Domain. Requests that it allowed or blocked are then decided by what else covers them.
+
+#### Parameters
+
+- `--bundle-id: string` (path parameter)
+
+  The Bundle's identifier, starting with `capp_`.
+
+- `--domain-id: string` (path parameter)
+
+  The Bundle Domain's identifier, starting with `apr_`.
+
+- `--beta: optional array of AnthropicBeta` (header parameter)
+
+  This endpoint is in beta: requests must send `experimental-claude-tag-2026-10-21` in this header.
+
+  - `"computer-use-2024-10-22"`
+
+  - `"computer-use-2025-01-24"`
+
+  - `"output-128k-2025-02-19"`
+
+  - `"mcp-client-2025-04-04"`
+
+  - `"mcp-client-2025-11-20"`
+
+  - `"dev-full-thinking-2025-05-14"`
+
+  - `"interleaved-thinking-2025-05-14"`
+
+  - `"code-execution-2025-05-22"`
+
+  - `"context-1m-2025-08-07"`
+
+  - `"context-management-2025-06-27"`
+
+  - `"model-context-window-exceeded-2025-08-26"`
+
+  - `"fast-mode-2026-02-01"`
+
+  - `"output-300k-2026-03-24"`
+
+  - `"user-profiles-2026-03-24"`
+
+  - `"user-profiles-2026-08-18"`
+
+  - `"user-profiles-2026-09-04"`
+
+  - `"advisor-tool-2026-03-01"`
+
+  - `"managed-agents-2026-04-01"`
+
+  - `"dreaming-2026-04-21"`
+
+  - `"thinking-token-count-2026-05-13"`
+
+  - `"server-side-fallback-2026-06-01"`
+
+  - `"server-side-fallback-2026-07-01"`
+
+  - `"fallback-credit-2026-06-01"`
+
+  - `"fallback-credit-2026-07-01"`
+
+  - `"agent-memory-2026-07-22"`
+
+  - `"mid-conversation-tool-changes-2026-07-01"`
+
+  - `"compact-2026-01-12"`
+
+  - `"computer-use-2025-11-24"`
+
+  - `"mcp-tunnels-2026-06-22"`
+
+  - `"structured-outputs-2025-11-13"`
+
+  - `"task-budgets-2026-03-13"`
+
+  - `"thinking-display-updates-2026-08-18"`
+
+  - `"mid-conversation-output-config-2026-07-01"`
+
+  - `"thinking-binding-controls-2026-08-01"`
+
+  - `"mid-conversation-system-clear-at-2026-08-21"`
+
+  - `"compact-2026-09-04"`
+
+  - `"inline-tools-2026-09-15"`
+
+  - `"mcp-client-2026-09-15"`
+
+  - `"ce-plugins-2026-09-01"`
+
+  - `"spend-limit-reads-2026-09-26"`
+
+  - `"telemetry-destinations-2026-08-11"`
+
+  - `"webhooks-2026-10-07"`
+
+  - `"admin-user-sign-out-2026-10-08"`
+
+  - `"message-threads-2026-08-12"`
+
+  - `"analytics-usage-cost-2026-08-24"`
+
+  - `"experimental-claude-tag-2026-10-21"`
+
+  - `"admin-ip-allowlist-2026-10-22"`
+
+  - `"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
+
+  - `"efs-2026-10-01"`
+
+  - `"google-managed-data-controls-2026-09-01"`
+
+  - `"mcp-client-2026-11-21"`
+
+  - `"platform-efs-attestation-2026-11-05"`
+
+  - `"thinking-display-titles-2026-12-01"`
+
+  - `"user-profiles-billing-2026-10-01"`
+
+#### Returns
+
+- `beta_claude_tag_deleted_bundle_domain: object`
+
+  Confirms that a Bundle Domain was deleted.
+
+  - `type: "bundle_domain_deleted"`
+
+  - `bundle_domain_id: string`
+
+    The identifier the Bundle Domain had.
+
+#### Errors
+
+Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=cli).
+
+Each code below is the value of `error.details.error_code` in the response body.
+
+- `bundle_attachment_not_supported` (HTTP status 400)
+
+  The Bundle has an attachment this API does not support editing, so the Bundle can be changed only in claude.ai.
+
+- `bundle_on_call` (HTTP status 400)
+
+  This Bundle is managed in claude.ai and can't be changed through the API.
+
+- `domain_read_only` (HTTP status 400)
+
+  The Bundle Domain is read-only.
+
+- `api_key_scope_missing` (HTTP status 403)
+
+  The API key lacks the scope the request needs: `read:claude_tag` for a read, `write:claude_tag` for a change.
+
+- `claude_tag_writes_not_enabled` (HTTP status 403)
+
+  Changes through the Claude Tag API are not enabled for the organization.
+
+- `compliance_configuration_restricted` (HTTP status 403)
+
+  The organization's compliance configuration does not let Claude Tag store anything new.
+
+- `organization_level_scoped_api_key_required` (HTTP status 403)
+
+  The credential is not a scoped API key that is bound at the organization level.
+
+- `slack_channel_set_up_settings_conflict` (HTTP status 409)
+
+  The request set the channel up, and something else then changed the channel or removed it. Nothing of `settings` was stored.
+
+#### Example
+
+```bash
+ant beta:organization:claude-tag:bundles:domains delete \
+  --bundle-id capp_011CZkZjLP1cWxj5EtMmdgbq \
+  --domain-id apr_01SvpyRQK3nN6eH9uhRA7n1q
+```
+
+##### Response (200)
+
+```json
+{
+  "bundle_domain_id": "bundle_domain_id",
+  "type": "bundle_domain_deleted"
 }
 ```
 

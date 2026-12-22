@@ -1396,3 +1396,27 @@ for batch in client.messages.batches.results(
 ):
     print(batch)
 ```
+
+## Example (Claude Platform on AWS)
+
+```python
+from anthropic import AnthropicAWS
+
+client = AnthropicAWS()
+for batch in client.messages.batches.results(
+    message_batch_id="message_batch_id",
+):
+    print(batch)
+```
+
+## Example (Google Cloud, Anthropic managed)
+
+```python
+from anthropic import AnthropicGoogleCloud
+
+client = AnthropicGoogleCloud()
+for batch in client.messages.batches.results(
+    message_batch_id="message_batch_id",
+):
+    print(batch)
+```

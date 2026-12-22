@@ -137,6 +137,8 @@ Get Skill
 
   - `"user-profiles-billing-2026-10-01"`
 
+  - `"resumption-2026-10-08"`
+
 - `workspace_id: Optional[str]` (header parameter)
 
   Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`).
@@ -256,4 +258,40 @@ print(beta_skill.id)
   "type": "skill",
   "updated_at": "2024-10-30T23:58:27.427722Z"
 }
+```
+
+## Example (Claude Platform on AWS)
+
+```python
+from anthropic import AnthropicAWS
+
+client = AnthropicAWS()
+beta_skill = client.beta.skills.retrieve(
+    skill_id="skill_id",
+)
+print(beta_skill.id)
+```
+
+## Example (Google Cloud, Anthropic managed)
+
+```python
+from anthropic import AnthropicGoogleCloud
+
+client = AnthropicGoogleCloud()
+beta_skill = client.beta.skills.retrieve(
+    skill_id="skill_id",
+)
+print(beta_skill.id)
+```
+
+## Example (Microsoft Foundry)
+
+```python
+from anthropic import AnthropicFoundry
+
+client = AnthropicFoundry()
+beta_skill = client.beta.skills.retrieve(
+    skill_id="skill_id",
+)
+print(beta_skill.id)
 ```

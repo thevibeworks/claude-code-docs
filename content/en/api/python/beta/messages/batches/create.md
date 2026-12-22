@@ -3969,6 +3969,32 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
       Configuration options for the model's output, such as the output format.
 
+    - `resumption: Optional[BetaResumptionParam]`
+
+      With `{"type": "enabled"}`, a response that stops at `max_tokens`, the server timeout, `pause_turn` or a refusal leaves any incomplete block out of `content`, and `stop_details.resumption` says whether a token continues the turn. After a refusal, the token is for another model. `{"type": "disabled"}`, the default, returns no token.
+
+      - `class BetaResumptionEnabledParam`
+
+        Pause the turn at a limit.
+
+        - `type: Literal["enabled"]`
+
+        - `token: Optional[str]`
+
+          The token in `stop_details.resumption` of the response that this request continues.
+
+      - `class BetaResumptionDisabledParam`
+
+        End the response at a limit.
+
+        - `type: Literal["disabled"]`
+
+    - `server_timeout_minutes: Optional[int]`
+
+      How many minutes the server works on the request: an integer from 15 to 60. The default is 60. The value is an upper bound and is not precise. A request that is still running at the timeout ends in a `timeout_error`. With `resumption` enabled, it ends with `stop_reason: "server_timeout"` instead, unless it has no new output or the server cannot stop it cleanly. A client that enables `resumption` can set its own timeout to the same value.
+
+      minimum: 15, maximum: 60
+
     - `service_tier: Optional[Literal["auto", "standard_only"]]`
 
       Determines whether to use priority capacity (if available) or standard capacity for this request.
@@ -4393,6 +4419,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
   - `"user-profiles-billing-2026-10-01"`
 
+  - `"resumption-2026-10-08"`
+
 - `user_profile_id: Optional[str]` (header parameter)
 
   The user profile ID to attribute the requests in this batch to. Use when acting on behalf of a party other than your organization. Applies to every request in the batch; an individual request whose `user_profile_id` body field conflicts with this header is errored.
@@ -4593,4 +4621,56 @@ print(beta_message_batch.id)
   "results_url": "https://api.anthropic.com/v1/messages/batches/msgbatch_013Zva2CMHLNnXjNJJKqJ2EF/results",
   "type": "message_batch"
 }
+```
+
+## Example (Claude Platform on AWS)
+
+```python
+from anthropic import AnthropicAWS
+
+client = AnthropicAWS()
+beta_message_batch = client.beta.messages.batches.create(
+    requests=[
+        {
+            "custom_id": "my-custom-id-1",
+            "params": {
+                "max_tokens": 1024,
+                "messages": [
+                    {
+                        "content": "Hello, world",
+                        "role": "user",
+                    }
+                ],
+                "model": "claude-opus-5-5",
+            },
+        }
+    ],
+)
+print(beta_message_batch.id)
+```
+
+## Example (Google Cloud, Anthropic managed)
+
+```python
+from anthropic import AnthropicGoogleCloud
+
+client = AnthropicGoogleCloud()
+beta_message_batch = client.beta.messages.batches.create(
+    requests=[
+        {
+            "custom_id": "my-custom-id-1",
+            "params": {
+                "max_tokens": 1024,
+                "messages": [
+                    {
+                        "content": "Hello, world",
+                        "role": "user",
+                    }
+                ],
+                "model": "claude-opus-5-5",
+            },
+        }
+    ],
+)
+print(beta_message_batch.id)
 ```

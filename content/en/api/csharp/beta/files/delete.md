@@ -135,6 +135,8 @@ Delete File
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
 
+    - `Resumption2026_10_08("resumption-2026-10-08")`
+
   - `string workspaceID` (header parameter)
 
     Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`).
@@ -195,4 +197,58 @@ Console.WriteLine(betaDeletedFile);
   "id": "file_011CNha8iCJcU1wXNR6q4V8w",
   "type": "file_deleted"
 }
+```
+
+## Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Files;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+FileDeleteParams parameters = new() { FileID = "file_id" };
+
+var betaDeletedFile = await client.Beta.Files.Delete(parameters);
+
+Console.WriteLine(betaDeletedFile);
+```
+
+## Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Files;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+FileDeleteParams parameters = new() { FileID = "file_id" };
+
+var betaDeletedFile = await client.Beta.Files.Delete(parameters);
+
+Console.WriteLine(betaDeletedFile);
+```
+
+## Example (Microsoft Foundry)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Files;
+
+using Anthropic.Foundry;
+
+var client = new AnthropicFoundryClient(
+    DefaultAnthropicFoundryCredentials.FromEnv()
+        ?? throw new InvalidOperationException("Set ANTHROPIC_FOUNDRY_RESOURCE and ANTHROPIC_FOUNDRY_API_KEY.")
+);
+
+FileDeleteParams parameters = new() { FileID = "file_id" };
+
+var betaDeletedFile = await client.Beta.Files.Delete(parameters);
+
+Console.WriteLine(betaDeletedFile);
 ```

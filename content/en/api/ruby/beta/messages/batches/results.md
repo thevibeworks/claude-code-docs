@@ -139,6 +139,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
   - `:"user-profiles-billing-2026-10-01"`
 
+  - `:"resumption-2026-10-08"`
+
 - `workspace_id: optional String` (header parameter)
 
   Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`).
@@ -3355,98 +3357,93 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
           This will always be `"assistant"`.
 
-        - `stop_details: BetaRefusalStopDetails | nil`
+        - `stop_details: BetaStopDetails | nil`
 
           Structured information about why model output stopped.
 
           This is `null` when the `stop_reason` has no additional detail to report.
 
-          - `type: :refusal`
+          - `class BetaRefusalStopDetails`
 
-          - `category: :cyber | :bio | :frontier_llm | 3 more | nil`
+            Structured information about a refusal.
 
-            The policy category that triggered the refusal.
+          - `class BetaPauseStopDetails`
 
-            `null` when the refusal doesn't map to a named category.
+            The server paused the turn. The caller continues it by sending the request again with the response's content at the end of `messages` in an `assistant` message. That request also sends the token, or disables `resumption`.
 
-            - `:cyber`
+            - `type: :pause_turn`
 
-              The request could enable cyber harm, such as malware or exploit development. Benign cybersecurity work can also trigger this category.
+            - `resumption: BetaStopDetailsResumption`
 
-            - `:bio`
+              Whether this stop has a token.
 
-              The request could enable biological harm, such as dangerous lab methods. Beneficial life sciences work can also trigger this category.
+              - `class BetaResumptionAvailable`
 
-            - `:frontier_llm`
+                This stop has a token.
 
-              The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
+                - `type: :available`
 
-            - `:reasoning_extraction`
+                - `token: String`
 
-              The request asks the model to reproduce its internal reasoning in the response text. To get reasoning in a structured form instead, use [adaptive thinking](https://platform.claude.com/docs/en/build-with-claude/adaptive-thinking?sdk_languages=ruby).
+                  Opaque token that continues the turn. Send the request again with the response's content at the end of `messages` in an `assistant` message, and `resumption` set to `{"type": "enabled", "token": "..."}`, using this value as the token.
 
-            - `:general_harms`
+                  Store the token and send it back unchanged, within 24 hours. It can be far larger than the rest of the response, and its size and encoding can change.
 
-              The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
+              - `class BetaResumptionUnavailable`
 
-            - `:cryptanalysis`
+                This stop has no token.
 
-              The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
+                - `type: :unavailable`
 
-          - `explanation: String | nil`
+          - `class BetaMaxTokensStopDetails`
 
-            Human-readable explanation of the refusal.
+            The response reached `max_tokens`.
 
-            This text is not guaranteed to be stable. `null` when no explanation is available for the category.
+            - `type: :max_tokens`
 
-          - `fallback_credit_token: String | nil`
+            - `resumption: BetaStopDetailsResumption`
 
-            Opaque code that refunds the cache-miss cost when retrying this refused
-            request on the fallback model. Pass it as `fallback_credit_token` on the
-            retry request. Expires 5 minutes after the refusal.
+              Whether this stop has a token.
 
-            The retry is sent either with the same request body (`system`, `messages`,
-            `tools`, and other render-shaping fields), or with the same body plus one
-            appended `assistant` message whose content is the partial text (with any
-            trailing whitespace stripped from the final text block) and paired
-            server-tool blocks from this refusal — which also authorizes that
-            appended turn as an assistant-prefill continuation on models that otherwise
-            disallow prefill. A token minted mid-server-tool-loop whose partial content
-            was continuable may only be redeemed the second way — if a same-body retry
-            is rejected with a 400 saying the token must be redeemed by continuing the
-            partial response, retry the second way instead. Either way: same workspace,
-            same platform; a mismatch is a 400. Resending a token for an already-warm
-            prefix is permitted but yields no additional credit.
+          - `class BetaServerTimeoutStopDetails`
 
-            `null` when the refused model isn't eligible for a fallback credit.
+            The response reached the server timeout.
 
-          - `fallback_has_prefill_claim: bool | nil`
+            - `type: :server_timeout`
 
-            Whether the accompanying `fallback_credit_token` may be redeemed with the
-            appended-assistant retry form. Only set when `fallback_credit_token` is
-            present.
+            - `resumption: BetaStopDetailsResumption`
 
-            `true`: retry by resending the same request body plus one appended
-            `assistant` message whose content is this response's `content` with any
-            trailing whitespace stripped from the final text block and unpaired
-            `tool_use` blocks omitted (the same appended-turn shape described on
-            `fallback_credit_token`), with the token attached. `false`: retry by
-            resending the original request body unchanged, with the token attached —
-            the appended-assistant form is not available for this refusal (no
-            continuable partial content, or the request uses `output_format` or a
-            `tool_choice` that forces tool use). One exception: when the request used
-            `output_format` or a forced `tool_choice` and the refusal arrived after
-            server tools (including MCP connector tools) had already executed, the
-            token may not be redeemable by either retry form; if the exact-body retry
-            is then rejected with a 400 saying the token must be redeemed by
-            continuing the partial response, discard the token and retry without it.
+              Whether this stop has a token.
 
-            Advisory: if an appended-assistant retry is rejected with a 400 despite
-            `true`, fall back to resending the original request body with the token.
+          - `class BetaEndTurnStopDetails`
 
-          - `recommended_model: String | nil`
+            The model reached a natural stopping point.
 
-            The server's suggested retry target for this refusal. Populated when a fallback attempt could not be made (the fallback model's rate limit was exhausted, or it was overloaded); names the fallback model the caller can retry directly. Null otherwise.
+            - `type: :end_turn`
+
+          - `class BetaToolUseStopDetails`
+
+            The model called one or more tools.
+
+            - `type: :tool_use`
+
+          - `class BetaStopSequenceStopDetails`
+
+            The model wrote a stop sequence.
+
+            - `type: :stop_sequence`
+
+          - `class BetaCompactionStopDetails`
+
+            The server compacted the conversation.
+
+            - `type: :compaction`
+
+          - `class BetaModelContextWindowExceededStopDetails`
+
+            The turn filled the model's context window.
+
+            - `type: :model_context_window_exceeded`
 
         - `stop_reason: BetaStopReason | nil`
 
@@ -3474,6 +3471,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
           - `:tool_use`
 
           - `:pause_turn`
+
+          - `:server_timeout`
 
           - `:compaction`
 
@@ -3852,6 +3851,92 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
             - `:fast`
 
+        - `incomplete_content: optional Array[BetaIncompleteContentBlock]`
+
+          The block that was left out of `content` because the response stopped before the block finished. `[]` when no block was left out or the block is not shown, and in `message_start`: a streaming client builds the list from the block that closes with `incomplete: true`. Do not send an item back in a request.
+
+          - `class BetaIncompleteTextBlock`
+
+            - `type: :incomplete_text`
+
+            - `citations: Array[BetaTextCitation] | nil`
+
+              - `class BetaCitationCharLocation`
+
+              - `class BetaCitationPageLocation`
+
+              - `class BetaCitationContentBlockLocation`
+
+              - `class BetaCitationsWebSearchResultLocation`
+
+              - `class BetaCitationSearchResultLocation`
+
+            - `text: String`
+
+          - `class BetaIncompleteThinkingBlock`
+
+            - `type: :incomplete_thinking`
+
+            - `thinking: String`
+
+          - `class BetaIncompleteToolUseBlock`
+
+            - `type: :incomplete_tool_use`
+
+            - `name: String`
+
+            - `partial_json: String`
+
+              The input so far. It can be empty, and it can be invalid JSON.
+
+            - `tool_use_id: String`
+
+            - `toolset_name: String | nil`
+
+            - `caller_: optional BetaToolUseCaller`
+
+              Which party invoked the tool call: the model directly, or a server tool on its behalf.
+
+              - `class BetaDirectCaller`
+
+                Tool invocation directly from the model.
+
+              - `class BetaServerToolCaller`
+
+                Tool invocation generated by a server-side tool.
+
+              - `class BetaServerToolCaller20260120`
+
+          - `class BetaIncompleteServerToolUseBlock`
+
+            - `type: :incomplete_server_tool_use`
+
+            - `name: String`
+
+            - `partial_json: String`
+
+              The input so far. It can be empty, and it can be invalid JSON.
+
+            - `tool_use_id: String`
+
+            - `caller_: optional BetaToolUseCaller`
+
+              Which party invoked the tool call: the model directly, or a server tool on its behalf.
+
+          - `class BetaIncompleteMCPToolUseBlock`
+
+            - `type: :incomplete_mcp_tool_use`
+
+            - `name: String`
+
+            - `partial_json: String`
+
+              The input so far. It can be empty, and it can be invalid JSON.
+
+            - `server_name: String`
+
+            - `tool_use_id: String`
+
         - `input_transformations: optional Array[BetaInputTransformation] | nil`
 
           Changes the API made to the request's input before showing it to the model,
@@ -4076,6 +4161,34 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 require "anthropic"
 
 anthropic = Anthropic::Client.new(api_key: "my-anthropic-api-key")
+
+stream = anthropic.beta.messages.batches.results_streaming("message_batch_id")
+
+stream.each do |batch|
+  puts(batch)
+end
+```
+
+## Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+stream = anthropic.beta.messages.batches.results_streaming("message_batch_id")
+
+stream.each do |batch|
+  puts(batch)
+end
+```
+
+## Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
 
 stream = anthropic.beta.messages.batches.results_streaming("message_batch_id")
 

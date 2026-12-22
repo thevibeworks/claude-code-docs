@@ -30,6 +30,30 @@ const betaUserProfile = await client.beta.userProfiles.create({});
 console.log(betaUserProfile.id);
 ```
 
+### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaUserProfile = await client.beta.userProfiles.create({});
+
+console.log(betaUserProfile.id);
+```
+
+### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const betaUserProfile = await client.beta.userProfiles.create({});
+
+console.log(betaUserProfile.id);
+```
+
 ### Example response (200)
 
 ```json
@@ -332,6 +356,32 @@ for await (const betaUserProfile of client.beta.userProfiles.list()) {
 }
 ```
 
+### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+// Automatically fetches more pages as needed.
+for await (const betaUserProfile of client.beta.userProfiles.list()) {
+  console.log(betaUserProfile.id);
+}
+```
+
+### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+// Automatically fetches more pages as needed.
+for await (const betaUserProfile of client.beta.userProfiles.list()) {
+  console.log(betaUserProfile.id);
+}
+```
+
 ### Example response (200)
 
 ```json
@@ -425,6 +475,34 @@ const betaUserProfile = await client.beta.userProfiles.retrieve(
 console.log(betaUserProfile.id);
 ```
 
+### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaUserProfile = await client.beta.userProfiles.retrieve(
+  "uprof_011CZkZCu8hGbp5mYRQgUmz9"
+);
+
+console.log(betaUserProfile.id);
+```
+
+### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const betaUserProfile = await client.beta.userProfiles.retrieve(
+  "uprof_011CZkZCu8hGbp5mYRQgUmz9"
+);
+
+console.log(betaUserProfile.id);
+```
+
 ### Example response (200)
 
 ```json
@@ -500,6 +578,36 @@ import Anthropic from "@anthropic-ai/sdk";
 const client = new Anthropic({
   apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
 });
+
+const betaUserProfile = await client.beta.userProfiles.update(
+  "uprof_011CZkZCu8hGbp5mYRQgUmz9",
+  {}
+);
+
+console.log(betaUserProfile.id);
+```
+
+### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaUserProfile = await client.beta.userProfiles.update(
+  "uprof_011CZkZCu8hGbp5mYRQgUmz9",
+  {}
+);
+
+console.log(betaUserProfile.id);
+```
+
+### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
 
 const betaUserProfile = await client.beta.userProfiles.update(
   "uprof_011CZkZCu8hGbp5mYRQgUmz9",
@@ -606,6 +714,34 @@ const betaDeletedUserProfile = await client.beta.userProfiles.delete(
 console.log(betaDeletedUserProfile.id);
 ```
 
+### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaDeletedUserProfile = await client.beta.userProfiles.delete(
+  "uprof_011CZkZCu8hGbp5mYRQgUmz9"
+);
+
+console.log(betaDeletedUserProfile.id);
+```
+
+### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const betaDeletedUserProfile = await client.beta.userProfiles.delete(
+  "uprof_011CZkZCu8hGbp5mYRQgUmz9"
+);
+
+console.log(betaDeletedUserProfile.id);
+```
+
 ### Example response (200)
 
 ```json
@@ -671,6 +807,34 @@ const betaUserProfileEnrollmentURL = await client.beta.userProfiles.createEnroll
 console.log(betaUserProfileEnrollmentURL.expires_at);
 ```
 
+### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaUserProfileEnrollmentURL = await client.beta.userProfiles.createEnrollmentURL(
+  "uprof_011CZkZCu8hGbp5mYRQgUmz9"
+);
+
+console.log(betaUserProfileEnrollmentURL.expires_at);
+```
+
+### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const betaUserProfileEnrollmentURL = await client.beta.userProfiles.createEnrollmentURL(
+  "uprof_011CZkZCu8hGbp5mYRQgUmz9"
+);
+
+console.log(betaUserProfileEnrollmentURL.expires_at);
+```
+
 ### Example response (200)
 
 ```json
@@ -728,6 +892,21 @@ import Anthropic from "@anthropic-ai/sdk";
 const client = new Anthropic({
   apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
 });
+
+const betaUserProfileActionURL = await client.beta.userProfiles.actionURLs.create(
+  "uprof_011CZkZCu8hGbp5mYRQgUmz9",
+  { action: { type: "enroll_end_user" } }
+);
+
+console.log(betaUserProfileActionURL.expires_at);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
 
 const betaUserProfileActionURL = await client.beta.userProfiles.actionURLs.create(
   "uprof_011CZkZCu8hGbp5mYRQgUmz9",
@@ -803,6 +982,36 @@ import Anthropic from "@anthropic-ai/sdk";
 const client = new Anthropic({
   apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
 });
+
+// Automatically fetches more pages as needed.
+for await (const betaEligibilityList of client.beta.userProfiles.eligibilityLists.list({
+  policy: "policy"
+})) {
+  console.log(betaEligibilityList.id);
+}
+```
+
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+// Automatically fetches more pages as needed.
+for await (const betaEligibilityList of client.beta.userProfiles.eligibilityLists.list({
+  policy: "policy"
+})) {
+  console.log(betaEligibilityList.id);
+}
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
 
 // Automatically fetches more pages as needed.
 for await (const betaEligibilityList of client.beta.userProfiles.eligibilityLists.list({
@@ -910,6 +1119,34 @@ const betaEligibilityList = await client.beta.userProfiles.eligibilityLists.retr
 console.log(betaEligibilityList.id);
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaEligibilityList = await client.beta.userProfiles.eligibilityLists.retrieve(
+  "elst_011CZkZEw1jJdr7oATSiWoB2"
+);
+
+console.log(betaEligibilityList.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const betaEligibilityList = await client.beta.userProfiles.eligibilityLists.retrieve(
+  "elst_011CZkZEw1jJdr7oATSiWoB2"
+);
+
+console.log(betaEligibilityList.id);
+```
+
 #### Example response (200)
 
 ```json
@@ -967,6 +1204,40 @@ import Anthropic from "@anthropic-ai/sdk";
 const client = new Anthropic({
   apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
 });
+
+const response = await client.beta.userProfiles.eligibilityLists.download(
+  "elst_011CZkZEw1jJdr7oATSiWoB2"
+);
+
+console.log(response);
+
+const content = await response.blob();
+console.log(content);
+```
+
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const response = await client.beta.userProfiles.eligibilityLists.download(
+  "elst_011CZkZEw1jJdr7oATSiWoB2"
+);
+
+console.log(response);
+
+const content = await response.blob();
+console.log(content);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
 
 const response = await client.beta.userProfiles.eligibilityLists.download(
   "elst_011CZkZEw1jJdr7oATSiWoB2"

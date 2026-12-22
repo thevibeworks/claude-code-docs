@@ -141,6 +141,8 @@ Remove a Slack channel from Claude Tag. This deletes the channel's stored settin
 
   - `"user-profiles-billing-2026-10-01"`
 
+  - `"resumption-2026-10-08"`
+
 ## Returns
 
 - `BetaClaudeTagDeletedSlackChannel object`

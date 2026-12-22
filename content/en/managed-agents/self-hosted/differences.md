@@ -63,9 +63,10 @@ Check the code that sends events and monitors sessions for these differences:
 
 ### Messages and tool results
 
-Images, documents, and long tool results have these limits:
+Images, documents, and long tool results work differently in these ways:
 
 * **Images and documents sent by URL might not load:** A `url` source in a user message loads if your server calls the Claude API with no model gateway. Otherwise, the model gets only the URL. Use a `base64` source or, for a document, a `text` source.
+* **Your server’s web and MCP settings don’t cover images and documents sent by URL:** The Claude API can load them from any site, even with web tools off. A URL can carry data to the site that it names. Check the URLs in messages from untrusted sources before you send them to a session. An organization admin can also [turn off images and PDFs by URL](https://platform.claude.com/docs/en/build-with-claude/vision#turn-off-images-and-pdfs-by-url) in the Claude Console. Do this in the organization that your server’s Developer API key belongs to. The setting applies to every application in that organization.
 * **Workers can’t return images or documents by URL:** Your server returns a `400` error for a worker’s tool result that has a `url` source.
 * **Long text in a custom tool result is cut without warning:** Return only what the agent needs.
 * **Large documents and search results can end the session:** Keep them small enough to fit the model’s context window.

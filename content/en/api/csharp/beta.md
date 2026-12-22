@@ -55,6 +55,56 @@ url: https://platform.claude.com/docs/en/api/csharp/beta
 
   - `JsonElement ErrorCode = "cmek_operation_unsupported"`
 
+### Beta Credential Already Exists Error Details
+
+- `class BetaCredentialAlreadyExistsErrorDetails`
+
+  - `required string CredentialID`
+
+    That credential's identifier, starting with `apc_`.
+
+  - `JsonElement ErrorCode = "credential_already_exists"`
+
+### Beta Credential Auth Required Error Details
+
+- `class BetaCredentialAuthRequiredErrorDetails`
+
+  - `JsonElement ErrorCode = "credential_auth_required"`
+
+### Beta Credential Host In Use Error Details
+
+- `class BetaCredentialHostInUseErrorDetails`
+
+  - `required string CredentialID`
+
+    That credential's identifier, starting with `apc_`.
+
+  - `JsonElement ErrorCode = "credential_host_in_use"`
+
+### Beta Credential Host Not Allowed Error Details
+
+- `class BetaCredentialHostNotAllowedErrorDetails`
+
+  - `JsonElement ErrorCode = "credential_host_not_allowed"`
+
+### Beta Credential Host Restricted Error Details
+
+- `class BetaCredentialHostRestrictedErrorDetails`
+
+  - `JsonElement ErrorCode = "credential_host_restricted"`
+
+### Beta Credential Limit Exceeded Error Details
+
+- `class BetaCredentialLimitExceededErrorDetails`
+
+  - `JsonElement ErrorCode = "credential_limit_exceeded"`
+
+### Beta Credential Read Only Error Details
+
+- `class BetaCredentialReadOnlyErrorDetails`
+
+  - `JsonElement ErrorCode = "credential_read_only"`
+
 ### Beta Currency
 
 - `enum BetaCurrency`
@@ -451,6 +501,76 @@ HTTP status 400, error code `cmek_operation_unsupported`
 
     - `JsonElement ErrorCode = "cmek_operation_unsupported"`
 
+### AnthropicBetaCredentialAuthRequiredException
+
+HTTP status 400, error code `credential_auth_required`
+
+- `class AnthropicBetaCredentialAuthRequiredException : AnthropicBadRequestException`
+
+  The update lets the credential match a request that it did not match before, or changes a setting in `auth`, and leaves the secret out.
+
+  - `string ErrorCode = "credential_auth_required"`
+
+  - `BetaCredentialAuthRequiredErrorDetails Details`
+
+    - `JsonElement ErrorCode = "credential_auth_required"`
+
+### AnthropicBetaCredentialHostNotAllowedException
+
+HTTP status 400, error code `credential_host_not_allowed`
+
+- `class AnthropicBetaCredentialHostNotAllowedException : AnthropicBadRequestException`
+
+  The request includes a host that no credential may reach.
+
+  - `string ErrorCode = "credential_host_not_allowed"`
+
+  - `BetaCredentialHostNotAllowedErrorDetails Details`
+
+    - `JsonElement ErrorCode = "credential_host_not_allowed"`
+
+### AnthropicBetaCredentialHostRestrictedException
+
+HTTP status 400, error code `credential_host_restricted`
+
+- `class AnthropicBetaCredentialHostRestrictedException : AnthropicBadRequestException`
+
+  The organization has a network rule that blocks requests to a host in the request or requires approval for them.
+
+  - `string ErrorCode = "credential_host_restricted"`
+
+  - `BetaCredentialHostRestrictedErrorDetails Details`
+
+    - `JsonElement ErrorCode = "credential_host_restricted"`
+
+### AnthropicBetaCredentialLimitExceededException
+
+HTTP status 400, error code `credential_limit_exceeded`
+
+- `class AnthropicBetaCredentialLimitExceededException : AnthropicBadRequestException`
+
+  The Bundle holds as many credentials as it can. Only a create returns this.
+
+  - `string ErrorCode = "credential_limit_exceeded"`
+
+  - `BetaCredentialLimitExceededErrorDetails Details`
+
+    - `JsonElement ErrorCode = "credential_limit_exceeded"`
+
+### AnthropicBetaCredentialReadOnlyException
+
+HTTP status 400, error code `credential_read_only`
+
+- `class AnthropicBetaCredentialReadOnlyException : AnthropicBadRequestException`
+
+  The credential is read-only: it is changed in claude.ai.
+
+  - `string ErrorCode = "credential_read_only"`
+
+  - `BetaCredentialReadOnlyErrorDetails Details`
+
+    - `JsonElement ErrorCode = "credential_read_only"`
+
 ### AnthropicBetaExternalKeyNotFoundException
 
 HTTP status 400, error code `external_key_not_found`
@@ -604,6 +724,42 @@ HTTP status 403, error code `remote_sessions_not_enabled`
   - `BetaRemoteSessionsNotEnabledErrorDetails Details`
 
     - `JsonElement ErrorCode = "remote_sessions_not_enabled"`
+
+### AnthropicBetaCredentialAlreadyExistsException
+
+HTTP status 409, error code `credential_already_exists`
+
+- `class AnthropicBetaCredentialAlreadyExistsException : AnthropicConflictException`
+
+  Another credential of the Bundle has the same `allowed_hosts` and `path_prefixes`.
+
+  - `string ErrorCode = "credential_already_exists"`
+
+  - `BetaCredentialAlreadyExistsErrorDetails Details`
+
+    - `required string CredentialID`
+
+      That credential's identifier, starting with `apc_`.
+
+    - `JsonElement ErrorCode = "credential_already_exists"`
+
+### AnthropicBetaCredentialHostInUseException
+
+HTTP status 409, error code `credential_host_in_use`
+
+- `class AnthropicBetaCredentialHostInUseException : AnthropicConflictException`
+
+  `allowed_hosts` covers a host that a read-only credential of the Bundle also covers.
+
+  - `string ErrorCode = "credential_host_in_use"`
+
+  - `BetaCredentialHostInUseErrorDetails Details`
+
+    - `required string CredentialID`
+
+      That credential's identifier, starting with `apc_`.
+
+    - `JsonElement ErrorCode = "credential_host_in_use"`
 
 ### AnthropicBetaGcpProjectControlledByAnotherOrganizationException
 
@@ -1154,6 +1310,44 @@ await foreach (var item in page.Paginate())
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Models;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+ModelListParams parameters = new();
+
+var page = await client.Beta.Models.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Models;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+ModelListParams parameters = new();
+
+var page = await client.Beta.Models.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
 ### Get a Model
 
 `BetaModelInfo Beta.Models.Retrieve(parameters, cancellationToken = default)`
@@ -1638,6 +1832,40 @@ Console.WriteLine(betaModelInfo);
   "retires_at": "2019-12-27T18:11:19.117Z",
   "type": "model"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Models;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+ModelRetrieveParams parameters = new() { ModelID = "model_id" };
+
+var betaModelInfo = await client.Beta.Models.Retrieve(parameters);
+
+Console.WriteLine(betaModelInfo);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Models;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+ModelRetrieveParams parameters = new() { ModelID = "model_id" };
+
+var betaModelInfo = await client.Beta.Models.Retrieve(parameters);
+
+Console.WriteLine(betaModelInfo);
 ```
 
 ## Beta › Messages
@@ -10057,6 +10285,101 @@ var betaMessage = await client.Beta.Messages.Create(parameters);
 Console.WriteLine(betaMessage);
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Messages;
+using Messages = Anthropic.Models.Messages;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+MessageCreateParams parameters = new()
+{
+    MaxTokens = 1024,
+    Messages = [new BetaUserMessageParam("Hello, world")],
+    Model = Messages::Model.ClaudeOpus5_5,
+};
+
+var betaMessage = await client.Beta.Messages.Create(parameters);
+
+Console.WriteLine(betaMessage);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Messages;
+using Messages = Anthropic.Models.Messages;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+MessageCreateParams parameters = new()
+{
+    MaxTokens = 1024,
+    Messages = [new BetaUserMessageParam("Hello, world")],
+    Model = Messages::Model.ClaudeOpus5_5,
+};
+
+var betaMessage = await client.Beta.Messages.Create(parameters);
+
+Console.WriteLine(betaMessage);
+```
+
+#### Example (Microsoft Foundry)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Messages;
+using Messages = Anthropic.Models.Messages;
+
+using Anthropic.Foundry;
+
+var client = new AnthropicFoundryClient(
+    DefaultAnthropicFoundryCredentials.FromEnv()
+        ?? throw new InvalidOperationException("Set ANTHROPIC_FOUNDRY_RESOURCE and ANTHROPIC_FOUNDRY_API_KEY.")
+);
+
+MessageCreateParams parameters = new()
+{
+    MaxTokens = 1024,
+    Messages = [new BetaUserMessageParam("Hello, world")],
+    Model = Messages::Model.ClaudeOpus5_5,
+};
+
+var betaMessage = await client.Beta.Messages.Create(parameters);
+
+Console.WriteLine(betaMessage);
+```
+
+#### Example (Google Cloud, Google managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Messages;
+using Messages = Anthropic.Models.Messages;
+
+using Anthropic.Vertex;
+
+var client = new AnthropicVertexClient(new AnthropicVertexCredentials("global", "MY_PROJECT_ID"));
+
+MessageCreateParams parameters = new()
+{
+    MaxTokens = 1024,
+    Messages = [new BetaUserMessageParam("Hello, world")],
+    Model = Messages::Model.ClaudeOpus5_5,
+};
+
+var betaMessage = await client.Beta.Messages.Create(parameters);
+
+Console.WriteLine(betaMessage);
+```
+
 ### Count tokens in a Message
 
 `BetaMessageTokensCount Beta.Messages.CountTokens(parameters, cancellationToken = default)`
@@ -14089,6 +14412,97 @@ MessageCountTokensParams parameters = new()
 {
     Messages = [new BetaUserMessageParam("Hello, world")],
     Model = "anthropic.claude-opus-5-5",
+};
+
+var betaMessageTokensCount = await client.Beta.Messages.CountTokens(parameters);
+
+Console.WriteLine(betaMessageTokensCount);
+```
+
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Messages;
+using Messages = Anthropic.Models.Messages;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+MessageCountTokensParams parameters = new()
+{
+    Messages = [new BetaUserMessageParam("Hello, world")],
+    Model = Messages::Model.ClaudeOpus5_5,
+};
+
+var betaMessageTokensCount = await client.Beta.Messages.CountTokens(parameters);
+
+Console.WriteLine(betaMessageTokensCount);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Messages;
+using Messages = Anthropic.Models.Messages;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+MessageCountTokensParams parameters = new()
+{
+    Messages = [new BetaUserMessageParam("Hello, world")],
+    Model = Messages::Model.ClaudeOpus5_5,
+};
+
+var betaMessageTokensCount = await client.Beta.Messages.CountTokens(parameters);
+
+Console.WriteLine(betaMessageTokensCount);
+```
+
+#### Example (Microsoft Foundry)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Messages;
+using Messages = Anthropic.Models.Messages;
+
+using Anthropic.Foundry;
+
+var client = new AnthropicFoundryClient(
+    DefaultAnthropicFoundryCredentials.FromEnv()
+        ?? throw new InvalidOperationException("Set ANTHROPIC_FOUNDRY_RESOURCE and ANTHROPIC_FOUNDRY_API_KEY.")
+);
+
+MessageCountTokensParams parameters = new()
+{
+    Messages = [new BetaUserMessageParam("Hello, world")],
+    Model = Messages::Model.ClaudeOpus5_5,
+};
+
+var betaMessageTokensCount = await client.Beta.Messages.CountTokens(parameters);
+
+Console.WriteLine(betaMessageTokensCount);
+```
+
+#### Example (Google Cloud, Google managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Messages;
+using Messages = Anthropic.Models.Messages;
+
+using Anthropic.Vertex;
+
+var client = new AnthropicVertexClient(new AnthropicVertexCredentials("global", "MY_PROJECT_ID"));
+
+MessageCountTokensParams parameters = new()
+{
+    Messages = [new BetaUserMessageParam("Hello, world")],
+    Model = Messages::Model.ClaudeOpus5_5,
 };
 
 var betaMessageTokensCount = await client.Beta.Messages.CountTokens(parameters);
@@ -18833,6 +19247,374 @@ Console.WriteLine(betaMessageBatch);
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using System.Collections.Generic;
+using System.Text.Json;
+using Anthropic.Models.Beta.Messages.Batches;
+using Messages = Anthropic.Models.Beta.Messages;
+using ModelsMessages = Anthropic.Models.Messages;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+BatchCreateParams parameters = new()
+{
+    Requests =
+    [
+        new()
+        {
+            CustomID = "my-custom-id-1",
+            Params = new()
+            {
+                MaxTokens = 1024,
+                Messages = [new Messages::BetaUserMessageParam("Hello, world")],
+                Model = ModelsMessages::Model.ClaudeOpus5_5,
+                BillingPolicy = new() { BillTo = Messages::BetaBillTo.Self },
+                CacheControl = new() { Ttl = Messages::Ttl.Ttl5m },
+                Compaction = new() { Instructions = "instructions" },
+                Container = new Messages::BetaContainerParams()
+                {
+                    ID = "id",
+                    Skills =
+                    [
+                        new()
+                        {
+                            SkillID = "pdf",
+                            Type = Messages::BetaSkillParamsType.Anthropic,
+                            Version = "latest",
+                        },
+                    ],
+                },
+                ContextManagement = new()
+                {
+                    Edits =
+                    [
+                        new Messages::BetaClearToolUses20250919Edit()
+                        {
+                            ClearAtLeast = new(0),
+                            ClearToolInputs = true,
+                            ExcludeTools = ["string"],
+                            Keep = new(0),
+                            Trigger = new Messages::BetaInputTokensTrigger(1),
+                        },
+                    ],
+                },
+                Diagnostics = new() { PreviousMessageID = "previous_message_id" },
+                FallbackCreditToken = "x",
+                Fallbacks = new Messages::Default(),
+                InferenceGeo = "inference_geo",
+                McpServers =
+                [
+                    new()
+                    {
+                        Name = "name",
+                        Url = "url",
+                        AuthorizationToken = "authorization_token",
+                        ToolConfiguration = new() { AllowedTools = ["string"], Enabled = true },
+                    },
+                ],
+                Metadata = new() { UserID = "13803d75-b4b5-4c3e-b2a2-6f21399b021b" },
+                OutputConfig = new()
+                {
+                    Effort = Messages::Effort.Low,
+                    Format = new()
+                    {
+                        Schema = new Dictionary<string, JsonElement>()
+                        {
+                            { "foo", JsonSerializer.SerializeToElement("bar") },
+                        },
+                    },
+                    TaskBudget = new() { Total = 1024, Remaining = 0 },
+                },
+                OutputFormat = new()
+                {
+                    Schema = new Dictionary<string, JsonElement>()
+                    {
+                        { "foo", JsonSerializer.SerializeToElement("bar") },
+                    },
+                },
+                ServiceTier = ServiceTier.Auto,
+                Speed = Speed.Standard,
+                StopSequences = ["string"],
+                Stream = false,
+                System = new(
+                    [
+                        new Messages::BetaTextBlockParam()
+                        {
+                            Text = "Today's date is 2024-06-01.",
+                            CacheControl = new() { Ttl = Messages::Ttl.Ttl5m },
+                            Citations =
+                            [
+                                new Messages::BetaCitationCharLocationParam()
+                                {
+                                    CitedText = "The grass is green. The sky is blue.",
+                                    DocumentIndex = 0,
+                                    DocumentTitle = "x",
+                                    EndCharIndex = 0,
+                                    StartCharIndex = 0,
+                                },
+                            ],
+                        },
+                    ]
+                ),
+                Thinking = new Messages::BetaThinkingConfigAdaptive()
+                {
+                    BlockBinding = new()
+                    {
+                        PrefixMismatchBehavior = Messages::BetaThinkingPrefixMismatchBehavior.Error,
+                    },
+                    Display = Messages::Display.Summarized,
+                },
+                Thread = new Messages::BetaThreadCreateParams(),
+                ToolChoice = new Messages::BetaToolChoiceAuto() { DisableParallelToolUse = true },
+                Tools =
+                [
+                    new Messages::BetaTool()
+                    {
+                        InputSchema = new()
+                        {
+                            Properties = new Dictionary<string, JsonElement>()
+                            {
+                                {
+                                    "location",
+                                    JsonSerializer.Deserialize<JsonElement>(
+                                        """
+                                        {
+                                          "description": "The city and state, e.g. San Francisco, CA",
+                                          "type": "string"
+                                        }
+                                        """
+                                    )
+                                },
+                                {
+                                    "unit",
+                                    JsonSerializer.Deserialize<JsonElement>(
+                                        """
+                                        {
+                                          "description": "Unit for the output - one of (celsius, fahrenheit)",
+                                          "type": "string"
+                                        }
+                                        """
+                                    )
+                                },
+                            },
+                            Required = ["location"],
+                        },
+                        Name = "name",
+                        AllowedCallers = [Messages::BetaToolAllowedCaller.Direct],
+                        CacheControl = new() { Ttl = Messages::Ttl.Ttl5m },
+                        DeferLoading = true,
+                        Description = "Get the current weather in a given location",
+                        EagerInputStreaming = true,
+                        InputExamples =
+                        [
+                            new Dictionary<string, JsonElement>()
+                            {
+                                { "foo", JsonSerializer.SerializeToElement("bar") },
+                            },
+                        ],
+                        Strict = true,
+                        Type = Messages::BetaToolType.Custom,
+                    },
+                ],
+            },
+        },
+    ],
+};
+
+var betaMessageBatch = await client.Beta.Messages.Batches.Create(parameters);
+
+Console.WriteLine(betaMessageBatch);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using System.Collections.Generic;
+using System.Text.Json;
+using Anthropic.Models.Beta.Messages.Batches;
+using Messages = Anthropic.Models.Beta.Messages;
+using ModelsMessages = Anthropic.Models.Messages;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+BatchCreateParams parameters = new()
+{
+    Requests =
+    [
+        new()
+        {
+            CustomID = "my-custom-id-1",
+            Params = new()
+            {
+                MaxTokens = 1024,
+                Messages = [new Messages::BetaUserMessageParam("Hello, world")],
+                Model = ModelsMessages::Model.ClaudeOpus5_5,
+                BillingPolicy = new() { BillTo = Messages::BetaBillTo.Self },
+                CacheControl = new() { Ttl = Messages::Ttl.Ttl5m },
+                Compaction = new() { Instructions = "instructions" },
+                Container = new Messages::BetaContainerParams()
+                {
+                    ID = "id",
+                    Skills =
+                    [
+                        new()
+                        {
+                            SkillID = "pdf",
+                            Type = Messages::BetaSkillParamsType.Anthropic,
+                            Version = "latest",
+                        },
+                    ],
+                },
+                ContextManagement = new()
+                {
+                    Edits =
+                    [
+                        new Messages::BetaClearToolUses20250919Edit()
+                        {
+                            ClearAtLeast = new(0),
+                            ClearToolInputs = true,
+                            ExcludeTools = ["string"],
+                            Keep = new(0),
+                            Trigger = new Messages::BetaInputTokensTrigger(1),
+                        },
+                    ],
+                },
+                Diagnostics = new() { PreviousMessageID = "previous_message_id" },
+                FallbackCreditToken = "x",
+                Fallbacks = new Messages::Default(),
+                InferenceGeo = "inference_geo",
+                McpServers =
+                [
+                    new()
+                    {
+                        Name = "name",
+                        Url = "url",
+                        AuthorizationToken = "authorization_token",
+                        ToolConfiguration = new() { AllowedTools = ["string"], Enabled = true },
+                    },
+                ],
+                Metadata = new() { UserID = "13803d75-b4b5-4c3e-b2a2-6f21399b021b" },
+                OutputConfig = new()
+                {
+                    Effort = Messages::Effort.Low,
+                    Format = new()
+                    {
+                        Schema = new Dictionary<string, JsonElement>()
+                        {
+                            { "foo", JsonSerializer.SerializeToElement("bar") },
+                        },
+                    },
+                    TaskBudget = new() { Total = 1024, Remaining = 0 },
+                },
+                OutputFormat = new()
+                {
+                    Schema = new Dictionary<string, JsonElement>()
+                    {
+                        { "foo", JsonSerializer.SerializeToElement("bar") },
+                    },
+                },
+                ServiceTier = ServiceTier.Auto,
+                Speed = Speed.Standard,
+                StopSequences = ["string"],
+                Stream = false,
+                System = new(
+                    [
+                        new Messages::BetaTextBlockParam()
+                        {
+                            Text = "Today's date is 2024-06-01.",
+                            CacheControl = new() { Ttl = Messages::Ttl.Ttl5m },
+                            Citations =
+                            [
+                                new Messages::BetaCitationCharLocationParam()
+                                {
+                                    CitedText = "The grass is green. The sky is blue.",
+                                    DocumentIndex = 0,
+                                    DocumentTitle = "x",
+                                    EndCharIndex = 0,
+                                    StartCharIndex = 0,
+                                },
+                            ],
+                        },
+                    ]
+                ),
+                Thinking = new Messages::BetaThinkingConfigAdaptive()
+                {
+                    BlockBinding = new()
+                    {
+                        PrefixMismatchBehavior = Messages::BetaThinkingPrefixMismatchBehavior.Error,
+                    },
+                    Display = Messages::Display.Summarized,
+                },
+                Thread = new Messages::BetaThreadCreateParams(),
+                ToolChoice = new Messages::BetaToolChoiceAuto() { DisableParallelToolUse = true },
+                Tools =
+                [
+                    new Messages::BetaTool()
+                    {
+                        InputSchema = new()
+                        {
+                            Properties = new Dictionary<string, JsonElement>()
+                            {
+                                {
+                                    "location",
+                                    JsonSerializer.Deserialize<JsonElement>(
+                                        """
+                                        {
+                                          "description": "The city and state, e.g. San Francisco, CA",
+                                          "type": "string"
+                                        }
+                                        """
+                                    )
+                                },
+                                {
+                                    "unit",
+                                    JsonSerializer.Deserialize<JsonElement>(
+                                        """
+                                        {
+                                          "description": "Unit for the output - one of (celsius, fahrenheit)",
+                                          "type": "string"
+                                        }
+                                        """
+                                    )
+                                },
+                            },
+                            Required = ["location"],
+                        },
+                        Name = "name",
+                        AllowedCallers = [Messages::BetaToolAllowedCaller.Direct],
+                        CacheControl = new() { Ttl = Messages::Ttl.Ttl5m },
+                        DeferLoading = true,
+                        Description = "Get the current weather in a given location",
+                        EagerInputStreaming = true,
+                        InputExamples =
+                        [
+                            new Dictionary<string, JsonElement>()
+                            {
+                                { "foo", JsonSerializer.SerializeToElement("bar") },
+                            },
+                        ],
+                        Strict = true,
+                        Type = Messages::BetaToolType.Custom,
+                    },
+                ],
+            },
+        },
+    ],
+};
+
+var betaMessageBatch = await client.Beta.Messages.Batches.Create(parameters);
+
+Console.WriteLine(betaMessageBatch);
+```
+
 ### Retrieve a Message Batch
 
 `BetaMessageBatch Beta.Messages.Batches.Retrieve(parameters, cancellationToken = default)`
@@ -19117,6 +19899,40 @@ Console.WriteLine(betaMessageBatch);
   "results_url": "https://api.anthropic.com/v1/messages/batches/msgbatch_013Zva2CMHLNnXjNJJKqJ2EF/results",
   "type": "message_batch"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Messages.Batches;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+BatchRetrieveParams parameters = new() { MessageBatchID = "message_batch_id" };
+
+var betaMessageBatch = await client.Beta.Messages.Batches.Retrieve(parameters);
+
+Console.WriteLine(betaMessageBatch);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Messages.Batches;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+BatchRetrieveParams parameters = new() { MessageBatchID = "message_batch_id" };
+
+var betaMessageBatch = await client.Beta.Messages.Batches.Retrieve(parameters);
+
+Console.WriteLine(betaMessageBatch);
 ```
 
 ### List Message Batches
@@ -19426,6 +20242,44 @@ await foreach (var item in page.Paginate())
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Messages.Batches;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+BatchListParams parameters = new();
+
+var page = await client.Beta.Messages.Batches.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Messages.Batches;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+BatchListParams parameters = new();
+
+var page = await client.Beta.Messages.Batches.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
 ### Cancel a Message Batch
 
 `BetaMessageBatch Beta.Messages.Batches.Cancel(parameters, cancellationToken = default)`
@@ -19714,6 +20568,40 @@ Console.WriteLine(betaMessageBatch);
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Messages.Batches;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+BatchCancelParams parameters = new() { MessageBatchID = "message_batch_id" };
+
+var betaMessageBatch = await client.Beta.Messages.Batches.Cancel(parameters);
+
+Console.WriteLine(betaMessageBatch);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Messages.Batches;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+BatchCancelParams parameters = new() { MessageBatchID = "message_batch_id" };
+
+var betaMessageBatch = await client.Beta.Messages.Batches.Cancel(parameters);
+
+Console.WriteLine(betaMessageBatch);
+```
+
 ### Delete a Message Batch
 
 `BetaDeletedMessageBatch Beta.Messages.Batches.Delete(parameters, cancellationToken = default)`
@@ -19909,6 +20797,40 @@ Console.WriteLine(betaDeletedMessageBatch);
   "message_batch_id": "msgbatch_013Zva2CMHLNnXjNJJKqJ2EF",
   "type": "message_batch_deleted"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Messages.Batches;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+BatchDeleteParams parameters = new() { MessageBatchID = "message_batch_id" };
+
+var betaDeletedMessageBatch = await client.Beta.Messages.Batches.Delete(parameters);
+
+Console.WriteLine(betaDeletedMessageBatch);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Messages.Batches;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+BatchDeleteParams parameters = new() { MessageBatchID = "message_batch_id" };
+
+var betaDeletedMessageBatch = await client.Beta.Messages.Batches.Delete(parameters);
+
+Console.WriteLine(betaDeletedMessageBatch);
 ```
 
 ### Retrieve Message Batch results
@@ -23996,6 +24918,50 @@ await foreach (
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Messages.Batches;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+BatchResultsParams parameters = new() { MessageBatchID = "message_batch_id" };
+
+await foreach (
+    var betaMessageBatchIndividualResponse in client.Beta.Messages.Batches.ResultsStreaming(
+        parameters
+    )
+)
+{
+    Console.WriteLine(betaMessageBatchIndividualResponse);
+}
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Messages.Batches;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+BatchResultsParams parameters = new() { MessageBatchID = "message_batch_id" };
+
+await foreach (
+    var betaMessageBatchIndividualResponse in client.Beta.Messages.Batches.ResultsStreaming(
+        parameters
+    )
+)
+{
+    Console.WriteLine(betaMessageBatchIndividualResponse);
+}
+```
+
 ## Beta › Agents
 
 ### Create Agent
@@ -25891,6 +26857,60 @@ Console.WriteLine(betaManagedAgentsAgent);
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Agents;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+AgentCreateParams parameters = new()
+{
+    Model = new BetaManagedAgentsModelConfigParams()
+    {
+        ID = BetaManagedAgentsModel.ClaudeOpus5_5,
+        Effort = BetaManagedAgentsEffortLevel.High,
+        InferenceGeo = "inference_geo",
+        Speed = BetaManagedAgentsModelConfigParamsSpeed.Standard,
+    },
+    Name = "My First Agent",
+};
+
+var betaManagedAgentsAgent = await client.Beta.Agents.Create(parameters);
+
+Console.WriteLine(betaManagedAgentsAgent);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Agents;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+AgentCreateParams parameters = new()
+{
+    Model = new BetaManagedAgentsModelConfigParams()
+    {
+        ID = BetaManagedAgentsModel.ClaudeOpus5_5,
+        Effort = BetaManagedAgentsEffortLevel.High,
+        InferenceGeo = "inference_geo",
+        Speed = BetaManagedAgentsModelConfigParamsSpeed.Standard,
+    },
+    Name = "My First Agent",
+};
+
+var betaManagedAgentsAgent = await client.Beta.Agents.Create(parameters);
+
+Console.WriteLine(betaManagedAgentsAgent);
+```
+
 ### List Agents
 
 `AgentListPage Beta.Agents.List(parameters, cancellationToken = default)`
@@ -26941,6 +27961,44 @@ await foreach (var item in page.Paginate())
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Agents;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+AgentListParams parameters = new();
+
+var page = await client.Beta.Agents.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Agents;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+AgentListParams parameters = new();
+
+var page = await client.Beta.Agents.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
 ### Get Agent
 
 `BetaManagedAgentsAgent Beta.Agents.Retrieve(parameters, cancellationToken = default)`
@@ -27966,6 +29024,40 @@ Console.WriteLine(betaManagedAgentsAgent);
   "updated_at": "2026-03-15T10:00:00Z",
   "version": 1
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Agents;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+AgentRetrieveParams parameters = new() { AgentID = "agent_011CZkYpogX7uDKUyvBTophP" };
+
+var betaManagedAgentsAgent = await client.Beta.Agents.Retrieve(parameters);
+
+Console.WriteLine(betaManagedAgentsAgent);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Agents;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+AgentRetrieveParams parameters = new() { AgentID = "agent_011CZkYpogX7uDKUyvBTophP" };
+
+var betaManagedAgentsAgent = await client.Beta.Agents.Retrieve(parameters);
+
+Console.WriteLine(betaManagedAgentsAgent);
 ```
 
 ### Update Agent
@@ -29861,6 +30953,40 @@ Console.WriteLine(betaManagedAgentsAgent);
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Agents;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+AgentUpdateParams parameters = new() { AgentID = "agent_011CZkYpogX7uDKUyvBTophP" };
+
+var betaManagedAgentsAgent = await client.Beta.Agents.Update(parameters);
+
+Console.WriteLine(betaManagedAgentsAgent);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Agents;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+AgentUpdateParams parameters = new() { AgentID = "agent_011CZkYpogX7uDKUyvBTophP" };
+
+var betaManagedAgentsAgent = await client.Beta.Agents.Update(parameters);
+
+Console.WriteLine(betaManagedAgentsAgent);
+```
+
 ### Archive Agent
 
 `BetaManagedAgentsAgent Beta.Agents.Archive(parameters, cancellationToken = default)`
@@ -30880,6 +32006,40 @@ Console.WriteLine(betaManagedAgentsAgent);
   "updated_at": "2026-03-15T10:00:00Z",
   "version": 1
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Agents;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+AgentArchiveParams parameters = new() { AgentID = "agent_011CZkYpogX7uDKUyvBTophP" };
+
+var betaManagedAgentsAgent = await client.Beta.Agents.Archive(parameters);
+
+Console.WriteLine(betaManagedAgentsAgent);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Agents;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+AgentArchiveParams parameters = new() { AgentID = "agent_011CZkYpogX7uDKUyvBTophP" };
+
+var betaManagedAgentsAgent = await client.Beta.Agents.Archive(parameters);
+
+Console.WriteLine(betaManagedAgentsAgent);
 ```
 
 ## Beta › Agents › Versions
@@ -31922,6 +33082,44 @@ await foreach (var item in page.Paginate())
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Agents.Versions;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+VersionListParams parameters = new() { AgentID = "agent_011CZkYpogX7uDKUyvBTophP" };
+
+var page = await client.Beta.Agents.Versions.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Agents.Versions;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+VersionListParams parameters = new() { AgentID = "agent_011CZkYpogX7uDKUyvBTophP" };
+
+var page = await client.Beta.Agents.Versions.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
 ## Beta › Environments
 
 ### Create Environment
@@ -32370,6 +33568,40 @@ Console.WriteLine(betaEnvironment);
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Environments;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+EnvironmentCreateParams parameters = new() { Name = "python-data-analysis" };
+
+var betaEnvironment = await client.Beta.Environments.Create(parameters);
+
+Console.WriteLine(betaEnvironment);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Environments;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+EnvironmentCreateParams parameters = new() { Name = "python-data-analysis" };
+
+var betaEnvironment = await client.Beta.Environments.Create(parameters);
+
+Console.WriteLine(betaEnvironment);
+```
+
 ### List Environments
 
 `EnvironmentListPage Beta.Environments.List(parameters, cancellationToken = default)`
@@ -32719,6 +33951,44 @@ await foreach (var item in page.Paginate())
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Environments;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+EnvironmentListParams parameters = new();
+
+var page = await client.Beta.Environments.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Environments;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+EnvironmentListParams parameters = new();
+
+var page = await client.Beta.Environments.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
 ### Get Environment
 
 `BetaEnvironment Beta.Environments.Retrieve(parameters, cancellationToken = default)`
@@ -33047,6 +34317,40 @@ Console.WriteLine(betaEnvironment);
   "updated_at": "2026-03-15T10:00:00Z",
   "scope": "organization"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Environments;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+EnvironmentRetrieveParams parameters = new() { EnvironmentID = "env_011CZkZ9X2dpNyB7HsEFoRfW" };
+
+var betaEnvironment = await client.Beta.Environments.Retrieve(parameters);
+
+Console.WriteLine(betaEnvironment);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Environments;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+EnvironmentRetrieveParams parameters = new() { EnvironmentID = "env_011CZkZ9X2dpNyB7HsEFoRfW" };
+
+var betaEnvironment = await client.Beta.Environments.Retrieve(parameters);
+
+Console.WriteLine(betaEnvironment);
 ```
 
 ### Update Environment
@@ -33505,6 +34809,40 @@ Console.WriteLine(betaEnvironment);
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Environments;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+EnvironmentUpdateParams parameters = new() { EnvironmentID = "env_011CZkZ9X2dpNyB7HsEFoRfW" };
+
+var betaEnvironment = await client.Beta.Environments.Update(parameters);
+
+Console.WriteLine(betaEnvironment);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Environments;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+EnvironmentUpdateParams parameters = new() { EnvironmentID = "env_011CZkZ9X2dpNyB7HsEFoRfW" };
+
+var betaEnvironment = await client.Beta.Environments.Update(parameters);
+
+Console.WriteLine(betaEnvironment);
+```
+
 ### Delete Environment
 
 `BetaEnvironmentDeleteResponse Beta.Environments.Delete(parameters, cancellationToken = default)`
@@ -33694,6 +35032,40 @@ Console.WriteLine(betaEnvironmentDeleteResponse);
   "environment_id": "env_011CZkZ9X2dpNyB7HsEFoRfW",
   "type": "environment_deleted"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Environments;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+EnvironmentDeleteParams parameters = new() { EnvironmentID = "env_011CZkZ9X2dpNyB7HsEFoRfW" };
+
+var betaEnvironmentDeleteResponse = await client.Beta.Environments.Delete(parameters);
+
+Console.WriteLine(betaEnvironmentDeleteResponse);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Environments;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+EnvironmentDeleteParams parameters = new() { EnvironmentID = "env_011CZkZ9X2dpNyB7HsEFoRfW" };
+
+var betaEnvironmentDeleteResponse = await client.Beta.Environments.Delete(parameters);
+
+Console.WriteLine(betaEnvironmentDeleteResponse);
 ```
 
 ### Archive Environment
@@ -34026,6 +35398,40 @@ Console.WriteLine(betaEnvironment);
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Environments;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+EnvironmentArchiveParams parameters = new() { EnvironmentID = "env_011CZkZ9X2dpNyB7HsEFoRfW" };
+
+var betaEnvironment = await client.Beta.Environments.Archive(parameters);
+
+Console.WriteLine(betaEnvironment);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Environments;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+EnvironmentArchiveParams parameters = new() { EnvironmentID = "env_011CZkZ9X2dpNyB7HsEFoRfW" };
+
+var betaEnvironment = await client.Beta.Environments.Archive(parameters);
+
+Console.WriteLine(betaEnvironment);
+```
+
 ## Beta › Environments › Work
 
 ### Get Work Item
@@ -34302,6 +35708,48 @@ Console.WriteLine(betaSelfHostedWork);
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Environments.Work;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+WorkRetrieveParams parameters = new()
+{
+    EnvironmentID = "env_011CZkZ9X2dpNyB7HsEFoRfW",
+    WorkID = "work_id",
+};
+
+var betaSelfHostedWork = await client.Beta.Environments.Work.Retrieve(parameters);
+
+Console.WriteLine(betaSelfHostedWork);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Environments.Work;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+WorkRetrieveParams parameters = new()
+{
+    EnvironmentID = "env_011CZkZ9X2dpNyB7HsEFoRfW",
+    WorkID = "work_id",
+};
+
+var betaSelfHostedWork = await client.Beta.Environments.Work.Retrieve(parameters);
+
+Console.WriteLine(betaSelfHostedWork);
+```
+
 ### Poll for Work
 
 `BetaSelfHostedWork? Beta.Environments.Work.Poll(parameters, cancellationToken = default)`
@@ -34568,6 +36016,40 @@ Console.WriteLine(betaSelfHostedWork);
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Environments.Work;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+WorkPollParams parameters = new() { EnvironmentID = "env_011CZkZ9X2dpNyB7HsEFoRfW" };
+
+var betaSelfHostedWork = await client.Beta.Environments.Work.Poll(parameters);
+
+Console.WriteLine(betaSelfHostedWork);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Environments.Work;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+WorkPollParams parameters = new() { EnvironmentID = "env_011CZkZ9X2dpNyB7HsEFoRfW" };
+
+var betaSelfHostedWork = await client.Beta.Environments.Work.Poll(parameters);
+
+Console.WriteLine(betaSelfHostedWork);
+```
+
 ### Acknowledge Work
 
 `BetaSelfHostedWork Beta.Environments.Work.Ack(parameters, cancellationToken = default)`
@@ -34824,6 +36306,48 @@ Console.WriteLine(betaSelfHostedWork);
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Environments.Work;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+WorkAckParams parameters = new()
+{
+    EnvironmentID = "env_011CZkZ9X2dpNyB7HsEFoRfW",
+    WorkID = "work_id",
+};
+
+var betaSelfHostedWork = await client.Beta.Environments.Work.Ack(parameters);
+
+Console.WriteLine(betaSelfHostedWork);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Environments.Work;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+WorkAckParams parameters = new()
+{
+    EnvironmentID = "env_011CZkZ9X2dpNyB7HsEFoRfW",
+    WorkID = "work_id",
+};
+
+var betaSelfHostedWork = await client.Beta.Environments.Work.Ack(parameters);
+
+Console.WriteLine(betaSelfHostedWork);
+```
+
 ### Record Heartbeat
 
 `BetaSelfHostedWorkHeartbeatResponse Beta.Environments.Work.Heartbeat(parameters, cancellationToken = default)`
@@ -35037,6 +36561,48 @@ Console.WriteLine(betaSelfHostedWorkHeartbeatResponse);
   "ttl_seconds": 0,
   "type": "work_heartbeat"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Environments.Work;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+WorkHeartbeatParams parameters = new()
+{
+    EnvironmentID = "env_011CZkZ9X2dpNyB7HsEFoRfW",
+    WorkID = "work_id",
+};
+
+var betaSelfHostedWorkHeartbeatResponse = await client.Beta.Environments.Work.Heartbeat(parameters);
+
+Console.WriteLine(betaSelfHostedWorkHeartbeatResponse);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Environments.Work;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+WorkHeartbeatParams parameters = new()
+{
+    EnvironmentID = "env_011CZkZ9X2dpNyB7HsEFoRfW",
+    WorkID = "work_id",
+};
+
+var betaSelfHostedWorkHeartbeatResponse = await client.Beta.Environments.Work.Heartbeat(parameters);
+
+Console.WriteLine(betaSelfHostedWorkHeartbeatResponse);
 ```
 
 ### Stop Work
@@ -35315,6 +36881,48 @@ Console.WriteLine(betaSelfHostedWork);
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Environments.Work;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+WorkStopParams parameters = new()
+{
+    EnvironmentID = "env_011CZkZ9X2dpNyB7HsEFoRfW",
+    WorkID = "work_id",
+};
+
+var betaSelfHostedWork = await client.Beta.Environments.Work.Stop(parameters);
+
+Console.WriteLine(betaSelfHostedWork);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Environments.Work;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+WorkStopParams parameters = new()
+{
+    EnvironmentID = "env_011CZkZ9X2dpNyB7HsEFoRfW",
+    WorkID = "work_id",
+};
+
+var betaSelfHostedWork = await client.Beta.Environments.Work.Stop(parameters);
+
+Console.WriteLine(betaSelfHostedWork);
+```
+
 ### List Work Items
 
 `WorkListPage Beta.Environments.Work.List(parameters, cancellationToken = default)`
@@ -35579,6 +37187,44 @@ await foreach (var item in page.Paginate())
     }
   ],
   "next_page": "next_page"
+}
+```
+
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Environments.Work;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+WorkListParams parameters = new() { EnvironmentID = "env_011CZkZ9X2dpNyB7HsEFoRfW" };
+
+var page = await client.Beta.Environments.Work.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Environments.Work;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+WorkListParams parameters = new() { EnvironmentID = "env_011CZkZ9X2dpNyB7HsEFoRfW" };
+
+var page = await client.Beta.Environments.Work.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
 }
 ```
 
@@ -35866,6 +37512,52 @@ Console.WriteLine(betaSelfHostedWork);
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using System.Collections.Generic;
+using Anthropic.Models.Beta.Environments.Work;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+WorkUpdateParams parameters = new()
+{
+    EnvironmentID = "env_011CZkZ9X2dpNyB7HsEFoRfW",
+    WorkID = "work_id",
+    Metadata = new Dictionary<string, string?>() { { "foo", "string" } },
+};
+
+var betaSelfHostedWork = await client.Beta.Environments.Work.Update(parameters);
+
+Console.WriteLine(betaSelfHostedWork);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using System.Collections.Generic;
+using Anthropic.Models.Beta.Environments.Work;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+WorkUpdateParams parameters = new()
+{
+    EnvironmentID = "env_011CZkZ9X2dpNyB7HsEFoRfW",
+    WorkID = "work_id",
+    Metadata = new Dictionary<string, string?>() { { "foo", "string" } },
+};
+
+var betaSelfHostedWork = await client.Beta.Environments.Work.Update(parameters);
+
+Console.WriteLine(betaSelfHostedWork);
+```
+
 ### Get Queue Statistics
 
 `BetaSelfHostedWorkQueueStats Beta.Environments.Work.Stats(parameters, cancellationToken = default)`
@@ -36063,6 +37755,40 @@ Console.WriteLine(betaSelfHostedWorkQueueStats);
   "type": "work_queue_stats",
   "workers_polling": 0
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Environments.Work;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+WorkStatsParams parameters = new() { EnvironmentID = "env_011CZkZ9X2dpNyB7HsEFoRfW" };
+
+var betaSelfHostedWorkQueueStats = await client.Beta.Environments.Work.Stats(parameters);
+
+Console.WriteLine(betaSelfHostedWorkQueueStats);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Environments.Work;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+WorkStatsParams parameters = new() { EnvironmentID = "env_011CZkZ9X2dpNyB7HsEFoRfW" };
+
+var betaSelfHostedWorkQueueStats = await client.Beta.Environments.Work.Stats(parameters);
+
+Console.WriteLine(betaSelfHostedWorkQueueStats);
 ```
 
 ## Beta › Sessions
@@ -38740,6 +40466,48 @@ Console.WriteLine(betaManagedAgentsSession);
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Sessions;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+SessionCreateParams parameters = new()
+{
+    Agent = "agent_011CZkYpogX7uDKUyvBTophP",
+    EnvironmentID = "env_011CZkZ9X2dpNyB7HsEFoRfW",
+};
+
+var betaManagedAgentsSession = await client.Beta.Sessions.Create(parameters);
+
+Console.WriteLine(betaManagedAgentsSession);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Sessions;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+SessionCreateParams parameters = new()
+{
+    Agent = "agent_011CZkYpogX7uDKUyvBTophP",
+    EnvironmentID = "env_011CZkZ9X2dpNyB7HsEFoRfW",
+};
+
+var betaManagedAgentsSession = await client.Beta.Sessions.Create(parameters);
+
+Console.WriteLine(betaManagedAgentsSession);
+```
+
 ### List Sessions
 
 `SessionListPage Beta.Sessions.List(parameters, cancellationToken = default)`
@@ -40291,6 +42059,44 @@ await foreach (var item in page.Paginate())
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Sessions;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+SessionListParams parameters = new();
+
+var page = await client.Beta.Sessions.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Sessions;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+SessionListParams parameters = new();
+
+var page = await client.Beta.Sessions.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
 ### Get Session
 
 `BetaManagedAgentsSession Beta.Sessions.Retrieve(parameters, cancellationToken = default)`
@@ -41750,6 +43556,40 @@ Console.WriteLine(betaManagedAgentsSession);
   ],
   "deployment_id": "deployment_id"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Sessions;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+SessionRetrieveParams parameters = new() { SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7" };
+
+var betaManagedAgentsSession = await client.Beta.Sessions.Retrieve(parameters);
+
+Console.WriteLine(betaManagedAgentsSession);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Sessions;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+SessionRetrieveParams parameters = new() { SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7" };
+
+var betaManagedAgentsSession = await client.Beta.Sessions.Retrieve(parameters);
+
+Console.WriteLine(betaManagedAgentsSession);
 ```
 
 ### Update Session
@@ -43235,6 +45075,40 @@ Console.WriteLine(betaManagedAgentsSession);
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Sessions;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+SessionUpdateParams parameters = new() { SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7" };
+
+var betaManagedAgentsSession = await client.Beta.Sessions.Update(parameters);
+
+Console.WriteLine(betaManagedAgentsSession);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Sessions;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+SessionUpdateParams parameters = new() { SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7" };
+
+var betaManagedAgentsSession = await client.Beta.Sessions.Update(parameters);
+
+Console.WriteLine(betaManagedAgentsSession);
+```
+
 ### Delete Session
 
 `BetaManagedAgentsDeletedSession Beta.Sessions.Delete(parameters, cancellationToken = default)`
@@ -43401,6 +45275,40 @@ Console.WriteLine(betaManagedAgentsDeletedSession);
   "id": "sesn_011CZkZAtmR3yMPDzynEDxu7",
   "type": "session_deleted"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Sessions;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+SessionDeleteParams parameters = new() { SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7" };
+
+var betaManagedAgentsDeletedSession = await client.Beta.Sessions.Delete(parameters);
+
+Console.WriteLine(betaManagedAgentsDeletedSession);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Sessions;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+SessionDeleteParams parameters = new() { SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7" };
+
+var betaManagedAgentsDeletedSession = await client.Beta.Sessions.Delete(parameters);
+
+Console.WriteLine(betaManagedAgentsDeletedSession);
 ```
 
 ### Archive Session
@@ -44862,6 +46770,40 @@ Console.WriteLine(betaManagedAgentsSession);
   ],
   "deployment_id": "deployment_id"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Sessions;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+SessionArchiveParams parameters = new() { SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7" };
+
+var betaManagedAgentsSession = await client.Beta.Sessions.Archive(parameters);
+
+Console.WriteLine(betaManagedAgentsSession);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Sessions;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+SessionArchiveParams parameters = new() { SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7" };
+
+var betaManagedAgentsSession = await client.Beta.Sessions.Archive(parameters);
+
+Console.WriteLine(betaManagedAgentsSession);
 ```
 
 ## Beta › Sessions › Events
@@ -48365,6 +50307,44 @@ await foreach (var item in page.Paginate())
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Sessions.Events;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+EventListParams parameters = new() { SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7" };
+
+var page = await client.Beta.Sessions.Events.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Sessions.Events;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+EventListParams parameters = new() { SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7" };
+
+var page = await client.Beta.Sessions.Events.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
 ### Send Events
 
 `BetaManagedAgentsSendSessionEvents Beta.Sessions.Events.Send(parameters, cancellationToken = default)`
@@ -49349,6 +51329,58 @@ Console.WriteLine(betaManagedAgentsSendSessionEvents);
     }
   ]
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Sessions.Events;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+EventSendParams parameters = new()
+{
+    SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7",
+    Events =
+    [
+        new BetaManagedAgentsUserMessageEventParams(
+            [new BetaManagedAgentsTextBlock("Where is my order #1234?")]
+        ),
+    ],
+};
+
+var betaManagedAgentsSendSessionEvents = await client.Beta.Sessions.Events.Send(parameters);
+
+Console.WriteLine(betaManagedAgentsSendSessionEvents);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Sessions.Events;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+EventSendParams parameters = new()
+{
+    SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7",
+    Events =
+    [
+        new BetaManagedAgentsUserMessageEventParams(
+            [new BetaManagedAgentsTextBlock("Where is my order #1234?")]
+        ),
+    ],
+};
+
+var betaManagedAgentsSendSessionEvents = await client.Beta.Sessions.Events.Send(parameters);
+
+Console.WriteLine(betaManagedAgentsSendSessionEvents);
 ```
 
 ### Stream Events
@@ -52769,6 +54801,50 @@ await foreach (
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Sessions.Events;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+EventStreamParams parameters = new() { SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7" };
+
+await foreach (
+    var betaManagedAgentsStreamSessionEvents in client.Beta.Sessions.Events.StreamStreaming(
+        parameters
+    )
+)
+{
+    Console.WriteLine(betaManagedAgentsStreamSessionEvents);
+}
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Sessions.Events;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+EventStreamParams parameters = new() { SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7" };
+
+await foreach (
+    var betaManagedAgentsStreamSessionEvents in client.Beta.Sessions.Events.StreamStreaming(
+        parameters
+    )
+)
+{
+    Console.WriteLine(betaManagedAgentsStreamSessionEvents);
+}
+```
+
 ## Beta › Sessions › Resources
 
 ### Add Session Resource
@@ -52975,6 +55051,52 @@ Console.WriteLine(betaManagedAgentsFileResource);
   "type": "file",
   "updated_at": "2026-03-15T10:00:00Z"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using System.Text.Json;
+using Anthropic.Models.Beta.Sessions.Resources;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+ResourceAddParams parameters = new()
+{
+    SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7",
+    FileID = "file_011CNha8iCJcU1wXNR6q4V8w",
+    Type = JsonSerializer.SerializeToElement("file"),
+};
+
+var betaManagedAgentsFileResource = await client.Beta.Sessions.Resources.Add(parameters);
+
+Console.WriteLine(betaManagedAgentsFileResource);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using System.Text.Json;
+using Anthropic.Models.Beta.Sessions.Resources;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+ResourceAddParams parameters = new()
+{
+    SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7",
+    FileID = "file_011CNha8iCJcU1wXNR6q4V8w",
+    Type = JsonSerializer.SerializeToElement("file"),
+};
+
+var betaManagedAgentsFileResource = await client.Beta.Sessions.Resources.Add(parameters);
+
+Console.WriteLine(betaManagedAgentsFileResource);
 ```
 
 ### List Session Resources
@@ -53276,6 +55398,44 @@ await foreach (var item in page.Paginate())
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Sessions.Resources;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+ResourceListParams parameters = new() { SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7" };
+
+var page = await client.Beta.Sessions.Resources.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Sessions.Resources;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+ResourceListParams parameters = new() { SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7" };
+
+var page = await client.Beta.Sessions.Resources.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
 ### Get Session Resource
 
 `ResourceRetrieveResponse Beta.Sessions.Resources.Retrieve(parameters, cancellationToken = default)`
@@ -53556,6 +55716,48 @@ Console.WriteLine(resource);
     "type": "branch"
   }
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Sessions.Resources;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+ResourceRetrieveParams parameters = new()
+{
+    SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7",
+    ResourceID = "sesrsc_011CZkZBJq5dWxk9fVLNcPht",
+};
+
+var resource = await client.Beta.Sessions.Resources.Retrieve(parameters);
+
+Console.WriteLine(resource);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Sessions.Resources;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+ResourceRetrieveParams parameters = new()
+{
+    SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7",
+    ResourceID = "sesrsc_011CZkZBJq5dWxk9fVLNcPht",
+};
+
+var resource = await client.Beta.Sessions.Resources.Retrieve(parameters);
+
+Console.WriteLine(resource);
 ```
 
 ### Update Session Resource
@@ -53847,6 +56049,50 @@ Console.WriteLine(resource);
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Sessions.Resources;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+ResourceUpdateParams parameters = new()
+{
+    SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7",
+    ResourceID = "sesrsc_011CZkZBJq5dWxk9fVLNcPht",
+    AuthorizationToken = "ghp_exampletoken",
+};
+
+var resource = await client.Beta.Sessions.Resources.Update(parameters);
+
+Console.WriteLine(resource);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Sessions.Resources;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+ResourceUpdateParams parameters = new()
+{
+    SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7",
+    ResourceID = "sesrsc_011CZkZBJq5dWxk9fVLNcPht",
+    AuthorizationToken = "ghp_exampletoken",
+};
+
+var resource = await client.Beta.Sessions.Resources.Update(parameters);
+
+Console.WriteLine(resource);
+```
+
 ### Delete Session Resource
 
 `BetaManagedAgentsDeleteSessionResource Beta.Sessions.Resources.Delete(parameters, cancellationToken = default)`
@@ -54028,6 +56274,52 @@ Console.WriteLine(betaManagedAgentsDeleteSessionResource);
   "session_resource_id": "sesrsc_011CZkZBJq5dWxk9fVLNcPht",
   "type": "session_resource_deleted"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Sessions.Resources;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+ResourceDeleteParams parameters = new()
+{
+    SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7",
+    ResourceID = "sesrsc_011CZkZBJq5dWxk9fVLNcPht",
+};
+
+var betaManagedAgentsDeleteSessionResource = await client.Beta.Sessions.Resources.Delete(
+    parameters
+);
+
+Console.WriteLine(betaManagedAgentsDeleteSessionResource);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Sessions.Resources;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+ResourceDeleteParams parameters = new()
+{
+    SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7",
+    ResourceID = "sesrsc_011CZkZBJq5dWxk9fVLNcPht",
+};
+
+var betaManagedAgentsDeleteSessionResource = await client.Beta.Sessions.Resources.Delete(
+    parameters
+);
+
+Console.WriteLine(betaManagedAgentsDeleteSessionResource);
 ```
 
 ## Beta › Sessions › Threads
@@ -55144,6 +57436,44 @@ await foreach (var item in page.Paginate())
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Sessions.Threads;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+ThreadListParams parameters = new() { SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7" };
+
+var page = await client.Beta.Sessions.Threads.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Sessions.Threads;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+ThreadListParams parameters = new() { SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7" };
+
+var page = await client.Beta.Sessions.Threads.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
 ### Get Session Thread
 
 `BetaManagedAgentsSessionThread Beta.Sessions.Threads.Retrieve(parameters, cancellationToken = default)`
@@ -56231,6 +58561,48 @@ Console.WriteLine(betaManagedAgentsSessionThread);
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Sessions.Threads;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+ThreadRetrieveParams parameters = new()
+{
+    SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7",
+    ThreadID = "sthr_011CZkZVWa6oJjw1rgXZpnBt",
+};
+
+var betaManagedAgentsSessionThread = await client.Beta.Sessions.Threads.Retrieve(parameters);
+
+Console.WriteLine(betaManagedAgentsSessionThread);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Sessions.Threads;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+ThreadRetrieveParams parameters = new()
+{
+    SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7",
+    ThreadID = "sthr_011CZkZVWa6oJjw1rgXZpnBt",
+};
+
+var betaManagedAgentsSessionThread = await client.Beta.Sessions.Threads.Retrieve(parameters);
+
+Console.WriteLine(betaManagedAgentsSessionThread);
+```
+
 ### Archive Session Thread
 
 `BetaManagedAgentsSessionThread Beta.Sessions.Threads.Archive(parameters, cancellationToken = default)`
@@ -57316,6 +59688,48 @@ Console.WriteLine(betaManagedAgentsSessionThread);
   },
   "workflow_run_id": null
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Sessions.Threads;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+ThreadArchiveParams parameters = new()
+{
+    SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7",
+    ThreadID = "sthr_011CZkZVWa6oJjw1rgXZpnBt",
+};
+
+var betaManagedAgentsSessionThread = await client.Beta.Sessions.Threads.Archive(parameters);
+
+Console.WriteLine(betaManagedAgentsSessionThread);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Sessions.Threads;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+ThreadArchiveParams parameters = new()
+{
+    SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7",
+    ThreadID = "sthr_011CZkZVWa6oJjw1rgXZpnBt",
+};
+
+var betaManagedAgentsSessionThread = await client.Beta.Sessions.Threads.Archive(parameters);
+
+Console.WriteLine(betaManagedAgentsSessionThread);
 ```
 
 ## Beta › Sessions › Threads › Events
@@ -60702,6 +63116,52 @@ await foreach (var item in page.Paginate())
     }
   ],
   "next_page": "page_MjAyNS0wNS0xNFQwMDowMDowMFo="
+}
+```
+
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Sessions.Threads.Events;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+EventListParams parameters = new()
+{
+    SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7",
+    ThreadID = "sthr_011CZkZVWa6oJjw1rgXZpnBt",
+};
+
+var page = await client.Beta.Sessions.Threads.Events.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Sessions.Threads.Events;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+EventListParams parameters = new()
+{
+    SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7",
+    ThreadID = "sthr_011CZkZVWa6oJjw1rgXZpnBt",
+};
+
+var page = await client.Beta.Sessions.Threads.Events.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
 }
 ```
 
@@ -64129,6 +66589,58 @@ await foreach (
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Sessions.Threads.Events;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+EventStreamParams parameters = new()
+{
+    SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7",
+    ThreadID = "sthr_011CZkZVWa6oJjw1rgXZpnBt",
+};
+
+await foreach (
+    var betaManagedAgentsStreamSessionThreadEvents in client.Beta.Sessions.Threads.Events.StreamStreaming(
+        parameters
+    )
+)
+{
+    Console.WriteLine(betaManagedAgentsStreamSessionThreadEvents);
+}
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Sessions.Threads.Events;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+EventStreamParams parameters = new()
+{
+    SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7",
+    ThreadID = "sthr_011CZkZVWa6oJjw1rgXZpnBt",
+};
+
+await foreach (
+    var betaManagedAgentsStreamSessionThreadEvents in client.Beta.Sessions.Threads.Events.StreamStreaming(
+        parameters
+    )
+)
+{
+    Console.WriteLine(betaManagedAgentsStreamSessionThreadEvents);
+}
+```
+
 ## Beta › Deployments
 
 ### Create Deployment
@@ -65269,6 +67781,74 @@ Console.WriteLine(betaManagedAgentsDeployment);
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Deployments;
+using Anthropic.Models.Beta.Sessions;
+using Anthropic.Models.Beta.Sessions.Events;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+DeploymentCreateParams parameters = new()
+{
+    Agent = new BetaManagedAgentsAgentParams()
+    {
+        ID = "agent_011CZkYpogX7uDKUyvBTophP",
+        Version = 0,
+    },
+    EnvironmentID = "env_011CZkZ9X2dpNyB7HsEFoRfW",
+    InitialEvents =
+    [
+        new BetaManagedAgentsUserMessageEventParams(
+            [new BetaManagedAgentsTextBlock("Compile yesterday's orders into report.md.")]
+        ),
+    ],
+    Name = "Daily order report",
+};
+
+var betaManagedAgentsDeployment = await client.Beta.Deployments.Create(parameters);
+
+Console.WriteLine(betaManagedAgentsDeployment);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Deployments;
+using Anthropic.Models.Beta.Sessions;
+using Anthropic.Models.Beta.Sessions.Events;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+DeploymentCreateParams parameters = new()
+{
+    Agent = new BetaManagedAgentsAgentParams()
+    {
+        ID = "agent_011CZkYpogX7uDKUyvBTophP",
+        Version = 0,
+    },
+    EnvironmentID = "env_011CZkZ9X2dpNyB7HsEFoRfW",
+    InitialEvents =
+    [
+        new BetaManagedAgentsUserMessageEventParams(
+            [new BetaManagedAgentsTextBlock("Compile yesterday's orders into report.md.")]
+        ),
+    ],
+    Name = "Daily order report",
+};
+
+var betaManagedAgentsDeployment = await client.Beta.Deployments.Create(parameters);
+
+Console.WriteLine(betaManagedAgentsDeployment);
+```
+
 ### List Deployments
 
 `DeploymentListPage Beta.Deployments.List(parameters, cancellationToken = default)`
@@ -66053,6 +68633,44 @@ await foreach (var item in page.Paginate())
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Deployments;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+DeploymentListParams parameters = new();
+
+var page = await client.Beta.Deployments.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Deployments;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+DeploymentListParams parameters = new();
+
+var page = await client.Beta.Deployments.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
 ### Get Deployment
 
 `BetaManagedAgentsDeployment Beta.Deployments.Retrieve(parameters, cancellationToken = default)`
@@ -66798,6 +69416,40 @@ Console.WriteLine(betaManagedAgentsDeployment);
     "type": "limit"
   }
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Deployments;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+DeploymentRetrieveParams parameters = new() { DeploymentID = "depl_011CZkZcDH3vPqd7xnEfwTai" };
+
+var betaManagedAgentsDeployment = await client.Beta.Deployments.Retrieve(parameters);
+
+Console.WriteLine(betaManagedAgentsDeployment);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Deployments;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+DeploymentRetrieveParams parameters = new() { DeploymentID = "depl_011CZkZcDH3vPqd7xnEfwTai" };
+
+var betaManagedAgentsDeployment = await client.Beta.Deployments.Retrieve(parameters);
+
+Console.WriteLine(betaManagedAgentsDeployment);
 ```
 
 ### Update Deployment
@@ -67925,6 +70577,40 @@ Console.WriteLine(betaManagedAgentsDeployment);
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Deployments;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+DeploymentUpdateParams parameters = new() { DeploymentID = "depl_011CZkZcDH3vPqd7xnEfwTai" };
+
+var betaManagedAgentsDeployment = await client.Beta.Deployments.Update(parameters);
+
+Console.WriteLine(betaManagedAgentsDeployment);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Deployments;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+DeploymentUpdateParams parameters = new() { DeploymentID = "depl_011CZkZcDH3vPqd7xnEfwTai" };
+
+var betaManagedAgentsDeployment = await client.Beta.Deployments.Update(parameters);
+
+Console.WriteLine(betaManagedAgentsDeployment);
+```
+
 ### Archive Deployment
 
 `BetaManagedAgentsDeployment Beta.Deployments.Archive(parameters, cancellationToken = default)`
@@ -68672,6 +71358,40 @@ Console.WriteLine(betaManagedAgentsDeployment);
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Deployments;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+DeploymentArchiveParams parameters = new() { DeploymentID = "depl_011CZkZcDH3vPqd7xnEfwTai" };
+
+var betaManagedAgentsDeployment = await client.Beta.Deployments.Archive(parameters);
+
+Console.WriteLine(betaManagedAgentsDeployment);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Deployments;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+DeploymentArchiveParams parameters = new() { DeploymentID = "depl_011CZkZcDH3vPqd7xnEfwTai" };
+
+var betaManagedAgentsDeployment = await client.Beta.Deployments.Archive(parameters);
+
+Console.WriteLine(betaManagedAgentsDeployment);
+```
+
 ### Run Deployment Now
 
 `BetaManagedAgentsDeploymentRun Beta.Deployments.Run(parameters, cancellationToken = default)`
@@ -69070,6 +71790,40 @@ Console.WriteLine(betaManagedAgentsDeploymentRun);
   },
   "type": "deployment_run"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Deployments;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+DeploymentRunParams parameters = new() { DeploymentID = "depl_011CZkZcDH3vPqd7xnEfwTai" };
+
+var betaManagedAgentsDeploymentRun = await client.Beta.Deployments.Run(parameters);
+
+Console.WriteLine(betaManagedAgentsDeploymentRun);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Deployments;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+DeploymentRunParams parameters = new() { DeploymentID = "depl_011CZkZcDH3vPqd7xnEfwTai" };
+
+var betaManagedAgentsDeploymentRun = await client.Beta.Deployments.Run(parameters);
+
+Console.WriteLine(betaManagedAgentsDeploymentRun);
 ```
 
 ### Pause Deployment
@@ -69819,6 +72573,40 @@ Console.WriteLine(betaManagedAgentsDeployment);
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Deployments;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+DeploymentPauseParams parameters = new() { DeploymentID = "depl_011CZkZcDH3vPqd7xnEfwTai" };
+
+var betaManagedAgentsDeployment = await client.Beta.Deployments.Pause(parameters);
+
+Console.WriteLine(betaManagedAgentsDeployment);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Deployments;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+DeploymentPauseParams parameters = new() { DeploymentID = "depl_011CZkZcDH3vPqd7xnEfwTai" };
+
+var betaManagedAgentsDeployment = await client.Beta.Deployments.Pause(parameters);
+
+Console.WriteLine(betaManagedAgentsDeployment);
+```
+
 ### Unpause Deployment
 
 `BetaManagedAgentsDeployment Beta.Deployments.Unpause(parameters, cancellationToken = default)`
@@ -70566,6 +73354,40 @@ Console.WriteLine(betaManagedAgentsDeployment);
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Deployments;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+DeploymentUnpauseParams parameters = new() { DeploymentID = "depl_011CZkZcDH3vPqd7xnEfwTai" };
+
+var betaManagedAgentsDeployment = await client.Beta.Deployments.Unpause(parameters);
+
+Console.WriteLine(betaManagedAgentsDeployment);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Deployments;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+DeploymentUnpauseParams parameters = new() { DeploymentID = "depl_011CZkZcDH3vPqd7xnEfwTai" };
+
+var betaManagedAgentsDeployment = await client.Beta.Deployments.Unpause(parameters);
+
+Console.WriteLine(betaManagedAgentsDeployment);
+```
+
 ## Beta › Deployment Runs
 
 ### List Deployment Runs
@@ -71017,6 +73839,44 @@ await foreach (var item in page.Paginate())
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.DeploymentRuns;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+DeploymentRunListParams parameters = new();
+
+var page = await client.Beta.DeploymentRuns.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.DeploymentRuns;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+DeploymentRunListParams parameters = new();
+
+var page = await client.Beta.DeploymentRuns.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
 ### Get Deployment Run
 
 `BetaManagedAgentsDeploymentRun Beta.DeploymentRuns.Retrieve(parameters, cancellationToken = default)`
@@ -71417,6 +74277,40 @@ Console.WriteLine(betaManagedAgentsDeploymentRun);
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.DeploymentRuns;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+DeploymentRunRetrieveParams parameters = new() { DeploymentRunID = "deployment_run_id" };
+
+var betaManagedAgentsDeploymentRun = await client.Beta.DeploymentRuns.Retrieve(parameters);
+
+Console.WriteLine(betaManagedAgentsDeploymentRun);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.DeploymentRuns;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+DeploymentRunRetrieveParams parameters = new() { DeploymentRunID = "deployment_run_id" };
+
+var betaManagedAgentsDeploymentRun = await client.Beta.DeploymentRuns.Retrieve(parameters);
+
+Console.WriteLine(betaManagedAgentsDeploymentRun);
+```
+
 ## Beta › Vaults
 
 ### Create a Vault
@@ -71628,6 +74522,40 @@ Console.WriteLine(betaManagedAgentsVault);
   "type": "vault",
   "updated_at": "2026-03-15T10:00:00Z"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Vaults;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+VaultCreateParams parameters = new() { DisplayName = "Example vault" };
+
+var betaManagedAgentsVault = await client.Beta.Vaults.Create(parameters);
+
+Console.WriteLine(betaManagedAgentsVault);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Vaults;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+VaultCreateParams parameters = new() { DisplayName = "Example vault" };
+
+var betaManagedAgentsVault = await client.Beta.Vaults.Create(parameters);
+
+Console.WriteLine(betaManagedAgentsVault);
 ```
 
 ### List Vaults
@@ -71852,6 +74780,44 @@ await foreach (var item in page.Paginate())
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Vaults;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+VaultListParams parameters = new();
+
+var page = await client.Beta.Vaults.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Vaults;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+VaultListParams parameters = new();
+
+var page = await client.Beta.Vaults.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
 ### Retrieve a Vault
 
 `BetaManagedAgentsVault Beta.Vaults.Retrieve(parameters, cancellationToken = default)`
@@ -72055,6 +75021,40 @@ Console.WriteLine(betaManagedAgentsVault);
   "type": "vault",
   "updated_at": "2026-03-15T10:00:00Z"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Vaults;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+VaultRetrieveParams parameters = new() { VaultID = "vlt_011CZkZDLs7fYzm1hXNPeRjv" };
+
+var betaManagedAgentsVault = await client.Beta.Vaults.Retrieve(parameters);
+
+Console.WriteLine(betaManagedAgentsVault);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Vaults;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+VaultRetrieveParams parameters = new() { VaultID = "vlt_011CZkZDLs7fYzm1hXNPeRjv" };
+
+var betaManagedAgentsVault = await client.Beta.Vaults.Retrieve(parameters);
+
+Console.WriteLine(betaManagedAgentsVault);
 ```
 
 ### Update a Vault
@@ -72272,6 +75272,40 @@ Console.WriteLine(betaManagedAgentsVault);
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Vaults;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+VaultUpdateParams parameters = new() { VaultID = "vlt_011CZkZDLs7fYzm1hXNPeRjv" };
+
+var betaManagedAgentsVault = await client.Beta.Vaults.Update(parameters);
+
+Console.WriteLine(betaManagedAgentsVault);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Vaults;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+VaultUpdateParams parameters = new() { VaultID = "vlt_011CZkZDLs7fYzm1hXNPeRjv" };
+
+var betaManagedAgentsVault = await client.Beta.Vaults.Update(parameters);
+
+Console.WriteLine(betaManagedAgentsVault);
+```
+
 ### Delete a Vault
 
 `BetaManagedAgentsDeletedVault Beta.Vaults.Delete(parameters, cancellationToken = default)`
@@ -72449,6 +75483,40 @@ Console.WriteLine(betaManagedAgentsDeletedVault);
   "type": "vault_deleted",
   "vault_id": "vlt_011CZkZDLs7fYzm1hXNPeRjv"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Vaults;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+VaultDeleteParams parameters = new() { VaultID = "vlt_011CZkZDLs7fYzm1hXNPeRjv" };
+
+var betaManagedAgentsDeletedVault = await client.Beta.Vaults.Delete(parameters);
+
+Console.WriteLine(betaManagedAgentsDeletedVault);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Vaults;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+VaultDeleteParams parameters = new() { VaultID = "vlt_011CZkZDLs7fYzm1hXNPeRjv" };
+
+var betaManagedAgentsDeletedVault = await client.Beta.Vaults.Delete(parameters);
+
+Console.WriteLine(betaManagedAgentsDeletedVault);
 ```
 
 ### Archive a Vault
@@ -72654,6 +75722,40 @@ Console.WriteLine(betaManagedAgentsVault);
   "type": "vault",
   "updated_at": "2026-03-15T10:00:00Z"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Vaults;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+VaultArchiveParams parameters = new() { VaultID = "vlt_011CZkZDLs7fYzm1hXNPeRjv" };
+
+var betaManagedAgentsVault = await client.Beta.Vaults.Archive(parameters);
+
+Console.WriteLine(betaManagedAgentsVault);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Vaults;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+VaultArchiveParams parameters = new() { VaultID = "vlt_011CZkZDLs7fYzm1hXNPeRjv" };
+
+var betaManagedAgentsVault = await client.Beta.Vaults.Archive(parameters);
+
+Console.WriteLine(betaManagedAgentsVault);
 ```
 
 ## Beta › Vaults › Credentials
@@ -73170,6 +76272,56 @@ Console.WriteLine(betaManagedAgentsCredential);
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Vaults.Credentials;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+CredentialCreateParams parameters = new()
+{
+    VaultID = "vlt_011CZkZDLs7fYzm1hXNPeRjv",
+    Auth = new BetaManagedAgentsStaticBearerCreateParams()
+    {
+        Token = "bearer_exampletoken",
+        McpServerUrl = "https://example-server.modelcontextprotocol.io/sse",
+    },
+};
+
+var betaManagedAgentsCredential = await client.Beta.Vaults.Credentials.Create(parameters);
+
+Console.WriteLine(betaManagedAgentsCredential);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Vaults.Credentials;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+CredentialCreateParams parameters = new()
+{
+    VaultID = "vlt_011CZkZDLs7fYzm1hXNPeRjv",
+    Auth = new BetaManagedAgentsStaticBearerCreateParams()
+    {
+        Token = "bearer_exampletoken",
+        McpServerUrl = "https://example-server.modelcontextprotocol.io/sse",
+    },
+};
+
+var betaManagedAgentsCredential = await client.Beta.Vaults.Credentials.Create(parameters);
+
+Console.WriteLine(betaManagedAgentsCredential);
+```
+
 ### List Credentials
 
 `CredentialListPage Beta.Vaults.Credentials.List(parameters, cancellationToken = default)`
@@ -73519,6 +76671,44 @@ await foreach (var item in page.Paginate())
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Vaults.Credentials;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+CredentialListParams parameters = new() { VaultID = "vlt_011CZkZDLs7fYzm1hXNPeRjv" };
+
+var page = await client.Beta.Vaults.Credentials.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Vaults.Credentials;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+CredentialListParams parameters = new() { VaultID = "vlt_011CZkZDLs7fYzm1hXNPeRjv" };
+
+var page = await client.Beta.Vaults.Credentials.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
 ### Retrieve a Credential
 
 `BetaManagedAgentsCredential Beta.Vaults.Credentials.Retrieve(parameters, cancellationToken = default)`
@@ -73853,6 +77043,48 @@ Console.WriteLine(betaManagedAgentsCredential);
   "vault_id": "vlt_011CZkZDLs7fYzm1hXNPeRjv",
   "display_name": "Example credential"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Vaults.Credentials;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+CredentialRetrieveParams parameters = new()
+{
+    VaultID = "vlt_011CZkZDLs7fYzm1hXNPeRjv",
+    CredentialID = "vcrd_011CZkZEMt8gZan2iYPQfSkw",
+};
+
+var betaManagedAgentsCredential = await client.Beta.Vaults.Credentials.Retrieve(parameters);
+
+Console.WriteLine(betaManagedAgentsCredential);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Vaults.Credentials;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+CredentialRetrieveParams parameters = new()
+{
+    VaultID = "vlt_011CZkZDLs7fYzm1hXNPeRjv",
+    CredentialID = "vcrd_011CZkZEMt8gZan2iYPQfSkw",
+};
+
+var betaManagedAgentsCredential = await client.Beta.Vaults.Credentials.Retrieve(parameters);
+
+Console.WriteLine(betaManagedAgentsCredential);
 ```
 
 ### Update a Credential
@@ -74331,6 +77563,48 @@ Console.WriteLine(betaManagedAgentsCredential);
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Vaults.Credentials;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+CredentialUpdateParams parameters = new()
+{
+    VaultID = "vlt_011CZkZDLs7fYzm1hXNPeRjv",
+    CredentialID = "vcrd_011CZkZEMt8gZan2iYPQfSkw",
+};
+
+var betaManagedAgentsCredential = await client.Beta.Vaults.Credentials.Update(parameters);
+
+Console.WriteLine(betaManagedAgentsCredential);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Vaults.Credentials;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+CredentialUpdateParams parameters = new()
+{
+    VaultID = "vlt_011CZkZDLs7fYzm1hXNPeRjv",
+    CredentialID = "vcrd_011CZkZEMt8gZan2iYPQfSkw",
+};
+
+var betaManagedAgentsCredential = await client.Beta.Vaults.Credentials.Update(parameters);
+
+Console.WriteLine(betaManagedAgentsCredential);
+```
+
 ### Delete a Credential
 
 `BetaManagedAgentsDeletedCredential Beta.Vaults.Credentials.Delete(parameters, cancellationToken = default)`
@@ -74516,6 +77790,48 @@ Console.WriteLine(betaManagedAgentsDeletedCredential);
   "type": "vault_credential_deleted",
   "vault_credential_id": "vcrd_011CZkZEMt8gZan2iYPQfSkw"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Vaults.Credentials;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+CredentialDeleteParams parameters = new()
+{
+    VaultID = "vlt_011CZkZDLs7fYzm1hXNPeRjv",
+    CredentialID = "vcrd_011CZkZEMt8gZan2iYPQfSkw",
+};
+
+var betaManagedAgentsDeletedCredential = await client.Beta.Vaults.Credentials.Delete(parameters);
+
+Console.WriteLine(betaManagedAgentsDeletedCredential);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Vaults.Credentials;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+CredentialDeleteParams parameters = new()
+{
+    VaultID = "vlt_011CZkZDLs7fYzm1hXNPeRjv",
+    CredentialID = "vcrd_011CZkZEMt8gZan2iYPQfSkw",
+};
+
+var betaManagedAgentsDeletedCredential = await client.Beta.Vaults.Credentials.Delete(parameters);
+
+Console.WriteLine(betaManagedAgentsDeletedCredential);
 ```
 
 ### Archive a Credential
@@ -74854,6 +78170,48 @@ Console.WriteLine(betaManagedAgentsCredential);
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Vaults.Credentials;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+CredentialArchiveParams parameters = new()
+{
+    VaultID = "vlt_011CZkZDLs7fYzm1hXNPeRjv",
+    CredentialID = "vcrd_011CZkZEMt8gZan2iYPQfSkw",
+};
+
+var betaManagedAgentsCredential = await client.Beta.Vaults.Credentials.Archive(parameters);
+
+Console.WriteLine(betaManagedAgentsCredential);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Vaults.Credentials;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+CredentialArchiveParams parameters = new()
+{
+    VaultID = "vlt_011CZkZDLs7fYzm1hXNPeRjv",
+    CredentialID = "vcrd_011CZkZEMt8gZan2iYPQfSkw",
+};
+
+var betaManagedAgentsCredential = await client.Beta.Vaults.Credentials.Archive(parameters);
+
+Console.WriteLine(betaManagedAgentsCredential);
+```
+
 ### Validate an MCP OAuth Credential
 
 `BetaManagedAgentsCredentialValidation Beta.Vaults.Credentials.McpOAuthValidate(parameters, cancellationToken = default)`
@@ -75130,6 +78488,52 @@ Console.WriteLine(betaManagedAgentsCredentialValidation);
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Vaults.Credentials;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+CredentialMcpOAuthValidateParams parameters = new()
+{
+    VaultID = "vlt_011CZkZDLs7fYzm1hXNPeRjv",
+    CredentialID = "vcrd_011CZkZEMt8gZan2iYPQfSkw",
+};
+
+var betaManagedAgentsCredentialValidation = await client.Beta.Vaults.Credentials.McpOAuthValidate(
+    parameters
+);
+
+Console.WriteLine(betaManagedAgentsCredentialValidation);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Vaults.Credentials;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+CredentialMcpOAuthValidateParams parameters = new()
+{
+    VaultID = "vlt_011CZkZDLs7fYzm1hXNPeRjv",
+    CredentialID = "vcrd_011CZkZEMt8gZan2iYPQfSkw",
+};
+
+var betaManagedAgentsCredentialValidation = await client.Beta.Vaults.Credentials.McpOAuthValidate(
+    parameters
+);
+
+Console.WriteLine(betaManagedAgentsCredentialValidation);
+```
+
 ## Beta › Memory Stores
 
 ### Create a Memory Store
@@ -75366,6 +78770,40 @@ Console.WriteLine(betaManagedAgentsMemoryStore);
   "type": "memory_store",
   "updated_at": "2019-12-27T18:11:19.117Z"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.MemoryStores;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+MemoryStoreCreateParams parameters = new() { Name = "x" };
+
+var betaManagedAgentsMemoryStore = await client.Beta.MemoryStores.Create(parameters);
+
+Console.WriteLine(betaManagedAgentsMemoryStore);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.MemoryStores;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+MemoryStoreCreateParams parameters = new() { Name = "x" };
+
+var betaManagedAgentsMemoryStore = await client.Beta.MemoryStores.Create(parameters);
+
+Console.WriteLine(betaManagedAgentsMemoryStore);
 ```
 
 ### List Memory Stores
@@ -75613,6 +79051,44 @@ await foreach (var item in page.Paginate())
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.MemoryStores;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+MemoryStoreListParams parameters = new();
+
+var page = await client.Beta.MemoryStores.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.MemoryStores;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+MemoryStoreListParams parameters = new();
+
+var page = await client.Beta.MemoryStores.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
 ### Retrieve a Memory Store
 
 `BetaManagedAgentsMemoryStore Beta.MemoryStores.Retrieve(parameters, cancellationToken = default)`
@@ -75829,6 +79305,40 @@ Console.WriteLine(betaManagedAgentsMemoryStore);
   "type": "memory_store",
   "updated_at": "2019-12-27T18:11:19.117Z"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.MemoryStores;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+MemoryStoreRetrieveParams parameters = new() { MemoryStoreID = "memory_store_id" };
+
+var betaManagedAgentsMemoryStore = await client.Beta.MemoryStores.Retrieve(parameters);
+
+Console.WriteLine(betaManagedAgentsMemoryStore);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.MemoryStores;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+MemoryStoreRetrieveParams parameters = new() { MemoryStoreID = "memory_store_id" };
+
+var betaManagedAgentsMemoryStore = await client.Beta.MemoryStores.Retrieve(parameters);
+
+Console.WriteLine(betaManagedAgentsMemoryStore);
 ```
 
 ### Update a Memory Store
@@ -76071,6 +79581,40 @@ Console.WriteLine(betaManagedAgentsMemoryStore);
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.MemoryStores;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+MemoryStoreUpdateParams parameters = new() { MemoryStoreID = "memory_store_id" };
+
+var betaManagedAgentsMemoryStore = await client.Beta.MemoryStores.Update(parameters);
+
+Console.WriteLine(betaManagedAgentsMemoryStore);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.MemoryStores;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+MemoryStoreUpdateParams parameters = new() { MemoryStoreID = "memory_store_id" };
+
+var betaManagedAgentsMemoryStore = await client.Beta.MemoryStores.Update(parameters);
+
+Console.WriteLine(betaManagedAgentsMemoryStore);
+```
+
 ### Delete a Memory Store
 
 `BetaManagedAgentsDeletedMemoryStore Beta.MemoryStores.Delete(parameters, cancellationToken = default)`
@@ -76243,6 +79787,40 @@ Console.WriteLine(betaManagedAgentsDeletedMemoryStore);
   "id": "id",
   "type": "memory_store_deleted"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.MemoryStores;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+MemoryStoreDeleteParams parameters = new() { MemoryStoreID = "memory_store_id" };
+
+var betaManagedAgentsDeletedMemoryStore = await client.Beta.MemoryStores.Delete(parameters);
+
+Console.WriteLine(betaManagedAgentsDeletedMemoryStore);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.MemoryStores;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+MemoryStoreDeleteParams parameters = new() { MemoryStoreID = "memory_store_id" };
+
+var betaManagedAgentsDeletedMemoryStore = await client.Beta.MemoryStores.Delete(parameters);
+
+Console.WriteLine(betaManagedAgentsDeletedMemoryStore);
 ```
 
 ### Archive a Memory Store
@@ -76463,6 +80041,40 @@ Console.WriteLine(betaManagedAgentsMemoryStore);
   "type": "memory_store",
   "updated_at": "2019-12-27T18:11:19.117Z"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.MemoryStores;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+MemoryStoreArchiveParams parameters = new() { MemoryStoreID = "memory_store_id" };
+
+var betaManagedAgentsMemoryStore = await client.Beta.MemoryStores.Archive(parameters);
+
+Console.WriteLine(betaManagedAgentsMemoryStore);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.MemoryStores;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+MemoryStoreArchiveParams parameters = new() { MemoryStoreID = "memory_store_id" };
+
+var betaManagedAgentsMemoryStore = await client.Beta.MemoryStores.Archive(parameters);
+
+Console.WriteLine(betaManagedAgentsMemoryStore);
 ```
 
 ## Beta › Memory Stores › Memories
@@ -76722,6 +80334,50 @@ Console.WriteLine(betaManagedAgentsMemory);
   "updated_at": "2019-12-27T18:11:19.117Z",
   "content": "content"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.MemoryStores.Memories;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+MemoryCreateParams parameters = new()
+{
+    MemoryStoreID = "memory_store_id",
+    Content = "content",
+    Path = "/P",
+};
+
+var betaManagedAgentsMemory = await client.Beta.MemoryStores.Memories.Create(parameters);
+
+Console.WriteLine(betaManagedAgentsMemory);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.MemoryStores.Memories;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+MemoryCreateParams parameters = new()
+{
+    MemoryStoreID = "memory_store_id",
+    Content = "content",
+    Path = "/P",
+};
+
+var betaManagedAgentsMemory = await client.Beta.MemoryStores.Memories.Create(parameters);
+
+Console.WriteLine(betaManagedAgentsMemory);
 ```
 
 ### List Memories
@@ -77011,6 +80667,44 @@ await foreach (var item in page.Paginate())
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.MemoryStores.Memories;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+MemoryListParams parameters = new() { MemoryStoreID = "memory_store_id" };
+
+var page = await client.Beta.MemoryStores.Memories.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.MemoryStores.Memories;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+MemoryListParams parameters = new() { MemoryStoreID = "memory_store_id" };
+
+var page = await client.Beta.MemoryStores.Memories.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
 ### Retrieve a Memory
 
 `BetaManagedAgentsMemory Beta.MemoryStores.Memories.Retrieve(parameters, cancellationToken = default)`
@@ -77255,6 +80949,48 @@ Console.WriteLine(betaManagedAgentsMemory);
   "updated_at": "2019-12-27T18:11:19.117Z",
   "content": "content"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.MemoryStores.Memories;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+MemoryRetrieveParams parameters = new()
+{
+    MemoryStoreID = "memory_store_id",
+    MemoryID = "memory_id",
+};
+
+var betaManagedAgentsMemory = await client.Beta.MemoryStores.Memories.Retrieve(parameters);
+
+Console.WriteLine(betaManagedAgentsMemory);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.MemoryStores.Memories;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+MemoryRetrieveParams parameters = new()
+{
+    MemoryStoreID = "memory_store_id",
+    MemoryID = "memory_id",
+};
+
+var betaManagedAgentsMemory = await client.Beta.MemoryStores.Memories.Retrieve(parameters);
+
+Console.WriteLine(betaManagedAgentsMemory);
 ```
 
 ### Update a Memory
@@ -77517,6 +81253,40 @@ Console.WriteLine(betaManagedAgentsMemory);
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.MemoryStores.Memories;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+MemoryUpdateParams parameters = new() { MemoryStoreID = "memory_store_id", MemoryID = "memory_id" };
+
+var betaManagedAgentsMemory = await client.Beta.MemoryStores.Memories.Update(parameters);
+
+Console.WriteLine(betaManagedAgentsMemory);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.MemoryStores.Memories;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+MemoryUpdateParams parameters = new() { MemoryStoreID = "memory_store_id", MemoryID = "memory_id" };
+
+var betaManagedAgentsMemory = await client.Beta.MemoryStores.Memories.Update(parameters);
+
+Console.WriteLine(betaManagedAgentsMemory);
+```
+
 ### Delete a Memory
 
 `BetaManagedAgentsDeletedMemory Beta.MemoryStores.Memories.Delete(parameters, cancellationToken = default)`
@@ -77701,6 +81471,40 @@ Console.WriteLine(betaManagedAgentsDeletedMemory);
   "id": "id",
   "type": "memory_deleted"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.MemoryStores.Memories;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+MemoryDeleteParams parameters = new() { MemoryStoreID = "memory_store_id", MemoryID = "memory_id" };
+
+var betaManagedAgentsDeletedMemory = await client.Beta.MemoryStores.Memories.Delete(parameters);
+
+Console.WriteLine(betaManagedAgentsDeletedMemory);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.MemoryStores.Memories;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+MemoryDeleteParams parameters = new() { MemoryStoreID = "memory_store_id", MemoryID = "memory_id" };
+
+var betaManagedAgentsDeletedMemory = await client.Beta.MemoryStores.Memories.Delete(parameters);
+
+Console.WriteLine(betaManagedAgentsDeletedMemory);
 ```
 
 ## Beta › Memory Stores › Memory Versions
@@ -78079,6 +81883,44 @@ await foreach (var item in page.Paginate())
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.MemoryStores.MemoryVersions;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+MemoryVersionListParams parameters = new() { MemoryStoreID = "memory_store_id" };
+
+var page = await client.Beta.MemoryStores.MemoryVersions.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.MemoryStores.MemoryVersions;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+MemoryVersionListParams parameters = new() { MemoryStoreID = "memory_store_id" };
+
+var page = await client.Beta.MemoryStores.MemoryVersions.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
 ### Retrieve a Memory Version
 
 `BetaManagedAgentsMemoryVersion Beta.MemoryStores.MemoryVersions.Retrieve(parameters, cancellationToken = default)`
@@ -78410,6 +82252,52 @@ Console.WriteLine(betaManagedAgentsMemoryVersion);
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.MemoryStores.MemoryVersions;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+MemoryVersionRetrieveParams parameters = new()
+{
+    MemoryStoreID = "memory_store_id",
+    MemoryVersionID = "memory_version_id",
+};
+
+var betaManagedAgentsMemoryVersion = await client.Beta.MemoryStores.MemoryVersions.Retrieve(
+    parameters
+);
+
+Console.WriteLine(betaManagedAgentsMemoryVersion);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.MemoryStores.MemoryVersions;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+MemoryVersionRetrieveParams parameters = new()
+{
+    MemoryStoreID = "memory_store_id",
+    MemoryVersionID = "memory_version_id",
+};
+
+var betaManagedAgentsMemoryVersion = await client.Beta.MemoryStores.MemoryVersions.Retrieve(
+    parameters
+);
+
+Console.WriteLine(betaManagedAgentsMemoryVersion);
+```
+
 ### Redact a Memory Version
 
 `BetaManagedAgentsMemoryVersion Beta.MemoryStores.MemoryVersions.Redact(parameters, cancellationToken = default)`
@@ -78735,6 +82623,52 @@ Console.WriteLine(betaManagedAgentsMemoryVersion);
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.MemoryStores.MemoryVersions;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+MemoryVersionRedactParams parameters = new()
+{
+    MemoryStoreID = "memory_store_id",
+    MemoryVersionID = "memory_version_id",
+};
+
+var betaManagedAgentsMemoryVersion = await client.Beta.MemoryStores.MemoryVersions.Redact(
+    parameters
+);
+
+Console.WriteLine(betaManagedAgentsMemoryVersion);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.MemoryStores.MemoryVersions;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+MemoryVersionRedactParams parameters = new()
+{
+    MemoryStoreID = "memory_store_id",
+    MemoryVersionID = "memory_version_id",
+};
+
+var betaManagedAgentsMemoryVersion = await client.Beta.MemoryStores.MemoryVersions.Redact(
+    parameters
+);
+
+Console.WriteLine(betaManagedAgentsMemoryVersion);
+```
+
 ## Beta › Files
 
 ### Upload File
@@ -79000,6 +82934,63 @@ Console.WriteLine(betaFileMetadata);
     "type": "session"
   }
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using System.Text;
+using Anthropic.Models.Beta.Files;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+FileUploadParams parameters = new() { File = Encoding.UTF8.GetBytes("Example data") };
+
+var betaFileMetadata = await client.Beta.Files.Upload(parameters);
+
+Console.WriteLine(betaFileMetadata);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using System.Text;
+using Anthropic.Models.Beta.Files;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+FileUploadParams parameters = new() { File = Encoding.UTF8.GetBytes("Example data") };
+
+var betaFileMetadata = await client.Beta.Files.Upload(parameters);
+
+Console.WriteLine(betaFileMetadata);
+```
+
+#### Example (Microsoft Foundry)
+
+```csharp
+using System;
+using System.Text;
+using Anthropic.Models.Beta.Files;
+
+using Anthropic.Foundry;
+
+var client = new AnthropicFoundryClient(
+    DefaultAnthropicFoundryCredentials.FromEnv()
+        ?? throw new InvalidOperationException("Set ANTHROPIC_FOUNDRY_RESOURCE and ANTHROPIC_FOUNDRY_API_KEY.")
+);
+
+FileUploadParams parameters = new() { File = Encoding.UTF8.GetBytes("Example data") };
+
+var betaFileMetadata = await client.Beta.Files.Upload(parameters);
+
+Console.WriteLine(betaFileMetadata);
 ```
 
 ### List Files
@@ -79277,6 +83268,66 @@ await foreach (var item in page.Paginate())
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Files;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+FileListParams parameters = new();
+
+var page = await client.Beta.Files.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Files;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+FileListParams parameters = new();
+
+var page = await client.Beta.Files.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
+#### Example (Microsoft Foundry)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Files;
+
+using Anthropic.Foundry;
+
+var client = new AnthropicFoundryClient(
+    DefaultAnthropicFoundryCredentials.FromEnv()
+        ?? throw new InvalidOperationException("Set ANTHROPIC_FOUNDRY_RESOURCE and ANTHROPIC_FOUNDRY_API_KEY.")
+);
+
+FileListParams parameters = new();
+
+var page = await client.Beta.Files.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
 ### Download File
 
 `HttpResponse Beta.Files.Download(parameters, cancellationToken = default)`
@@ -79448,6 +83499,60 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```csharp
 using System;
 using Anthropic.Models.Beta.Files;
+
+FileDownloadParams parameters = new() { FileID = "file_id" };
+
+var response = await client.Beta.Files.Download(parameters);
+
+Console.WriteLine(response);
+```
+
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Files;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+FileDownloadParams parameters = new() { FileID = "file_id" };
+
+var response = await client.Beta.Files.Download(parameters);
+
+Console.WriteLine(response);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Files;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+FileDownloadParams parameters = new() { FileID = "file_id" };
+
+var response = await client.Beta.Files.Download(parameters);
+
+Console.WriteLine(response);
+```
+
+#### Example (Microsoft Foundry)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Files;
+
+using Anthropic.Foundry;
+
+var client = new AnthropicFoundryClient(
+    DefaultAnthropicFoundryCredentials.FromEnv()
+        ?? throw new InvalidOperationException("Set ANTHROPIC_FOUNDRY_RESOURCE and ANTHROPIC_FOUNDRY_API_KEY.")
+);
 
 FileDownloadParams parameters = new() { FileID = "file_id" };
 
@@ -79708,6 +83813,60 @@ Console.WriteLine(betaFileMetadata);
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Files;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+FileRetrieveMetadataParams parameters = new() { FileID = "file_id" };
+
+var betaFileMetadata = await client.Beta.Files.RetrieveMetadata(parameters);
+
+Console.WriteLine(betaFileMetadata);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Files;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+FileRetrieveMetadataParams parameters = new() { FileID = "file_id" };
+
+var betaFileMetadata = await client.Beta.Files.RetrieveMetadata(parameters);
+
+Console.WriteLine(betaFileMetadata);
+```
+
+#### Example (Microsoft Foundry)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Files;
+
+using Anthropic.Foundry;
+
+var client = new AnthropicFoundryClient(
+    DefaultAnthropicFoundryCredentials.FromEnv()
+        ?? throw new InvalidOperationException("Set ANTHROPIC_FOUNDRY_RESOURCE and ANTHROPIC_FOUNDRY_API_KEY.")
+);
+
+FileRetrieveMetadataParams parameters = new() { FileID = "file_id" };
+
+var betaFileMetadata = await client.Beta.Files.RetrieveMetadata(parameters);
+
+Console.WriteLine(betaFileMetadata);
+```
+
 ### Delete File
 
 `BetaDeletedFile Beta.Files.Delete(parameters, cancellationToken = default)`
@@ -79900,6 +84059,60 @@ Console.WriteLine(betaDeletedFile);
   "id": "file_011CNha8iCJcU1wXNR6q4V8w",
   "type": "file_deleted"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Files;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+FileDeleteParams parameters = new() { FileID = "file_id" };
+
+var betaDeletedFile = await client.Beta.Files.Delete(parameters);
+
+Console.WriteLine(betaDeletedFile);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Files;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+FileDeleteParams parameters = new() { FileID = "file_id" };
+
+var betaDeletedFile = await client.Beta.Files.Delete(parameters);
+
+Console.WriteLine(betaDeletedFile);
+```
+
+#### Example (Microsoft Foundry)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Files;
+
+using Anthropic.Foundry;
+
+var client = new AnthropicFoundryClient(
+    DefaultAnthropicFoundryCredentials.FromEnv()
+        ?? throw new InvalidOperationException("Set ANTHROPIC_FOUNDRY_RESOURCE and ANTHROPIC_FOUNDRY_API_KEY.")
+);
+
+FileDeleteParams parameters = new() { FileID = "file_id" };
+
+var betaDeletedFile = await client.Beta.Files.Delete(parameters);
+
+Console.WriteLine(betaDeletedFile);
 ```
 
 ## Beta › Skills
@@ -80176,6 +84389,63 @@ Console.WriteLine(betaSkill);
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using System.Text;
+using Anthropic.Models.Beta.Skills;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+SkillCreateParams parameters = new() { Files = [Encoding.UTF8.GetBytes("Example data")] };
+
+var betaSkill = await client.Beta.Skills.Create(parameters);
+
+Console.WriteLine(betaSkill);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using System.Text;
+using Anthropic.Models.Beta.Skills;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+SkillCreateParams parameters = new() { Files = [Encoding.UTF8.GetBytes("Example data")] };
+
+var betaSkill = await client.Beta.Skills.Create(parameters);
+
+Console.WriteLine(betaSkill);
+```
+
+#### Example (Microsoft Foundry)
+
+```csharp
+using System;
+using System.Text;
+using Anthropic.Models.Beta.Skills;
+
+using Anthropic.Foundry;
+
+var client = new AnthropicFoundryClient(
+    DefaultAnthropicFoundryCredentials.FromEnv()
+        ?? throw new InvalidOperationException("Set ANTHROPIC_FOUNDRY_RESOURCE and ANTHROPIC_FOUNDRY_API_KEY.")
+);
+
+SkillCreateParams parameters = new() { Files = [Encoding.UTF8.GetBytes("Example data")] };
+
+var betaSkill = await client.Beta.Skills.Create(parameters);
+
+Console.WriteLine(betaSkill);
+```
+
 ### List Skills
 
 `SkillListPage Beta.Skills.List(parameters, cancellationToken = default)`
@@ -80449,6 +84719,66 @@ await foreach (var item in page.Paginate())
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Skills;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+SkillListParams parameters = new();
+
+var page = await client.Beta.Skills.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Skills;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+SkillListParams parameters = new();
+
+var page = await client.Beta.Skills.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
+#### Example (Microsoft Foundry)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Skills;
+
+using Anthropic.Foundry;
+
+var client = new AnthropicFoundryClient(
+    DefaultAnthropicFoundryCredentials.FromEnv()
+        ?? throw new InvalidOperationException("Set ANTHROPIC_FOUNDRY_RESOURCE and ANTHROPIC_FOUNDRY_API_KEY.")
+);
+
+SkillListParams parameters = new();
+
+var page = await client.Beta.Skills.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
 ### Get Skill
 
 `BetaSkill Beta.Skills.Retrieve(parameters, cancellationToken = default)`
@@ -80698,6 +85028,60 @@ Console.WriteLine(betaSkill);
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Skills;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+SkillRetrieveParams parameters = new() { SkillID = "skill_id" };
+
+var betaSkill = await client.Beta.Skills.Retrieve(parameters);
+
+Console.WriteLine(betaSkill);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Skills;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+SkillRetrieveParams parameters = new() { SkillID = "skill_id" };
+
+var betaSkill = await client.Beta.Skills.Retrieve(parameters);
+
+Console.WriteLine(betaSkill);
+```
+
+#### Example (Microsoft Foundry)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Skills;
+
+using Anthropic.Foundry;
+
+var client = new AnthropicFoundryClient(
+    DefaultAnthropicFoundryCredentials.FromEnv()
+        ?? throw new InvalidOperationException("Set ANTHROPIC_FOUNDRY_RESOURCE and ANTHROPIC_FOUNDRY_API_KEY.")
+);
+
+SkillRetrieveParams parameters = new() { SkillID = "skill_id" };
+
+var betaSkill = await client.Beta.Skills.Retrieve(parameters);
+
+Console.WriteLine(betaSkill);
+```
+
 ### Delete Skill
 
 `BetaDeletedSkill Beta.Skills.Delete(parameters, cancellationToken = default)`
@@ -80893,6 +85277,60 @@ Console.WriteLine(betaDeletedSkill);
   "skill_id": "skill_01JAbcdefghijklmnopqrstuvw",
   "type": "skill_deleted"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Skills;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+SkillDeleteParams parameters = new() { SkillID = "skill_id" };
+
+var betaDeletedSkill = await client.Beta.Skills.Delete(parameters);
+
+Console.WriteLine(betaDeletedSkill);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Skills;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+SkillDeleteParams parameters = new() { SkillID = "skill_id" };
+
+var betaDeletedSkill = await client.Beta.Skills.Delete(parameters);
+
+Console.WriteLine(betaDeletedSkill);
+```
+
+#### Example (Microsoft Foundry)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Skills;
+
+using Anthropic.Foundry;
+
+var client = new AnthropicFoundryClient(
+    DefaultAnthropicFoundryCredentials.FromEnv()
+        ?? throw new InvalidOperationException("Set ANTHROPIC_FOUNDRY_RESOURCE and ANTHROPIC_FOUNDRY_API_KEY.")
+);
+
+SkillDeleteParams parameters = new() { SkillID = "skill_id" };
+
+var betaDeletedSkill = await client.Beta.Skills.Delete(parameters);
+
+Console.WriteLine(betaDeletedSkill);
 ```
 
 ## Beta › Skills › Versions
@@ -81142,6 +85580,75 @@ Console.WriteLine(betaSkillVersion);
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using System.Text;
+using Anthropic.Models.Beta.Skills.Versions;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+VersionCreateParams parameters = new()
+{
+    SkillID = "skill_id",
+    Files = [Encoding.UTF8.GetBytes("Example data")],
+};
+
+var betaSkillVersion = await client.Beta.Skills.Versions.Create(parameters);
+
+Console.WriteLine(betaSkillVersion);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using System.Text;
+using Anthropic.Models.Beta.Skills.Versions;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+VersionCreateParams parameters = new()
+{
+    SkillID = "skill_id",
+    Files = [Encoding.UTF8.GetBytes("Example data")],
+};
+
+var betaSkillVersion = await client.Beta.Skills.Versions.Create(parameters);
+
+Console.WriteLine(betaSkillVersion);
+```
+
+#### Example (Microsoft Foundry)
+
+```csharp
+using System;
+using System.Text;
+using Anthropic.Models.Beta.Skills.Versions;
+
+using Anthropic.Foundry;
+
+var client = new AnthropicFoundryClient(
+    DefaultAnthropicFoundryCredentials.FromEnv()
+        ?? throw new InvalidOperationException("Set ANTHROPIC_FOUNDRY_RESOURCE and ANTHROPIC_FOUNDRY_API_KEY.")
+);
+
+VersionCreateParams parameters = new()
+{
+    SkillID = "skill_id",
+    Files = [Encoding.UTF8.GetBytes("Example data")],
+};
+
+var betaSkillVersion = await client.Beta.Skills.Versions.Create(parameters);
+
+Console.WriteLine(betaSkillVersion);
+```
+
 ### List Skill Versions
 
 `VersionListPage Beta.Skills.Versions.List(parameters, cancellationToken = default)`
@@ -81379,6 +85886,66 @@ await foreach (var item in page.Paginate())
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Skills.Versions;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+VersionListParams parameters = new() { SkillID = "skill_id" };
+
+var page = await client.Beta.Skills.Versions.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Skills.Versions;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+VersionListParams parameters = new() { SkillID = "skill_id" };
+
+var page = await client.Beta.Skills.Versions.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
+#### Example (Microsoft Foundry)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Skills.Versions;
+
+using Anthropic.Foundry;
+
+var client = new AnthropicFoundryClient(
+    DefaultAnthropicFoundryCredentials.FromEnv()
+        ?? throw new InvalidOperationException("Set ANTHROPIC_FOUNDRY_RESOURCE and ANTHROPIC_FOUNDRY_API_KEY.")
+);
+
+VersionListParams parameters = new() { SkillID = "skill_id" };
+
+var page = await client.Beta.Skills.Versions.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
 ### Download Skill Version Content
 
 `HttpResponse Beta.Skills.Versions.Download(parameters, cancellationToken = default)`
@@ -81530,6 +86097,60 @@ Download a skill version's content as a zip archive.
 ```csharp
 using System;
 using Anthropic.Models.Beta.Skills.Versions;
+
+VersionDownloadParams parameters = new() { SkillID = "skill_id", Version = "version" };
+
+var response = await client.Beta.Skills.Versions.Download(parameters);
+
+Console.WriteLine(response);
+```
+
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Skills.Versions;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+VersionDownloadParams parameters = new() { SkillID = "skill_id", Version = "version" };
+
+var response = await client.Beta.Skills.Versions.Download(parameters);
+
+Console.WriteLine(response);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Skills.Versions;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+VersionDownloadParams parameters = new() { SkillID = "skill_id", Version = "version" };
+
+var response = await client.Beta.Skills.Versions.Download(parameters);
+
+Console.WriteLine(response);
+```
+
+#### Example (Microsoft Foundry)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Skills.Versions;
+
+using Anthropic.Foundry;
+
+var client = new AnthropicFoundryClient(
+    DefaultAnthropicFoundryCredentials.FromEnv()
+        ?? throw new InvalidOperationException("Set ANTHROPIC_FOUNDRY_RESOURCE and ANTHROPIC_FOUNDRY_API_KEY.")
+);
 
 VersionDownloadParams parameters = new() { SkillID = "skill_id", Version = "version" };
 
@@ -81762,6 +86383,60 @@ Console.WriteLine(betaSkillVersion);
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Skills.Versions;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+VersionRetrieveParams parameters = new() { SkillID = "skill_id", Version = "version" };
+
+var betaSkillVersion = await client.Beta.Skills.Versions.Retrieve(parameters);
+
+Console.WriteLine(betaSkillVersion);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Skills.Versions;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+VersionRetrieveParams parameters = new() { SkillID = "skill_id", Version = "version" };
+
+var betaSkillVersion = await client.Beta.Skills.Versions.Retrieve(parameters);
+
+Console.WriteLine(betaSkillVersion);
+```
+
+#### Example (Microsoft Foundry)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Skills.Versions;
+
+using Anthropic.Foundry;
+
+var client = new AnthropicFoundryClient(
+    DefaultAnthropicFoundryCredentials.FromEnv()
+        ?? throw new InvalidOperationException("Set ANTHROPIC_FOUNDRY_RESOURCE and ANTHROPIC_FOUNDRY_API_KEY.")
+);
+
+VersionRetrieveParams parameters = new() { SkillID = "skill_id", Version = "version" };
+
+var betaSkillVersion = await client.Beta.Skills.Versions.Retrieve(parameters);
+
+Console.WriteLine(betaSkillVersion);
+```
+
 ### Delete Skill Version
 
 `BetaDeletedSkillVersion Beta.Skills.Versions.Delete(parameters, cancellationToken = default)`
@@ -81962,6 +86637,60 @@ Console.WriteLine(betaDeletedSkillVersion);
   "skill_version_id": "skill_version_id",
   "type": "skill_version_deleted"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Skills.Versions;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+VersionDeleteParams parameters = new() { SkillID = "skill_id", Version = "version" };
+
+var betaDeletedSkillVersion = await client.Beta.Skills.Versions.Delete(parameters);
+
+Console.WriteLine(betaDeletedSkillVersion);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Skills.Versions;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+VersionDeleteParams parameters = new() { SkillID = "skill_id", Version = "version" };
+
+var betaDeletedSkillVersion = await client.Beta.Skills.Versions.Delete(parameters);
+
+Console.WriteLine(betaDeletedSkillVersion);
+```
+
+#### Example (Microsoft Foundry)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Skills.Versions;
+
+using Anthropic.Foundry;
+
+var client = new AnthropicFoundryClient(
+    DefaultAnthropicFoundryCredentials.FromEnv()
+        ?? throw new InvalidOperationException("Set ANTHROPIC_FOUNDRY_RESOURCE and ANTHROPIC_FOUNDRY_API_KEY.")
+);
+
+VersionDeleteParams parameters = new() { SkillID = "skill_id", Version = "version" };
+
+var betaDeletedSkillVersion = await client.Beta.Skills.Versions.Delete(parameters);
+
+Console.WriteLine(betaDeletedSkillVersion);
 ```
 
 ## Beta › User Profiles
@@ -82491,6 +87220,40 @@ Console.WriteLine(betaUserProfile);
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.UserProfiles;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+UserProfileCreateParams parameters = new();
+
+var betaUserProfile = await client.Beta.UserProfiles.Create(parameters);
+
+Console.WriteLine(betaUserProfile);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.UserProfiles;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+UserProfileCreateParams parameters = new();
+
+var betaUserProfile = await client.Beta.UserProfiles.Create(parameters);
+
+Console.WriteLine(betaUserProfile);
+```
+
 ### List User Profiles
 
 `UserProfileListPage Beta.UserProfiles.List(parameters, cancellationToken = default)`
@@ -83013,6 +87776,44 @@ await foreach (var item in page.Paginate())
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.UserProfiles;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+UserProfileListParams parameters = new();
+
+var page = await client.Beta.UserProfiles.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.UserProfiles;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+UserProfileListParams parameters = new();
+
+var page = await client.Beta.UserProfiles.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
 ### Get User Profile
 
 `BetaUserProfile Beta.UserProfiles.Retrieve(parameters, cancellationToken = default)`
@@ -83492,6 +88293,40 @@ Console.WriteLine(betaUserProfile);
   "type": "user_profile",
   "updated_at": "2026-03-15T10:00:00Z"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.UserProfiles;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+UserProfileRetrieveParams parameters = new() { UserProfileID = "uprof_011CZkZCu8hGbp5mYRQgUmz9" };
+
+var betaUserProfile = await client.Beta.UserProfiles.Retrieve(parameters);
+
+Console.WriteLine(betaUserProfile);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.UserProfiles;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+UserProfileRetrieveParams parameters = new() { UserProfileID = "uprof_011CZkZCu8hGbp5mYRQgUmz9" };
+
+var betaUserProfile = await client.Beta.UserProfiles.Retrieve(parameters);
+
+Console.WriteLine(betaUserProfile);
 ```
 
 ### Update User Profile
@@ -84021,6 +88856,40 @@ Console.WriteLine(betaUserProfile);
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.UserProfiles;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+UserProfileUpdateParams parameters = new() { UserProfileID = "uprof_011CZkZCu8hGbp5mYRQgUmz9" };
+
+var betaUserProfile = await client.Beta.UserProfiles.Update(parameters);
+
+Console.WriteLine(betaUserProfile);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.UserProfiles;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+UserProfileUpdateParams parameters = new() { UserProfileID = "uprof_011CZkZCu8hGbp5mYRQgUmz9" };
+
+var betaUserProfile = await client.Beta.UserProfiles.Update(parameters);
+
+Console.WriteLine(betaUserProfile);
+```
+
 ### Delete User Profile
 
 `BetaDeletedUserProfile Beta.UserProfiles.Delete(parameters, cancellationToken = default)`
@@ -84200,6 +89069,40 @@ Console.WriteLine(betaDeletedUserProfile);
   "type": "user_profile_deleted",
   "user_profile_id": "uprof_011CZkZCu8hGbp5mYRQgUmz9"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.UserProfiles;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+UserProfileDeleteParams parameters = new() { UserProfileID = "uprof_011CZkZCu8hGbp5mYRQgUmz9" };
+
+var betaDeletedUserProfile = await client.Beta.UserProfiles.Delete(parameters);
+
+Console.WriteLine(betaDeletedUserProfile);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.UserProfiles;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+UserProfileDeleteParams parameters = new() { UserProfileID = "uprof_011CZkZCu8hGbp5mYRQgUmz9" };
+
+var betaDeletedUserProfile = await client.Beta.UserProfiles.Delete(parameters);
+
+Console.WriteLine(betaDeletedUserProfile);
 ```
 
 ### Create Enrollment URL
@@ -84386,6 +89289,46 @@ Console.WriteLine(betaUserProfileEnrollmentUrl);
   "type": "enrollment_url",
   "url": "https://platform.claude.com/user-profiles/enrollment/M3J0bGJxZ2ppMnptbnB1"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.UserProfiles;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+UserProfileCreateEnrollmentUrlParams parameters = new()
+{
+    UserProfileID = "uprof_011CZkZCu8hGbp5mYRQgUmz9",
+};
+
+var betaUserProfileEnrollmentUrl = await client.Beta.UserProfiles.CreateEnrollmentUrl(parameters);
+
+Console.WriteLine(betaUserProfileEnrollmentUrl);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.UserProfiles;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+UserProfileCreateEnrollmentUrlParams parameters = new()
+{
+    UserProfileID = "uprof_011CZkZCu8hGbp5mYRQgUmz9",
+};
+
+var betaUserProfileEnrollmentUrl = await client.Beta.UserProfiles.CreateEnrollmentUrl(parameters);
+
+Console.WriteLine(betaUserProfileEnrollmentUrl);
 ```
 
 ## Beta › User Profiles › Action URLs
@@ -84579,6 +89522,27 @@ Console.WriteLine(betaUserProfileActionUrl);
   "type": "user_profile_action_url",
   "url": "https://platform.claude.com/user-profiles/enrollment/M3J0bGJxZ2ppMnptbnB1"
 }
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.UserProfiles.ActionUrls;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+ActionUrlCreateParams parameters = new()
+{
+    UserProfileID = "uprof_011CZkZCu8hGbp5mYRQgUmz9",
+    Action = new(),
+};
+
+var betaUserProfileActionUrl = await client.Beta.UserProfiles.ActionUrls.Create(parameters);
+
+Console.WriteLine(betaUserProfileActionUrl);
 ```
 
 ## Beta › User Profiles › Eligibility Lists
@@ -84814,6 +89778,44 @@ await foreach (var item in page.Paginate())
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.UserProfiles.EligibilityLists;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+EligibilityListListParams parameters = new() { Policy = "policy" };
+
+var page = await client.Beta.UserProfiles.EligibilityLists.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.UserProfiles.EligibilityLists;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+EligibilityListListParams parameters = new() { Policy = "policy" };
+
+var page = await client.Beta.UserProfiles.EligibilityLists.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
 ### Get Eligibility List
 
 `BetaEligibilityList Beta.UserProfiles.EligibilityLists.Retrieve(parameters, cancellationToken = default)`
@@ -85033,6 +90035,46 @@ Console.WriteLine(betaEligibilityList);
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.UserProfiles.EligibilityLists;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+EligibilityListRetrieveParams parameters = new()
+{
+    EligibilityListID = "elst_011CZkZEw1jJdr7oATSiWoB2",
+};
+
+var betaEligibilityList = await client.Beta.UserProfiles.EligibilityLists.Retrieve(parameters);
+
+Console.WriteLine(betaEligibilityList);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.UserProfiles.EligibilityLists;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+EligibilityListRetrieveParams parameters = new()
+{
+    EligibilityListID = "elst_011CZkZEw1jJdr7oATSiWoB2",
+};
+
+var betaEligibilityList = await client.Beta.UserProfiles.EligibilityLists.Retrieve(parameters);
+
+Console.WriteLine(betaEligibilityList);
+```
+
 ### Download Eligibility List
 
 `HttpResponse Beta.UserProfiles.EligibilityLists.Download(parameters, cancellationToken = default)`
@@ -85192,6 +90234,46 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 ```csharp
 using System;
 using Anthropic.Models.Beta.UserProfiles.EligibilityLists;
+
+EligibilityListDownloadParams parameters = new()
+{
+    EligibilityListID = "elst_011CZkZEw1jJdr7oATSiWoB2",
+};
+
+var response = await client.Beta.UserProfiles.EligibilityLists.Download(parameters);
+
+Console.WriteLine(response);
+```
+
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.UserProfiles.EligibilityLists;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+EligibilityListDownloadParams parameters = new()
+{
+    EligibilityListID = "elst_011CZkZEw1jJdr7oATSiWoB2",
+};
+
+var response = await client.Beta.UserProfiles.EligibilityLists.Download(parameters);
+
+Console.WriteLine(response);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.UserProfiles.EligibilityLists;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
 
 EligibilityListDownloadParams parameters = new()
 {
@@ -86848,6 +91930,48 @@ Console.WriteLine(betaDream);
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Dreams;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+DreamCreateParams parameters = new()
+{
+    Inputs = [new BetaDreamMemoryStoreInput("x")],
+    Model = "string",
+};
+
+var betaDream = await client.Beta.Dreams.Create(parameters);
+
+Console.WriteLine(betaDream);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Dreams;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+DreamCreateParams parameters = new()
+{
+    Inputs = [new BetaDreamMemoryStoreInput("x")],
+    Model = "string",
+};
+
+var betaDream = await client.Beta.Dreams.Create(parameters);
+
+Console.WriteLine(betaDream);
+```
+
 ### List Dreams
 
 `DreamListPage Beta.Dreams.List(parameters, cancellationToken = default)`
@@ -87334,6 +92458,44 @@ await foreach (var item in page.Paginate())
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Dreams;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+DreamListParams parameters = new();
+
+var page = await client.Beta.Dreams.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Dreams;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+DreamListParams parameters = new();
+
+var page = await client.Beta.Dreams.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
 ### Get a Dream
 
 `BetaDream Beta.Dreams.Retrieve(parameters, cancellationToken = default)`
@@ -87753,6 +92915,40 @@ Console.WriteLine(betaDream);
     "output_tokens": 0
   }
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Dreams;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+DreamRetrieveParams parameters = new() { DreamID = "dream_id" };
+
+var betaDream = await client.Beta.Dreams.Retrieve(parameters);
+
+Console.WriteLine(betaDream);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Dreams;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+DreamRetrieveParams parameters = new() { DreamID = "dream_id" };
+
+var betaDream = await client.Beta.Dreams.Retrieve(parameters);
+
+Console.WriteLine(betaDream);
 ```
 
 ### Cancel a Dream
@@ -88176,6 +93372,40 @@ Console.WriteLine(betaDream);
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Dreams;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+DreamCancelParams parameters = new() { DreamID = "dream_id" };
+
+var betaDream = await client.Beta.Dreams.Cancel(parameters);
+
+Console.WriteLine(betaDream);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Dreams;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+DreamCancelParams parameters = new() { DreamID = "dream_id" };
+
+var betaDream = await client.Beta.Dreams.Cancel(parameters);
+
+Console.WriteLine(betaDream);
+```
+
 ### Archive a Dream
 
 `BetaDream Beta.Dreams.Archive(parameters, cancellationToken = default)`
@@ -88595,6 +93825,40 @@ Console.WriteLine(betaDream);
     "output_tokens": 0
   }
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Dreams;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+DreamArchiveParams parameters = new() { DreamID = "dream_id" };
+
+var betaDream = await client.Beta.Dreams.Archive(parameters);
+
+Console.WriteLine(betaDream);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Dreams;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+DreamArchiveParams parameters = new() { DreamID = "dream_id" };
+
+var betaDream = await client.Beta.Dreams.Archive(parameters);
+
+Console.WriteLine(betaDream);
 ```
 
 ## Beta › Tunnels
@@ -91029,6 +96293,44 @@ await foreach (var item in page.Paginate())
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Compliance.Review.Cases;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+CaseListParams parameters = new();
+
+var page = await client.Beta.Compliance.Review.Cases.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Compliance.Review.Cases;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+CaseListParams parameters = new();
+
+var page = await client.Beta.Compliance.Review.Cases.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
 ### Get Review Case
 
 `BetaComplianceReviewCase Beta.Compliance.Review.Cases.Retrieve(parameters, cancellationToken = default)`
@@ -91332,6 +96634,40 @@ Console.WriteLine(betaComplianceReviewCase);
   "updated_at": "2019-12-27T18:11:19.117Z",
   "workspace_id": "workspace_id"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Compliance.Review.Cases;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+CaseRetrieveParams parameters = new() { CaseID = "case_id" };
+
+var betaComplianceReviewCase = await client.Beta.Compliance.Review.Cases.Retrieve(parameters);
+
+Console.WriteLine(betaComplianceReviewCase);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Compliance.Review.Cases;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+CaseRetrieveParams parameters = new() { CaseID = "case_id" };
+
+var betaComplianceReviewCase = await client.Beta.Compliance.Review.Cases.Retrieve(parameters);
+
+Console.WriteLine(betaComplianceReviewCase);
 ```
 
 ### Respond to Review Case
@@ -91745,6 +97081,48 @@ Console.WriteLine(betaComplianceReviewCase);
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Compliance.Review.Cases;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+CaseRespondParams parameters = new()
+{
+    CaseID = "case_id",
+    Determination = BetaComplianceReviewDetermination.NoViolation,
+};
+
+var betaComplianceReviewCase = await client.Beta.Compliance.Review.Cases.Respond(parameters);
+
+Console.WriteLine(betaComplianceReviewCase);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Compliance.Review.Cases;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+CaseRespondParams parameters = new()
+{
+    CaseID = "case_id",
+    Determination = BetaComplianceReviewDetermination.NoViolation,
+};
+
+var betaComplianceReviewCase = await client.Beta.Compliance.Review.Cases.Respond(parameters);
+
+Console.WriteLine(betaComplianceReviewCase);
+```
+
 ## Beta › Compliance › Review › Notices
 
 ### List Review Notices
@@ -92009,6 +97387,44 @@ await foreach (var item in page.Paginate())
     }
   ],
   "next_page": "next_page"
+}
+```
+
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Compliance.Review.Notices;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+NoticeListParams parameters = new();
+
+var page = await client.Beta.Compliance.Review.Notices.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Compliance.Review.Notices;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+NoticeListParams parameters = new();
+
+var page = await client.Beta.Compliance.Review.Notices.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
 }
 ```
 
@@ -96192,6 +101608,40 @@ Console.WriteLine(betaComplianceReviewItem);
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Compliance.Review.Items;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+ItemRetrieveParams parameters = new() { ItemID = "item_id" };
+
+var betaComplianceReviewItem = await client.Beta.Compliance.Review.Items.Retrieve(parameters);
+
+Console.WriteLine(betaComplianceReviewItem);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Compliance.Review.Items;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+ItemRetrieveParams parameters = new() { ItemID = "item_id" };
+
+var betaComplianceReviewItem = await client.Beta.Compliance.Review.Items.Retrieve(parameters);
+
+Console.WriteLine(betaComplianceReviewItem);
+```
+
 ## Beta › Organization
 
 ### Get Current Organization
@@ -97131,6 +102581,56 @@ Console.WriteLine(betaExternalKey);
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Organization.ExternalKeys;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+ExternalKeyCreateParams parameters = new()
+{
+    ProviderConfig = new BetaAwsExternalKeyConfig()
+    {
+        KmsArn = "arn:aws:kms:us-east-1:111122223333:key/abcd1234-5678-90ab-cdef-000011112222",
+        Region = "us-east-1",
+        RoleArn = "arn:aws:iam::111122223333:role/anthropic-cmek",
+    },
+};
+
+var betaExternalKey = await client.Beta.Organization.ExternalKeys.Create(parameters);
+
+Console.WriteLine(betaExternalKey);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Organization.ExternalKeys;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+ExternalKeyCreateParams parameters = new()
+{
+    ProviderConfig = new BetaAwsExternalKeyConfig()
+    {
+        KmsArn = "arn:aws:kms:us-east-1:111122223333:key/abcd1234-5678-90ab-cdef-000011112222",
+        Region = "us-east-1",
+        RoleArn = "arn:aws:iam::111122223333:role/anthropic-cmek",
+    },
+};
+
+var betaExternalKey = await client.Beta.Organization.ExternalKeys.Create(parameters);
+
+Console.WriteLine(betaExternalKey);
+```
+
 ### List External Keys
 
 `ExternalKeyListPage Beta.Organization.ExternalKeys.List(parameters, cancellationToken = default)`
@@ -97299,6 +102799,44 @@ await foreach (var item in page.Paginate())
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Organization.ExternalKeys;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+ExternalKeyListParams parameters = new();
+
+var page = await client.Beta.Organization.ExternalKeys.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Organization.ExternalKeys;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+ExternalKeyListParams parameters = new();
+
+var page = await client.Beta.Organization.ExternalKeys.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
 ### Get External Key
 
 `BetaExternalKey Beta.Organization.ExternalKeys.Retrieve(parameters, cancellationToken = default)`
@@ -97451,6 +102989,40 @@ Console.WriteLine(betaExternalKey);
   "updated_at": "2024-10-30T23:58:27.427722Z",
   "user_profile_id": "uprof_01SDCCSbTxrXDpWc1phhtcfK"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Organization.ExternalKeys;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+ExternalKeyRetrieveParams parameters = new() { ExternalKeyID = "external_key_id" };
+
+var betaExternalKey = await client.Beta.Organization.ExternalKeys.Retrieve(parameters);
+
+Console.WriteLine(betaExternalKey);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Organization.ExternalKeys;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+ExternalKeyRetrieveParams parameters = new() { ExternalKeyID = "external_key_id" };
+
+var betaExternalKey = await client.Beta.Organization.ExternalKeys.Retrieve(parameters);
+
+Console.WriteLine(betaExternalKey);
 ```
 
 ### Update External Key
@@ -97689,6 +103261,40 @@ Console.WriteLine(betaExternalKey);
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Organization.ExternalKeys;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+ExternalKeyUpdateParams parameters = new() { ExternalKeyID = "external_key_id" };
+
+var betaExternalKey = await client.Beta.Organization.ExternalKeys.Update(parameters);
+
+Console.WriteLine(betaExternalKey);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Organization.ExternalKeys;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+ExternalKeyUpdateParams parameters = new() { ExternalKeyID = "external_key_id" };
+
+var betaExternalKey = await client.Beta.Organization.ExternalKeys.Update(parameters);
+
+Console.WriteLine(betaExternalKey);
+```
+
 ### Delete External Key
 
 `ExternalKeyDeleteResponse Beta.Organization.ExternalKeys.Delete(parameters, cancellationToken = default)`
@@ -97758,6 +103364,40 @@ Console.WriteLine(externalKey);
   "external_key_id": "ekey_01AbCdEfGhIjKlMnOpQrStUv",
   "type": "external_key_deleted"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Organization.ExternalKeys;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+ExternalKeyDeleteParams parameters = new() { ExternalKeyID = "external_key_id" };
+
+var externalKey = await client.Beta.Organization.ExternalKeys.Delete(parameters);
+
+Console.WriteLine(externalKey);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Organization.ExternalKeys;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+ExternalKeyDeleteParams parameters = new() { ExternalKeyID = "external_key_id" };
+
+var externalKey = await client.Beta.Organization.ExternalKeys.Delete(parameters);
+
+Console.WriteLine(externalKey);
 ```
 
 ### Validate External Key
@@ -97835,6 +103475,23 @@ Console.WriteLine(response);
   "status": "failure",
   "type": "external_key_validation"
 }
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Organization.ExternalKeys;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+ExternalKeyValidateParams parameters = new() { ExternalKeyID = "external_key_id" };
+
+var response = await client.Beta.Organization.ExternalKeys.Validate(parameters);
+
+Console.WriteLine(response);
 ```
 
 ## Beta › Organization › Federation › Issuers
@@ -104849,6 +110506,31 @@ Console.WriteLine(betaExternalStorage);
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Organization.ExternalStorage;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+ExternalStorageCreateParams parameters = new()
+{
+    ProviderConfig = new BetaAwsExternalStorageConfigParam()
+    {
+        AccountID = "111122223333",
+        BucketName = "acme-safety-retention",
+        Region = "us-east-1",
+    },
+};
+
+var betaExternalStorage = await client.Beta.Organization.ExternalStorage.Create(parameters);
+
+Console.WriteLine(betaExternalStorage);
+```
+
 ### List External Storage
 
 `ExternalStorageListPage Beta.Organization.ExternalStorage.List(parameters, cancellationToken = default)`
@@ -105169,6 +110851,25 @@ await foreach (var item in page.Paginate())
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Organization.ExternalStorage;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+ExternalStorageListParams parameters = new();
+
+var page = await client.Beta.Organization.ExternalStorage.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
 ### Get External Storage
 
 `BetaExternalStorage Beta.Organization.ExternalStorage.Retrieve(parameters, cancellationToken = default)`
@@ -105476,6 +111177,23 @@ Console.WriteLine(betaExternalStorage);
   "updated_at": "2024-10-30T23:58:27.427722Z",
   "user_profile_id": "uprof_01SDCCSbTxrXDpWc1phhtcfK"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Organization.ExternalStorage;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+ExternalStorageRetrieveParams parameters = new() { ExternalStorageID = "external_storage_id" };
+
+var betaExternalStorage = await client.Beta.Organization.ExternalStorage.Retrieve(parameters);
+
+Console.WriteLine(betaExternalStorage);
 ```
 
 ### Update External Storage
@@ -105801,6 +111519,27 @@ Console.WriteLine(betaExternalStorage);
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Organization.ExternalStorage;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+ExternalStorageUpdateParams parameters = new()
+{
+    ExternalStorageID = "external_storage_id",
+    DisplayName = "x",
+};
+
+var betaExternalStorage = await client.Beta.Organization.ExternalStorage.Update(parameters);
+
+Console.WriteLine(betaExternalStorage);
+```
+
 ### Delete External Storage
 
 `BetaDeletedExternalStorage Beta.Organization.ExternalStorage.Delete(parameters, cancellationToken = default)`
@@ -105994,6 +111733,23 @@ Console.WriteLine(betaDeletedExternalStorage);
   "external_storage_id": "estrg_01SDCCSbTxrXDpWc1phhtcfK",
   "type": "external_storage_deleted"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Organization.ExternalStorage;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+ExternalStorageDeleteParams parameters = new() { ExternalStorageID = "external_storage_id" };
+
+var betaDeletedExternalStorage = await client.Beta.Organization.ExternalStorage.Delete(parameters);
+
+Console.WriteLine(betaDeletedExternalStorage);
 ```
 
 ### Activate External Storage
@@ -106333,6 +112089,23 @@ Console.WriteLine(betaExternalStorage);
   "updated_at": "2024-10-30T23:58:27.427722Z",
   "user_profile_id": "uprof_01SDCCSbTxrXDpWc1phhtcfK"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Organization.ExternalStorage;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+ExternalStorageActivateParams parameters = new() { ExternalStorageID = "external_storage_id" };
+
+var betaExternalStorage = await client.Beta.Organization.ExternalStorage.Activate(parameters);
+
+Console.WriteLine(betaExternalStorage);
 ```
 
 ## Beta › Organization › Providers › Google › Projects › Data Controls
@@ -108458,7 +114231,7 @@ List Workspaces
 
   - `BetaInferenceDataPrivacy InferenceDataPrivacy`
 
-    Where the Workspace's retained inference data and transcript copies go, and whether Anthropic's human review applies. Returned only to requests that send the `efs-2026-10-01` `anthropic-beta` value, and each member only to organizations enabled for it.
+    Where the Workspace's retained inference data and transcript copies go, and whether Anthropic's human review applies. The API returns this object only if you send `efs-2026-10-01` in the `anthropic-beta` header. The object includes `safeguards_storage` even if your organization doesn't have External Storage enabled. Each of the object's other fields appears only if the corresponding feature is enabled.
 
     - `BetaAnthropicHumanReview HumanReview`
 
@@ -108472,7 +114245,7 @@ List Workspaces
 
     - `BetaStorageMember SafeguardsStorage`
 
-      Where the data Anthropic's safeguards systems retain for the Workspace goes. `external` sends it to the External Storage that `external_storage_id` names. `internal` means no External Storage: it goes to Anthropic's storage or, on a cloud provider's platform, to that provider's storage. `none` means that the organization's zero data retention applies. A recent change may not have taken effect yet.
+      Where the data Anthropic's safeguards systems retain for the Workspace goes. `external` sends it to the External Storage that `external_storage_id` names. `internal` means no External Storage: it goes to Anthropic's storage or, on a cloud provider's platform, to that provider's storage. `none` means that the organization's zero data retention applies, even if External Storage is still attached. A recent change may not have taken effect yet.
 
       - `class BetaInternalStorage`
 
@@ -108558,6 +114331,44 @@ await foreach (var item in page.Paginate())
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Organization.Workspaces;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+WorkspaceListParams parameters = new();
+
+var page = await client.Beta.Organization.Workspaces.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Organization.Workspaces;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+WorkspaceListParams parameters = new();
+
+var page = await client.Beta.Organization.Workspaces.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
 ### Create Workspace
 
 `BetaWorkspace Beta.Organization.Workspaces.Create(parameters, cancellationToken = default)`
@@ -108603,7 +114414,7 @@ Create Workspace
 
   - `BetaInferenceDataPrivacyCreateParam? inferenceDataPrivacy`
 
-    Where the Workspace's retained inference data and transcript copies go, and whether Anthropic's human review applies. Requires `efs-2026-10-01` in the `anthropic-beta` header. The field can't be null. If you omit it, `human_review` defaults to `enabled`, and both `safeguards_storage` and `transcripts_storage` default to `internal`. With zero data retention, `safeguards_storage` defaults to `none` instead. An Admin API key can't set this field, because it doesn't belong to a user or a service account. Use an API key that belongs to one, or an OAuth token.
+    Where the Workspace's retained inference data and transcript copies go, and whether Anthropic's human review applies. Requires `efs-2026-10-01` in the `anthropic-beta` header. The field can't be null. If you omit it, `human_review` defaults to `enabled`, and both `safeguards_storage` and `transcripts_storage` default to `internal`. With zero data retention, `safeguards_storage` defaults to `none` instead. To set this field, use an OAuth token or an API key that belongs to a user or a service account. An Admin API key can only set `safeguards_storage` to `none`, and only if the organization is on zero data retention and the change doesn't detach storage.
 
   - `IReadOnlyDictionary<string, string>? tags`
 
@@ -108830,7 +114641,7 @@ Create Workspace
 
   - `BetaInferenceDataPrivacy InferenceDataPrivacy`
 
-    Where the Workspace's retained inference data and transcript copies go, and whether Anthropic's human review applies. Returned only to requests that send the `efs-2026-10-01` `anthropic-beta` value, and each member only to organizations enabled for it.
+    Where the Workspace's retained inference data and transcript copies go, and whether Anthropic's human review applies. The API returns this object only if you send `efs-2026-10-01` in the `anthropic-beta` header. The object includes `safeguards_storage` even if your organization doesn't have External Storage enabled. Each of the object's other fields appears only if the corresponding feature is enabled.
 
     - `BetaAnthropicHumanReview HumanReview`
 
@@ -108844,7 +114655,7 @@ Create Workspace
 
     - `BetaStorageMember SafeguardsStorage`
 
-      Where the data Anthropic's safeguards systems retain for the Workspace goes. `external` sends it to the External Storage that `external_storage_id` names. `internal` means no External Storage: it goes to Anthropic's storage or, on a cloud provider's platform, to that provider's storage. `none` means that the organization's zero data retention applies. A recent change may not have taken effect yet.
+      Where the data Anthropic's safeguards systems retain for the Workspace goes. `external` sends it to the External Storage that `external_storage_id` names. `internal` means no External Storage: it goes to Anthropic's storage or, on a cloud provider's platform, to that provider's storage. `none` means that the organization's zero data retention applies, even if External Storage is still attached. A recent change may not have taken effect yet.
 
       - `class BetaInternalStorage`
 
@@ -109011,6 +114822,40 @@ Console.WriteLine(betaWorkspace);
     }
   }
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Organization.Workspaces;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+WorkspaceCreateParams parameters = new() { Name = "Workspace Name" };
+
+var betaWorkspace = await client.Beta.Organization.Workspaces.Create(parameters);
+
+Console.WriteLine(betaWorkspace);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Organization.Workspaces;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+WorkspaceCreateParams parameters = new() { Name = "Workspace Name" };
+
+var betaWorkspace = await client.Beta.Organization.Workspaces.Create(parameters);
+
+Console.WriteLine(betaWorkspace);
 ```
 
 ### Get Workspace
@@ -109246,7 +115091,7 @@ Get Workspace
 
   - `BetaInferenceDataPrivacy InferenceDataPrivacy`
 
-    Where the Workspace's retained inference data and transcript copies go, and whether Anthropic's human review applies. Returned only to requests that send the `efs-2026-10-01` `anthropic-beta` value, and each member only to organizations enabled for it.
+    Where the Workspace's retained inference data and transcript copies go, and whether Anthropic's human review applies. The API returns this object only if you send `efs-2026-10-01` in the `anthropic-beta` header. The object includes `safeguards_storage` even if your organization doesn't have External Storage enabled. Each of the object's other fields appears only if the corresponding feature is enabled.
 
     - `BetaAnthropicHumanReview HumanReview`
 
@@ -109260,7 +115105,7 @@ Get Workspace
 
     - `BetaStorageMember SafeguardsStorage`
 
-      Where the data Anthropic's safeguards systems retain for the Workspace goes. `external` sends it to the External Storage that `external_storage_id` names. `internal` means no External Storage: it goes to Anthropic's storage or, on a cloud provider's platform, to that provider's storage. `none` means that the organization's zero data retention applies. A recent change may not have taken effect yet.
+      Where the data Anthropic's safeguards systems retain for the Workspace goes. `external` sends it to the External Storage that `external_storage_id` names. `internal` means no External Storage: it goes to Anthropic's storage or, on a cloud provider's platform, to that provider's storage. `none` means that the organization's zero data retention applies, even if External Storage is still attached. A recent change may not have taken effect yet.
 
       - `class BetaInternalStorage`
 
@@ -109337,6 +115182,40 @@ Console.WriteLine(betaWorkspace);
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Organization.Workspaces;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+WorkspaceRetrieveParams parameters = new() { WorkspaceID = "workspace_id" };
+
+var betaWorkspace = await client.Beta.Organization.Workspaces.Retrieve(parameters);
+
+Console.WriteLine(betaWorkspace);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Organization.Workspaces;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+WorkspaceRetrieveParams parameters = new() { WorkspaceID = "workspace_id" };
+
+var betaWorkspace = await client.Beta.Organization.Workspaces.Retrieve(parameters);
+
+Console.WriteLine(betaWorkspace);
+```
+
 ### Update Workspace
 
 `BetaWorkspace Beta.Organization.Workspaces.Update(parameters, cancellationToken = default)`
@@ -109378,7 +115257,7 @@ Update Workspace
 
   - `BetaInferenceDataPrivacyUpdateParam? inferenceDataPrivacy`
 
-    Changes to where the Workspace's retained inference data and transcript copies go, and to whether Anthropic's human review applies. Requires the `efs-2026-10-01` `anthropic-beta` value. An omitted member is unchanged. Cannot be null. An Admin API key can't set this field, because it doesn't belong to a user or a service account. Use an API key that belongs to one, or an OAuth token.
+    Changes to where the Workspace's retained inference data and transcript copies go, and to whether Anthropic's human review applies. Requires the `efs-2026-10-01` `anthropic-beta` value. An omitted member is unchanged. Cannot be null. To set this field, use an OAuth token or an API key that belongs to a user or a service account. An Admin API key can only set `safeguards_storage` to `none`, and only if the organization is on zero data retention and the change doesn't detach storage.
 
   - `string name`
 
@@ -109611,7 +115490,7 @@ Update Workspace
 
   - `BetaInferenceDataPrivacy InferenceDataPrivacy`
 
-    Where the Workspace's retained inference data and transcript copies go, and whether Anthropic's human review applies. Returned only to requests that send the `efs-2026-10-01` `anthropic-beta` value, and each member only to organizations enabled for it.
+    Where the Workspace's retained inference data and transcript copies go, and whether Anthropic's human review applies. The API returns this object only if you send `efs-2026-10-01` in the `anthropic-beta` header. The object includes `safeguards_storage` even if your organization doesn't have External Storage enabled. Each of the object's other fields appears only if the corresponding feature is enabled.
 
     - `BetaAnthropicHumanReview HumanReview`
 
@@ -109625,7 +115504,7 @@ Update Workspace
 
     - `BetaStorageMember SafeguardsStorage`
 
-      Where the data Anthropic's safeguards systems retain for the Workspace goes. `external` sends it to the External Storage that `external_storage_id` names. `internal` means no External Storage: it goes to Anthropic's storage or, on a cloud provider's platform, to that provider's storage. `none` means that the organization's zero data retention applies. A recent change may not have taken effect yet.
+      Where the data Anthropic's safeguards systems retain for the Workspace goes. `external` sends it to the External Storage that `external_storage_id` names. `internal` means no External Storage: it goes to Anthropic's storage or, on a cloud provider's platform, to that provider's storage. `none` means that the organization's zero data retention applies, even if External Storage is still attached. A recent change may not have taken effect yet.
 
       - `class BetaInternalStorage`
 
@@ -109812,6 +115691,40 @@ Console.WriteLine(betaWorkspace);
     }
   }
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Organization.Workspaces;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+WorkspaceUpdateParams parameters = new() { WorkspaceID = "workspace_id" };
+
+var betaWorkspace = await client.Beta.Organization.Workspaces.Update(parameters);
+
+Console.WriteLine(betaWorkspace);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Organization.Workspaces;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+WorkspaceUpdateParams parameters = new() { WorkspaceID = "workspace_id" };
+
+var betaWorkspace = await client.Beta.Organization.Workspaces.Update(parameters);
+
+Console.WriteLine(betaWorkspace);
 ```
 
 ### Archive Workspace
@@ -110045,7 +115958,7 @@ Archive Workspace
 
   - `BetaInferenceDataPrivacy InferenceDataPrivacy`
 
-    Where the Workspace's retained inference data and transcript copies go, and whether Anthropic's human review applies. Returned only to requests that send the `efs-2026-10-01` `anthropic-beta` value, and each member only to organizations enabled for it.
+    Where the Workspace's retained inference data and transcript copies go, and whether Anthropic's human review applies. The API returns this object only if you send `efs-2026-10-01` in the `anthropic-beta` header. The object includes `safeguards_storage` even if your organization doesn't have External Storage enabled. Each of the object's other fields appears only if the corresponding feature is enabled.
 
     - `BetaAnthropicHumanReview HumanReview`
 
@@ -110059,7 +115972,7 @@ Archive Workspace
 
     - `BetaStorageMember SafeguardsStorage`
 
-      Where the data Anthropic's safeguards systems retain for the Workspace goes. `external` sends it to the External Storage that `external_storage_id` names. `internal` means no External Storage: it goes to Anthropic's storage or, on a cloud provider's platform, to that provider's storage. `none` means that the organization's zero data retention applies. A recent change may not have taken effect yet.
+      Where the data Anthropic's safeguards systems retain for the Workspace goes. `external` sends it to the External Storage that `external_storage_id` names. `internal` means no External Storage: it goes to Anthropic's storage or, on a cloud provider's platform, to that provider's storage. `none` means that the organization's zero data retention applies, even if External Storage is still attached. A recent change may not have taken effect yet.
 
       - `class BetaInternalStorage`
 
@@ -110146,6 +116059,40 @@ Console.WriteLine(betaWorkspace);
     }
   }
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Organization.Workspaces;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+WorkspaceArchiveParams parameters = new() { WorkspaceID = "workspace_id" };
+
+var betaWorkspace = await client.Beta.Organization.Workspaces.Archive(parameters);
+
+Console.WriteLine(betaWorkspace);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Organization.Workspaces;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+WorkspaceArchiveParams parameters = new() { WorkspaceID = "workspace_id" };
+
+var betaWorkspace = await client.Beta.Organization.Workspaces.Archive(parameters);
+
+Console.WriteLine(betaWorkspace);
 ```
 
 ## Beta › Organization › Workspaces › Rate Limits
@@ -110373,6 +116320,44 @@ await foreach (var item in page.Paginate())
     }
   ],
   "next_page": "next_page"
+}
+```
+
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Organization.Workspaces.RateLimits;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+RateLimitListParams parameters = new() { WorkspaceID = "workspace_id" };
+
+var page = await client.Beta.Organization.Workspaces.RateLimits.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Organization.Workspaces.RateLimits;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+RateLimitListParams parameters = new() { WorkspaceID = "workspace_id" };
+
+var page = await client.Beta.Organization.Workspaces.RateLimits.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
 }
 ```
 
@@ -110614,6 +116599,30 @@ Console.WriteLine(betaWorkspaceRateLimit);
   "type": "workspace_rate_limit",
   "workspace_id": "workspace_id"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Organization.Workspaces.RateLimits;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+RateLimitUpdateParams parameters = new()
+{
+    WorkspaceID = "workspace_id",
+    RateLimitID = "rate_limit_id",
+    Limits = [new() { Type = BetaWorkspaceRateLimitType.FastItpmca, Value = 0 }],
+};
+
+var betaWorkspaceRateLimit = await client.Beta.Organization.Workspaces.RateLimits.Update(
+    parameters
+);
+
+Console.WriteLine(betaWorkspaceRateLimit);
 ```
 
 ## Beta › Organization › Workspaces › Members
@@ -112330,6 +118339,44 @@ await foreach (var item in page.Paginate())
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Organization.RateLimits;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+RateLimitListParams parameters = new();
+
+var page = await client.Beta.Organization.RateLimits.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Organization.RateLimits;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+RateLimitListParams parameters = new();
+
+var page = await client.Beta.Organization.RateLimits.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
 ## Beta › Organization › Compliance Settings
 
 ### Get Compliance Settings
@@ -112518,6 +118565,23 @@ Console.WriteLine(betaComplianceSettings);
     "type": "disabled"
   }
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Organization.ComplianceSettings;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+ComplianceSettingRetrieveParams parameters = new();
+
+var betaComplianceSettings = await client.Beta.Organization.ComplianceSettings.Retrieve(parameters);
+
+Console.WriteLine(betaComplianceSettings);
 ```
 
 ### Update Compliance Settings
@@ -112735,6 +118799,26 @@ Console.WriteLine(betaComplianceSettings);
     "type": "disabled"
   }
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Organization.ComplianceSettings;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+ComplianceSettingUpdateParams parameters = new()
+{
+    State = new BetaComplianceSettingsStateEnabledParam(),
+};
+
+var betaComplianceSettings = await client.Beta.Organization.ComplianceSettings.Update(parameters);
+
+Console.WriteLine(betaComplianceSettings);
 ```
 
 ## Beta › Organization › IP Allowlist
@@ -115670,7 +121754,7 @@ returns a 400 error.
 
   - `DateTimeOffset? endingAt` (query parameter)
 
-    End of range, exclusive. Required when `time_bucket_width` is set. Without `time_bucket_width`, defaults to the earlier of now and `starting_at` + 31 days. The range may span at most 31 days. With `claude_project_id` or a tag in `group_by[]`, the limit can be lower and `ending_at` can be required: see the `claude_project_id` row field and `group_by[]`.
+    End of range, exclusive. Required when `time_bucket_width` is set. Without `time_bucket_width`, defaults to the earlier of now and `starting_at` + 31 days. The range may span at most 31 days. With `claude_project_id` or a tag in `group_by[]`, the limit can be lower and `ending_at` can be required: see the `claude_project_id` row field and `group_by[]`. A `starting_at` or `ending_at` in the last second of a minute, such as 23:59:59, counts as the start of the next minute.
 
     format: date-time
 
@@ -116020,15 +122104,15 @@ returns a 400 error.
 
         - `required bool Deleted`
 
-          True when the account has been deleted, or when the user is no longer a member of the organization or its associated organizations (for example, their membership was removed or they were deprovisioned via your identity provider). `email_address` stays populated for removed users and is null when the account has been deleted. `name` follows the rules described on that field. The `user_id` is still populated for reconciliation.
+          True when the account has been deleted, or when the user is no longer a member of the organization or its associated organizations (for example, their membership was removed or they were deprovisioned via your identity provider). `email_address` and `name` follow the rules described on those fields. The `user_id` is still populated for reconciliation.
 
         - `required string? EmailAddress`
 
-          The user's current email address, including for users who are no longer members of the organization. Null when the account has been deleted and for system-minted service accounts.
+          The user's current email address, including for most users who are no longer members of the organization. Null when the account has been deleted and for system-minted service accounts. Can also be withheld (null) for a user who is no longer a member.
 
         - `required string? Name`
 
-          The user's current full name. Null when the user has not set one. `"Deleted User"` when the account has been deleted, or when the user is no longer a member and the organization hides removed users' names.
+          The user's current full name. `"Deleted User"` when the account has been deleted, or when the user is no longer a member and the organization hides removed users' names. Otherwise null when the user has not set one, or when `email_address` is withheld.
 
         - `required string UserID`
 
@@ -116357,6 +122441,44 @@ await foreach (var item in page.Paginate())
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Organization.Analytics.Usage;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+UsageListParams parameters = new() { StartingAt = DateTimeOffset.Parse("2026-09-01T00:00:00Z") };
+
+var page = await client.Beta.Organization.Analytics.Usage.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Organization.Analytics.Usage;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+UsageListParams parameters = new() { StartingAt = DateTimeOffset.Parse("2026-09-01T00:00:00Z") };
+
+var page = await client.Beta.Organization.Analytics.Usage.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
 ## Beta › Organization › Analytics › Cost
 
 ### Get Cost By Dimension
@@ -116469,7 +122591,7 @@ returns a 400 error.
 
   - `DateTimeOffset? endingAt` (query parameter)
 
-    End of range, exclusive. Required when `time_bucket_width` is set. Without `time_bucket_width`, defaults to the earlier of now and `starting_at` + 31 days. The range may span at most 31 days. With `claude_project_id` or a tag in `group_by[]`, the limit can be lower and `ending_at` can be required: see the `claude_project_id` row field and `group_by[]`.
+    End of range, exclusive. Required when `time_bucket_width` is set. Without `time_bucket_width`, defaults to the earlier of now and `starting_at` + 31 days. The range may span at most 31 days. With `claude_project_id` or a tag in `group_by[]`, the limit can be lower and `ending_at` can be required: see the `claude_project_id` row field and `group_by[]`. A `starting_at` or `ending_at` in the last second of a minute, such as 23:59:59, counts as the start of the next minute.
 
     format: date-time
 
@@ -116843,15 +122965,15 @@ returns a 400 error.
 
         - `required bool Deleted`
 
-          True when the account has been deleted, or when the user is no longer a member of the organization or its associated organizations (for example, their membership was removed or they were deprovisioned via your identity provider). `email_address` stays populated for removed users and is null when the account has been deleted. `name` follows the rules described on that field. The `user_id` is still populated for reconciliation.
+          True when the account has been deleted, or when the user is no longer a member of the organization or its associated organizations (for example, their membership was removed or they were deprovisioned via your identity provider). `email_address` and `name` follow the rules described on those fields. The `user_id` is still populated for reconciliation.
 
         - `required string? EmailAddress`
 
-          The user's current email address, including for users who are no longer members of the organization. Null when the account has been deleted and for system-minted service accounts.
+          The user's current email address, including for most users who are no longer members of the organization. Null when the account has been deleted and for system-minted service accounts. Can also be withheld (null) for a user who is no longer a member.
 
         - `required string? Name`
 
-          The user's current full name. Null when the user has not set one. `"Deleted User"` when the account has been deleted, or when the user is no longer a member and the organization hides removed users' names.
+          The user's current full name. `"Deleted User"` when the account has been deleted, or when the user is no longer a member and the organization hides removed users' names. Otherwise null when the user has not set one, or when `email_address` is withheld.
 
         - `required string UserID`
 
@@ -117152,6 +123274,44 @@ await foreach (var item in page.Paginate())
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Organization.Analytics.Cost;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+CostListParams parameters = new() { StartingAt = DateTimeOffset.Parse("2026-09-01T00:00:00Z") };
+
+var page = await client.Beta.Organization.Analytics.Cost.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Organization.Analytics.Cost;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+CostListParams parameters = new() { StartingAt = DateTimeOffset.Parse("2026-09-01T00:00:00Z") };
+
+var page = await client.Beta.Organization.Analytics.Cost.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
 ## Beta › Organization › Analytics › Usage Report
 
 ### Get Token Usage Over Time
@@ -117220,7 +123380,7 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 
   - `DateTimeOffset? endingAt` (query parameter)
 
-    End of range, exclusive. When omitted, defaults to the earlier of now and `starting_at` + 31 days. The range may span at most 31 days.
+    End of range, exclusive. When omitted, defaults to the earlier of now and `starting_at` + 31 days. The range may span at most 31 days. A `starting_at` or `ending_at` in the last second of a minute, such as 23:59:59, counts as the start of the next minute.
 
     format: date-time
 
@@ -117533,7 +123693,7 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 
   - `BucketWidth? bucketWidth` (query parameter)
 
-    Time-bucket granularity. When set, each row's `starting_at` and `ending_at` are populated and one actor may span several rows (one per time bucket with usage). The time bucket counts toward `limit`, so one page can return multiple rows for the same actor. `ending_at` is required when `bucket_width` is set, and with `bucket_width="1m"` the range may span at most 24 hours. When omitted, each row aggregates the full `[starting_at, ending_at)` range.
+    Time-bucket granularity. When set, each row's `starting_at` and `ending_at` are populated and one actor may span several rows (one per time bucket with usage). The time bucket counts toward `limit`, so one page can return multiple rows for the same actor. `ending_at` is required when `bucket_width` is set, and with `bucket_width="1m"` the range may span at most 24 hours. When omitted, each row aggregates the requested range with `starting_at` and `ending_at` each rounded down to the hour.
 
     - `Day("1d")`
 
@@ -117575,7 +123735,7 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 
   - `DateTimeOffset? endingAt` (query parameter)
 
-    End of range, exclusive. When omitted, defaults to the earlier of now and `starting_at` + 31 days. The range may span at most 31 days.
+    End of range, exclusive. When omitted, defaults to the earlier of now and `starting_at` + 31 days. The range may span at most 31 days. A `starting_at` or `ending_at` in the last second of a minute, such as 23:59:59, counts as the start of the next minute.
 
     format: date-time
 
@@ -117725,15 +123885,15 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 
       - `required bool Deleted`
 
-        True when the account has been deleted, or when the user is no longer a member of the organization or its associated organizations (for example, their membership was removed or they were deprovisioned via your identity provider). `email_address` stays populated for removed users and is null when the account has been deleted. `name` follows the rules described on that field. The `user_id` is still populated for reconciliation.
+        True when the account has been deleted, or when the user is no longer a member of the organization or its associated organizations (for example, their membership was removed or they were deprovisioned via your identity provider). `email_address` and `name` follow the rules described on those fields. The `user_id` is still populated for reconciliation.
 
       - `required string? EmailAddress`
 
-        The user's email address, including for users who are no longer members of the organization or its associated organizations. Null when the account has been deleted (check `deleted`) and for system-minted service accounts, which have no person's mailbox behind them (check `name`).
+        The user's email address, including for most users who are no longer members of the organization or its associated organizations. Null when the account has been deleted and for system-minted service accounts, which have no person's mailbox behind them (check `name`). Can also be withheld (null) for a user who is no longer a member.
 
       - `required string? Name`
 
-        The user's full name. Null when the user has not set a name. Returns `"Deleted User"` when the account itself has been deleted, or when the user is no longer a member of the organization or its associated organizations and the organization has chosen to hide the names of removed users. Otherwise, the name stays populated for removed users. Rows for system-minted service accounts render the service name (for example, `"Claude Security"`) or null.
+        The user's full name. Null when the user has not set a name. Returns `"Deleted User"` when the account itself has been deleted, or when the user is no longer a member of the organization or its associated organizations and the organization has chosen to hide the names of removed users. Otherwise, the name stays populated for removed users, unless `email_address` is withheld. The name is then null too. Rows for system-minted service accounts render the service name (for example, `"Claude Security"`) or null.
 
       - `required string UserID`
 
@@ -117841,7 +124001,7 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 
   - `required DateTimeOffset? StartingAt`
 
-    Start of the row's UTC time bucket (inclusive), as an RFC 3339 timestamp. Null unless `bucket_width` is set; without `bucket_width`, each row aggregates the full requested range.
+    Start of the row's UTC time bucket (inclusive), as an RFC 3339 timestamp. Null unless `bucket_width` is set; without `bucket_width`, each row aggregates the requested range with `starting_at` and `ending_at` each rounded down to the hour.
 
     format: date-time
 
@@ -117984,7 +124144,7 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 
   - `DateTimeOffset? endingAt` (query parameter)
 
-    End of range, exclusive. When omitted, defaults to the earlier of now and `starting_at` + 31 days. The range may span at most 31 days.
+    End of range, exclusive. When omitted, defaults to the earlier of now and `starting_at` + 31 days. The range may span at most 31 days. A `starting_at` or `ending_at` in the last second of a minute, such as 23:59:59, counts as the start of the next minute.
 
     format: date-time
 
@@ -118296,7 +124456,7 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 
   - `BucketWidth? bucketWidth` (query parameter)
 
-    Time-bucket granularity. When set, each row's `starting_at` and `ending_at` are populated and one actor may span several rows (one per time bucket with usage). The time bucket counts toward `limit`, so one page can return multiple rows for the same actor. `ending_at` is required when `bucket_width` is set, and with `bucket_width="1m"` the range may span at most 24 hours. When omitted, each row aggregates the full `[starting_at, ending_at)` range.
+    Time-bucket granularity. When set, each row's `starting_at` and `ending_at` are populated and one actor may span several rows (one per time bucket with usage). The time bucket counts toward `limit`, so one page can return multiple rows for the same actor. `ending_at` is required when `bucket_width` is set, and with `bucket_width="1m"` the range may span at most 24 hours. When omitted, each row aggregates the requested range with `starting_at` and `ending_at` each rounded down to the hour.
 
     - `Day("1d")`
 
@@ -118338,7 +124498,7 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 
   - `DateTimeOffset? endingAt` (query parameter)
 
-    End of range, exclusive. When omitted, defaults to the earlier of now and `starting_at` + 31 days. The range may span at most 31 days.
+    End of range, exclusive. When omitted, defaults to the earlier of now and `starting_at` + 31 days. The range may span at most 31 days. A `starting_at` or `ending_at` in the last second of a minute, such as 23:59:59, counts as the start of the next minute.
 
     format: date-time
 
@@ -118488,15 +124648,15 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 
       - `required bool Deleted`
 
-        True when the account has been deleted, or when the user is no longer a member of the organization or its associated organizations (for example, their membership was removed or they were deprovisioned via your identity provider). `email_address` stays populated for removed users and is null when the account has been deleted. `name` follows the rules described on that field. The `user_id` is still populated for reconciliation.
+        True when the account has been deleted, or when the user is no longer a member of the organization or its associated organizations (for example, their membership was removed or they were deprovisioned via your identity provider). `email_address` and `name` follow the rules described on those fields. The `user_id` is still populated for reconciliation.
 
       - `required string? EmailAddress`
 
-        The user's email address, including for users who are no longer members of the organization or its associated organizations. Null when the account has been deleted (check `deleted`) and for system-minted service accounts, which have no person's mailbox behind them (check `name`).
+        The user's email address, including for most users who are no longer members of the organization or its associated organizations. Null when the account has been deleted and for system-minted service accounts, which have no person's mailbox behind them (check `name`). Can also be withheld (null) for a user who is no longer a member.
 
       - `required string? Name`
 
-        The user's full name. Null when the user has not set a name. Returns `"Deleted User"` when the account itself has been deleted, or when the user is no longer a member of the organization or its associated organizations and the organization has chosen to hide the names of removed users. Otherwise, the name stays populated for removed users. Rows for system-minted service accounts render the service name (for example, `"Claude Security"`) or null.
+        The user's full name. Null when the user has not set a name. Returns `"Deleted User"` when the account itself has been deleted, or when the user is no longer a member of the organization or its associated organizations and the organization has chosen to hide the names of removed users. Otherwise, the name stays populated for removed users, unless `email_address` is withheld. The name is then null too. Rows for system-minted service accounts render the service name (for example, `"Claude Security"`) or null.
 
       - `required string UserID`
 
@@ -118594,7 +124754,7 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 
   - `required DateTimeOffset? StartingAt`
 
-    Start of the row's UTC time bucket (inclusive), as an RFC 3339 timestamp. Null unless `bucket_width` is set; without `bucket_width`, each row aggregates the full requested range.
+    Start of the row's UTC time bucket (inclusive), as an RFC 3339 timestamp. Null unless `bucket_width` is set; without `bucket_width`, each row aggregates the requested range with `starting_at` and `ending_at` each rounded down to the hour.
 
     format: date-time
 
@@ -133144,6 +139304,52 @@ Console.WriteLine(betaTelemetryDestination);
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Organization.TelemetryDestinations;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+TelemetryDestinationCreateParams parameters = new()
+{
+    EndpointUrl = "https://gateway.example.com",
+    Workspaces = new BetaTelemetryDestinationWorkspacesAllParams(),
+};
+
+var betaTelemetryDestination = await client.Beta.Organization.TelemetryDestinations.Create(
+    parameters
+);
+
+Console.WriteLine(betaTelemetryDestination);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Organization.TelemetryDestinations;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+TelemetryDestinationCreateParams parameters = new()
+{
+    EndpointUrl = "https://gateway.example.com",
+    Workspaces = new BetaTelemetryDestinationWorkspacesAllParams(),
+};
+
+var betaTelemetryDestination = await client.Beta.Organization.TelemetryDestinations.Create(
+    parameters
+);
+
+Console.WriteLine(betaTelemetryDestination);
+```
+
 ### List Telemetry Destinations
 
 `TelemetryDestinationListPage Beta.Organization.TelemetryDestinations.List(parameters, cancellationToken = default)`
@@ -133519,6 +139725,44 @@ await foreach (var item in page.Paginate())
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Organization.TelemetryDestinations;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+TelemetryDestinationListParams parameters = new();
+
+var page = await client.Beta.Organization.TelemetryDestinations.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Organization.TelemetryDestinations;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+TelemetryDestinationListParams parameters = new();
+
+var page = await client.Beta.Organization.TelemetryDestinations.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
 ### Retrieve a Telemetry Destination
 
 `BetaTelemetryDestination Beta.Organization.TelemetryDestinations.Retrieve(parameters, cancellationToken = default)`
@@ -133875,6 +140119,44 @@ Console.WriteLine(betaTelemetryDestination);
     "type": "all"
   }
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Organization.TelemetryDestinations;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+TelemetryDestinationRetrieveParams parameters = new() { DestinationID = "destination_id" };
+
+var betaTelemetryDestination = await client.Beta.Organization.TelemetryDestinations.Retrieve(
+    parameters
+);
+
+Console.WriteLine(betaTelemetryDestination);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Organization.TelemetryDestinations;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+TelemetryDestinationRetrieveParams parameters = new() { DestinationID = "destination_id" };
+
+var betaTelemetryDestination = await client.Beta.Organization.TelemetryDestinations.Retrieve(
+    parameters
+);
+
+Console.WriteLine(betaTelemetryDestination);
 ```
 
 ### Update a Telemetry Destination
@@ -134277,6 +140559,44 @@ Console.WriteLine(betaTelemetryDestination);
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Organization.TelemetryDestinations;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+TelemetryDestinationUpdateParams parameters = new() { DestinationID = "destination_id" };
+
+var betaTelemetryDestination = await client.Beta.Organization.TelemetryDestinations.Update(
+    parameters
+);
+
+Console.WriteLine(betaTelemetryDestination);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Organization.TelemetryDestinations;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+TelemetryDestinationUpdateParams parameters = new() { DestinationID = "destination_id" };
+
+var betaTelemetryDestination = await client.Beta.Organization.TelemetryDestinations.Update(
+    parameters
+);
+
+Console.WriteLine(betaTelemetryDestination);
+```
+
 ### Delete a Telemetry Destination
 
 `BetaDeletedTelemetryDestination Beta.Organization.TelemetryDestinations.Delete(parameters, cancellationToken = default)`
@@ -134447,6 +140767,44 @@ Console.WriteLine(betaDeletedTelemetryDestination);
   "telemetry_destination_id": "telemetry_destination_id",
   "type": "telemetry_destination_deleted"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Organization.TelemetryDestinations;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+TelemetryDestinationDeleteParams parameters = new() { DestinationID = "destination_id" };
+
+var betaDeletedTelemetryDestination = await client.Beta.Organization.TelemetryDestinations.Delete(
+    parameters
+);
+
+Console.WriteLine(betaDeletedTelemetryDestination);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Organization.TelemetryDestinations;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+TelemetryDestinationDeleteParams parameters = new() { DestinationID = "destination_id" };
+
+var betaDeletedTelemetryDestination = await client.Beta.Organization.TelemetryDestinations.Delete(
+    parameters
+);
+
+Console.WriteLine(betaDeletedTelemetryDestination);
 ```
 
 ### Test a Telemetry Destination
@@ -134632,6 +140990,42 @@ Console.WriteLine(betaTelemetryDestinationTestResponse);
   },
   "type": "telemetry_destination_test"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Organization.TelemetryDestinations;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+TelemetryDestinationTestParams parameters = new() { DestinationID = "destination_id" };
+
+var betaTelemetryDestinationTestResponse =
+    await client.Beta.Organization.TelemetryDestinations.Test(parameters);
+
+Console.WriteLine(betaTelemetryDestinationTestResponse);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Organization.TelemetryDestinations;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+TelemetryDestinationTestParams parameters = new() { DestinationID = "destination_id" };
+
+var betaTelemetryDestinationTestResponse =
+    await client.Beta.Organization.TelemetryDestinations.Test(parameters);
+
+Console.WriteLine(betaTelemetryDestinationTestResponse);
 ```
 
 ## Beta › Organization › Telemetry Destinations › Workspaces
@@ -134837,6 +141231,44 @@ await foreach (var item in page.Paginate())
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Organization.TelemetryDestinations.Workspaces;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+WorkspaceListParams parameters = new() { DestinationID = "destination_id" };
+
+var page = await client.Beta.Organization.TelemetryDestinations.Workspaces.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Organization.TelemetryDestinations.Workspaces;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+WorkspaceListParams parameters = new() { DestinationID = "destination_id" };
+
+var page = await client.Beta.Organization.TelemetryDestinations.Workspaces.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
 ### Add a Telemetry Destination Workspace
 
 `BetaTelemetryDestinationWorkspace Beta.Organization.TelemetryDestinations.Workspaces.Add(parameters, cancellationToken = default)`
@@ -135032,6 +141464,50 @@ Console.WriteLine(betaTelemetryDestinationWorkspace);
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Organization.TelemetryDestinations.Workspaces;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+WorkspaceAddParams parameters = new()
+{
+    DestinationID = "destination_id",
+    WorkspaceID = "workspace_id",
+};
+
+var betaTelemetryDestinationWorkspace =
+    await client.Beta.Organization.TelemetryDestinations.Workspaces.Add(parameters);
+
+Console.WriteLine(betaTelemetryDestinationWorkspace);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Organization.TelemetryDestinations.Workspaces;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+WorkspaceAddParams parameters = new()
+{
+    DestinationID = "destination_id",
+    WorkspaceID = "workspace_id",
+};
+
+var betaTelemetryDestinationWorkspace =
+    await client.Beta.Organization.TelemetryDestinations.Workspaces.Add(parameters);
+
+Console.WriteLine(betaTelemetryDestinationWorkspace);
+```
+
 ### Remove a Telemetry Destination Workspace
 
 `BetaDeletedTelemetryDestinationWorkspace Beta.Organization.TelemetryDestinations.Workspaces.Remove(parameters, cancellationToken = default)`
@@ -135216,6 +141692,50 @@ Console.WriteLine(betaDeletedTelemetryDestinationWorkspace);
   "type": "telemetry_destination_workspace_deleted",
   "workspace_id": "workspace_id"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Organization.TelemetryDestinations.Workspaces;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+WorkspaceRemoveParams parameters = new()
+{
+    DestinationID = "destination_id",
+    WorkspaceID = "workspace_id",
+};
+
+var betaDeletedTelemetryDestinationWorkspace =
+    await client.Beta.Organization.TelemetryDestinations.Workspaces.Remove(parameters);
+
+Console.WriteLine(betaDeletedTelemetryDestinationWorkspace);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Organization.TelemetryDestinations.Workspaces;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+WorkspaceRemoveParams parameters = new()
+{
+    DestinationID = "destination_id",
+    WorkspaceID = "workspace_id",
+};
+
+var betaDeletedTelemetryDestinationWorkspace =
+    await client.Beta.Organization.TelemetryDestinations.Workspaces.Remove(parameters);
+
+Console.WriteLine(betaDeletedTelemetryDestinationWorkspace);
 ```
 
 ## Beta › Organization › Webhooks
@@ -143274,7 +149794,7 @@ List the organization's Bundles, newest first by `created_at`. A Bundle that Cla
 
 - `class BetaClaudeTagBundle`
 
-  A named set of access that Claude can use in a Slack channel or a Slack workspace: connectors, Plugins, repositories and credentials. Created and edited in claude.ai; this API also changes its instructions, Plugins and repositories.
+  A named set of access that Claude can use in a Slack channel or a Slack workspace: connectors, Plugins, repositories, credentials, and domains. You can create and edit a Bundle in claude.ai or through this API. You can change its connectors or delete the Bundle only in claude.ai.
 
   - `JsonElement Type = "bundle"`
 
@@ -143290,11 +149810,11 @@ List the organization's Bundles, newest first by `created_at`. A Bundle that Cla
 
   - `required string? Description`
 
-    What the Bundle is for. Null when it has none. Read-only.
+    What the Bundle is for. Null when it has none.
 
   - `required string DisplayName`
 
-    The Bundle's name. Always set. Read-only.
+    The Bundle's name. Always set.
 
   - `required string? Instructions`
 
@@ -143360,13 +149880,252 @@ await foreach (var item in page.Paginate())
 }
 ```
 
+### Create Bundle
+
+`BetaClaudeTagBundle Beta.Organization.ClaudeTag.Bundles.Create(parameters, cancellationToken = default)`
+
+**POST** `/v1/organizations/claude_tag/bundles`
+
+Create a Bundle. The new Bundle grants nothing and is not attached to anything. Two Bundles can have the same `display_name`, so sending the request again creates a second Bundle. After a timeout or a 5xx error, wait briefly, then list the Bundles before you send the request again. The request returns 400 if the organization already has 400 or more Bundles.
+
+#### Parameters
+
+- `BundleCreateParams parameters`
+
+  - `required string displayName`
+
+    The Bundle's name: a single line of up to 200 bytes (UTF-8) that is not blank. Another Bundle can have the same name.
+
+  - `string? description`
+
+    What the Bundle is for, up to 2,000 bytes (UTF-8). Leading and trailing white space is removed. If null or blank, the Bundle has no description.
+
+  - `string? instructions`
+
+    Instructions for Claude, up to 10,000 bytes (UTF-8), added to the instructions of every session that can use the Bundle. If null or empty, the Bundle has no instructions.
+
+  - `IReadOnlyList<AnthropicBeta> betas` (header parameter)
+
+    This endpoint is in beta: requests must send `experimental-claude-tag-2026-10-21` in this header.
+
+    - `ComputerUse2024_10_22("computer-use-2024-10-22")`
+
+    - `ComputerUse2025_01_24("computer-use-2025-01-24")`
+
+    - `Output128k2025_02_19("output-128k-2025-02-19")`
+
+    - `McpClient2025_04_04("mcp-client-2025-04-04")`
+
+    - `McpClient2025_11_20("mcp-client-2025-11-20")`
+
+    - `DevFullThinking2025_05_14("dev-full-thinking-2025-05-14")`
+
+    - `InterleavedThinking2025_05_14("interleaved-thinking-2025-05-14")`
+
+    - `CodeExecution2025_05_22("code-execution-2025-05-22")`
+
+    - `Context1m2025_08_07("context-1m-2025-08-07")`
+
+    - `ContextManagement2025_06_27("context-management-2025-06-27")`
+
+    - `ModelContextWindowExceeded2025_08_26("model-context-window-exceeded-2025-08-26")`
+
+    - `FastMode2026_02_01("fast-mode-2026-02-01")`
+
+    - `Output300k2026_03_24("output-300k-2026-03-24")`
+
+    - `UserProfiles2026_03_24("user-profiles-2026-03-24")`
+
+    - `UserProfiles2026_08_18("user-profiles-2026-08-18")`
+
+    - `UserProfiles2026_09_04("user-profiles-2026-09-04")`
+
+    - `AdvisorTool2026_03_01("advisor-tool-2026-03-01")`
+
+    - `ManagedAgents2026_04_01("managed-agents-2026-04-01")`
+
+    - `Dreaming2026_04_21("dreaming-2026-04-21")`
+
+    - `ThinkingTokenCount2026_05_13("thinking-token-count-2026-05-13")`
+
+    - `ServerSideFallback2026_06_01("server-side-fallback-2026-06-01")`
+
+    - `ServerSideFallback2026_07_01("server-side-fallback-2026-07-01")`
+
+    - `FallbackCredit2026_06_01("fallback-credit-2026-06-01")`
+
+    - `FallbackCredit2026_07_01("fallback-credit-2026-07-01")`
+
+    - `AgentMemory2026_07_22("agent-memory-2026-07-22")`
+
+    - `MidConversationToolChanges2026_07_01("mid-conversation-tool-changes-2026-07-01")`
+
+    - `Compact2026_01_12("compact-2026-01-12")`
+
+    - `ComputerUse2025_11_24("computer-use-2025-11-24")`
+
+    - `McpTunnels2026_06_22("mcp-tunnels-2026-06-22")`
+
+    - `StructuredOutputs2025_11_13("structured-outputs-2025-11-13")`
+
+    - `TaskBudgets2026_03_13("task-budgets-2026-03-13")`
+
+    - `ThinkingDisplayUpdates2026_08_18("thinking-display-updates-2026-08-18")`
+
+    - `MidConversationOutputConfig2026_07_01("mid-conversation-output-config-2026-07-01")`
+
+    - `ThinkingBindingControls2026_08_01("thinking-binding-controls-2026-08-01")`
+
+    - `MidConversationSystemClearAt2026_08_21("mid-conversation-system-clear-at-2026-08-21")`
+
+    - `Compact2026_09_04("compact-2026-09-04")`
+
+    - `InlineTools2026_09_15("inline-tools-2026-09-15")`
+
+    - `McpClient2026_09_15("mcp-client-2026-09-15")`
+
+    - `CEPlugins2026_09_01("ce-plugins-2026-09-01")`
+
+    - `SpendLimitReads2026_09_26("spend-limit-reads-2026-09-26")`
+
+    - `TelemetryDestinations2026_08_11("telemetry-destinations-2026-08-11")`
+
+    - `Webhooks2026_10_07("webhooks-2026-10-07")`
+
+    - `AdminUserSignOut2026_10_08("admin-user-sign-out-2026-10-08")`
+
+    - `MessageThreads2026_08_12("message-threads-2026-08-12")`
+
+    - `AnalyticsUsageCost2026_08_24("analytics-usage-cost-2026-08-24")`
+
+    - `ExperimentalClaudeTag2026_10_21("experimental-claude-tag-2026-10-21")`
+
+    - `AdminIPAllowlist2026_10_22("admin-ip-allowlist-2026-10-22")`
+
+    - `CEClaudeCodeManagedSettings2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
+
+    - `CEConnectors2026_09_16("ce-connectors-2026-09-16")`
+
+    - `CEProjectTags2026_10_09("ce-project-tags-2026-10-09")`
+
+    - `Efs2026_10_01("efs-2026-10-01")`
+
+    - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
+    - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
+
+    - `ThinkingDisplayTitles2026_12_01("thinking-display-titles-2026-12-01")`
+
+    - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
+
+#### Returns
+
+- `class BetaClaudeTagBundle`
+
+  A named set of access that Claude can use in a Slack channel or a Slack workspace: connectors, Plugins, repositories, credentials, and domains. You can create and edit a Bundle in claude.ai or through this API. You can change its connectors or delete the Bundle only in claude.ai.
+
+  - `JsonElement Type = "bundle"`
+
+  - `required string ID`
+
+    The Bundle's identifier. Starts with `capp_`.
+
+  - `required DateTimeOffset CreatedAt`
+
+    Time the Bundle was created.
+
+    format: date-time
+
+  - `required string? Description`
+
+    What the Bundle is for. Null when it has none.
+
+  - `required string DisplayName`
+
+    The Bundle's name. Always set.
+
+  - `required string? Instructions`
+
+    Instructions for Claude, added to the instructions of every session that can use the Bundle. Null when it has none.
+
+  - `required DateTimeOffset UpdatedAt`
+
+    Time of the last change to the Bundle.
+
+    format: date-time
+
+#### Errors
+
+Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=csharp).
+
+- `AnthropicBetaBundleLimitExceededException` (HTTP status 400, error code `bundle_limit_exceeded`)
+
+  The organization has reached the limit on Bundles.
+
+- `AnthropicBetaCmekNotRuledOutException` (HTTP status 400, error code `cmek_not_ruled_out`)
+
+  The request is not supported for an organization that may use customer-managed encryption keys.
+
+- `AnthropicBetaCmekOperationUnsupportedException` (HTTP status 400, error code `cmek_operation_unsupported`)
+
+  The request is not supported for an organization that uses customer-managed encryption keys.
+
+- `AnthropicBetaApiKeyScopeMissingException` (HTTP status 403, error code `api_key_scope_missing`)
+
+  The API key lacks the scope the request needs: `read:claude_tag` for a read, `write:claude_tag` for a change.
+
+- `AnthropicBetaClaudeTagWritesNotEnabledException` (HTTP status 403, error code `claude_tag_writes_not_enabled`)
+
+  Changes through the Claude Tag API are not enabled for the organization.
+
+- `AnthropicBetaComplianceConfigurationRestrictedException` (HTTP status 403, error code `compliance_configuration_restricted`)
+
+  The organization's compliance configuration does not let Claude Tag store anything new.
+
+- `AnthropicBetaOrganizationLevelScopedApiKeyRequiredException` (HTTP status 403, error code `organization_level_scoped_api_key_required`)
+
+  The credential is not a scoped API key that is bound at the organization level.
+
+- `AnthropicBetaRemoteSessionsNotEnabledException` (HTTP status 403, error code `remote_sessions_not_enabled`)
+
+  Remote sessions are not enabled for the organization.
+
+#### Example
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Organization.ClaudeTag.Bundles;
+
+BundleCreateParams parameters = new() { DisplayName = "display_name" };
+
+var betaClaudeTagBundle = await client.Beta.Organization.ClaudeTag.Bundles.Create(parameters);
+
+Console.WriteLine(betaClaudeTagBundle);
+```
+
+##### Response (200)
+
+```json
+{
+  "id": "id",
+  "created_at": "2019-12-27T18:11:19.117Z",
+  "description": "description",
+  "display_name": "display_name",
+  "instructions": "instructions",
+  "type": "bundle",
+  "updated_at": "2019-12-27T18:11:19.117Z"
+}
+```
+
 ### Get Bundle
 
 `BetaClaudeTagBundle Beta.Organization.ClaudeTag.Bundles.Retrieve(parameters, cancellationToken = default)`
 
 **GET** `/v1/organizations/claude_tag/bundles/{bundle_id}`
 
-Get one Bundle. What the Bundle grants is not returned. Get Bundle Plugins and Get Bundle Repositories return its Plugins and repositories.
+Get one Bundle. What the Bundle grants is not returned. Get Bundle Plugins, Get Bundle Repositories, List Bundle Credentials, and List Bundle Domains return its Plugins, repositories, credentials (without any secret), and domains.
 
 #### Parameters
 
@@ -143496,7 +150255,7 @@ Get one Bundle. What the Bundle grants is not returned. Get Bundle Plugins and G
 
 - `class BetaClaudeTagBundle`
 
-  A named set of access that Claude can use in a Slack channel or a Slack workspace: connectors, Plugins, repositories and credentials. Created and edited in claude.ai; this API also changes its instructions, Plugins and repositories.
+  A named set of access that Claude can use in a Slack channel or a Slack workspace: connectors, Plugins, repositories, credentials, and domains. You can create and edit a Bundle in claude.ai or through this API. You can change its connectors or delete the Bundle only in claude.ai.
 
   - `JsonElement Type = "bundle"`
 
@@ -143512,11 +150271,11 @@ Get one Bundle. What the Bundle grants is not returned. Get Bundle Plugins and G
 
   - `required string? Description`
 
-    What the Bundle is for. Null when it has none. Read-only.
+    What the Bundle is for. Null when it has none.
 
   - `required string DisplayName`
 
-    The Bundle's name. Always set. Read-only.
+    The Bundle's name. Always set.
 
   - `required string? Instructions`
 
@@ -143581,7 +150340,7 @@ Console.WriteLine(betaClaudeTagBundle);
 
 **POST** `/v1/organizations/claude_tag/bundles/{bundle_id}`
 
-Change a Bundle's instructions. The update is partial: a field left out is unchanged, and `instructions` sent as null or as an empty string clears them. The later of two updates wins. Sessions that start after the change use the new instructions; sessions already running keep the ones they started with. Some Bundles are managed in claude.ai, and an update of one returns 400.
+Change a Bundle's name, description, or instructions. The update is partial: a field left out is unchanged. To clear `description` or `instructions`, send null or an empty string. The later of two updates wins. Sessions that start after the change use the new instructions; sessions already running keep the ones they started with. Some Bundles are managed in claude.ai, and an update of one returns 400.
 
 #### Parameters
 
@@ -143590,6 +150349,14 @@ Change a Bundle's instructions. The update is partial: a field left out is uncha
   - `required string bundleID` (path parameter)
 
     The Bundle's identifier, starting with `capp_`.
+
+  - `string? description`
+
+    What the Bundle is for, up to 2,000 bytes (UTF-8). Leading and trailing white space is removed. Null or blank clears it.
+
+  - `string displayName`
+
+    The Bundle's name: a single line of up to 200 bytes (UTF-8) that is not blank. Another Bundle can have the same name.
 
   - `string? instructions`
 
@@ -143715,7 +150482,7 @@ Change a Bundle's instructions. The update is partial: a field left out is uncha
 
 - `class BetaClaudeTagBundle`
 
-  A named set of access that Claude can use in a Slack channel or a Slack workspace: connectors, Plugins, repositories and credentials. Created and edited in claude.ai; this API also changes its instructions, Plugins and repositories.
+  A named set of access that Claude can use in a Slack channel or a Slack workspace: connectors, Plugins, repositories, credentials, and domains. You can create and edit a Bundle in claude.ai or through this API. You can change its connectors or delete the Bundle only in claude.ai.
 
   - `JsonElement Type = "bundle"`
 
@@ -143731,11 +150498,11 @@ Change a Bundle's instructions. The update is partial: a field left out is uncha
 
   - `required string? Description`
 
-    What the Bundle is for. Null when it has none. Read-only.
+    What the Bundle is for. Null when it has none.
 
   - `required string DisplayName`
 
-    The Bundle's name. Always set. Read-only.
+    The Bundle's name. Always set.
 
   - `required string? Instructions`
 
@@ -143759,6 +150526,14 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
   This Bundle is managed in claude.ai and can't be changed through the API.
 
+- `AnthropicBetaCmekNotRuledOutException` (HTTP status 400, error code `cmek_not_ruled_out`)
+
+  The request is not supported for an organization that may use customer-managed encryption keys.
+
+- `AnthropicBetaCmekOperationUnsupportedException` (HTTP status 400, error code `cmek_operation_unsupported`)
+
+  The request is not supported for an organization that uses customer-managed encryption keys.
+
 - `AnthropicBetaApiKeyScopeMissingException` (HTTP status 403, error code `api_key_scope_missing`)
 
   The API key lacks the scope the request needs: `read:claude_tag` for a read, `write:claude_tag` for a change.
@@ -143774,6 +150549,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 - `AnthropicBetaOrganizationLevelScopedApiKeyRequiredException` (HTTP status 403, error code `organization_level_scoped_api_key_required`)
 
   The credential is not a scoped API key that is bound at the organization level.
+
+- `AnthropicBetaRemoteSessionsNotEnabledException` (HTTP status 403, error code `remote_sessions_not_enabled`)
+
+  Remote sessions are not enabled for the organization.
 
 - `AnthropicBetaSlackChannelSetUpSettingsConflictException` (HTTP status 409, error code `slack_channel_set_up_settings_conflict`)
 
@@ -144689,6 +151468,3306 @@ Console.WriteLine(betaClaudeTagBundleRepositories);
     "acme-labs/*"
   ],
   "type": "bundle_repositories"
+}
+```
+
+## Beta › Organization › Claude Tag › Bundles › Credentials
+
+### List Bundle Credentials
+
+`CredentialListPage Beta.Organization.ClaudeTag.Bundles.Credentials.List(parameters, cancellationToken = default)`
+
+**GET** `/v1/organizations/claude_tag/bundles/{bundle_id}/credentials`
+
+List the credentials a Bundle holds, newest first by `created_at`. No secret is returned.
+
+#### Parameters
+
+- `CredentialListParams parameters`
+
+  - `required string bundleID` (path parameter)
+
+    The Bundle's identifier, starting with `capp_`.
+
+  - `int limit` (query parameter)
+
+    Number of items to return per page, between 1 and 100. Defaults to 20.
+
+    format: int32
+
+  - `string page` (query parameter)
+
+    Opaque cursor from a previous response's `next_page`.
+
+  - `IReadOnlyList<AnthropicBeta> betas` (header parameter)
+
+    This endpoint is in beta: requests must send `experimental-claude-tag-2026-10-21` in this header.
+
+    - `ComputerUse2024_10_22("computer-use-2024-10-22")`
+
+    - `ComputerUse2025_01_24("computer-use-2025-01-24")`
+
+    - `Output128k2025_02_19("output-128k-2025-02-19")`
+
+    - `McpClient2025_04_04("mcp-client-2025-04-04")`
+
+    - `McpClient2025_11_20("mcp-client-2025-11-20")`
+
+    - `DevFullThinking2025_05_14("dev-full-thinking-2025-05-14")`
+
+    - `InterleavedThinking2025_05_14("interleaved-thinking-2025-05-14")`
+
+    - `CodeExecution2025_05_22("code-execution-2025-05-22")`
+
+    - `Context1m2025_08_07("context-1m-2025-08-07")`
+
+    - `ContextManagement2025_06_27("context-management-2025-06-27")`
+
+    - `ModelContextWindowExceeded2025_08_26("model-context-window-exceeded-2025-08-26")`
+
+    - `FastMode2026_02_01("fast-mode-2026-02-01")`
+
+    - `Output300k2026_03_24("output-300k-2026-03-24")`
+
+    - `UserProfiles2026_03_24("user-profiles-2026-03-24")`
+
+    - `UserProfiles2026_08_18("user-profiles-2026-08-18")`
+
+    - `UserProfiles2026_09_04("user-profiles-2026-09-04")`
+
+    - `AdvisorTool2026_03_01("advisor-tool-2026-03-01")`
+
+    - `ManagedAgents2026_04_01("managed-agents-2026-04-01")`
+
+    - `Dreaming2026_04_21("dreaming-2026-04-21")`
+
+    - `ThinkingTokenCount2026_05_13("thinking-token-count-2026-05-13")`
+
+    - `ServerSideFallback2026_06_01("server-side-fallback-2026-06-01")`
+
+    - `ServerSideFallback2026_07_01("server-side-fallback-2026-07-01")`
+
+    - `FallbackCredit2026_06_01("fallback-credit-2026-06-01")`
+
+    - `FallbackCredit2026_07_01("fallback-credit-2026-07-01")`
+
+    - `AgentMemory2026_07_22("agent-memory-2026-07-22")`
+
+    - `MidConversationToolChanges2026_07_01("mid-conversation-tool-changes-2026-07-01")`
+
+    - `Compact2026_01_12("compact-2026-01-12")`
+
+    - `ComputerUse2025_11_24("computer-use-2025-11-24")`
+
+    - `McpTunnels2026_06_22("mcp-tunnels-2026-06-22")`
+
+    - `StructuredOutputs2025_11_13("structured-outputs-2025-11-13")`
+
+    - `TaskBudgets2026_03_13("task-budgets-2026-03-13")`
+
+    - `ThinkingDisplayUpdates2026_08_18("thinking-display-updates-2026-08-18")`
+
+    - `MidConversationOutputConfig2026_07_01("mid-conversation-output-config-2026-07-01")`
+
+    - `ThinkingBindingControls2026_08_01("thinking-binding-controls-2026-08-01")`
+
+    - `MidConversationSystemClearAt2026_08_21("mid-conversation-system-clear-at-2026-08-21")`
+
+    - `Compact2026_09_04("compact-2026-09-04")`
+
+    - `InlineTools2026_09_15("inline-tools-2026-09-15")`
+
+    - `McpClient2026_09_15("mcp-client-2026-09-15")`
+
+    - `CEPlugins2026_09_01("ce-plugins-2026-09-01")`
+
+    - `SpendLimitReads2026_09_26("spend-limit-reads-2026-09-26")`
+
+    - `TelemetryDestinations2026_08_11("telemetry-destinations-2026-08-11")`
+
+    - `Webhooks2026_10_07("webhooks-2026-10-07")`
+
+    - `AdminUserSignOut2026_10_08("admin-user-sign-out-2026-10-08")`
+
+    - `MessageThreads2026_08_12("message-threads-2026-08-12")`
+
+    - `AnalyticsUsageCost2026_08_24("analytics-usage-cost-2026-08-24")`
+
+    - `ExperimentalClaudeTag2026_10_21("experimental-claude-tag-2026-10-21")`
+
+    - `AdminIPAllowlist2026_10_22("admin-ip-allowlist-2026-10-22")`
+
+    - `CEClaudeCodeManagedSettings2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
+
+    - `CEConnectors2026_09_16("ce-connectors-2026-09-16")`
+
+    - `CEProjectTags2026_10_09("ce-project-tags-2026-10-09")`
+
+    - `Efs2026_10_01("efs-2026-10-01")`
+
+    - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
+    - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
+
+    - `ThinkingDisplayTitles2026_12_01("thinking-display-titles-2026-12-01")`
+
+    - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
+
+#### Returns
+
+- `class BetaClaudeTagBundleCredential`
+
+  A secret a Bundle holds for an outside service. Claude Tag adds it to the requests that a session sends to that service, and does not give it to the session.
+
+  - `JsonElement Type = "bundle_credential"`
+
+  - `required string ID`
+
+    The credential's identifier. Starts with `apc_`.
+
+  - `required IReadOnlyList<string> AllowedHosts`
+
+    The hosts the credential is sent to. An entry is a hostname, or `*.` followed by a domain, which covers the hosts under that domain and not the domain itself. Never empty.
+
+  - `required BetaClaudeTagBundleCredentialAuth Auth`
+
+    How the credential authenticates.
+
+    - `class BetaClaudeTagBundleCredentialBearerAuth`
+
+      The credential sends fixed headers.
+
+      - `JsonElement Type = "bearer"`
+
+      - `required IReadOnlyList<BetaClaudeTagBundleCredentialHeader> Headers`
+
+        The headers it sends. Their values are never returned.
+
+        - `required string Name`
+
+          The header's name.
+
+    - `class BetaClaudeTagBundleCredentialBasicAuth`
+
+      The credential sends a username and password by HTTP Basic authentication. Neither is returned.
+
+      - `JsonElement Type = "basic"`
+
+    - `class BetaClaudeTagBundleCredentialAnthropicOidcAuth`
+
+      A credential of the type `anthropic_oidc`, which is managed in claude.ai.
+
+      - `JsonElement Type = "anthropic_oidc"`
+
+    - `class BetaClaudeTagBundleCredentialAwsSigV4Auth`
+
+      A credential of the type `aws_sigv4`, which is managed in claude.ai.
+
+      - `JsonElement Type = "aws_sigv4"`
+
+    - `class BetaClaudeTagBundleCredentialBodyParamAuth`
+
+      A credential of the type `body_param`, which is managed in claude.ai.
+
+      - `JsonElement Type = "body_param"`
+
+    - `class BetaClaudeTagBundleCredentialGcpServiceAccountKeyAuth`
+
+      An access token that Claude Tag gets with a Google Cloud service-account key.
+
+      - `JsonElement Type = "gcp_service_account_key"`
+
+      - `required string Scope`
+
+        The scope of its access tokens.
+
+      - `required string? Subject`
+
+        The email address of the Google Workspace user it acts as. Null when it acts as the service account.
+
+    - `class BetaClaudeTagBundleCredentialMcpOAuthAuth`
+
+      A credential of the type `mcp_oauth`, which is managed in claude.ai.
+
+      - `JsonElement Type = "mcp_oauth"`
+
+    - `class BetaClaudeTagBundleCredentialOAuth2AuthorizationCodeAuth`
+
+      A credential of the type `oauth2_authorization_code`, which is managed in claude.ai.
+
+      - `JsonElement Type = "oauth2_authorization_code"`
+
+    - `class BetaClaudeTagBundleCredentialOAuth2ClientCredentialsAuth`
+
+      A credential of the type `oauth2_client_credentials`, which is managed in claude.ai.
+
+      - `JsonElement Type = "oauth2_client_credentials"`
+
+    - `class BetaClaudeTagBundleCredentialOAuth2JwtBearerAuth`
+
+      An access token that Claude Tag gets with a signed JWT (RFC 7523).
+
+      - `JsonElement Type = "oauth2_jwt_bearer"`
+
+      - `required string Audience`
+
+        The JWT's `aud` claim.
+
+      - `required string Issuer`
+
+        The JWT's `iss` claim.
+
+      - `required int JwtLifetimeSeconds`
+
+        How many seconds each JWT is valid.
+
+        format: int32
+
+      - `required string? Scope`
+
+        The JWT's `scope` claim. Null when it has none.
+
+      - `required string? Subject`
+
+        The JWT's `sub` claim. Null when it has none.
+
+      - `required string TokenEndpoint`
+
+        The URL that exchanges the JWT for an access token.
+
+    - `class BetaClaudeTagBundleCredentialGcpIapAuth`
+
+      A credential of the type `gcp_iap`, which is managed in claude.ai.
+
+      - `JsonElement Type = "gcp_iap"`
+
+  - `required string BundleID`
+
+    The Bundle's identifier. Starts with `capp_`.
+
+  - `required DateTimeOffset CreatedAt`
+
+    Time the credential was created.
+
+    format: date-time
+
+  - `required string DisplayName`
+
+    The credential's name. Always set.
+
+  - `required DateTimeOffset? LastUsedAt`
+
+    Time the credential was last sent. Null when it never was. It can trail the last use.
+
+    format: date-time
+
+  - `required IReadOnlyList<string>? PathPrefixes`
+
+    The starts of the paths the credential is sent to. Empty when every path is allowed. Null when `read_only` is true.
+
+  - `required bool ReadOnly`
+
+    True when this API cannot update or delete the credential. A person changes it in claude.ai.
+
+  - `required DateTimeOffset UpdatedAt`
+
+    Time of the last change to the credential.
+
+    format: date-time
+
+#### Errors
+
+Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=csharp).
+
+- `AnthropicBetaApiKeyScopeMissingException` (HTTP status 403, error code `api_key_scope_missing`)
+
+  The API key lacks the scope the request needs: `read:claude_tag` for a read, `write:claude_tag` for a change.
+
+- `AnthropicBetaClaudeTagWritesNotEnabledException` (HTTP status 403, error code `claude_tag_writes_not_enabled`)
+
+  Changes through the Claude Tag API are not enabled for the organization.
+
+- `AnthropicBetaComplianceConfigurationRestrictedException` (HTTP status 403, error code `compliance_configuration_restricted`)
+
+  The organization's compliance configuration does not let Claude Tag store anything new.
+
+- `AnthropicBetaOrganizationLevelScopedApiKeyRequiredException` (HTTP status 403, error code `organization_level_scoped_api_key_required`)
+
+  The credential is not a scoped API key that is bound at the organization level.
+
+#### Example
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Organization.ClaudeTag.Bundles.Credentials;
+
+CredentialListParams parameters = new() { BundleID = "capp_011CZkZjLP1cWxj5EtMmdgbq" };
+
+var page = await client.Beta.Organization.ClaudeTag.Bundles.Credentials.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
+##### Response (200)
+
+```json
+{
+  "data": [
+    {
+      "id": "apc_01SvpyRQK3nN6eH9uhRA7n1q",
+      "allowed_hosts": [
+        "api.example.com"
+      ],
+      "auth": {
+        "headers": [
+          {
+            "name": "Authorization"
+          }
+        ],
+        "type": "bearer"
+      },
+      "bundle_id": "capp_011CZkZjLP1cWxj5EtMmdgbq",
+      "created_at": "2026-12-09T18:00:00Z",
+      "display_name": "Internal billing API",
+      "last_used_at": null,
+      "path_prefixes": [
+        "/api/v1/"
+      ],
+      "read_only": false,
+      "type": "bundle_credential",
+      "updated_at": "2026-12-09T18:00:00Z"
+    }
+  ],
+  "next_page": "next_page"
+}
+```
+
+### Create Bundle Credential
+
+`BetaClaudeTagBundleCredential Beta.Organization.ClaudeTag.Bundles.Credentials.Create(parameters, cancellationToken = default)`
+
+**POST** `/v1/organizations/claude_tag/bundles/{bundle_id}/credentials`
+
+Add a credential to a Bundle. Sessions that use the Bundle can then reach the credential's hosts and paths with any HTTP method. Claude Tag adds the credential to those requests. In an Anthropic-hosted environment, this does not apply to Claude's fetch tool or to API requests and Git operations on GitHub. The secret is not tried against the service, and no response returns it. The request can be sent again after a timeout or a 5xx: it returns 409 if the credential was stored.
+
+#### Parameters
+
+- `CredentialCreateParams parameters`
+
+  - `required string bundleID` (path parameter)
+
+    The Bundle's identifier, starting with `capp_`.
+
+  - `required IReadOnlyList<string> allowedHosts`
+
+    The hosts to send the credential to. 1 to 100 entries. An entry is a hostname, or `*.` followed by a domain.
+
+  - `required BetaClaudeTagBundleCredentialAuthParam auth`
+
+    How the credential authenticates.
+
+  - `required string displayName`
+
+    A single-line name, up to 255 characters.
+
+  - `IReadOnlyList<string>? pathPrefixes`
+
+    The starts of the paths to send the credential to. Up to 8 entries of up to 128 bytes, each starting with `/`. Null or an empty list allows every path.
+
+  - `IReadOnlyList<AnthropicBeta> betas` (header parameter)
+
+    This endpoint is in beta: requests must send `experimental-claude-tag-2026-10-21` in this header.
+
+    - `ComputerUse2024_10_22("computer-use-2024-10-22")`
+
+    - `ComputerUse2025_01_24("computer-use-2025-01-24")`
+
+    - `Output128k2025_02_19("output-128k-2025-02-19")`
+
+    - `McpClient2025_04_04("mcp-client-2025-04-04")`
+
+    - `McpClient2025_11_20("mcp-client-2025-11-20")`
+
+    - `DevFullThinking2025_05_14("dev-full-thinking-2025-05-14")`
+
+    - `InterleavedThinking2025_05_14("interleaved-thinking-2025-05-14")`
+
+    - `CodeExecution2025_05_22("code-execution-2025-05-22")`
+
+    - `Context1m2025_08_07("context-1m-2025-08-07")`
+
+    - `ContextManagement2025_06_27("context-management-2025-06-27")`
+
+    - `ModelContextWindowExceeded2025_08_26("model-context-window-exceeded-2025-08-26")`
+
+    - `FastMode2026_02_01("fast-mode-2026-02-01")`
+
+    - `Output300k2026_03_24("output-300k-2026-03-24")`
+
+    - `UserProfiles2026_03_24("user-profiles-2026-03-24")`
+
+    - `UserProfiles2026_08_18("user-profiles-2026-08-18")`
+
+    - `UserProfiles2026_09_04("user-profiles-2026-09-04")`
+
+    - `AdvisorTool2026_03_01("advisor-tool-2026-03-01")`
+
+    - `ManagedAgents2026_04_01("managed-agents-2026-04-01")`
+
+    - `Dreaming2026_04_21("dreaming-2026-04-21")`
+
+    - `ThinkingTokenCount2026_05_13("thinking-token-count-2026-05-13")`
+
+    - `ServerSideFallback2026_06_01("server-side-fallback-2026-06-01")`
+
+    - `ServerSideFallback2026_07_01("server-side-fallback-2026-07-01")`
+
+    - `FallbackCredit2026_06_01("fallback-credit-2026-06-01")`
+
+    - `FallbackCredit2026_07_01("fallback-credit-2026-07-01")`
+
+    - `AgentMemory2026_07_22("agent-memory-2026-07-22")`
+
+    - `MidConversationToolChanges2026_07_01("mid-conversation-tool-changes-2026-07-01")`
+
+    - `Compact2026_01_12("compact-2026-01-12")`
+
+    - `ComputerUse2025_11_24("computer-use-2025-11-24")`
+
+    - `McpTunnels2026_06_22("mcp-tunnels-2026-06-22")`
+
+    - `StructuredOutputs2025_11_13("structured-outputs-2025-11-13")`
+
+    - `TaskBudgets2026_03_13("task-budgets-2026-03-13")`
+
+    - `ThinkingDisplayUpdates2026_08_18("thinking-display-updates-2026-08-18")`
+
+    - `MidConversationOutputConfig2026_07_01("mid-conversation-output-config-2026-07-01")`
+
+    - `ThinkingBindingControls2026_08_01("thinking-binding-controls-2026-08-01")`
+
+    - `MidConversationSystemClearAt2026_08_21("mid-conversation-system-clear-at-2026-08-21")`
+
+    - `Compact2026_09_04("compact-2026-09-04")`
+
+    - `InlineTools2026_09_15("inline-tools-2026-09-15")`
+
+    - `McpClient2026_09_15("mcp-client-2026-09-15")`
+
+    - `CEPlugins2026_09_01("ce-plugins-2026-09-01")`
+
+    - `SpendLimitReads2026_09_26("spend-limit-reads-2026-09-26")`
+
+    - `TelemetryDestinations2026_08_11("telemetry-destinations-2026-08-11")`
+
+    - `Webhooks2026_10_07("webhooks-2026-10-07")`
+
+    - `AdminUserSignOut2026_10_08("admin-user-sign-out-2026-10-08")`
+
+    - `MessageThreads2026_08_12("message-threads-2026-08-12")`
+
+    - `AnalyticsUsageCost2026_08_24("analytics-usage-cost-2026-08-24")`
+
+    - `ExperimentalClaudeTag2026_10_21("experimental-claude-tag-2026-10-21")`
+
+    - `AdminIPAllowlist2026_10_22("admin-ip-allowlist-2026-10-22")`
+
+    - `CEClaudeCodeManagedSettings2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
+
+    - `CEConnectors2026_09_16("ce-connectors-2026-09-16")`
+
+    - `CEProjectTags2026_10_09("ce-project-tags-2026-10-09")`
+
+    - `Efs2026_10_01("efs-2026-10-01")`
+
+    - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
+    - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
+
+    - `ThinkingDisplayTitles2026_12_01("thinking-display-titles-2026-12-01")`
+
+    - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
+
+#### Returns
+
+- `class BetaClaudeTagBundleCredential`
+
+  A secret a Bundle holds for an outside service. Claude Tag adds it to the requests that a session sends to that service, and does not give it to the session.
+
+  - `JsonElement Type = "bundle_credential"`
+
+  - `required string ID`
+
+    The credential's identifier. Starts with `apc_`.
+
+  - `required IReadOnlyList<string> AllowedHosts`
+
+    The hosts the credential is sent to. An entry is a hostname, or `*.` followed by a domain, which covers the hosts under that domain and not the domain itself. Never empty.
+
+  - `required BetaClaudeTagBundleCredentialAuth Auth`
+
+    How the credential authenticates.
+
+    - `class BetaClaudeTagBundleCredentialBearerAuth`
+
+      The credential sends fixed headers.
+
+      - `JsonElement Type = "bearer"`
+
+      - `required IReadOnlyList<BetaClaudeTagBundleCredentialHeader> Headers`
+
+        The headers it sends. Their values are never returned.
+
+        - `required string Name`
+
+          The header's name.
+
+    - `class BetaClaudeTagBundleCredentialBasicAuth`
+
+      The credential sends a username and password by HTTP Basic authentication. Neither is returned.
+
+      - `JsonElement Type = "basic"`
+
+    - `class BetaClaudeTagBundleCredentialAnthropicOidcAuth`
+
+      A credential of the type `anthropic_oidc`, which is managed in claude.ai.
+
+      - `JsonElement Type = "anthropic_oidc"`
+
+    - `class BetaClaudeTagBundleCredentialAwsSigV4Auth`
+
+      A credential of the type `aws_sigv4`, which is managed in claude.ai.
+
+      - `JsonElement Type = "aws_sigv4"`
+
+    - `class BetaClaudeTagBundleCredentialBodyParamAuth`
+
+      A credential of the type `body_param`, which is managed in claude.ai.
+
+      - `JsonElement Type = "body_param"`
+
+    - `class BetaClaudeTagBundleCredentialGcpServiceAccountKeyAuth`
+
+      An access token that Claude Tag gets with a Google Cloud service-account key.
+
+      - `JsonElement Type = "gcp_service_account_key"`
+
+      - `required string Scope`
+
+        The scope of its access tokens.
+
+      - `required string? Subject`
+
+        The email address of the Google Workspace user it acts as. Null when it acts as the service account.
+
+    - `class BetaClaudeTagBundleCredentialMcpOAuthAuth`
+
+      A credential of the type `mcp_oauth`, which is managed in claude.ai.
+
+      - `JsonElement Type = "mcp_oauth"`
+
+    - `class BetaClaudeTagBundleCredentialOAuth2AuthorizationCodeAuth`
+
+      A credential of the type `oauth2_authorization_code`, which is managed in claude.ai.
+
+      - `JsonElement Type = "oauth2_authorization_code"`
+
+    - `class BetaClaudeTagBundleCredentialOAuth2ClientCredentialsAuth`
+
+      A credential of the type `oauth2_client_credentials`, which is managed in claude.ai.
+
+      - `JsonElement Type = "oauth2_client_credentials"`
+
+    - `class BetaClaudeTagBundleCredentialOAuth2JwtBearerAuth`
+
+      An access token that Claude Tag gets with a signed JWT (RFC 7523).
+
+      - `JsonElement Type = "oauth2_jwt_bearer"`
+
+      - `required string Audience`
+
+        The JWT's `aud` claim.
+
+      - `required string Issuer`
+
+        The JWT's `iss` claim.
+
+      - `required int JwtLifetimeSeconds`
+
+        How many seconds each JWT is valid.
+
+        format: int32
+
+      - `required string? Scope`
+
+        The JWT's `scope` claim. Null when it has none.
+
+      - `required string? Subject`
+
+        The JWT's `sub` claim. Null when it has none.
+
+      - `required string TokenEndpoint`
+
+        The URL that exchanges the JWT for an access token.
+
+    - `class BetaClaudeTagBundleCredentialGcpIapAuth`
+
+      A credential of the type `gcp_iap`, which is managed in claude.ai.
+
+      - `JsonElement Type = "gcp_iap"`
+
+  - `required string BundleID`
+
+    The Bundle's identifier. Starts with `capp_`.
+
+  - `required DateTimeOffset CreatedAt`
+
+    Time the credential was created.
+
+    format: date-time
+
+  - `required string DisplayName`
+
+    The credential's name. Always set.
+
+  - `required DateTimeOffset? LastUsedAt`
+
+    Time the credential was last sent. Null when it never was. It can trail the last use.
+
+    format: date-time
+
+  - `required IReadOnlyList<string>? PathPrefixes`
+
+    The starts of the paths the credential is sent to. Empty when every path is allowed. Null when `read_only` is true.
+
+  - `required bool ReadOnly`
+
+    True when this API cannot update or delete the credential. A person changes it in claude.ai.
+
+  - `required DateTimeOffset UpdatedAt`
+
+    Time of the last change to the credential.
+
+    format: date-time
+
+#### Errors
+
+Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=csharp).
+
+- `AnthropicBetaBundleAttachmentNotSupportedException` (HTTP status 400, error code `bundle_attachment_not_supported`)
+
+  The Bundle has an attachment this API does not support editing, so the Bundle can be changed only in claude.ai.
+
+- `AnthropicBetaBundleOnCallException` (HTTP status 400, error code `bundle_on_call`)
+
+  This Bundle is managed in claude.ai and can't be changed through the API.
+
+- `AnthropicBetaCmekNotRuledOutException` (HTTP status 400, error code `cmek_not_ruled_out`)
+
+  The request is not supported for an organization that may use customer-managed encryption keys.
+
+- `AnthropicBetaCmekOperationUnsupportedException` (HTTP status 400, error code `cmek_operation_unsupported`)
+
+  The request is not supported for an organization that uses customer-managed encryption keys.
+
+- `AnthropicBetaCredentialAuthRequiredException` (HTTP status 400, error code `credential_auth_required`)
+
+  The update lets the credential match a request that it did not match before, or changes a setting in `auth`, and leaves the secret out.
+
+- `AnthropicBetaCredentialHostNotAllowedException` (HTTP status 400, error code `credential_host_not_allowed`)
+
+  The request includes a host that no credential may reach.
+
+- `AnthropicBetaCredentialHostRestrictedException` (HTTP status 400, error code `credential_host_restricted`)
+
+  The organization has a network rule that blocks requests to a host in the request or requires approval for them.
+
+- `AnthropicBetaCredentialLimitExceededException` (HTTP status 400, error code `credential_limit_exceeded`)
+
+  The Bundle holds as many credentials as it can. Only a create returns this.
+
+- `AnthropicBetaApiKeyScopeMissingException` (HTTP status 403, error code `api_key_scope_missing`)
+
+  The API key lacks the scope the request needs: `read:claude_tag` for a read, `write:claude_tag` for a change.
+
+- `AnthropicBetaClaudeTagWritesNotEnabledException` (HTTP status 403, error code `claude_tag_writes_not_enabled`)
+
+  Changes through the Claude Tag API are not enabled for the organization.
+
+- `AnthropicBetaComplianceConfigurationRestrictedException` (HTTP status 403, error code `compliance_configuration_restricted`)
+
+  The organization's compliance configuration does not let Claude Tag store anything new.
+
+- `AnthropicBetaOrganizationLevelScopedApiKeyRequiredException` (HTTP status 403, error code `organization_level_scoped_api_key_required`)
+
+  The credential is not a scoped API key that is bound at the organization level.
+
+- `AnthropicBetaRemoteSessionsNotEnabledException` (HTTP status 403, error code `remote_sessions_not_enabled`)
+
+  Remote sessions are not enabled for the organization.
+
+- `AnthropicBetaCredentialAlreadyExistsException` (HTTP status 409, error code `credential_already_exists`)
+
+  Another credential of the Bundle has the same `allowed_hosts` and `path_prefixes`.
+
+- `AnthropicBetaCredentialHostInUseException` (HTTP status 409, error code `credential_host_in_use`)
+
+  `allowed_hosts` covers a host that a read-only credential of the Bundle also covers.
+
+#### Example
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Organization.ClaudeTag.Bundles.Credentials;
+
+CredentialCreateParams parameters = new()
+{
+    BundleID = "capp_011CZkZjLP1cWxj5EtMmdgbq",
+    AllowedHosts = ["api.example.com"],
+    Auth = new BetaClaudeTagBundleCredentialBearerAuthParam(
+        [new() { Name = "Authorization", Value = "Bearer YOUR_TOKEN" }]
+    ),
+    DisplayName = "Internal billing API",
+};
+
+var betaClaudeTagBundleCredential =
+    await client.Beta.Organization.ClaudeTag.Bundles.Credentials.Create(parameters);
+
+Console.WriteLine(betaClaudeTagBundleCredential);
+```
+
+##### Response (200)
+
+```json
+{
+  "id": "apc_01SvpyRQK3nN6eH9uhRA7n1q",
+  "allowed_hosts": [
+    "api.example.com"
+  ],
+  "auth": {
+    "headers": [
+      {
+        "name": "Authorization"
+      }
+    ],
+    "type": "bearer"
+  },
+  "bundle_id": "capp_011CZkZjLP1cWxj5EtMmdgbq",
+  "created_at": "2026-12-09T18:00:00Z",
+  "display_name": "Internal billing API",
+  "last_used_at": null,
+  "path_prefixes": [
+    "/api/v1/"
+  ],
+  "read_only": false,
+  "type": "bundle_credential",
+  "updated_at": "2026-12-09T18:00:00Z"
+}
+```
+
+### Get Bundle Credential
+
+`BetaClaudeTagBundleCredential Beta.Organization.ClaudeTag.Bundles.Credentials.Retrieve(parameters, cancellationToken = default)`
+
+**GET** `/v1/organizations/claude_tag/bundles/{bundle_id}/credentials/{credential_id}`
+
+Get one credential of a Bundle. No secret is returned.
+
+#### Parameters
+
+- `CredentialRetrieveParams parameters`
+
+  - `required string bundleID` (path parameter)
+
+    The Bundle's identifier, starting with `capp_`.
+
+  - `required string credentialID` (path parameter)
+
+    The credential's identifier, starting with `apc_`.
+
+  - `IReadOnlyList<AnthropicBeta> betas` (header parameter)
+
+    This endpoint is in beta: requests must send `experimental-claude-tag-2026-10-21` in this header.
+
+    - `ComputerUse2024_10_22("computer-use-2024-10-22")`
+
+    - `ComputerUse2025_01_24("computer-use-2025-01-24")`
+
+    - `Output128k2025_02_19("output-128k-2025-02-19")`
+
+    - `McpClient2025_04_04("mcp-client-2025-04-04")`
+
+    - `McpClient2025_11_20("mcp-client-2025-11-20")`
+
+    - `DevFullThinking2025_05_14("dev-full-thinking-2025-05-14")`
+
+    - `InterleavedThinking2025_05_14("interleaved-thinking-2025-05-14")`
+
+    - `CodeExecution2025_05_22("code-execution-2025-05-22")`
+
+    - `Context1m2025_08_07("context-1m-2025-08-07")`
+
+    - `ContextManagement2025_06_27("context-management-2025-06-27")`
+
+    - `ModelContextWindowExceeded2025_08_26("model-context-window-exceeded-2025-08-26")`
+
+    - `FastMode2026_02_01("fast-mode-2026-02-01")`
+
+    - `Output300k2026_03_24("output-300k-2026-03-24")`
+
+    - `UserProfiles2026_03_24("user-profiles-2026-03-24")`
+
+    - `UserProfiles2026_08_18("user-profiles-2026-08-18")`
+
+    - `UserProfiles2026_09_04("user-profiles-2026-09-04")`
+
+    - `AdvisorTool2026_03_01("advisor-tool-2026-03-01")`
+
+    - `ManagedAgents2026_04_01("managed-agents-2026-04-01")`
+
+    - `Dreaming2026_04_21("dreaming-2026-04-21")`
+
+    - `ThinkingTokenCount2026_05_13("thinking-token-count-2026-05-13")`
+
+    - `ServerSideFallback2026_06_01("server-side-fallback-2026-06-01")`
+
+    - `ServerSideFallback2026_07_01("server-side-fallback-2026-07-01")`
+
+    - `FallbackCredit2026_06_01("fallback-credit-2026-06-01")`
+
+    - `FallbackCredit2026_07_01("fallback-credit-2026-07-01")`
+
+    - `AgentMemory2026_07_22("agent-memory-2026-07-22")`
+
+    - `MidConversationToolChanges2026_07_01("mid-conversation-tool-changes-2026-07-01")`
+
+    - `Compact2026_01_12("compact-2026-01-12")`
+
+    - `ComputerUse2025_11_24("computer-use-2025-11-24")`
+
+    - `McpTunnels2026_06_22("mcp-tunnels-2026-06-22")`
+
+    - `StructuredOutputs2025_11_13("structured-outputs-2025-11-13")`
+
+    - `TaskBudgets2026_03_13("task-budgets-2026-03-13")`
+
+    - `ThinkingDisplayUpdates2026_08_18("thinking-display-updates-2026-08-18")`
+
+    - `MidConversationOutputConfig2026_07_01("mid-conversation-output-config-2026-07-01")`
+
+    - `ThinkingBindingControls2026_08_01("thinking-binding-controls-2026-08-01")`
+
+    - `MidConversationSystemClearAt2026_08_21("mid-conversation-system-clear-at-2026-08-21")`
+
+    - `Compact2026_09_04("compact-2026-09-04")`
+
+    - `InlineTools2026_09_15("inline-tools-2026-09-15")`
+
+    - `McpClient2026_09_15("mcp-client-2026-09-15")`
+
+    - `CEPlugins2026_09_01("ce-plugins-2026-09-01")`
+
+    - `SpendLimitReads2026_09_26("spend-limit-reads-2026-09-26")`
+
+    - `TelemetryDestinations2026_08_11("telemetry-destinations-2026-08-11")`
+
+    - `Webhooks2026_10_07("webhooks-2026-10-07")`
+
+    - `AdminUserSignOut2026_10_08("admin-user-sign-out-2026-10-08")`
+
+    - `MessageThreads2026_08_12("message-threads-2026-08-12")`
+
+    - `AnalyticsUsageCost2026_08_24("analytics-usage-cost-2026-08-24")`
+
+    - `ExperimentalClaudeTag2026_10_21("experimental-claude-tag-2026-10-21")`
+
+    - `AdminIPAllowlist2026_10_22("admin-ip-allowlist-2026-10-22")`
+
+    - `CEClaudeCodeManagedSettings2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
+
+    - `CEConnectors2026_09_16("ce-connectors-2026-09-16")`
+
+    - `CEProjectTags2026_10_09("ce-project-tags-2026-10-09")`
+
+    - `Efs2026_10_01("efs-2026-10-01")`
+
+    - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
+    - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
+
+    - `ThinkingDisplayTitles2026_12_01("thinking-display-titles-2026-12-01")`
+
+    - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
+
+#### Returns
+
+- `class BetaClaudeTagBundleCredential`
+
+  A secret a Bundle holds for an outside service. Claude Tag adds it to the requests that a session sends to that service, and does not give it to the session.
+
+  - `JsonElement Type = "bundle_credential"`
+
+  - `required string ID`
+
+    The credential's identifier. Starts with `apc_`.
+
+  - `required IReadOnlyList<string> AllowedHosts`
+
+    The hosts the credential is sent to. An entry is a hostname, or `*.` followed by a domain, which covers the hosts under that domain and not the domain itself. Never empty.
+
+  - `required BetaClaudeTagBundleCredentialAuth Auth`
+
+    How the credential authenticates.
+
+    - `class BetaClaudeTagBundleCredentialBearerAuth`
+
+      The credential sends fixed headers.
+
+      - `JsonElement Type = "bearer"`
+
+      - `required IReadOnlyList<BetaClaudeTagBundleCredentialHeader> Headers`
+
+        The headers it sends. Their values are never returned.
+
+        - `required string Name`
+
+          The header's name.
+
+    - `class BetaClaudeTagBundleCredentialBasicAuth`
+
+      The credential sends a username and password by HTTP Basic authentication. Neither is returned.
+
+      - `JsonElement Type = "basic"`
+
+    - `class BetaClaudeTagBundleCredentialAnthropicOidcAuth`
+
+      A credential of the type `anthropic_oidc`, which is managed in claude.ai.
+
+      - `JsonElement Type = "anthropic_oidc"`
+
+    - `class BetaClaudeTagBundleCredentialAwsSigV4Auth`
+
+      A credential of the type `aws_sigv4`, which is managed in claude.ai.
+
+      - `JsonElement Type = "aws_sigv4"`
+
+    - `class BetaClaudeTagBundleCredentialBodyParamAuth`
+
+      A credential of the type `body_param`, which is managed in claude.ai.
+
+      - `JsonElement Type = "body_param"`
+
+    - `class BetaClaudeTagBundleCredentialGcpServiceAccountKeyAuth`
+
+      An access token that Claude Tag gets with a Google Cloud service-account key.
+
+      - `JsonElement Type = "gcp_service_account_key"`
+
+      - `required string Scope`
+
+        The scope of its access tokens.
+
+      - `required string? Subject`
+
+        The email address of the Google Workspace user it acts as. Null when it acts as the service account.
+
+    - `class BetaClaudeTagBundleCredentialMcpOAuthAuth`
+
+      A credential of the type `mcp_oauth`, which is managed in claude.ai.
+
+      - `JsonElement Type = "mcp_oauth"`
+
+    - `class BetaClaudeTagBundleCredentialOAuth2AuthorizationCodeAuth`
+
+      A credential of the type `oauth2_authorization_code`, which is managed in claude.ai.
+
+      - `JsonElement Type = "oauth2_authorization_code"`
+
+    - `class BetaClaudeTagBundleCredentialOAuth2ClientCredentialsAuth`
+
+      A credential of the type `oauth2_client_credentials`, which is managed in claude.ai.
+
+      - `JsonElement Type = "oauth2_client_credentials"`
+
+    - `class BetaClaudeTagBundleCredentialOAuth2JwtBearerAuth`
+
+      An access token that Claude Tag gets with a signed JWT (RFC 7523).
+
+      - `JsonElement Type = "oauth2_jwt_bearer"`
+
+      - `required string Audience`
+
+        The JWT's `aud` claim.
+
+      - `required string Issuer`
+
+        The JWT's `iss` claim.
+
+      - `required int JwtLifetimeSeconds`
+
+        How many seconds each JWT is valid.
+
+        format: int32
+
+      - `required string? Scope`
+
+        The JWT's `scope` claim. Null when it has none.
+
+      - `required string? Subject`
+
+        The JWT's `sub` claim. Null when it has none.
+
+      - `required string TokenEndpoint`
+
+        The URL that exchanges the JWT for an access token.
+
+    - `class BetaClaudeTagBundleCredentialGcpIapAuth`
+
+      A credential of the type `gcp_iap`, which is managed in claude.ai.
+
+      - `JsonElement Type = "gcp_iap"`
+
+  - `required string BundleID`
+
+    The Bundle's identifier. Starts with `capp_`.
+
+  - `required DateTimeOffset CreatedAt`
+
+    Time the credential was created.
+
+    format: date-time
+
+  - `required string DisplayName`
+
+    The credential's name. Always set.
+
+  - `required DateTimeOffset? LastUsedAt`
+
+    Time the credential was last sent. Null when it never was. It can trail the last use.
+
+    format: date-time
+
+  - `required IReadOnlyList<string>? PathPrefixes`
+
+    The starts of the paths the credential is sent to. Empty when every path is allowed. Null when `read_only` is true.
+
+  - `required bool ReadOnly`
+
+    True when this API cannot update or delete the credential. A person changes it in claude.ai.
+
+  - `required DateTimeOffset UpdatedAt`
+
+    Time of the last change to the credential.
+
+    format: date-time
+
+#### Errors
+
+Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=csharp).
+
+- `AnthropicBetaApiKeyScopeMissingException` (HTTP status 403, error code `api_key_scope_missing`)
+
+  The API key lacks the scope the request needs: `read:claude_tag` for a read, `write:claude_tag` for a change.
+
+- `AnthropicBetaClaudeTagWritesNotEnabledException` (HTTP status 403, error code `claude_tag_writes_not_enabled`)
+
+  Changes through the Claude Tag API are not enabled for the organization.
+
+- `AnthropicBetaComplianceConfigurationRestrictedException` (HTTP status 403, error code `compliance_configuration_restricted`)
+
+  The organization's compliance configuration does not let Claude Tag store anything new.
+
+- `AnthropicBetaOrganizationLevelScopedApiKeyRequiredException` (HTTP status 403, error code `organization_level_scoped_api_key_required`)
+
+  The credential is not a scoped API key that is bound at the organization level.
+
+#### Example
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Organization.ClaudeTag.Bundles.Credentials;
+
+CredentialRetrieveParams parameters = new()
+{
+    BundleID = "capp_011CZkZjLP1cWxj5EtMmdgbq",
+    CredentialID = "apc_01SvpyRQK3nN6eH9uhRA7n1q",
+};
+
+var betaClaudeTagBundleCredential =
+    await client.Beta.Organization.ClaudeTag.Bundles.Credentials.Retrieve(parameters);
+
+Console.WriteLine(betaClaudeTagBundleCredential);
+```
+
+##### Response (200)
+
+```json
+{
+  "id": "apc_01SvpyRQK3nN6eH9uhRA7n1q",
+  "allowed_hosts": [
+    "api.example.com"
+  ],
+  "auth": {
+    "headers": [
+      {
+        "name": "Authorization"
+      }
+    ],
+    "type": "bearer"
+  },
+  "bundle_id": "capp_011CZkZjLP1cWxj5EtMmdgbq",
+  "created_at": "2026-12-09T18:00:00Z",
+  "display_name": "Internal billing API",
+  "last_used_at": null,
+  "path_prefixes": [
+    "/api/v1/"
+  ],
+  "read_only": false,
+  "type": "bundle_credential",
+  "updated_at": "2026-12-09T18:00:00Z"
+}
+```
+
+### Update Bundle Credential
+
+`BetaClaudeTagBundleCredential Beta.Organization.ClaudeTag.Bundles.Credentials.Update(parameters, cancellationToken = default)`
+
+**POST** `/v1/organizations/claude_tag/bundles/{bundle_id}/credentials/{credential_id}`
+
+Change a credential of a Bundle. It keeps its identifier. If any field is refused, no field is stored. A field left out is unchanged. You must include the secret if the update lets the credential match requests that it did not match before or changes a setting in `auth`. A credential whose `read_only` is true is changed in claude.ai.
+
+#### Parameters
+
+- `CredentialUpdateParams parameters`
+
+  - `required string bundleID` (path parameter)
+
+    The Bundle's identifier, starting with `capp_`.
+
+  - `required string credentialID` (path parameter)
+
+    The credential's identifier, starting with `apc_`.
+
+  - `IReadOnlyList<string> allowedHosts`
+
+    The hosts to send the credential to, as the whole list. 1 to 100 entries. An entry is a hostname, or `*.` followed by a domain.
+
+  - `BetaClaudeTagBundleCredentialAuthUpdate auth`
+
+    How the credential authenticates. Its `type` must match the credential's. For `bearer` and `basic`, it replaces the whole object. For `gcp_service_account_key` and `oauth2_jwt_bearer`, a field left out is unchanged.
+
+  - `string displayName`
+
+    A single-line name, up to 255 characters.
+
+  - `IReadOnlyList<string>? pathPrefixes`
+
+    The starts of the paths to send the credential to, as the whole list. Up to 8 entries of up to 128 bytes, each starting with `/`. Null or an empty list allows every path.
+
+  - `IReadOnlyList<AnthropicBeta> betas` (header parameter)
+
+    This endpoint is in beta: requests must send `experimental-claude-tag-2026-10-21` in this header.
+
+    - `ComputerUse2024_10_22("computer-use-2024-10-22")`
+
+    - `ComputerUse2025_01_24("computer-use-2025-01-24")`
+
+    - `Output128k2025_02_19("output-128k-2025-02-19")`
+
+    - `McpClient2025_04_04("mcp-client-2025-04-04")`
+
+    - `McpClient2025_11_20("mcp-client-2025-11-20")`
+
+    - `DevFullThinking2025_05_14("dev-full-thinking-2025-05-14")`
+
+    - `InterleavedThinking2025_05_14("interleaved-thinking-2025-05-14")`
+
+    - `CodeExecution2025_05_22("code-execution-2025-05-22")`
+
+    - `Context1m2025_08_07("context-1m-2025-08-07")`
+
+    - `ContextManagement2025_06_27("context-management-2025-06-27")`
+
+    - `ModelContextWindowExceeded2025_08_26("model-context-window-exceeded-2025-08-26")`
+
+    - `FastMode2026_02_01("fast-mode-2026-02-01")`
+
+    - `Output300k2026_03_24("output-300k-2026-03-24")`
+
+    - `UserProfiles2026_03_24("user-profiles-2026-03-24")`
+
+    - `UserProfiles2026_08_18("user-profiles-2026-08-18")`
+
+    - `UserProfiles2026_09_04("user-profiles-2026-09-04")`
+
+    - `AdvisorTool2026_03_01("advisor-tool-2026-03-01")`
+
+    - `ManagedAgents2026_04_01("managed-agents-2026-04-01")`
+
+    - `Dreaming2026_04_21("dreaming-2026-04-21")`
+
+    - `ThinkingTokenCount2026_05_13("thinking-token-count-2026-05-13")`
+
+    - `ServerSideFallback2026_06_01("server-side-fallback-2026-06-01")`
+
+    - `ServerSideFallback2026_07_01("server-side-fallback-2026-07-01")`
+
+    - `FallbackCredit2026_06_01("fallback-credit-2026-06-01")`
+
+    - `FallbackCredit2026_07_01("fallback-credit-2026-07-01")`
+
+    - `AgentMemory2026_07_22("agent-memory-2026-07-22")`
+
+    - `MidConversationToolChanges2026_07_01("mid-conversation-tool-changes-2026-07-01")`
+
+    - `Compact2026_01_12("compact-2026-01-12")`
+
+    - `ComputerUse2025_11_24("computer-use-2025-11-24")`
+
+    - `McpTunnels2026_06_22("mcp-tunnels-2026-06-22")`
+
+    - `StructuredOutputs2025_11_13("structured-outputs-2025-11-13")`
+
+    - `TaskBudgets2026_03_13("task-budgets-2026-03-13")`
+
+    - `ThinkingDisplayUpdates2026_08_18("thinking-display-updates-2026-08-18")`
+
+    - `MidConversationOutputConfig2026_07_01("mid-conversation-output-config-2026-07-01")`
+
+    - `ThinkingBindingControls2026_08_01("thinking-binding-controls-2026-08-01")`
+
+    - `MidConversationSystemClearAt2026_08_21("mid-conversation-system-clear-at-2026-08-21")`
+
+    - `Compact2026_09_04("compact-2026-09-04")`
+
+    - `InlineTools2026_09_15("inline-tools-2026-09-15")`
+
+    - `McpClient2026_09_15("mcp-client-2026-09-15")`
+
+    - `CEPlugins2026_09_01("ce-plugins-2026-09-01")`
+
+    - `SpendLimitReads2026_09_26("spend-limit-reads-2026-09-26")`
+
+    - `TelemetryDestinations2026_08_11("telemetry-destinations-2026-08-11")`
+
+    - `Webhooks2026_10_07("webhooks-2026-10-07")`
+
+    - `AdminUserSignOut2026_10_08("admin-user-sign-out-2026-10-08")`
+
+    - `MessageThreads2026_08_12("message-threads-2026-08-12")`
+
+    - `AnalyticsUsageCost2026_08_24("analytics-usage-cost-2026-08-24")`
+
+    - `ExperimentalClaudeTag2026_10_21("experimental-claude-tag-2026-10-21")`
+
+    - `AdminIPAllowlist2026_10_22("admin-ip-allowlist-2026-10-22")`
+
+    - `CEClaudeCodeManagedSettings2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
+
+    - `CEConnectors2026_09_16("ce-connectors-2026-09-16")`
+
+    - `CEProjectTags2026_10_09("ce-project-tags-2026-10-09")`
+
+    - `Efs2026_10_01("efs-2026-10-01")`
+
+    - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
+    - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
+
+    - `ThinkingDisplayTitles2026_12_01("thinking-display-titles-2026-12-01")`
+
+    - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
+
+#### Returns
+
+- `class BetaClaudeTagBundleCredential`
+
+  A secret a Bundle holds for an outside service. Claude Tag adds it to the requests that a session sends to that service, and does not give it to the session.
+
+  - `JsonElement Type = "bundle_credential"`
+
+  - `required string ID`
+
+    The credential's identifier. Starts with `apc_`.
+
+  - `required IReadOnlyList<string> AllowedHosts`
+
+    The hosts the credential is sent to. An entry is a hostname, or `*.` followed by a domain, which covers the hosts under that domain and not the domain itself. Never empty.
+
+  - `required BetaClaudeTagBundleCredentialAuth Auth`
+
+    How the credential authenticates.
+
+    - `class BetaClaudeTagBundleCredentialBearerAuth`
+
+      The credential sends fixed headers.
+
+      - `JsonElement Type = "bearer"`
+
+      - `required IReadOnlyList<BetaClaudeTagBundleCredentialHeader> Headers`
+
+        The headers it sends. Their values are never returned.
+
+        - `required string Name`
+
+          The header's name.
+
+    - `class BetaClaudeTagBundleCredentialBasicAuth`
+
+      The credential sends a username and password by HTTP Basic authentication. Neither is returned.
+
+      - `JsonElement Type = "basic"`
+
+    - `class BetaClaudeTagBundleCredentialAnthropicOidcAuth`
+
+      A credential of the type `anthropic_oidc`, which is managed in claude.ai.
+
+      - `JsonElement Type = "anthropic_oidc"`
+
+    - `class BetaClaudeTagBundleCredentialAwsSigV4Auth`
+
+      A credential of the type `aws_sigv4`, which is managed in claude.ai.
+
+      - `JsonElement Type = "aws_sigv4"`
+
+    - `class BetaClaudeTagBundleCredentialBodyParamAuth`
+
+      A credential of the type `body_param`, which is managed in claude.ai.
+
+      - `JsonElement Type = "body_param"`
+
+    - `class BetaClaudeTagBundleCredentialGcpServiceAccountKeyAuth`
+
+      An access token that Claude Tag gets with a Google Cloud service-account key.
+
+      - `JsonElement Type = "gcp_service_account_key"`
+
+      - `required string Scope`
+
+        The scope of its access tokens.
+
+      - `required string? Subject`
+
+        The email address of the Google Workspace user it acts as. Null when it acts as the service account.
+
+    - `class BetaClaudeTagBundleCredentialMcpOAuthAuth`
+
+      A credential of the type `mcp_oauth`, which is managed in claude.ai.
+
+      - `JsonElement Type = "mcp_oauth"`
+
+    - `class BetaClaudeTagBundleCredentialOAuth2AuthorizationCodeAuth`
+
+      A credential of the type `oauth2_authorization_code`, which is managed in claude.ai.
+
+      - `JsonElement Type = "oauth2_authorization_code"`
+
+    - `class BetaClaudeTagBundleCredentialOAuth2ClientCredentialsAuth`
+
+      A credential of the type `oauth2_client_credentials`, which is managed in claude.ai.
+
+      - `JsonElement Type = "oauth2_client_credentials"`
+
+    - `class BetaClaudeTagBundleCredentialOAuth2JwtBearerAuth`
+
+      An access token that Claude Tag gets with a signed JWT (RFC 7523).
+
+      - `JsonElement Type = "oauth2_jwt_bearer"`
+
+      - `required string Audience`
+
+        The JWT's `aud` claim.
+
+      - `required string Issuer`
+
+        The JWT's `iss` claim.
+
+      - `required int JwtLifetimeSeconds`
+
+        How many seconds each JWT is valid.
+
+        format: int32
+
+      - `required string? Scope`
+
+        The JWT's `scope` claim. Null when it has none.
+
+      - `required string? Subject`
+
+        The JWT's `sub` claim. Null when it has none.
+
+      - `required string TokenEndpoint`
+
+        The URL that exchanges the JWT for an access token.
+
+    - `class BetaClaudeTagBundleCredentialGcpIapAuth`
+
+      A credential of the type `gcp_iap`, which is managed in claude.ai.
+
+      - `JsonElement Type = "gcp_iap"`
+
+  - `required string BundleID`
+
+    The Bundle's identifier. Starts with `capp_`.
+
+  - `required DateTimeOffset CreatedAt`
+
+    Time the credential was created.
+
+    format: date-time
+
+  - `required string DisplayName`
+
+    The credential's name. Always set.
+
+  - `required DateTimeOffset? LastUsedAt`
+
+    Time the credential was last sent. Null when it never was. It can trail the last use.
+
+    format: date-time
+
+  - `required IReadOnlyList<string>? PathPrefixes`
+
+    The starts of the paths the credential is sent to. Empty when every path is allowed. Null when `read_only` is true.
+
+  - `required bool ReadOnly`
+
+    True when this API cannot update or delete the credential. A person changes it in claude.ai.
+
+  - `required DateTimeOffset UpdatedAt`
+
+    Time of the last change to the credential.
+
+    format: date-time
+
+#### Errors
+
+Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=csharp).
+
+- `AnthropicBetaBundleAttachmentNotSupportedException` (HTTP status 400, error code `bundle_attachment_not_supported`)
+
+  The Bundle has an attachment this API does not support editing, so the Bundle can be changed only in claude.ai.
+
+- `AnthropicBetaBundleOnCallException` (HTTP status 400, error code `bundle_on_call`)
+
+  This Bundle is managed in claude.ai and can't be changed through the API.
+
+- `AnthropicBetaCmekNotRuledOutException` (HTTP status 400, error code `cmek_not_ruled_out`)
+
+  The request is not supported for an organization that may use customer-managed encryption keys.
+
+- `AnthropicBetaCmekOperationUnsupportedException` (HTTP status 400, error code `cmek_operation_unsupported`)
+
+  The request is not supported for an organization that uses customer-managed encryption keys.
+
+- `AnthropicBetaCredentialAuthRequiredException` (HTTP status 400, error code `credential_auth_required`)
+
+  The update lets the credential match a request that it did not match before, or changes a setting in `auth`, and leaves the secret out.
+
+- `AnthropicBetaCredentialHostNotAllowedException` (HTTP status 400, error code `credential_host_not_allowed`)
+
+  The request includes a host that no credential may reach.
+
+- `AnthropicBetaCredentialHostRestrictedException` (HTTP status 400, error code `credential_host_restricted`)
+
+  The organization has a network rule that blocks requests to a host in the request or requires approval for them.
+
+- `AnthropicBetaCredentialLimitExceededException` (HTTP status 400, error code `credential_limit_exceeded`)
+
+  The Bundle holds as many credentials as it can. Only a create returns this.
+
+- `AnthropicBetaCredentialReadOnlyException` (HTTP status 400, error code `credential_read_only`)
+
+  The credential is read-only: it is changed in claude.ai.
+
+- `AnthropicBetaApiKeyScopeMissingException` (HTTP status 403, error code `api_key_scope_missing`)
+
+  The API key lacks the scope the request needs: `read:claude_tag` for a read, `write:claude_tag` for a change.
+
+- `AnthropicBetaClaudeTagWritesNotEnabledException` (HTTP status 403, error code `claude_tag_writes_not_enabled`)
+
+  Changes through the Claude Tag API are not enabled for the organization.
+
+- `AnthropicBetaComplianceConfigurationRestrictedException` (HTTP status 403, error code `compliance_configuration_restricted`)
+
+  The organization's compliance configuration does not let Claude Tag store anything new.
+
+- `AnthropicBetaOrganizationLevelScopedApiKeyRequiredException` (HTTP status 403, error code `organization_level_scoped_api_key_required`)
+
+  The credential is not a scoped API key that is bound at the organization level.
+
+- `AnthropicBetaRemoteSessionsNotEnabledException` (HTTP status 403, error code `remote_sessions_not_enabled`)
+
+  Remote sessions are not enabled for the organization.
+
+- `AnthropicBetaCredentialAlreadyExistsException` (HTTP status 409, error code `credential_already_exists`)
+
+  Another credential of the Bundle has the same `allowed_hosts` and `path_prefixes`.
+
+- `AnthropicBetaCredentialHostInUseException` (HTTP status 409, error code `credential_host_in_use`)
+
+  `allowed_hosts` covers a host that a read-only credential of the Bundle also covers.
+
+- `AnthropicBetaSlackChannelSetUpSettingsConflictException` (HTTP status 409, error code `slack_channel_set_up_settings_conflict`)
+
+  The request set the channel up, and something else then changed the channel or removed it. Nothing of `settings` was stored.
+
+#### Example
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Organization.ClaudeTag.Bundles.Credentials;
+
+CredentialUpdateParams parameters = new()
+{
+    BundleID = "capp_011CZkZjLP1cWxj5EtMmdgbq",
+    CredentialID = "apc_01SvpyRQK3nN6eH9uhRA7n1q",
+};
+
+var betaClaudeTagBundleCredential =
+    await client.Beta.Organization.ClaudeTag.Bundles.Credentials.Update(parameters);
+
+Console.WriteLine(betaClaudeTagBundleCredential);
+```
+
+##### Response (200)
+
+```json
+{
+  "id": "apc_01SvpyRQK3nN6eH9uhRA7n1q",
+  "allowed_hosts": [
+    "api.example.com"
+  ],
+  "auth": {
+    "headers": [
+      {
+        "name": "Authorization"
+      }
+    ],
+    "type": "bearer"
+  },
+  "bundle_id": "capp_011CZkZjLP1cWxj5EtMmdgbq",
+  "created_at": "2026-12-09T18:00:00Z",
+  "display_name": "Internal billing API",
+  "last_used_at": null,
+  "path_prefixes": [
+    "/api/v1/"
+  ],
+  "read_only": false,
+  "type": "bundle_credential",
+  "updated_at": "2026-12-09T18:00:00Z"
+}
+```
+
+### Delete Bundle Credential
+
+`BetaClaudeTagDeletedBundleCredential Beta.Organization.ClaudeTag.Bundles.Credentials.Delete(parameters, cancellationToken = default)`
+
+**DELETE** `/v1/organizations/claude_tag/bundles/{bundle_id}/credentials/{credential_id}`
+
+Delete a credential and the access to hosts that it gave. Claude Tag stops sending it within about a minute. This does not revoke the secret at the service. You cannot undo a deletion.
+
+#### Parameters
+
+- `CredentialDeleteParams parameters`
+
+  - `required string bundleID` (path parameter)
+
+    The Bundle's identifier, starting with `capp_`.
+
+  - `required string credentialID` (path parameter)
+
+    The credential's identifier, starting with `apc_`.
+
+  - `IReadOnlyList<AnthropicBeta> betas` (header parameter)
+
+    This endpoint is in beta: requests must send `experimental-claude-tag-2026-10-21` in this header.
+
+    - `ComputerUse2024_10_22("computer-use-2024-10-22")`
+
+    - `ComputerUse2025_01_24("computer-use-2025-01-24")`
+
+    - `Output128k2025_02_19("output-128k-2025-02-19")`
+
+    - `McpClient2025_04_04("mcp-client-2025-04-04")`
+
+    - `McpClient2025_11_20("mcp-client-2025-11-20")`
+
+    - `DevFullThinking2025_05_14("dev-full-thinking-2025-05-14")`
+
+    - `InterleavedThinking2025_05_14("interleaved-thinking-2025-05-14")`
+
+    - `CodeExecution2025_05_22("code-execution-2025-05-22")`
+
+    - `Context1m2025_08_07("context-1m-2025-08-07")`
+
+    - `ContextManagement2025_06_27("context-management-2025-06-27")`
+
+    - `ModelContextWindowExceeded2025_08_26("model-context-window-exceeded-2025-08-26")`
+
+    - `FastMode2026_02_01("fast-mode-2026-02-01")`
+
+    - `Output300k2026_03_24("output-300k-2026-03-24")`
+
+    - `UserProfiles2026_03_24("user-profiles-2026-03-24")`
+
+    - `UserProfiles2026_08_18("user-profiles-2026-08-18")`
+
+    - `UserProfiles2026_09_04("user-profiles-2026-09-04")`
+
+    - `AdvisorTool2026_03_01("advisor-tool-2026-03-01")`
+
+    - `ManagedAgents2026_04_01("managed-agents-2026-04-01")`
+
+    - `Dreaming2026_04_21("dreaming-2026-04-21")`
+
+    - `ThinkingTokenCount2026_05_13("thinking-token-count-2026-05-13")`
+
+    - `ServerSideFallback2026_06_01("server-side-fallback-2026-06-01")`
+
+    - `ServerSideFallback2026_07_01("server-side-fallback-2026-07-01")`
+
+    - `FallbackCredit2026_06_01("fallback-credit-2026-06-01")`
+
+    - `FallbackCredit2026_07_01("fallback-credit-2026-07-01")`
+
+    - `AgentMemory2026_07_22("agent-memory-2026-07-22")`
+
+    - `MidConversationToolChanges2026_07_01("mid-conversation-tool-changes-2026-07-01")`
+
+    - `Compact2026_01_12("compact-2026-01-12")`
+
+    - `ComputerUse2025_11_24("computer-use-2025-11-24")`
+
+    - `McpTunnels2026_06_22("mcp-tunnels-2026-06-22")`
+
+    - `StructuredOutputs2025_11_13("structured-outputs-2025-11-13")`
+
+    - `TaskBudgets2026_03_13("task-budgets-2026-03-13")`
+
+    - `ThinkingDisplayUpdates2026_08_18("thinking-display-updates-2026-08-18")`
+
+    - `MidConversationOutputConfig2026_07_01("mid-conversation-output-config-2026-07-01")`
+
+    - `ThinkingBindingControls2026_08_01("thinking-binding-controls-2026-08-01")`
+
+    - `MidConversationSystemClearAt2026_08_21("mid-conversation-system-clear-at-2026-08-21")`
+
+    - `Compact2026_09_04("compact-2026-09-04")`
+
+    - `InlineTools2026_09_15("inline-tools-2026-09-15")`
+
+    - `McpClient2026_09_15("mcp-client-2026-09-15")`
+
+    - `CEPlugins2026_09_01("ce-plugins-2026-09-01")`
+
+    - `SpendLimitReads2026_09_26("spend-limit-reads-2026-09-26")`
+
+    - `TelemetryDestinations2026_08_11("telemetry-destinations-2026-08-11")`
+
+    - `Webhooks2026_10_07("webhooks-2026-10-07")`
+
+    - `AdminUserSignOut2026_10_08("admin-user-sign-out-2026-10-08")`
+
+    - `MessageThreads2026_08_12("message-threads-2026-08-12")`
+
+    - `AnalyticsUsageCost2026_08_24("analytics-usage-cost-2026-08-24")`
+
+    - `ExperimentalClaudeTag2026_10_21("experimental-claude-tag-2026-10-21")`
+
+    - `AdminIPAllowlist2026_10_22("admin-ip-allowlist-2026-10-22")`
+
+    - `CEClaudeCodeManagedSettings2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
+
+    - `CEConnectors2026_09_16("ce-connectors-2026-09-16")`
+
+    - `CEProjectTags2026_10_09("ce-project-tags-2026-10-09")`
+
+    - `Efs2026_10_01("efs-2026-10-01")`
+
+    - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
+    - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
+
+    - `ThinkingDisplayTitles2026_12_01("thinking-display-titles-2026-12-01")`
+
+    - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
+
+#### Returns
+
+- `class BetaClaudeTagDeletedBundleCredential`
+
+  Confirms that a credential was deleted.
+
+  - `JsonElement Type = "bundle_credential_deleted"`
+
+  - `required string BundleCredentialID`
+
+    The identifier the credential had.
+
+#### Errors
+
+Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=csharp).
+
+- `AnthropicBetaBundleAttachmentNotSupportedException` (HTTP status 400, error code `bundle_attachment_not_supported`)
+
+  The Bundle has an attachment this API does not support editing, so the Bundle can be changed only in claude.ai.
+
+- `AnthropicBetaBundleOnCallException` (HTTP status 400, error code `bundle_on_call`)
+
+  This Bundle is managed in claude.ai and can't be changed through the API.
+
+- `AnthropicBetaCredentialReadOnlyException` (HTTP status 400, error code `credential_read_only`)
+
+  The credential is read-only: it is changed in claude.ai.
+
+- `AnthropicBetaApiKeyScopeMissingException` (HTTP status 403, error code `api_key_scope_missing`)
+
+  The API key lacks the scope the request needs: `read:claude_tag` for a read, `write:claude_tag` for a change.
+
+- `AnthropicBetaClaudeTagCredentialsNotEnabledException` (HTTP status 403, error code `claude_tag_credentials_not_enabled`)
+
+  Bundle Credentials are not enabled for the organization. An organization owner can delete the credential in claude.ai.
+
+- `AnthropicBetaClaudeTagWritesNotEnabledException` (HTTP status 403, error code `claude_tag_writes_not_enabled`)
+
+  Changes through the Claude Tag API are not enabled for the organization.
+
+- `AnthropicBetaComplianceConfigurationRestrictedException` (HTTP status 403, error code `compliance_configuration_restricted`)
+
+  The organization's compliance configuration does not let Claude Tag store anything new.
+
+- `AnthropicBetaOrganizationLevelScopedApiKeyRequiredException` (HTTP status 403, error code `organization_level_scoped_api_key_required`)
+
+  The credential is not a scoped API key that is bound at the organization level.
+
+- `AnthropicBetaSlackChannelSetUpSettingsConflictException` (HTTP status 409, error code `slack_channel_set_up_settings_conflict`)
+
+  The request set the channel up, and something else then changed the channel or removed it. Nothing of `settings` was stored.
+
+#### Example
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Organization.ClaudeTag.Bundles.Credentials;
+
+CredentialDeleteParams parameters = new()
+{
+    BundleID = "capp_011CZkZjLP1cWxj5EtMmdgbq",
+    CredentialID = "apc_01SvpyRQK3nN6eH9uhRA7n1q",
+};
+
+var betaClaudeTagDeletedBundleCredential =
+    await client.Beta.Organization.ClaudeTag.Bundles.Credentials.Delete(parameters);
+
+Console.WriteLine(betaClaudeTagDeletedBundleCredential);
+```
+
+##### Response (200)
+
+```json
+{
+  "bundle_credential_id": "bundle_credential_id",
+  "type": "bundle_credential_deleted"
+}
+```
+
+## Beta › Organization › Claude Tag › Bundles › Domains
+
+### List Bundle Domains
+
+`DomainListPage Beta.Organization.ClaudeTag.Bundles.Domains.List(parameters, cancellationToken = default)`
+
+**GET** `/v1/organizations/claude_tag/bundles/{bundle_id}/domains`
+
+List the hosts that a Bundle allows or blocks, newest first by `created_at`.
+
+#### Parameters
+
+- `DomainListParams parameters`
+
+  - `required string bundleID` (path parameter)
+
+    The Bundle's identifier, starting with `capp_`.
+
+  - `int limit` (query parameter)
+
+    Number of items to return per page, between 1 and 100. Defaults to 20.
+
+    format: int32
+
+  - `string page` (query parameter)
+
+    Opaque cursor from a previous response's `next_page`.
+
+  - `IReadOnlyList<AnthropicBeta> betas` (header parameter)
+
+    This endpoint is in beta: requests must send `experimental-claude-tag-2026-10-21` in this header.
+
+    - `ComputerUse2024_10_22("computer-use-2024-10-22")`
+
+    - `ComputerUse2025_01_24("computer-use-2025-01-24")`
+
+    - `Output128k2025_02_19("output-128k-2025-02-19")`
+
+    - `McpClient2025_04_04("mcp-client-2025-04-04")`
+
+    - `McpClient2025_11_20("mcp-client-2025-11-20")`
+
+    - `DevFullThinking2025_05_14("dev-full-thinking-2025-05-14")`
+
+    - `InterleavedThinking2025_05_14("interleaved-thinking-2025-05-14")`
+
+    - `CodeExecution2025_05_22("code-execution-2025-05-22")`
+
+    - `Context1m2025_08_07("context-1m-2025-08-07")`
+
+    - `ContextManagement2025_06_27("context-management-2025-06-27")`
+
+    - `ModelContextWindowExceeded2025_08_26("model-context-window-exceeded-2025-08-26")`
+
+    - `FastMode2026_02_01("fast-mode-2026-02-01")`
+
+    - `Output300k2026_03_24("output-300k-2026-03-24")`
+
+    - `UserProfiles2026_03_24("user-profiles-2026-03-24")`
+
+    - `UserProfiles2026_08_18("user-profiles-2026-08-18")`
+
+    - `UserProfiles2026_09_04("user-profiles-2026-09-04")`
+
+    - `AdvisorTool2026_03_01("advisor-tool-2026-03-01")`
+
+    - `ManagedAgents2026_04_01("managed-agents-2026-04-01")`
+
+    - `Dreaming2026_04_21("dreaming-2026-04-21")`
+
+    - `ThinkingTokenCount2026_05_13("thinking-token-count-2026-05-13")`
+
+    - `ServerSideFallback2026_06_01("server-side-fallback-2026-06-01")`
+
+    - `ServerSideFallback2026_07_01("server-side-fallback-2026-07-01")`
+
+    - `FallbackCredit2026_06_01("fallback-credit-2026-06-01")`
+
+    - `FallbackCredit2026_07_01("fallback-credit-2026-07-01")`
+
+    - `AgentMemory2026_07_22("agent-memory-2026-07-22")`
+
+    - `MidConversationToolChanges2026_07_01("mid-conversation-tool-changes-2026-07-01")`
+
+    - `Compact2026_01_12("compact-2026-01-12")`
+
+    - `ComputerUse2025_11_24("computer-use-2025-11-24")`
+
+    - `McpTunnels2026_06_22("mcp-tunnels-2026-06-22")`
+
+    - `StructuredOutputs2025_11_13("structured-outputs-2025-11-13")`
+
+    - `TaskBudgets2026_03_13("task-budgets-2026-03-13")`
+
+    - `ThinkingDisplayUpdates2026_08_18("thinking-display-updates-2026-08-18")`
+
+    - `MidConversationOutputConfig2026_07_01("mid-conversation-output-config-2026-07-01")`
+
+    - `ThinkingBindingControls2026_08_01("thinking-binding-controls-2026-08-01")`
+
+    - `MidConversationSystemClearAt2026_08_21("mid-conversation-system-clear-at-2026-08-21")`
+
+    - `Compact2026_09_04("compact-2026-09-04")`
+
+    - `InlineTools2026_09_15("inline-tools-2026-09-15")`
+
+    - `McpClient2026_09_15("mcp-client-2026-09-15")`
+
+    - `CEPlugins2026_09_01("ce-plugins-2026-09-01")`
+
+    - `SpendLimitReads2026_09_26("spend-limit-reads-2026-09-26")`
+
+    - `TelemetryDestinations2026_08_11("telemetry-destinations-2026-08-11")`
+
+    - `Webhooks2026_10_07("webhooks-2026-10-07")`
+
+    - `AdminUserSignOut2026_10_08("admin-user-sign-out-2026-10-08")`
+
+    - `MessageThreads2026_08_12("message-threads-2026-08-12")`
+
+    - `AnalyticsUsageCost2026_08_24("analytics-usage-cost-2026-08-24")`
+
+    - `ExperimentalClaudeTag2026_10_21("experimental-claude-tag-2026-10-21")`
+
+    - `AdminIPAllowlist2026_10_22("admin-ip-allowlist-2026-10-22")`
+
+    - `CEClaudeCodeManagedSettings2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
+
+    - `CEConnectors2026_09_16("ce-connectors-2026-09-16")`
+
+    - `CEProjectTags2026_10_09("ce-project-tags-2026-10-09")`
+
+    - `Efs2026_10_01("efs-2026-10-01")`
+
+    - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
+    - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
+
+    - `ThinkingDisplayTitles2026_12_01("thinking-display-titles-2026-12-01")`
+
+    - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
+
+#### Returns
+
+- `class BetaClaudeTagBundleDomain`
+
+  A network rule of a Bundle. It allows or blocks requests in the sessions that can use the Bundle.
+
+  - `JsonElement Type = "bundle_domain"`
+
+  - `required string ID`
+
+    The Bundle Domain's identifier. Starts with `apr_`.
+
+  - `required BetaClaudeTagBundleDomainAction Action`
+
+    What happens to those requests.
+
+    - `class BetaClaudeTagBundleDomainAllow`
+
+      Let the requests through.
+
+      - `JsonElement Type = "allow"`
+
+    - `class BetaClaudeTagBundleDomainBlock`
+
+      Refuse the requests.
+
+      - `JsonElement Type = "block"`
+
+  - `required string BundleID`
+
+    The Bundle's identifier. Starts with `capp_`.
+
+  - `required DateTimeOffset CreatedAt`
+
+    Time the Bundle Domain was created.
+
+    format: date-time
+
+  - `required BetaClaudeTagBundleDomainMatch Match`
+
+    The requests it covers.
+
+    - `required string? Condition`
+
+      A CEL expression that the requests also fit. Null when there is none. This API cannot set it.
+
+    - `required IReadOnlyList<string> Hosts`
+
+      The hosts. An entry is a hostname, or `*.` followed by a domain, which covers the hosts under that domain and not the domain itself. `["*"]` covers every host. Never empty.
+
+    - `required IReadOnlyList<BetaClaudeTagBundleDomainMethod>? Methods`
+
+      The HTTP methods. Null for every method.
+
+      - `Get("GET")`
+
+      - `Head("HEAD")`
+
+      - `Post("POST")`
+
+      - `Put("PUT")`
+
+      - `Patch("PATCH")`
+
+      - `Delete("DELETE")`
+
+      - `Options("OPTIONS")`
+
+    - `required IReadOnlyList<string>? PathPatterns`
+
+      RE2 regular expressions for the paths. Null for every path.
+
+    - `required IReadOnlyList<int>? Ports`
+
+      The ports. Null for every port.
+
+  - `required bool ReadOnly`
+
+    True when this API cannot update or delete the Bundle Domain.
+
+  - `required DateTimeOffset UpdatedAt`
+
+    Time of the last change to the Bundle Domain.
+
+    format: date-time
+
+#### Errors
+
+Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=csharp).
+
+- `AnthropicBetaApiKeyScopeMissingException` (HTTP status 403, error code `api_key_scope_missing`)
+
+  The API key lacks the scope the request needs: `read:claude_tag` for a read, `write:claude_tag` for a change.
+
+- `AnthropicBetaClaudeTagWritesNotEnabledException` (HTTP status 403, error code `claude_tag_writes_not_enabled`)
+
+  Changes through the Claude Tag API are not enabled for the organization.
+
+- `AnthropicBetaComplianceConfigurationRestrictedException` (HTTP status 403, error code `compliance_configuration_restricted`)
+
+  The organization's compliance configuration does not let Claude Tag store anything new.
+
+- `AnthropicBetaOrganizationLevelScopedApiKeyRequiredException` (HTTP status 403, error code `organization_level_scoped_api_key_required`)
+
+  The credential is not a scoped API key that is bound at the organization level.
+
+#### Example
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Organization.ClaudeTag.Bundles.Domains;
+
+DomainListParams parameters = new() { BundleID = "capp_011CZkZjLP1cWxj5EtMmdgbq" };
+
+var page = await client.Beta.Organization.ClaudeTag.Bundles.Domains.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
+##### Response (200)
+
+```json
+{
+  "data": [
+    {
+      "id": "apr_01SvpyRQK3nN6eH9uhRA7n1q",
+      "action": {
+        "type": "allow"
+      },
+      "bundle_id": "capp_011CZkZjLP1cWxj5EtMmdgbq",
+      "created_at": "2026-12-01T17:00:00Z",
+      "match": {
+        "condition": null,
+        "hosts": [
+          "example.com"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "OPTIONS"
+        ],
+        "path_patterns": [
+          "^/docs(/|$)"
+        ],
+        "ports": [
+          443
+        ]
+      },
+      "read_only": false,
+      "type": "bundle_domain",
+      "updated_at": "2026-12-01T17:00:00Z"
+    }
+  ],
+  "next_page": "next_page"
+}
+```
+
+### Create Bundle Domain
+
+`BetaClaudeTagBundleDomain Beta.Organization.ClaudeTag.Bundles.Domains.Create(parameters, cancellationToken = default)`
+
+**POST** `/v1/organizations/claude_tag/bundles/{bundle_id}/domains`
+
+Allow or block requests in the sessions that can use a Bundle. In an Anthropic-hosted environment, this does not apply to Claude's fetch tool or to API requests and Git operations on GitHub. A Bundle attached closer to the channel can override a block. Allowing a named host covers only `GET`, `HEAD`, and `OPTIONS` by default and stops other methods that only the environment allowed. The request can be sent again after a timeout or a 5xx: it returns 409 if the Bundle Domain was stored.
+
+#### Parameters
+
+- `DomainCreateParams parameters`
+
+  - `required string bundleID` (path parameter)
+
+    The Bundle's identifier, starting with `capp_`.
+
+  - `required BetaClaudeTagBundleDomainAction action`
+
+    What happens to those requests.
+
+  - `required BetaClaudeTagBundleDomainMatchParam match`
+
+    The requests to cover.
+
+  - `IReadOnlyList<AnthropicBeta> betas` (header parameter)
+
+    This endpoint is in beta: requests must send `experimental-claude-tag-2026-10-21` in this header.
+
+    - `ComputerUse2024_10_22("computer-use-2024-10-22")`
+
+    - `ComputerUse2025_01_24("computer-use-2025-01-24")`
+
+    - `Output128k2025_02_19("output-128k-2025-02-19")`
+
+    - `McpClient2025_04_04("mcp-client-2025-04-04")`
+
+    - `McpClient2025_11_20("mcp-client-2025-11-20")`
+
+    - `DevFullThinking2025_05_14("dev-full-thinking-2025-05-14")`
+
+    - `InterleavedThinking2025_05_14("interleaved-thinking-2025-05-14")`
+
+    - `CodeExecution2025_05_22("code-execution-2025-05-22")`
+
+    - `Context1m2025_08_07("context-1m-2025-08-07")`
+
+    - `ContextManagement2025_06_27("context-management-2025-06-27")`
+
+    - `ModelContextWindowExceeded2025_08_26("model-context-window-exceeded-2025-08-26")`
+
+    - `FastMode2026_02_01("fast-mode-2026-02-01")`
+
+    - `Output300k2026_03_24("output-300k-2026-03-24")`
+
+    - `UserProfiles2026_03_24("user-profiles-2026-03-24")`
+
+    - `UserProfiles2026_08_18("user-profiles-2026-08-18")`
+
+    - `UserProfiles2026_09_04("user-profiles-2026-09-04")`
+
+    - `AdvisorTool2026_03_01("advisor-tool-2026-03-01")`
+
+    - `ManagedAgents2026_04_01("managed-agents-2026-04-01")`
+
+    - `Dreaming2026_04_21("dreaming-2026-04-21")`
+
+    - `ThinkingTokenCount2026_05_13("thinking-token-count-2026-05-13")`
+
+    - `ServerSideFallback2026_06_01("server-side-fallback-2026-06-01")`
+
+    - `ServerSideFallback2026_07_01("server-side-fallback-2026-07-01")`
+
+    - `FallbackCredit2026_06_01("fallback-credit-2026-06-01")`
+
+    - `FallbackCredit2026_07_01("fallback-credit-2026-07-01")`
+
+    - `AgentMemory2026_07_22("agent-memory-2026-07-22")`
+
+    - `MidConversationToolChanges2026_07_01("mid-conversation-tool-changes-2026-07-01")`
+
+    - `Compact2026_01_12("compact-2026-01-12")`
+
+    - `ComputerUse2025_11_24("computer-use-2025-11-24")`
+
+    - `McpTunnels2026_06_22("mcp-tunnels-2026-06-22")`
+
+    - `StructuredOutputs2025_11_13("structured-outputs-2025-11-13")`
+
+    - `TaskBudgets2026_03_13("task-budgets-2026-03-13")`
+
+    - `ThinkingDisplayUpdates2026_08_18("thinking-display-updates-2026-08-18")`
+
+    - `MidConversationOutputConfig2026_07_01("mid-conversation-output-config-2026-07-01")`
+
+    - `ThinkingBindingControls2026_08_01("thinking-binding-controls-2026-08-01")`
+
+    - `MidConversationSystemClearAt2026_08_21("mid-conversation-system-clear-at-2026-08-21")`
+
+    - `Compact2026_09_04("compact-2026-09-04")`
+
+    - `InlineTools2026_09_15("inline-tools-2026-09-15")`
+
+    - `McpClient2026_09_15("mcp-client-2026-09-15")`
+
+    - `CEPlugins2026_09_01("ce-plugins-2026-09-01")`
+
+    - `SpendLimitReads2026_09_26("spend-limit-reads-2026-09-26")`
+
+    - `TelemetryDestinations2026_08_11("telemetry-destinations-2026-08-11")`
+
+    - `Webhooks2026_10_07("webhooks-2026-10-07")`
+
+    - `AdminUserSignOut2026_10_08("admin-user-sign-out-2026-10-08")`
+
+    - `MessageThreads2026_08_12("message-threads-2026-08-12")`
+
+    - `AnalyticsUsageCost2026_08_24("analytics-usage-cost-2026-08-24")`
+
+    - `ExperimentalClaudeTag2026_10_21("experimental-claude-tag-2026-10-21")`
+
+    - `AdminIPAllowlist2026_10_22("admin-ip-allowlist-2026-10-22")`
+
+    - `CEClaudeCodeManagedSettings2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
+
+    - `CEConnectors2026_09_16("ce-connectors-2026-09-16")`
+
+    - `CEProjectTags2026_10_09("ce-project-tags-2026-10-09")`
+
+    - `Efs2026_10_01("efs-2026-10-01")`
+
+    - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
+    - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
+
+    - `ThinkingDisplayTitles2026_12_01("thinking-display-titles-2026-12-01")`
+
+    - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
+
+#### Returns
+
+- `class BetaClaudeTagBundleDomain`
+
+  A network rule of a Bundle. It allows or blocks requests in the sessions that can use the Bundle.
+
+  - `JsonElement Type = "bundle_domain"`
+
+  - `required string ID`
+
+    The Bundle Domain's identifier. Starts with `apr_`.
+
+  - `required BetaClaudeTagBundleDomainAction Action`
+
+    What happens to those requests.
+
+    - `class BetaClaudeTagBundleDomainAllow`
+
+      Let the requests through.
+
+      - `JsonElement Type = "allow"`
+
+    - `class BetaClaudeTagBundleDomainBlock`
+
+      Refuse the requests.
+
+      - `JsonElement Type = "block"`
+
+  - `required string BundleID`
+
+    The Bundle's identifier. Starts with `capp_`.
+
+  - `required DateTimeOffset CreatedAt`
+
+    Time the Bundle Domain was created.
+
+    format: date-time
+
+  - `required BetaClaudeTagBundleDomainMatch Match`
+
+    The requests it covers.
+
+    - `required string? Condition`
+
+      A CEL expression that the requests also fit. Null when there is none. This API cannot set it.
+
+    - `required IReadOnlyList<string> Hosts`
+
+      The hosts. An entry is a hostname, or `*.` followed by a domain, which covers the hosts under that domain and not the domain itself. `["*"]` covers every host. Never empty.
+
+    - `required IReadOnlyList<BetaClaudeTagBundleDomainMethod>? Methods`
+
+      The HTTP methods. Null for every method.
+
+      - `Get("GET")`
+
+      - `Head("HEAD")`
+
+      - `Post("POST")`
+
+      - `Put("PUT")`
+
+      - `Patch("PATCH")`
+
+      - `Delete("DELETE")`
+
+      - `Options("OPTIONS")`
+
+    - `required IReadOnlyList<string>? PathPatterns`
+
+      RE2 regular expressions for the paths. Null for every path.
+
+    - `required IReadOnlyList<int>? Ports`
+
+      The ports. Null for every port.
+
+  - `required bool ReadOnly`
+
+    True when this API cannot update or delete the Bundle Domain.
+
+  - `required DateTimeOffset UpdatedAt`
+
+    Time of the last change to the Bundle Domain.
+
+    format: date-time
+
+#### Errors
+
+Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=csharp).
+
+- `AnthropicBetaBundleAttachmentNotSupportedException` (HTTP status 400, error code `bundle_attachment_not_supported`)
+
+  The Bundle has an attachment this API does not support editing, so the Bundle can be changed only in claude.ai.
+
+- `AnthropicBetaBundleOnCallException` (HTTP status 400, error code `bundle_on_call`)
+
+  This Bundle is managed in claude.ai and can't be changed through the API.
+
+- `AnthropicBetaCmekNotRuledOutException` (HTTP status 400, error code `cmek_not_ruled_out`)
+
+  The request is not supported for an organization that may use customer-managed encryption keys.
+
+- `AnthropicBetaCmekOperationUnsupportedException` (HTTP status 400, error code `cmek_operation_unsupported`)
+
+  The request is not supported for an organization that uses customer-managed encryption keys.
+
+- `AnthropicBetaCredentialHostRestrictedException` (HTTP status 400, error code `credential_host_restricted`)
+
+  The organization has a network rule that blocks requests to a host in the request or requires approval for them.
+
+- `AnthropicBetaDomainLimitExceededException` (HTTP status 400, error code `domain_limit_exceeded`)
+
+  The Bundle holds as many Bundle Domains as it can. Only a create returns this.
+
+- `AnthropicBetaApiKeyScopeMissingException` (HTTP status 403, error code `api_key_scope_missing`)
+
+  The API key lacks the scope the request needs: `read:claude_tag` for a read, `write:claude_tag` for a change.
+
+- `AnthropicBetaClaudeTagWritesNotEnabledException` (HTTP status 403, error code `claude_tag_writes_not_enabled`)
+
+  Changes through the Claude Tag API are not enabled for the organization.
+
+- `AnthropicBetaComplianceConfigurationRestrictedException` (HTTP status 403, error code `compliance_configuration_restricted`)
+
+  The organization's compliance configuration does not let Claude Tag store anything new.
+
+- `AnthropicBetaOrganizationLevelScopedApiKeyRequiredException` (HTTP status 403, error code `organization_level_scoped_api_key_required`)
+
+  The credential is not a scoped API key that is bound at the organization level.
+
+- `AnthropicBetaRemoteSessionsNotEnabledException` (HTTP status 403, error code `remote_sessions_not_enabled`)
+
+  Remote sessions are not enabled for the organization.
+
+- `AnthropicBetaDomainAlreadyExistsException` (HTTP status 409, error code `domain_already_exists`)
+
+  Another Bundle Domain of the Bundle has the same `match` and `action`.
+
+#### Example
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Organization.ClaudeTag.Bundles.Domains;
+
+DomainCreateParams parameters = new()
+{
+    BundleID = "capp_011CZkZjLP1cWxj5EtMmdgbq",
+    Action = new BetaClaudeTagBundleDomainAllow(),
+    Match = new()
+    {
+        Hosts = ["example.com"],
+        Methods = [BetaClaudeTagBundleDomainMethod.Get],
+        PathPatterns = ["string"],
+        Ports = [0],
+    },
+};
+
+var betaClaudeTagBundleDomain = await client.Beta.Organization.ClaudeTag.Bundles.Domains.Create(
+    parameters
+);
+
+Console.WriteLine(betaClaudeTagBundleDomain);
+```
+
+##### Response (200)
+
+```json
+{
+  "id": "apr_01SvpyRQK3nN6eH9uhRA7n1q",
+  "action": {
+    "type": "allow"
+  },
+  "bundle_id": "capp_011CZkZjLP1cWxj5EtMmdgbq",
+  "created_at": "2026-12-01T17:00:00Z",
+  "match": {
+    "condition": null,
+    "hosts": [
+      "example.com"
+    ],
+    "methods": [
+      "GET",
+      "HEAD",
+      "OPTIONS"
+    ],
+    "path_patterns": [
+      "^/docs(/|$)"
+    ],
+    "ports": [
+      443
+    ]
+  },
+  "read_only": false,
+  "type": "bundle_domain",
+  "updated_at": "2026-12-01T17:00:00Z"
+}
+```
+
+### Get Bundle Domain
+
+`BetaClaudeTagBundleDomain Beta.Organization.ClaudeTag.Bundles.Domains.Retrieve(parameters, cancellationToken = default)`
+
+**GET** `/v1/organizations/claude_tag/bundles/{bundle_id}/domains/{domain_id}`
+
+Get one Bundle Domain.
+
+#### Parameters
+
+- `DomainRetrieveParams parameters`
+
+  - `required string bundleID` (path parameter)
+
+    The Bundle's identifier, starting with `capp_`.
+
+  - `required string domainID` (path parameter)
+
+    The Bundle Domain's identifier, starting with `apr_`.
+
+  - `IReadOnlyList<AnthropicBeta> betas` (header parameter)
+
+    This endpoint is in beta: requests must send `experimental-claude-tag-2026-10-21` in this header.
+
+    - `ComputerUse2024_10_22("computer-use-2024-10-22")`
+
+    - `ComputerUse2025_01_24("computer-use-2025-01-24")`
+
+    - `Output128k2025_02_19("output-128k-2025-02-19")`
+
+    - `McpClient2025_04_04("mcp-client-2025-04-04")`
+
+    - `McpClient2025_11_20("mcp-client-2025-11-20")`
+
+    - `DevFullThinking2025_05_14("dev-full-thinking-2025-05-14")`
+
+    - `InterleavedThinking2025_05_14("interleaved-thinking-2025-05-14")`
+
+    - `CodeExecution2025_05_22("code-execution-2025-05-22")`
+
+    - `Context1m2025_08_07("context-1m-2025-08-07")`
+
+    - `ContextManagement2025_06_27("context-management-2025-06-27")`
+
+    - `ModelContextWindowExceeded2025_08_26("model-context-window-exceeded-2025-08-26")`
+
+    - `FastMode2026_02_01("fast-mode-2026-02-01")`
+
+    - `Output300k2026_03_24("output-300k-2026-03-24")`
+
+    - `UserProfiles2026_03_24("user-profiles-2026-03-24")`
+
+    - `UserProfiles2026_08_18("user-profiles-2026-08-18")`
+
+    - `UserProfiles2026_09_04("user-profiles-2026-09-04")`
+
+    - `AdvisorTool2026_03_01("advisor-tool-2026-03-01")`
+
+    - `ManagedAgents2026_04_01("managed-agents-2026-04-01")`
+
+    - `Dreaming2026_04_21("dreaming-2026-04-21")`
+
+    - `ThinkingTokenCount2026_05_13("thinking-token-count-2026-05-13")`
+
+    - `ServerSideFallback2026_06_01("server-side-fallback-2026-06-01")`
+
+    - `ServerSideFallback2026_07_01("server-side-fallback-2026-07-01")`
+
+    - `FallbackCredit2026_06_01("fallback-credit-2026-06-01")`
+
+    - `FallbackCredit2026_07_01("fallback-credit-2026-07-01")`
+
+    - `AgentMemory2026_07_22("agent-memory-2026-07-22")`
+
+    - `MidConversationToolChanges2026_07_01("mid-conversation-tool-changes-2026-07-01")`
+
+    - `Compact2026_01_12("compact-2026-01-12")`
+
+    - `ComputerUse2025_11_24("computer-use-2025-11-24")`
+
+    - `McpTunnels2026_06_22("mcp-tunnels-2026-06-22")`
+
+    - `StructuredOutputs2025_11_13("structured-outputs-2025-11-13")`
+
+    - `TaskBudgets2026_03_13("task-budgets-2026-03-13")`
+
+    - `ThinkingDisplayUpdates2026_08_18("thinking-display-updates-2026-08-18")`
+
+    - `MidConversationOutputConfig2026_07_01("mid-conversation-output-config-2026-07-01")`
+
+    - `ThinkingBindingControls2026_08_01("thinking-binding-controls-2026-08-01")`
+
+    - `MidConversationSystemClearAt2026_08_21("mid-conversation-system-clear-at-2026-08-21")`
+
+    - `Compact2026_09_04("compact-2026-09-04")`
+
+    - `InlineTools2026_09_15("inline-tools-2026-09-15")`
+
+    - `McpClient2026_09_15("mcp-client-2026-09-15")`
+
+    - `CEPlugins2026_09_01("ce-plugins-2026-09-01")`
+
+    - `SpendLimitReads2026_09_26("spend-limit-reads-2026-09-26")`
+
+    - `TelemetryDestinations2026_08_11("telemetry-destinations-2026-08-11")`
+
+    - `Webhooks2026_10_07("webhooks-2026-10-07")`
+
+    - `AdminUserSignOut2026_10_08("admin-user-sign-out-2026-10-08")`
+
+    - `MessageThreads2026_08_12("message-threads-2026-08-12")`
+
+    - `AnalyticsUsageCost2026_08_24("analytics-usage-cost-2026-08-24")`
+
+    - `ExperimentalClaudeTag2026_10_21("experimental-claude-tag-2026-10-21")`
+
+    - `AdminIPAllowlist2026_10_22("admin-ip-allowlist-2026-10-22")`
+
+    - `CEClaudeCodeManagedSettings2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
+
+    - `CEConnectors2026_09_16("ce-connectors-2026-09-16")`
+
+    - `CEProjectTags2026_10_09("ce-project-tags-2026-10-09")`
+
+    - `Efs2026_10_01("efs-2026-10-01")`
+
+    - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
+    - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
+
+    - `ThinkingDisplayTitles2026_12_01("thinking-display-titles-2026-12-01")`
+
+    - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
+
+#### Returns
+
+- `class BetaClaudeTagBundleDomain`
+
+  A network rule of a Bundle. It allows or blocks requests in the sessions that can use the Bundle.
+
+  - `JsonElement Type = "bundle_domain"`
+
+  - `required string ID`
+
+    The Bundle Domain's identifier. Starts with `apr_`.
+
+  - `required BetaClaudeTagBundleDomainAction Action`
+
+    What happens to those requests.
+
+    - `class BetaClaudeTagBundleDomainAllow`
+
+      Let the requests through.
+
+      - `JsonElement Type = "allow"`
+
+    - `class BetaClaudeTagBundleDomainBlock`
+
+      Refuse the requests.
+
+      - `JsonElement Type = "block"`
+
+  - `required string BundleID`
+
+    The Bundle's identifier. Starts with `capp_`.
+
+  - `required DateTimeOffset CreatedAt`
+
+    Time the Bundle Domain was created.
+
+    format: date-time
+
+  - `required BetaClaudeTagBundleDomainMatch Match`
+
+    The requests it covers.
+
+    - `required string? Condition`
+
+      A CEL expression that the requests also fit. Null when there is none. This API cannot set it.
+
+    - `required IReadOnlyList<string> Hosts`
+
+      The hosts. An entry is a hostname, or `*.` followed by a domain, which covers the hosts under that domain and not the domain itself. `["*"]` covers every host. Never empty.
+
+    - `required IReadOnlyList<BetaClaudeTagBundleDomainMethod>? Methods`
+
+      The HTTP methods. Null for every method.
+
+      - `Get("GET")`
+
+      - `Head("HEAD")`
+
+      - `Post("POST")`
+
+      - `Put("PUT")`
+
+      - `Patch("PATCH")`
+
+      - `Delete("DELETE")`
+
+      - `Options("OPTIONS")`
+
+    - `required IReadOnlyList<string>? PathPatterns`
+
+      RE2 regular expressions for the paths. Null for every path.
+
+    - `required IReadOnlyList<int>? Ports`
+
+      The ports. Null for every port.
+
+  - `required bool ReadOnly`
+
+    True when this API cannot update or delete the Bundle Domain.
+
+  - `required DateTimeOffset UpdatedAt`
+
+    Time of the last change to the Bundle Domain.
+
+    format: date-time
+
+#### Errors
+
+Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=csharp).
+
+- `AnthropicBetaApiKeyScopeMissingException` (HTTP status 403, error code `api_key_scope_missing`)
+
+  The API key lacks the scope the request needs: `read:claude_tag` for a read, `write:claude_tag` for a change.
+
+- `AnthropicBetaClaudeTagWritesNotEnabledException` (HTTP status 403, error code `claude_tag_writes_not_enabled`)
+
+  Changes through the Claude Tag API are not enabled for the organization.
+
+- `AnthropicBetaComplianceConfigurationRestrictedException` (HTTP status 403, error code `compliance_configuration_restricted`)
+
+  The organization's compliance configuration does not let Claude Tag store anything new.
+
+- `AnthropicBetaOrganizationLevelScopedApiKeyRequiredException` (HTTP status 403, error code `organization_level_scoped_api_key_required`)
+
+  The credential is not a scoped API key that is bound at the organization level.
+
+#### Example
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Organization.ClaudeTag.Bundles.Domains;
+
+DomainRetrieveParams parameters = new()
+{
+    BundleID = "capp_011CZkZjLP1cWxj5EtMmdgbq",
+    DomainID = "apr_01SvpyRQK3nN6eH9uhRA7n1q",
+};
+
+var betaClaudeTagBundleDomain = await client.Beta.Organization.ClaudeTag.Bundles.Domains.Retrieve(
+    parameters
+);
+
+Console.WriteLine(betaClaudeTagBundleDomain);
+```
+
+##### Response (200)
+
+```json
+{
+  "id": "apr_01SvpyRQK3nN6eH9uhRA7n1q",
+  "action": {
+    "type": "allow"
+  },
+  "bundle_id": "capp_011CZkZjLP1cWxj5EtMmdgbq",
+  "created_at": "2026-12-01T17:00:00Z",
+  "match": {
+    "condition": null,
+    "hosts": [
+      "example.com"
+    ],
+    "methods": [
+      "GET",
+      "HEAD",
+      "OPTIONS"
+    ],
+    "path_patterns": [
+      "^/docs(/|$)"
+    ],
+    "ports": [
+      443
+    ]
+  },
+  "read_only": false,
+  "type": "bundle_domain",
+  "updated_at": "2026-12-01T17:00:00Z"
+}
+```
+
+### Update Bundle Domain
+
+`BetaClaudeTagBundleDomain Beta.Organization.ClaudeTag.Bundles.Domains.Update(parameters, cancellationToken = default)`
+
+**POST** `/v1/organizations/claude_tag/bundles/{bundle_id}/domains/{domain_id}`
+
+Change a Bundle Domain. It keeps its identifier. A field left out is unchanged, also inside `match`. A change of `action` must also send `ports`, `methods`, and `path_patterns`.
+
+#### Parameters
+
+- `DomainUpdateParams parameters`
+
+  - `required string bundleID` (path parameter)
+
+    The Bundle's identifier, starting with `capp_`.
+
+  - `required string domainID` (path parameter)
+
+    The Bundle Domain's identifier, starting with `apr_`.
+
+  - `BetaClaudeTagBundleDomainAction action`
+
+    What happens to those requests.
+
+  - `BetaClaudeTagBundleDomainMatchUpdate match`
+
+    The requests to cover.
+
+  - `IReadOnlyList<AnthropicBeta> betas` (header parameter)
+
+    This endpoint is in beta: requests must send `experimental-claude-tag-2026-10-21` in this header.
+
+    - `ComputerUse2024_10_22("computer-use-2024-10-22")`
+
+    - `ComputerUse2025_01_24("computer-use-2025-01-24")`
+
+    - `Output128k2025_02_19("output-128k-2025-02-19")`
+
+    - `McpClient2025_04_04("mcp-client-2025-04-04")`
+
+    - `McpClient2025_11_20("mcp-client-2025-11-20")`
+
+    - `DevFullThinking2025_05_14("dev-full-thinking-2025-05-14")`
+
+    - `InterleavedThinking2025_05_14("interleaved-thinking-2025-05-14")`
+
+    - `CodeExecution2025_05_22("code-execution-2025-05-22")`
+
+    - `Context1m2025_08_07("context-1m-2025-08-07")`
+
+    - `ContextManagement2025_06_27("context-management-2025-06-27")`
+
+    - `ModelContextWindowExceeded2025_08_26("model-context-window-exceeded-2025-08-26")`
+
+    - `FastMode2026_02_01("fast-mode-2026-02-01")`
+
+    - `Output300k2026_03_24("output-300k-2026-03-24")`
+
+    - `UserProfiles2026_03_24("user-profiles-2026-03-24")`
+
+    - `UserProfiles2026_08_18("user-profiles-2026-08-18")`
+
+    - `UserProfiles2026_09_04("user-profiles-2026-09-04")`
+
+    - `AdvisorTool2026_03_01("advisor-tool-2026-03-01")`
+
+    - `ManagedAgents2026_04_01("managed-agents-2026-04-01")`
+
+    - `Dreaming2026_04_21("dreaming-2026-04-21")`
+
+    - `ThinkingTokenCount2026_05_13("thinking-token-count-2026-05-13")`
+
+    - `ServerSideFallback2026_06_01("server-side-fallback-2026-06-01")`
+
+    - `ServerSideFallback2026_07_01("server-side-fallback-2026-07-01")`
+
+    - `FallbackCredit2026_06_01("fallback-credit-2026-06-01")`
+
+    - `FallbackCredit2026_07_01("fallback-credit-2026-07-01")`
+
+    - `AgentMemory2026_07_22("agent-memory-2026-07-22")`
+
+    - `MidConversationToolChanges2026_07_01("mid-conversation-tool-changes-2026-07-01")`
+
+    - `Compact2026_01_12("compact-2026-01-12")`
+
+    - `ComputerUse2025_11_24("computer-use-2025-11-24")`
+
+    - `McpTunnels2026_06_22("mcp-tunnels-2026-06-22")`
+
+    - `StructuredOutputs2025_11_13("structured-outputs-2025-11-13")`
+
+    - `TaskBudgets2026_03_13("task-budgets-2026-03-13")`
+
+    - `ThinkingDisplayUpdates2026_08_18("thinking-display-updates-2026-08-18")`
+
+    - `MidConversationOutputConfig2026_07_01("mid-conversation-output-config-2026-07-01")`
+
+    - `ThinkingBindingControls2026_08_01("thinking-binding-controls-2026-08-01")`
+
+    - `MidConversationSystemClearAt2026_08_21("mid-conversation-system-clear-at-2026-08-21")`
+
+    - `Compact2026_09_04("compact-2026-09-04")`
+
+    - `InlineTools2026_09_15("inline-tools-2026-09-15")`
+
+    - `McpClient2026_09_15("mcp-client-2026-09-15")`
+
+    - `CEPlugins2026_09_01("ce-plugins-2026-09-01")`
+
+    - `SpendLimitReads2026_09_26("spend-limit-reads-2026-09-26")`
+
+    - `TelemetryDestinations2026_08_11("telemetry-destinations-2026-08-11")`
+
+    - `Webhooks2026_10_07("webhooks-2026-10-07")`
+
+    - `AdminUserSignOut2026_10_08("admin-user-sign-out-2026-10-08")`
+
+    - `MessageThreads2026_08_12("message-threads-2026-08-12")`
+
+    - `AnalyticsUsageCost2026_08_24("analytics-usage-cost-2026-08-24")`
+
+    - `ExperimentalClaudeTag2026_10_21("experimental-claude-tag-2026-10-21")`
+
+    - `AdminIPAllowlist2026_10_22("admin-ip-allowlist-2026-10-22")`
+
+    - `CEClaudeCodeManagedSettings2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
+
+    - `CEConnectors2026_09_16("ce-connectors-2026-09-16")`
+
+    - `CEProjectTags2026_10_09("ce-project-tags-2026-10-09")`
+
+    - `Efs2026_10_01("efs-2026-10-01")`
+
+    - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
+    - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
+
+    - `ThinkingDisplayTitles2026_12_01("thinking-display-titles-2026-12-01")`
+
+    - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
+
+#### Returns
+
+- `class BetaClaudeTagBundleDomain`
+
+  A network rule of a Bundle. It allows or blocks requests in the sessions that can use the Bundle.
+
+  - `JsonElement Type = "bundle_domain"`
+
+  - `required string ID`
+
+    The Bundle Domain's identifier. Starts with `apr_`.
+
+  - `required BetaClaudeTagBundleDomainAction Action`
+
+    What happens to those requests.
+
+    - `class BetaClaudeTagBundleDomainAllow`
+
+      Let the requests through.
+
+      - `JsonElement Type = "allow"`
+
+    - `class BetaClaudeTagBundleDomainBlock`
+
+      Refuse the requests.
+
+      - `JsonElement Type = "block"`
+
+  - `required string BundleID`
+
+    The Bundle's identifier. Starts with `capp_`.
+
+  - `required DateTimeOffset CreatedAt`
+
+    Time the Bundle Domain was created.
+
+    format: date-time
+
+  - `required BetaClaudeTagBundleDomainMatch Match`
+
+    The requests it covers.
+
+    - `required string? Condition`
+
+      A CEL expression that the requests also fit. Null when there is none. This API cannot set it.
+
+    - `required IReadOnlyList<string> Hosts`
+
+      The hosts. An entry is a hostname, or `*.` followed by a domain, which covers the hosts under that domain and not the domain itself. `["*"]` covers every host. Never empty.
+
+    - `required IReadOnlyList<BetaClaudeTagBundleDomainMethod>? Methods`
+
+      The HTTP methods. Null for every method.
+
+      - `Get("GET")`
+
+      - `Head("HEAD")`
+
+      - `Post("POST")`
+
+      - `Put("PUT")`
+
+      - `Patch("PATCH")`
+
+      - `Delete("DELETE")`
+
+      - `Options("OPTIONS")`
+
+    - `required IReadOnlyList<string>? PathPatterns`
+
+      RE2 regular expressions for the paths. Null for every path.
+
+    - `required IReadOnlyList<int>? Ports`
+
+      The ports. Null for every port.
+
+  - `required bool ReadOnly`
+
+    True when this API cannot update or delete the Bundle Domain.
+
+  - `required DateTimeOffset UpdatedAt`
+
+    Time of the last change to the Bundle Domain.
+
+    format: date-time
+
+#### Errors
+
+Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=csharp).
+
+- `AnthropicBetaBundleAttachmentNotSupportedException` (HTTP status 400, error code `bundle_attachment_not_supported`)
+
+  The Bundle has an attachment this API does not support editing, so the Bundle can be changed only in claude.ai.
+
+- `AnthropicBetaBundleOnCallException` (HTTP status 400, error code `bundle_on_call`)
+
+  This Bundle is managed in claude.ai and can't be changed through the API.
+
+- `AnthropicBetaCmekNotRuledOutException` (HTTP status 400, error code `cmek_not_ruled_out`)
+
+  The request is not supported for an organization that may use customer-managed encryption keys.
+
+- `AnthropicBetaCmekOperationUnsupportedException` (HTTP status 400, error code `cmek_operation_unsupported`)
+
+  The request is not supported for an organization that uses customer-managed encryption keys.
+
+- `AnthropicBetaCredentialHostRestrictedException` (HTTP status 400, error code `credential_host_restricted`)
+
+  The organization has a network rule that blocks requests to a host in the request or requires approval for them.
+
+- `AnthropicBetaDomainLimitExceededException` (HTTP status 400, error code `domain_limit_exceeded`)
+
+  The Bundle holds as many Bundle Domains as it can. Only a create returns this.
+
+- `AnthropicBetaDomainReadOnlyException` (HTTP status 400, error code `domain_read_only`)
+
+  The Bundle Domain is read-only.
+
+- `AnthropicBetaApiKeyScopeMissingException` (HTTP status 403, error code `api_key_scope_missing`)
+
+  The API key lacks the scope the request needs: `read:claude_tag` for a read, `write:claude_tag` for a change.
+
+- `AnthropicBetaClaudeTagWritesNotEnabledException` (HTTP status 403, error code `claude_tag_writes_not_enabled`)
+
+  Changes through the Claude Tag API are not enabled for the organization.
+
+- `AnthropicBetaComplianceConfigurationRestrictedException` (HTTP status 403, error code `compliance_configuration_restricted`)
+
+  The organization's compliance configuration does not let Claude Tag store anything new.
+
+- `AnthropicBetaOrganizationLevelScopedApiKeyRequiredException` (HTTP status 403, error code `organization_level_scoped_api_key_required`)
+
+  The credential is not a scoped API key that is bound at the organization level.
+
+- `AnthropicBetaRemoteSessionsNotEnabledException` (HTTP status 403, error code `remote_sessions_not_enabled`)
+
+  Remote sessions are not enabled for the organization.
+
+- `AnthropicBetaDomainAlreadyExistsException` (HTTP status 409, error code `domain_already_exists`)
+
+  Another Bundle Domain of the Bundle has the same `match` and `action`.
+
+- `AnthropicBetaSlackChannelSetUpSettingsConflictException` (HTTP status 409, error code `slack_channel_set_up_settings_conflict`)
+
+  The request set the channel up, and something else then changed the channel or removed it. Nothing of `settings` was stored.
+
+#### Example
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Organization.ClaudeTag.Bundles.Domains;
+
+DomainUpdateParams parameters = new()
+{
+    BundleID = "capp_011CZkZjLP1cWxj5EtMmdgbq",
+    DomainID = "apr_01SvpyRQK3nN6eH9uhRA7n1q",
+};
+
+var betaClaudeTagBundleDomain = await client.Beta.Organization.ClaudeTag.Bundles.Domains.Update(
+    parameters
+);
+
+Console.WriteLine(betaClaudeTagBundleDomain);
+```
+
+##### Response (200)
+
+```json
+{
+  "id": "apr_01SvpyRQK3nN6eH9uhRA7n1q",
+  "action": {
+    "type": "allow"
+  },
+  "bundle_id": "capp_011CZkZjLP1cWxj5EtMmdgbq",
+  "created_at": "2026-12-01T17:00:00Z",
+  "match": {
+    "condition": null,
+    "hosts": [
+      "example.com"
+    ],
+    "methods": [
+      "GET",
+      "HEAD",
+      "OPTIONS"
+    ],
+    "path_patterns": [
+      "^/docs(/|$)"
+    ],
+    "ports": [
+      443
+    ]
+  },
+  "read_only": false,
+  "type": "bundle_domain",
+  "updated_at": "2026-12-01T17:00:00Z"
+}
+```
+
+### Delete Bundle Domain
+
+`BetaClaudeTagDeletedBundleDomain Beta.Organization.ClaudeTag.Bundles.Domains.Delete(parameters, cancellationToken = default)`
+
+**DELETE** `/v1/organizations/claude_tag/bundles/{bundle_id}/domains/{domain_id}`
+
+Delete a Bundle Domain. Requests that it allowed or blocked are then decided by what else covers them.
+
+#### Parameters
+
+- `DomainDeleteParams parameters`
+
+  - `required string bundleID` (path parameter)
+
+    The Bundle's identifier, starting with `capp_`.
+
+  - `required string domainID` (path parameter)
+
+    The Bundle Domain's identifier, starting with `apr_`.
+
+  - `IReadOnlyList<AnthropicBeta> betas` (header parameter)
+
+    This endpoint is in beta: requests must send `experimental-claude-tag-2026-10-21` in this header.
+
+    - `ComputerUse2024_10_22("computer-use-2024-10-22")`
+
+    - `ComputerUse2025_01_24("computer-use-2025-01-24")`
+
+    - `Output128k2025_02_19("output-128k-2025-02-19")`
+
+    - `McpClient2025_04_04("mcp-client-2025-04-04")`
+
+    - `McpClient2025_11_20("mcp-client-2025-11-20")`
+
+    - `DevFullThinking2025_05_14("dev-full-thinking-2025-05-14")`
+
+    - `InterleavedThinking2025_05_14("interleaved-thinking-2025-05-14")`
+
+    - `CodeExecution2025_05_22("code-execution-2025-05-22")`
+
+    - `Context1m2025_08_07("context-1m-2025-08-07")`
+
+    - `ContextManagement2025_06_27("context-management-2025-06-27")`
+
+    - `ModelContextWindowExceeded2025_08_26("model-context-window-exceeded-2025-08-26")`
+
+    - `FastMode2026_02_01("fast-mode-2026-02-01")`
+
+    - `Output300k2026_03_24("output-300k-2026-03-24")`
+
+    - `UserProfiles2026_03_24("user-profiles-2026-03-24")`
+
+    - `UserProfiles2026_08_18("user-profiles-2026-08-18")`
+
+    - `UserProfiles2026_09_04("user-profiles-2026-09-04")`
+
+    - `AdvisorTool2026_03_01("advisor-tool-2026-03-01")`
+
+    - `ManagedAgents2026_04_01("managed-agents-2026-04-01")`
+
+    - `Dreaming2026_04_21("dreaming-2026-04-21")`
+
+    - `ThinkingTokenCount2026_05_13("thinking-token-count-2026-05-13")`
+
+    - `ServerSideFallback2026_06_01("server-side-fallback-2026-06-01")`
+
+    - `ServerSideFallback2026_07_01("server-side-fallback-2026-07-01")`
+
+    - `FallbackCredit2026_06_01("fallback-credit-2026-06-01")`
+
+    - `FallbackCredit2026_07_01("fallback-credit-2026-07-01")`
+
+    - `AgentMemory2026_07_22("agent-memory-2026-07-22")`
+
+    - `MidConversationToolChanges2026_07_01("mid-conversation-tool-changes-2026-07-01")`
+
+    - `Compact2026_01_12("compact-2026-01-12")`
+
+    - `ComputerUse2025_11_24("computer-use-2025-11-24")`
+
+    - `McpTunnels2026_06_22("mcp-tunnels-2026-06-22")`
+
+    - `StructuredOutputs2025_11_13("structured-outputs-2025-11-13")`
+
+    - `TaskBudgets2026_03_13("task-budgets-2026-03-13")`
+
+    - `ThinkingDisplayUpdates2026_08_18("thinking-display-updates-2026-08-18")`
+
+    - `MidConversationOutputConfig2026_07_01("mid-conversation-output-config-2026-07-01")`
+
+    - `ThinkingBindingControls2026_08_01("thinking-binding-controls-2026-08-01")`
+
+    - `MidConversationSystemClearAt2026_08_21("mid-conversation-system-clear-at-2026-08-21")`
+
+    - `Compact2026_09_04("compact-2026-09-04")`
+
+    - `InlineTools2026_09_15("inline-tools-2026-09-15")`
+
+    - `McpClient2026_09_15("mcp-client-2026-09-15")`
+
+    - `CEPlugins2026_09_01("ce-plugins-2026-09-01")`
+
+    - `SpendLimitReads2026_09_26("spend-limit-reads-2026-09-26")`
+
+    - `TelemetryDestinations2026_08_11("telemetry-destinations-2026-08-11")`
+
+    - `Webhooks2026_10_07("webhooks-2026-10-07")`
+
+    - `AdminUserSignOut2026_10_08("admin-user-sign-out-2026-10-08")`
+
+    - `MessageThreads2026_08_12("message-threads-2026-08-12")`
+
+    - `AnalyticsUsageCost2026_08_24("analytics-usage-cost-2026-08-24")`
+
+    - `ExperimentalClaudeTag2026_10_21("experimental-claude-tag-2026-10-21")`
+
+    - `AdminIPAllowlist2026_10_22("admin-ip-allowlist-2026-10-22")`
+
+    - `CEClaudeCodeManagedSettings2026_10_06("ce-claude-code-managed-settings-2026-10-06")`
+
+    - `CEConnectors2026_09_16("ce-connectors-2026-09-16")`
+
+    - `CEProjectTags2026_10_09("ce-project-tags-2026-10-09")`
+
+    - `Efs2026_10_01("efs-2026-10-01")`
+
+    - `GoogleManagedDataControls2026_09_01("google-managed-data-controls-2026-09-01")`
+
+    - `McpClient2026_11_21("mcp-client-2026-11-21")`
+
+    - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
+
+    - `ThinkingDisplayTitles2026_12_01("thinking-display-titles-2026-12-01")`
+
+    - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
+
+#### Returns
+
+- `class BetaClaudeTagDeletedBundleDomain`
+
+  Confirms that a Bundle Domain was deleted.
+
+  - `JsonElement Type = "bundle_domain_deleted"`
+
+  - `required string BundleDomainID`
+
+    The identifier the Bundle Domain had.
+
+#### Errors
+
+Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=csharp).
+
+- `AnthropicBetaBundleAttachmentNotSupportedException` (HTTP status 400, error code `bundle_attachment_not_supported`)
+
+  The Bundle has an attachment this API does not support editing, so the Bundle can be changed only in claude.ai.
+
+- `AnthropicBetaBundleOnCallException` (HTTP status 400, error code `bundle_on_call`)
+
+  This Bundle is managed in claude.ai and can't be changed through the API.
+
+- `AnthropicBetaDomainReadOnlyException` (HTTP status 400, error code `domain_read_only`)
+
+  The Bundle Domain is read-only.
+
+- `AnthropicBetaApiKeyScopeMissingException` (HTTP status 403, error code `api_key_scope_missing`)
+
+  The API key lacks the scope the request needs: `read:claude_tag` for a read, `write:claude_tag` for a change.
+
+- `AnthropicBetaClaudeTagWritesNotEnabledException` (HTTP status 403, error code `claude_tag_writes_not_enabled`)
+
+  Changes through the Claude Tag API are not enabled for the organization.
+
+- `AnthropicBetaComplianceConfigurationRestrictedException` (HTTP status 403, error code `compliance_configuration_restricted`)
+
+  The organization's compliance configuration does not let Claude Tag store anything new.
+
+- `AnthropicBetaOrganizationLevelScopedApiKeyRequiredException` (HTTP status 403, error code `organization_level_scoped_api_key_required`)
+
+  The credential is not a scoped API key that is bound at the organization level.
+
+- `AnthropicBetaSlackChannelSetUpSettingsConflictException` (HTTP status 409, error code `slack_channel_set_up_settings_conflict`)
+
+  The request set the channel up, and something else then changed the channel or removed it. Nothing of `settings` was stored.
+
+#### Example
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Organization.ClaudeTag.Bundles.Domains;
+
+DomainDeleteParams parameters = new()
+{
+    BundleID = "capp_011CZkZjLP1cWxj5EtMmdgbq",
+    DomainID = "apr_01SvpyRQK3nN6eH9uhRA7n1q",
+};
+
+var betaClaudeTagDeletedBundleDomain =
+    await client.Beta.Organization.ClaudeTag.Bundles.Domains.Delete(parameters);
+
+Console.WriteLine(betaClaudeTagDeletedBundleDomain);
+```
+
+##### Response (200)
+
+```json
+{
+  "bundle_domain_id": "bundle_domain_id",
+  "type": "bundle_domain_deleted"
 }
 ```
 

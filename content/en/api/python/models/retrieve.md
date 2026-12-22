@@ -353,3 +353,27 @@ print(model_info.id)
   "type": "model"
 }
 ```
+
+## Example (Claude Platform on AWS)
+
+```python
+from anthropic import AnthropicAWS
+
+client = AnthropicAWS()
+model_info = client.models.retrieve(
+    model_id="model_id",
+)
+print(model_info.id)
+```
+
+## Example (Google Cloud, Anthropic managed)
+
+```python
+from anthropic import AnthropicGoogleCloud
+
+client = AnthropicGoogleCloud()
+model_info = client.models.retrieve(
+    model_id="model_id",
+)
+print(model_info.id)
+```

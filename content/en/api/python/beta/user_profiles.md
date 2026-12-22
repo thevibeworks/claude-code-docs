@@ -590,6 +590,26 @@ print(beta_user_profile.id)
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```python
+from anthropic import AnthropicAWS
+
+client = AnthropicAWS()
+beta_user_profile = client.beta.user_profiles.create()
+print(beta_user_profile.id)
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```python
+from anthropic import AnthropicGoogleCloud
+
+client = AnthropicGoogleCloud()
+beta_user_profile = client.beta.user_profiles.create()
+print(beta_user_profile.id)
+```
+
 ## List User Profiles
 
 `beta.user_profiles.list(**kwargs) -> SyncPageCursor[BetaUserProfile]`
@@ -1113,6 +1133,28 @@ print(page.id)
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```python
+from anthropic import AnthropicAWS
+
+client = AnthropicAWS()
+page = client.beta.user_profiles.list()
+page = page.data[0]
+print(page.id)
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```python
+from anthropic import AnthropicGoogleCloud
+
+client = AnthropicGoogleCloud()
+page = client.beta.user_profiles.list()
+page = page.data[0]
+print(page.id)
+```
+
 ## Get User Profile
 
 `beta.user_profiles.retrieve(user_profile_id, **kwargs) -> BetaUserProfile`
@@ -1596,6 +1638,30 @@ print(beta_user_profile.id)
   "type": "user_profile",
   "updated_at": "2026-03-15T10:00:00Z"
 }
+```
+
+### Example (Claude Platform on AWS)
+
+```python
+from anthropic import AnthropicAWS
+
+client = AnthropicAWS()
+beta_user_profile = client.beta.user_profiles.retrieve(
+    user_profile_id="uprof_011CZkZCu8hGbp5mYRQgUmz9",
+)
+print(beta_user_profile.id)
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```python
+from anthropic import AnthropicGoogleCloud
+
+client = AnthropicGoogleCloud()
+beta_user_profile = client.beta.user_profiles.retrieve(
+    user_profile_id="uprof_011CZkZCu8hGbp5mYRQgUmz9",
+)
+print(beta_user_profile.id)
 ```
 
 ## Update User Profile
@@ -2187,6 +2253,30 @@ print(beta_user_profile.id)
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```python
+from anthropic import AnthropicAWS
+
+client = AnthropicAWS()
+beta_user_profile = client.beta.user_profiles.update(
+    user_profile_id="uprof_011CZkZCu8hGbp5mYRQgUmz9",
+)
+print(beta_user_profile.id)
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```python
+from anthropic import AnthropicGoogleCloud
+
+client = AnthropicGoogleCloud()
+beta_user_profile = client.beta.user_profiles.update(
+    user_profile_id="uprof_011CZkZCu8hGbp5mYRQgUmz9",
+)
+print(beta_user_profile.id)
+```
+
 ## Delete User Profile
 
 `beta.user_profiles.delete(user_profile_id, **kwargs) -> BetaDeletedUserProfile`
@@ -2370,6 +2460,30 @@ print(beta_deleted_user_profile.id)
   "type": "user_profile_deleted",
   "user_profile_id": "uprof_011CZkZCu8hGbp5mYRQgUmz9"
 }
+```
+
+### Example (Claude Platform on AWS)
+
+```python
+from anthropic import AnthropicAWS
+
+client = AnthropicAWS()
+beta_deleted_user_profile = client.beta.user_profiles.delete(
+    user_profile_id="uprof_011CZkZCu8hGbp5mYRQgUmz9",
+)
+print(beta_deleted_user_profile.id)
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```python
+from anthropic import AnthropicGoogleCloud
+
+client = AnthropicGoogleCloud()
+beta_deleted_user_profile = client.beta.user_profiles.delete(
+    user_profile_id="uprof_011CZkZCu8hGbp5mYRQgUmz9",
+)
+print(beta_deleted_user_profile.id)
 ```
 
 ## Create Enrollment URL
@@ -2557,6 +2671,30 @@ print(beta_user_profile_enrollment_url.expires_at)
   "type": "enrollment_url",
   "url": "https://platform.claude.com/user-profiles/enrollment/M3J0bGJxZ2ppMnptbnB1"
 }
+```
+
+### Example (Claude Platform on AWS)
+
+```python
+from anthropic import AnthropicAWS
+
+client = AnthropicAWS()
+beta_user_profile_enrollment_url = client.beta.user_profiles.create_enrollment_url(
+    user_profile_id="uprof_011CZkZCu8hGbp5mYRQgUmz9",
+)
+print(beta_user_profile_enrollment_url.expires_at)
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```python
+from anthropic import AnthropicGoogleCloud
+
+client = AnthropicGoogleCloud()
+beta_user_profile_enrollment_url = client.beta.user_profiles.create_enrollment_url(
+    user_profile_id="uprof_011CZkZCu8hGbp5mYRQgUmz9",
+)
+print(beta_user_profile_enrollment_url.expires_at)
 ```
 
 ## Domain types
@@ -3689,6 +3827,19 @@ print(beta_user_profile_action_url.expires_at)
 }
 ```
 
+#### Example (Google Cloud, Anthropic managed)
+
+```python
+from anthropic import AnthropicGoogleCloud
+
+client = AnthropicGoogleCloud()
+beta_user_profile_action_url = client.beta.user_profiles.action_urls.create(
+    user_profile_id="uprof_011CZkZCu8hGbp5mYRQgUmz9",
+    action={"type": "enroll_end_user"},
+)
+print(beta_user_profile_action_url.expires_at)
+```
+
 ## User Profiles › Eligibility Lists
 
 ### List Eligibility Lists
@@ -3925,6 +4076,32 @@ print(page.id)
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```python
+from anthropic import AnthropicAWS
+
+client = AnthropicAWS()
+page = client.beta.user_profiles.eligibility_lists.list(
+    policy="policy",
+)
+page = page.data[0]
+print(page.id)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```python
+from anthropic import AnthropicGoogleCloud
+
+client = AnthropicGoogleCloud()
+page = client.beta.user_profiles.eligibility_lists.list(
+    policy="policy",
+)
+page = page.data[0]
+print(page.id)
+```
+
 ### Get Eligibility List
 
 `beta.user_profiles.eligibility_lists.retrieve(eligibility_list_id, **kwargs) -> BetaEligibilityList`
@@ -4145,6 +4322,30 @@ print(beta_eligibility_list.id)
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```python
+from anthropic import AnthropicAWS
+
+client = AnthropicAWS()
+beta_eligibility_list = client.beta.user_profiles.eligibility_lists.retrieve(
+    eligibility_list_id="elst_011CZkZEw1jJdr7oATSiWoB2",
+)
+print(beta_eligibility_list.id)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```python
+from anthropic import AnthropicGoogleCloud
+
+client = AnthropicGoogleCloud()
+beta_eligibility_list = client.beta.user_profiles.eligibility_lists.retrieve(
+    eligibility_list_id="elst_011CZkZEw1jJdr7oATSiWoB2",
+)
+print(beta_eligibility_list.id)
+```
+
 ### Download Eligibility List
 
 `beta.user_profiles.eligibility_lists.download(eligibility_list_id, **kwargs) -> BinaryResponseContent`
@@ -4314,6 +4515,34 @@ client = Anthropic(
         "ANTHROPIC_API_KEY"
     ),  # This is the default and can be omitted
 )
+response = client.beta.user_profiles.eligibility_lists.download(
+    eligibility_list_id="elst_011CZkZEw1jJdr7oATSiWoB2",
+)
+print(response)
+content = response.read()
+print(content)
+```
+
+#### Example (Claude Platform on AWS)
+
+```python
+from anthropic import AnthropicAWS
+
+client = AnthropicAWS()
+response = client.beta.user_profiles.eligibility_lists.download(
+    eligibility_list_id="elst_011CZkZEw1jJdr7oATSiWoB2",
+)
+print(response)
+content = response.read()
+print(content)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```python
+from anthropic import AnthropicGoogleCloud
+
+client = AnthropicGoogleCloud()
 response = client.beta.user_profiles.eligibility_lists.download(
     eligibility_list_id="elst_011CZkZEw1jJdr7oATSiWoB2",
 )

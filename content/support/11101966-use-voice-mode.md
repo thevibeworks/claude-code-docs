@@ -232,17 +232,19 @@ Yes. See **[Choose a language](#h_b4c1c10304)** in this article for the full lis
 
 In the new Claude experience, voice mode works in any conversation, including ones where Claude is working on a task. In Claude Cowork, dictation is available but voice mode isn't.
 
-In Claude Code, you can talk to Claude in a voice call. Voice calls are in beta on Pro, Max, Ultra, and Team plans, on the web and in Claude Desktop.
+In Claude Code, you can talk to Claude in a voice call. Voice calls are in beta on Pro, Max, Ultra, and Team plans, on the web, in Claude Desktop, and on Claude Mobile (iOS and Android).
 
 To start a voice call:
 
-1. Open a Claude Code session in Claude Desktop or at **[claude.ai/code](https://claude.ai/code)**.
+1. Open a Claude Code session in Claude Desktop or at **[claude.ai/code](https://claude.ai/code)**. On Claude Mobile, open a **[cloud session](https://support.claude.com/en/articles/12618689)**.
 
-2. Click "Talk to Claude" in the prompt box.
+2. Click "Talk to Claude" in the prompt box. On Claude Mobile, tap the voice mode icon (sound wave symbol).
 
 3. Start talking. Claude answers out loud and passes your requests to the session. Permission prompts and plan approvals still appear on screen for you to answer.
 
-4. To hang up, click "End call."
+4. To hang up, click "End call." On Claude Mobile, tap the X.
+
+If you don't see the voice mode icon in a cloud session on Claude Mobile, update the app.
 
 Learn more about **[voice calls in Claude Code](https://code.claude.com/docs/en/desktop#talk-to-claude-in-a-voice-call)**.
 

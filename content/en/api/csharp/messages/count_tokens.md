@@ -2967,3 +2967,90 @@ var messageTokensCount = await client.Messages.CountTokens(parameters);
 
 Console.WriteLine(messageTokensCount);
 ```
+
+## Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Messages;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+MessageCountTokensParams parameters = new()
+{
+    Messages = [new UserMessageParam("Hello, world")],
+    Model = Model.ClaudeOpus5_5,
+};
+
+var messageTokensCount = await client.Messages.CountTokens(parameters);
+
+Console.WriteLine(messageTokensCount);
+```
+
+## Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Messages;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+MessageCountTokensParams parameters = new()
+{
+    Messages = [new UserMessageParam("Hello, world")],
+    Model = Model.ClaudeOpus5_5,
+};
+
+var messageTokensCount = await client.Messages.CountTokens(parameters);
+
+Console.WriteLine(messageTokensCount);
+```
+
+## Example (Microsoft Foundry)
+
+```csharp
+using System;
+using Anthropic.Models.Messages;
+
+using Anthropic.Foundry;
+
+var client = new AnthropicFoundryClient(
+    DefaultAnthropicFoundryCredentials.FromEnv()
+        ?? throw new InvalidOperationException("Set ANTHROPIC_FOUNDRY_RESOURCE and ANTHROPIC_FOUNDRY_API_KEY.")
+);
+
+MessageCountTokensParams parameters = new()
+{
+    Messages = [new UserMessageParam("Hello, world")],
+    Model = Model.ClaudeOpus5_5,
+};
+
+var messageTokensCount = await client.Messages.CountTokens(parameters);
+
+Console.WriteLine(messageTokensCount);
+```
+
+## Example (Google Cloud, Google managed)
+
+```csharp
+using System;
+using Anthropic.Models.Messages;
+
+using Anthropic.Vertex;
+
+var client = new AnthropicVertexClient(new AnthropicVertexCredentials("global", "MY_PROJECT_ID"));
+
+MessageCountTokensParams parameters = new()
+{
+    Messages = [new UserMessageParam("Hello, world")],
+    Model = Model.ClaudeOpus5_5,
+};
+
+var messageTokensCount = await client.Messages.CountTokens(parameters);
+
+Console.WriteLine(messageTokensCount);
+```

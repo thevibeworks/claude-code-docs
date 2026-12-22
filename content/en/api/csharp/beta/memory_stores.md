@@ -243,6 +243,40 @@ Console.WriteLine(betaManagedAgentsMemoryStore);
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.MemoryStores;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+MemoryStoreCreateParams parameters = new() { Name = "x" };
+
+var betaManagedAgentsMemoryStore = await client.Beta.MemoryStores.Create(parameters);
+
+Console.WriteLine(betaManagedAgentsMemoryStore);
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.MemoryStores;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+MemoryStoreCreateParams parameters = new() { Name = "x" };
+
+var betaManagedAgentsMemoryStore = await client.Beta.MemoryStores.Create(parameters);
+
+Console.WriteLine(betaManagedAgentsMemoryStore);
+```
+
 ## List Memory Stores
 
 `MemoryStoreListPage Beta.MemoryStores.List(parameters, cancellationToken = default)`
@@ -488,6 +522,44 @@ await foreach (var item in page.Paginate())
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.MemoryStores;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+MemoryStoreListParams parameters = new();
+
+var page = await client.Beta.MemoryStores.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.MemoryStores;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+MemoryStoreListParams parameters = new();
+
+var page = await client.Beta.MemoryStores.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
 ## Retrieve a Memory Store
 
 `BetaManagedAgentsMemoryStore Beta.MemoryStores.Retrieve(parameters, cancellationToken = default)`
@@ -704,6 +776,40 @@ Console.WriteLine(betaManagedAgentsMemoryStore);
   "type": "memory_store",
   "updated_at": "2019-12-27T18:11:19.117Z"
 }
+```
+
+### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.MemoryStores;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+MemoryStoreRetrieveParams parameters = new() { MemoryStoreID = "memory_store_id" };
+
+var betaManagedAgentsMemoryStore = await client.Beta.MemoryStores.Retrieve(parameters);
+
+Console.WriteLine(betaManagedAgentsMemoryStore);
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.MemoryStores;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+MemoryStoreRetrieveParams parameters = new() { MemoryStoreID = "memory_store_id" };
+
+var betaManagedAgentsMemoryStore = await client.Beta.MemoryStores.Retrieve(parameters);
+
+Console.WriteLine(betaManagedAgentsMemoryStore);
 ```
 
 ## Update a Memory Store
@@ -946,6 +1052,40 @@ Console.WriteLine(betaManagedAgentsMemoryStore);
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.MemoryStores;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+MemoryStoreUpdateParams parameters = new() { MemoryStoreID = "memory_store_id" };
+
+var betaManagedAgentsMemoryStore = await client.Beta.MemoryStores.Update(parameters);
+
+Console.WriteLine(betaManagedAgentsMemoryStore);
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.MemoryStores;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+MemoryStoreUpdateParams parameters = new() { MemoryStoreID = "memory_store_id" };
+
+var betaManagedAgentsMemoryStore = await client.Beta.MemoryStores.Update(parameters);
+
+Console.WriteLine(betaManagedAgentsMemoryStore);
+```
+
 ## Delete a Memory Store
 
 `BetaManagedAgentsDeletedMemoryStore Beta.MemoryStores.Delete(parameters, cancellationToken = default)`
@@ -1118,6 +1258,40 @@ Console.WriteLine(betaManagedAgentsDeletedMemoryStore);
   "id": "id",
   "type": "memory_store_deleted"
 }
+```
+
+### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.MemoryStores;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+MemoryStoreDeleteParams parameters = new() { MemoryStoreID = "memory_store_id" };
+
+var betaManagedAgentsDeletedMemoryStore = await client.Beta.MemoryStores.Delete(parameters);
+
+Console.WriteLine(betaManagedAgentsDeletedMemoryStore);
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.MemoryStores;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+MemoryStoreDeleteParams parameters = new() { MemoryStoreID = "memory_store_id" };
+
+var betaManagedAgentsDeletedMemoryStore = await client.Beta.MemoryStores.Delete(parameters);
+
+Console.WriteLine(betaManagedAgentsDeletedMemoryStore);
 ```
 
 ## Archive a Memory Store
@@ -1338,6 +1512,40 @@ Console.WriteLine(betaManagedAgentsMemoryStore);
   "type": "memory_store",
   "updated_at": "2019-12-27T18:11:19.117Z"
 }
+```
+
+### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.MemoryStores;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+MemoryStoreArchiveParams parameters = new() { MemoryStoreID = "memory_store_id" };
+
+var betaManagedAgentsMemoryStore = await client.Beta.MemoryStores.Archive(parameters);
+
+Console.WriteLine(betaManagedAgentsMemoryStore);
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.MemoryStores;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+MemoryStoreArchiveParams parameters = new() { MemoryStoreID = "memory_store_id" };
+
+var betaManagedAgentsMemoryStore = await client.Beta.MemoryStores.Archive(parameters);
+
+Console.WriteLine(betaManagedAgentsMemoryStore);
 ```
 
 ## Domain types
@@ -1663,6 +1871,50 @@ Console.WriteLine(betaManagedAgentsMemory);
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.MemoryStores.Memories;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+MemoryCreateParams parameters = new()
+{
+    MemoryStoreID = "memory_store_id",
+    Content = "content",
+    Path = "/P",
+};
+
+var betaManagedAgentsMemory = await client.Beta.MemoryStores.Memories.Create(parameters);
+
+Console.WriteLine(betaManagedAgentsMemory);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.MemoryStores.Memories;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+MemoryCreateParams parameters = new()
+{
+    MemoryStoreID = "memory_store_id",
+    Content = "content",
+    Path = "/P",
+};
+
+var betaManagedAgentsMemory = await client.Beta.MemoryStores.Memories.Create(parameters);
+
+Console.WriteLine(betaManagedAgentsMemory);
+```
+
 ### List Memories
 
 `MemoryListPage Beta.MemoryStores.Memories.List(parameters, cancellationToken = default)`
@@ -1950,6 +2202,44 @@ await foreach (var item in page.Paginate())
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.MemoryStores.Memories;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+MemoryListParams parameters = new() { MemoryStoreID = "memory_store_id" };
+
+var page = await client.Beta.MemoryStores.Memories.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.MemoryStores.Memories;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+MemoryListParams parameters = new() { MemoryStoreID = "memory_store_id" };
+
+var page = await client.Beta.MemoryStores.Memories.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
 ### Retrieve a Memory
 
 `BetaManagedAgentsMemory Beta.MemoryStores.Memories.Retrieve(parameters, cancellationToken = default)`
@@ -2194,6 +2484,48 @@ Console.WriteLine(betaManagedAgentsMemory);
   "updated_at": "2019-12-27T18:11:19.117Z",
   "content": "content"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.MemoryStores.Memories;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+MemoryRetrieveParams parameters = new()
+{
+    MemoryStoreID = "memory_store_id",
+    MemoryID = "memory_id",
+};
+
+var betaManagedAgentsMemory = await client.Beta.MemoryStores.Memories.Retrieve(parameters);
+
+Console.WriteLine(betaManagedAgentsMemory);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.MemoryStores.Memories;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+MemoryRetrieveParams parameters = new()
+{
+    MemoryStoreID = "memory_store_id",
+    MemoryID = "memory_id",
+};
+
+var betaManagedAgentsMemory = await client.Beta.MemoryStores.Memories.Retrieve(parameters);
+
+Console.WriteLine(betaManagedAgentsMemory);
 ```
 
 ### Update a Memory
@@ -2456,6 +2788,40 @@ Console.WriteLine(betaManagedAgentsMemory);
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.MemoryStores.Memories;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+MemoryUpdateParams parameters = new() { MemoryStoreID = "memory_store_id", MemoryID = "memory_id" };
+
+var betaManagedAgentsMemory = await client.Beta.MemoryStores.Memories.Update(parameters);
+
+Console.WriteLine(betaManagedAgentsMemory);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.MemoryStores.Memories;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+MemoryUpdateParams parameters = new() { MemoryStoreID = "memory_store_id", MemoryID = "memory_id" };
+
+var betaManagedAgentsMemory = await client.Beta.MemoryStores.Memories.Update(parameters);
+
+Console.WriteLine(betaManagedAgentsMemory);
+```
+
 ### Delete a Memory
 
 `BetaManagedAgentsDeletedMemory Beta.MemoryStores.Memories.Delete(parameters, cancellationToken = default)`
@@ -2640,6 +3006,40 @@ Console.WriteLine(betaManagedAgentsDeletedMemory);
   "id": "id",
   "type": "memory_deleted"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.MemoryStores.Memories;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+MemoryDeleteParams parameters = new() { MemoryStoreID = "memory_store_id", MemoryID = "memory_id" };
+
+var betaManagedAgentsDeletedMemory = await client.Beta.MemoryStores.Memories.Delete(parameters);
+
+Console.WriteLine(betaManagedAgentsDeletedMemory);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.MemoryStores.Memories;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+MemoryDeleteParams parameters = new() { MemoryStoreID = "memory_store_id", MemoryID = "memory_id" };
+
+var betaManagedAgentsDeletedMemory = await client.Beta.MemoryStores.Memories.Delete(parameters);
+
+Console.WriteLine(betaManagedAgentsDeletedMemory);
 ```
 
 ## Memory Stores › Memory Versions
@@ -3018,6 +3418,44 @@ await foreach (var item in page.Paginate())
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.MemoryStores.MemoryVersions;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+MemoryVersionListParams parameters = new() { MemoryStoreID = "memory_store_id" };
+
+var page = await client.Beta.MemoryStores.MemoryVersions.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.MemoryStores.MemoryVersions;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+MemoryVersionListParams parameters = new() { MemoryStoreID = "memory_store_id" };
+
+var page = await client.Beta.MemoryStores.MemoryVersions.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
 ### Retrieve a Memory Version
 
 `BetaManagedAgentsMemoryVersion Beta.MemoryStores.MemoryVersions.Retrieve(parameters, cancellationToken = default)`
@@ -3349,6 +3787,52 @@ Console.WriteLine(betaManagedAgentsMemoryVersion);
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.MemoryStores.MemoryVersions;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+MemoryVersionRetrieveParams parameters = new()
+{
+    MemoryStoreID = "memory_store_id",
+    MemoryVersionID = "memory_version_id",
+};
+
+var betaManagedAgentsMemoryVersion = await client.Beta.MemoryStores.MemoryVersions.Retrieve(
+    parameters
+);
+
+Console.WriteLine(betaManagedAgentsMemoryVersion);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.MemoryStores.MemoryVersions;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+MemoryVersionRetrieveParams parameters = new()
+{
+    MemoryStoreID = "memory_store_id",
+    MemoryVersionID = "memory_version_id",
+};
+
+var betaManagedAgentsMemoryVersion = await client.Beta.MemoryStores.MemoryVersions.Retrieve(
+    parameters
+);
+
+Console.WriteLine(betaManagedAgentsMemoryVersion);
+```
+
 ### Redact a Memory Version
 
 `BetaManagedAgentsMemoryVersion Beta.MemoryStores.MemoryVersions.Redact(parameters, cancellationToken = default)`
@@ -3672,4 +4156,50 @@ Console.WriteLine(betaManagedAgentsMemoryVersion);
     "type": "session_actor"
   }
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.MemoryStores.MemoryVersions;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+MemoryVersionRedactParams parameters = new()
+{
+    MemoryStoreID = "memory_store_id",
+    MemoryVersionID = "memory_version_id",
+};
+
+var betaManagedAgentsMemoryVersion = await client.Beta.MemoryStores.MemoryVersions.Redact(
+    parameters
+);
+
+Console.WriteLine(betaManagedAgentsMemoryVersion);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.MemoryStores.MemoryVersions;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+MemoryVersionRedactParams parameters = new()
+{
+    MemoryStoreID = "memory_store_id",
+    MemoryVersionID = "memory_version_id",
+};
+
+var betaManagedAgentsMemoryVersion = await client.Beta.MemoryStores.MemoryVersions.Redact(
+    parameters
+);
+
+Console.WriteLine(betaManagedAgentsMemoryVersion);
 ```

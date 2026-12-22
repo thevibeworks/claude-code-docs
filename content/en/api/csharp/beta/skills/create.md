@@ -143,6 +143,8 @@ Create Skill
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
 
+    - `Resumption2026_10_08("resumption-2026-10-08")`
+
   - `string workspaceID` (header parameter)
 
     Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`).
@@ -273,4 +275,61 @@ Console.WriteLine(betaSkill);
   "type": "skill",
   "updated_at": "2024-10-30T23:58:27.427722Z"
 }
+```
+
+## Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using System.Text;
+using Anthropic.Models.Beta.Skills;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+SkillCreateParams parameters = new() { Files = [Encoding.UTF8.GetBytes("Example data")] };
+
+var betaSkill = await client.Beta.Skills.Create(parameters);
+
+Console.WriteLine(betaSkill);
+```
+
+## Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using System.Text;
+using Anthropic.Models.Beta.Skills;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+SkillCreateParams parameters = new() { Files = [Encoding.UTF8.GetBytes("Example data")] };
+
+var betaSkill = await client.Beta.Skills.Create(parameters);
+
+Console.WriteLine(betaSkill);
+```
+
+## Example (Microsoft Foundry)
+
+```csharp
+using System;
+using System.Text;
+using Anthropic.Models.Beta.Skills;
+
+using Anthropic.Foundry;
+
+var client = new AnthropicFoundryClient(
+    DefaultAnthropicFoundryCredentials.FromEnv()
+        ?? throw new InvalidOperationException("Set ANTHROPIC_FOUNDRY_RESOURCE and ANTHROPIC_FOUNDRY_API_KEY.")
+);
+
+SkillCreateParams parameters = new() { Files = [Encoding.UTF8.GetBytes("Example data")] };
+
+var betaSkill = await client.Beta.Skills.Create(parameters);
+
+Console.WriteLine(betaSkill);
 ```

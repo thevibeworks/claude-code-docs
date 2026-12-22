@@ -171,3 +171,27 @@ puts(message_batch)
   "type": "message_batch"
 }
 ```
+
+## Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+message_batch = anthropic.messages.batches.cancel("message_batch_id")
+
+puts(message_batch)
+```
+
+## Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+message_batch = anthropic.messages.batches.cancel("message_batch_id")
+
+puts(message_batch)
+```

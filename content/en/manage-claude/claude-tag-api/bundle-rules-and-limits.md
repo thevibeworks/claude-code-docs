@@ -11,6 +11,8 @@ featureMetadata:
 
 These rules apply when you read or change [Claude Tag Bundles](https://platform.claude.com/docs/en/manage-claude/claude-tag-api/bundles). For each error code and its fix, use [Claude Tag API troubleshooting](https://platform.claude.com/docs/en/manage-claude/claude-tag-api/troubleshooting#errors).
 
+For credentials and domain entries, this page covers only [Bundles that the API can’t change](https://platform.claude.com/docs/en/manage-claude/claude-tag-api/bundle-rules-and-limits#claude-ai-only) and [organizations with restricted changes](https://platform.claude.com/docs/en/manage-claude/claude-tag-api/bundle-rules-and-limits#restricted-organizations). For the rest, see [Claude Tag credential fields and rules](https://platform.claude.com/docs/en/manage-claude/claude-tag-api/credential-rules) and [Claude Tag domain fields and rules](https://platform.claude.com/docs/en/manage-claude/claude-tag-api/domain-rules).
+
 ## Bundle object
 
 The Bundle object holds a Bundle’s name, description, and instructions. It doesn’t hold the access that the Bundle grants.
@@ -403,7 +405,7 @@ You can still send a list longer than 200 back unchanged or shortened.
 
 ## Bundles that the API can’t change
 
-A Bundle’s contents are its instructions, repositories, and plugins. You can change some Bundles’ contents only in claude.ai, so ask someone [who can change a Bundle in claude.ai](https://platform.claude.com/docs/en/manage-claude/claude-tag-api/bundle-rules-and-limits#who-can-change).
+A Bundle’s contents are its instructions, repositories, plugins, credentials, and domain entries. You can change some Bundles’ contents only in claude.ai, so ask someone [who can change a Bundle in claude.ai](https://platform.claude.com/docs/en/manage-claude/claude-tag-api/bundle-rules-and-limits#who-can-change).
 
 ### The on-call Bundle
 
@@ -413,7 +415,7 @@ The on-call Bundle is the one that claude.ai attaches as part of an [on-call set
 
 The API can change a Bundle attached to channels, group direct messages, workspaces, or your Slack defaults (Claude Tag’s **Slack** page in claude.ai). A [channel rule](https://claude.com/docs/claude-tag/admins/attach-to-scope#attach-a-bundle-to-channels-by-name), which applies the Bundle to channels by name, doesn’t prevent changes either.
 
-Most other attachments are unsupported, such as one to a project or to an Enterprise Grid as a whole. Changing such a Bundle’s contents returns `400` with `bundle_attachment_not_supported`.
+Most other attachments are unsupported, such as one to a project or to an Enterprise Grid as a whole. You can delete such a Bundle’s credentials, but any other change to its contents returns `400` with `bundle_attachment_not_supported`.
 
 Most unsupported attachments have no Bundle target, so a list of the Bundle’s targets might not show them.
 
@@ -427,7 +429,11 @@ Organization owners and [Claude Tag admins](https://claude.com/docs/claude-tag/c
 
 ## Organizations with restricted changes
 
-Some Claude organizations can’t add repositories or plugins to a Bundle. They might be unable to add back what they remove. The response depends on your organization and on whether the request adds or only removes.
+Some Claude organizations can’t add repositories, plugins, credentials, or domain entries to a Bundle. They might be unable to add back what they remove. The response depends on your organization and on the request:
+
+* **Replacing repositories or plugins:** Use the following table’s column for whether the request adds or only removes.
+* **Adding or updating a credential or domain entry:** Use the column for a request that adds, even if the request narrows or blocks access.
+* **Deleting a credential or domain entry:** These restrictions don’t prevent it, although an organization that uses CMEK can get a `403`.
 
 If more than one row describes your Claude organization, the first one determines the response.
 

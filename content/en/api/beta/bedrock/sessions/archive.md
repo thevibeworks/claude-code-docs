@@ -141,6 +141,8 @@ Archive Session
 
   - `"user-profiles-billing-2026-10-01"`
 
+  - `"resumption-2026-10-08"`
+
 ## Returns
 
 - `BetaManagedAgentsBedrockSession object`

@@ -27,6 +27,51 @@ const betaFileMetadata = await client.beta.files.upload({
 console.log(betaFileMetadata.id);
 ```
 
+### Example request (Claude Platform on AWS)
+
+```ts
+import fs from "fs";
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaFileMetadata = await client.beta.files.upload({
+  file: fs.createReadStream("path/to/file")
+});
+
+console.log(betaFileMetadata.id);
+```
+
+### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import fs from "fs";
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const betaFileMetadata = await client.beta.files.upload({
+  file: fs.createReadStream("path/to/file")
+});
+
+console.log(betaFileMetadata.id);
+```
+
+### Example request (Microsoft Foundry)
+
+```ts
+import fs from "fs";
+import { AnthropicFoundry } from "@anthropic-ai/foundry-sdk";
+
+const client = new AnthropicFoundry();
+
+const betaFileMetadata = await client.beta.files.upload({
+  file: fs.createReadStream("path/to/file")
+});
+
+console.log(betaFileMetadata.id);
+```
+
 ### Example response (200)
 
 ```json
@@ -145,6 +190,45 @@ for await (const betaFileMetadata of client.beta.files.list()) {
 }
 ```
 
+### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+// Automatically fetches more pages as needed.
+for await (const betaFileMetadata of client.beta.files.list()) {
+  console.log(betaFileMetadata.id);
+}
+```
+
+### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+// Automatically fetches more pages as needed.
+for await (const betaFileMetadata of client.beta.files.list()) {
+  console.log(betaFileMetadata.id);
+}
+```
+
+### Example request (Microsoft Foundry)
+
+```ts
+import { AnthropicFoundry } from "@anthropic-ai/foundry-sdk";
+
+const client = new AnthropicFoundry();
+
+// Automatically fetches more pages as needed.
+for await (const betaFileMetadata of client.beta.files.list()) {
+  console.log(betaFileMetadata.id);
+}
+```
+
 ### Example response (200)
 
 ```json
@@ -230,6 +314,51 @@ const content = await response.blob();
 console.log(content);
 ```
 
+### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const response = await client.beta.files.download("file_id");
+
+console.log(response);
+
+const content = await response.blob();
+console.log(content);
+```
+
+### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const response = await client.beta.files.download("file_id");
+
+console.log(response);
+
+const content = await response.blob();
+console.log(content);
+```
+
+### Example request (Microsoft Foundry)
+
+```ts
+import { AnthropicFoundry } from "@anthropic-ai/foundry-sdk";
+
+const client = new AnthropicFoundry();
+
+const response = await client.beta.files.download("file_id");
+
+console.log(response);
+
+const content = await response.blob();
+console.log(content);
+```
+
 ### Parameters
 
 ```ts
@@ -285,6 +414,42 @@ import Anthropic from "@anthropic-ai/sdk";
 const client = new Anthropic({
   apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
 });
+
+const betaFileMetadata = await client.beta.files.retrieveMetadata("file_id");
+
+console.log(betaFileMetadata.id);
+```
+
+### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaFileMetadata = await client.beta.files.retrieveMetadata("file_id");
+
+console.log(betaFileMetadata.id);
+```
+
+### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const betaFileMetadata = await client.beta.files.retrieveMetadata("file_id");
+
+console.log(betaFileMetadata.id);
+```
+
+### Example request (Microsoft Foundry)
+
+```ts
+import { AnthropicFoundry } from "@anthropic-ai/foundry-sdk";
+
+const client = new AnthropicFoundry();
 
 const betaFileMetadata = await client.beta.files.retrieveMetadata("file_id");
 
@@ -357,6 +522,42 @@ import Anthropic from "@anthropic-ai/sdk";
 const client = new Anthropic({
   apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
 });
+
+const betaDeletedFile = await client.beta.files.delete("file_id");
+
+console.log(betaDeletedFile.id);
+```
+
+### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaDeletedFile = await client.beta.files.delete("file_id");
+
+console.log(betaDeletedFile.id);
+```
+
+### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const betaDeletedFile = await client.beta.files.delete("file_id");
+
+console.log(betaDeletedFile.id);
+```
+
+### Example request (Microsoft Foundry)
+
+```ts
+import { AnthropicFoundry } from "@anthropic-ai/foundry-sdk";
+
+const client = new AnthropicFoundry();
 
 const betaDeletedFile = await client.beta.files.delete("file_id");
 

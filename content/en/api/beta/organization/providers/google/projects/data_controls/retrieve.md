@@ -143,6 +143,8 @@ Your organization must have proved that it owns the project.
 
   - `"user-profiles-billing-2026-10-01"`
 
+  - `"resumption-2026-10-08"`
+
 ## Returns
 
 - `BetaGoogleManagedProjectDataControls object`

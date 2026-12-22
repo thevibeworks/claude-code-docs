@@ -83,7 +83,7 @@ With `userPluginMarketplacesEnabled` set to `false`, Claude Desktop hides the ma
 
 ### Allow hosts for user-added marketplaces
 
-To let users add a marketplace outside **Code**, on a device that runs tasks or Chat's [advanced file analysis](https://claude.com/docs/third-party/claude-desktop/chat.md#advanced-file-analysis), add the marketplace's host, such as `github.com`, to [`coworkEgressAllowedHosts`](https://claude.com/docs/third-party/claude-desktop/configuration#coworkegressallowedhosts). Claude Desktop fetches that marketplace, and each plugin that the user installs or updates from it, inside the sandbox of Claude's virtual machine, where `coworkEgressAllowedHosts` applies.
+To let users add a marketplace outside **Code**, on a device that runs tasks or Chat's [advanced file analysis](https://claude.com/docs/third-party/claude-desktop/chat.md#advanced-file-analysis), add the marketplace's host, such as `github.com`, to [`allowedEgressHosts`](https://claude.com/docs/third-party/claude-desktop/configuration#allowedegresshosts). Claude Desktop fetches that marketplace, and each plugin that the user installs or updates from it, inside the sandbox of Claude's virtual machine, where `allowedEgressHosts` applies.
 
 Also add any other host that serves a plugin's files or npm packages, such as `registry.npmjs.org`. Before Claude Desktop 19.28495.1, users can add a marketplace outside **Code** only on a device that runs tasks.
 
@@ -93,8 +93,8 @@ Also add any other host that serves a plugin's files or npm packages, such as `r
 
 > [accordion] Errors when a user adds a marketplace or plugin
 >
-> * **"Network access to “`<host>`” is blocked by egress settings."**: add the host that the message names to `coworkEgressAllowedHosts`
-> * **"`<plugin-name>` is installed, but some packages that come with it couldn’t be installed."**: check that `coworkEgressAllowedHosts` allows the download hosts in the plugin's lockfile
+> * **"Network access to “`<host>`” is blocked by egress settings."**: add the host that the message names to `allowedEgressHosts`
+> * **"`<plugin-name>` is installed, but some packages that come with it couldn’t be installed."**: check that `allowedEgressHosts` allows the download hosts in the plugin's lockfile
 > * **"This marketplace could not be accessed. Private repositories are only supported using the GitHub owner/repo format."**: the marketplace's host refused access. To give users the plugins of a private marketplace, add it to [`allowedPluginMarketplaces`](https://claude.com/docs/third-party/claude-desktop/plugin-marketplaces#configure-the-marketplace) with a [marketplace credential](https://claude.com/docs/third-party/claude-desktop/plugin-marketplaces.md#marketplace-credentials).
 
 ### Automatic plugin updates in local Code sessions
@@ -119,7 +119,7 @@ The [Restricted and Locked down profiles](https://claude.com/docs/third-party/cl
 >
 > * **Marketplaces**: [auto-update is on by default](https://code.claude.com/docs/en/plugins/loading#which-marketplaces-and-plugins-auto-update) for most of Anthropic's marketplaces and for Anthropic's list of plugins, and off by default for other marketplaces. Claude Desktop doesn't add Anthropic's marketplaces on a third-party install, but Claude Code adds the official marketplace when a user first starts Claude Code in a terminal on the device. A user can turn on auto-update for a marketplace, and so can Claude Code's managed settings or the settings of a repository that the user trusts.
 > * **What an update brings**: the new version's hooks and MCP servers run, at the latest, when the user's next Code session starts. Claude Code also installs missing plugins that the new version depends on. A marketplace can also have Claude Code uninstall a plugin that it stops listing, which deletes the plugin's saved options and data folder.
-> * **Network**: Claude Code fetches each marketplace from the marketplace's own host, with the user's Git credentials. A marketplace can name another host for a plugin's files, and Claude Code then fetches the files from that host. Claude Code fetches Anthropic's official marketplace from `downloads.claude.ai`, or from GitHub if that request fails, and reads Anthropic's list of plugins from `api.anthropic.com`. Claude Code makes these requests outside the sandbox, so [`coworkEgressAllowedHosts`](https://claude.com/docs/third-party/claude-desktop/configuration#coworkegressallowedhosts) doesn't limit them.
+> * **Network**: Claude Code fetches each marketplace from the marketplace's own host, with the user's Git credentials. A marketplace can name another host for a plugin's files, and Claude Code then fetches the files from that host. Claude Code fetches Anthropic's official marketplace from `downloads.claude.ai`, or from GitHub if that request fails, and reads Anthropic's list of plugins from `api.anthropic.com`. Claude Code makes these requests outside the sandbox, so [`allowedEgressHosts`](https://claude.com/docs/third-party/claude-desktop/configuration#allowedegresshosts) doesn't limit them.
 > * **Sessions without these updates**: tasks, Chat conversations, local Code sessions when `inferenceGatewayAuthScheme` is `x-api-key`, Code sessions on an SSH host or in WSL, and Code sessions that [your organization's launcher](https://claude.com/docs/third-party/claude-desktop/code-launcher.md) starts, when the launcher passes on the environment variables that it receives. `FORCE_AUTOUPDATE_PLUGINS` turns the updates on in these Code sessions too. A plugin that a local Code session updated can still reach an SSH host, because Claude Desktop copies the device's enabled plugins to the host when an SSH session starts.
 
 ## Skill scanning
@@ -163,7 +163,7 @@ Neither a user nor an administrator can approve a blocked skill. Turning scannin
 
 > [accordion] Which model runs a scan
 >
-> How well a scan detects a malicious skill depends on the model that runs it. From your [model list](https://claude.com/docs/third-party/claude-desktop/models.md#model-list-and-default-model), Claude Desktop prefers Opus, then Sonnet, then Haiku, then another model. A skill with a text file over 100 KB, or over 400 KB of text in total, is scanned by Claude Opus 5.5, or by Claude Sonnet 5.5 if your list doesn't have Claude Opus 5.5.
+> How well a scan detects a malicious skill depends on the model that runs it. From your [model list](https://claude.com/docs/third-party/claude-desktop/models.md#model-list-and-default-model), Claude Desktop prefers Opus, then Sonnet, then Haiku, then another model. A skill with a text file over 100 KB, or over 400 KB of text in total, is scanned by Claude Opus 5.5, or by Claude Sonnet 5.5 if your list doesn't have Claude Opus 5.5. In Claude Desktop 19.56994.0 or later, a skill of that size is scanned by the first of these in your list: Claude Opus 5.6, Claude Opus 5.5, Claude Sonnet 5.6, Claude Sonnet 5.5.
 >
 > If your model IDs don't contain "opus", "sonnet", or "haiku", set `anthropicFamilyTier` to one of those values on the `inferenceModels` entry that should run scans. `anthropicFamilyTier` also makes that model [stand in for its tier](https://claude.com/docs/third-party/claude-desktop/configuration.md#inferencemodels) in tasks and Code sessions.
 
@@ -177,7 +177,7 @@ A scan record identifies the user and includes the skill's name, the result, and
 
 While skill scanning is on, Claude Desktop doesn't save a skill that contains any of these:
 
-* More than 1 MB of text, if your model list has Claude Opus 5.5 or Claude Sonnet 5.5 under a [recognized ID](#models-that-allow-larger-skills)
+* More than 1 MB of text, if your model list has Claude Opus 5.5 or Claude Sonnet 5.5 under a [recognized ID](#models-that-allow-larger-skills). In Claude Desktop 19.56994.0 or later, Claude Opus 5.6 and Claude Sonnet 5.6 count too
 * A text file over 100 KB, or more than 400 KB of text, with any other model list
 * A file that isn't UTF-8 text, such as a Word, Excel, or PowerPoint file
 * A compiled program or an archive, such as an `.exe`, `.jar`, or `.tar` file
@@ -187,7 +187,7 @@ The limits don't apply to [files that a scan skips](#what-skill-scanning-doesn%E
 
 > [accordion] Models that allow larger skills
 >
-> The 1 MB limit needs a model ID that providers use, such as `claude-opus-5-5` or `us.anthropic.claude-sonnet-5-5`. For another ID that routes to either model, such as a gateway alias or an Amazon Bedrock application inference profile ARN, set `behavesAs` to `claude-opus-5-5` or `claude-sonnet-5-5` on the `inferenceModels` entry for that ID. `behavesAs` also changes [how sessions on that ID behave](https://claude.com/docs/third-party/claude-desktop/models.md#map-an-unrecognized-model-id-to-a-claude-model). `anthropicFamilyTier` doesn't change the size limits.
+> The 1 MB limit needs a model ID that providers use, such as `claude-opus-5-5` or `us.anthropic.claude-sonnet-5-5`. For another ID that routes to either model, such as a gateway alias or an Amazon Bedrock application inference profile ARN, set `behavesAs` to `claude-opus-5-5` or `claude-sonnet-5-5` on the `inferenceModels` entry for that ID. In Claude Desktop 19.56994.0 or later, `claude-opus-5-6` and `claude-sonnet-5-6` work in the same way. `behavesAs` also changes [how sessions on that ID behave](https://claude.com/docs/third-party/claude-desktop/models.md#map-an-unrecognized-model-id-to-a-claude-model). `anthropicFamilyTier` doesn't change the size limits.
 >
 > To check which limits apply on a device that has scanning on, go to **Help > Troubleshooting > Generate Diagnostic Report**, click **Export to file**, and open `skills.txt` in the saved `.zip` file. The line that starts with `Scan size limits in force:` gives both limits in bytes.
 
@@ -198,9 +198,9 @@ The limits don't apply to [files that a scan skips](#what-skill-scanning-doesn%E
 
 > [accordion] Keep the smaller size limits
 >
-> To keep the 100 KB and 400 KB limits, for example because your provider rejects requests over 200K tokens, set `supports1m` to `false` on each Claude Opus 5.5 and Claude Sonnet 5.5 entry in [`inferenceModels`](https://claude.com/docs/third-party/claude-desktop/configuration#inferencemodels). Users' sessions and the model picker behave as if the entry didn't set `supports1m`.
+> To keep the 100 KB and 400 KB limits, for example because your provider rejects requests over 200K tokens, set `supports1m` to `false` on each Claude Opus 5.5 and Claude Sonnet 5.5 entry in [`inferenceModels`](https://claude.com/docs/third-party/claude-desktop/configuration#inferencemodels). Before computers update to Claude Desktop 19.56994.0 or later, also set it on each Claude Opus 5.6 and Claude Sonnet 5.6 entry. Users' sessions and the model picker behave as if the entry didn't set `supports1m`.
 >
-> If you use [model discovery](https://claude.com/docs/third-party/claude-desktop/models.md#model-list-and-default-model), first list every model that you offer in `inferenceModels`. With a gateway, you can instead have the gateway return `supports_1m: false` for these two models in its [model list](https://claude.com/docs/third-party/claude-desktop/gateway.md#models).
+> If you use [model discovery](https://claude.com/docs/third-party/claude-desktop/models.md#model-list-and-default-model), first list every model that you offer in `inferenceModels`. With a gateway, you can instead have the gateway return `supports_1m: false` for Claude Opus 5.5, Claude Sonnet 5.5, Claude Opus 5.6, and Claude Sonnet 5.6 in its [model list](https://claude.com/docs/third-party/claude-desktop/gateway.md#models).
 
 ### Changes to skill files after a scan
 

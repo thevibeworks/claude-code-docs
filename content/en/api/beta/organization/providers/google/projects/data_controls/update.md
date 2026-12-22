@@ -145,6 +145,8 @@ Your organization must have proved that it owns the project. Only one organizati
 
   - `"user-profiles-billing-2026-10-01"`
 
+  - `"resumption-2026-10-08"`
+
 ## Body parameters
 
 - `cmek: optional BetaGoogleManagedProjectCMEKControlParams`

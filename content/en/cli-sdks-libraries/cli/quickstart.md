@@ -60,7 +60,7 @@ ant --version
 To update a curl installation, run the install command again. To install a specific version from the [GitHub releases page](https://github.com/anthropics/anthropic-cli/releases), add the version to the command:
 
 ```bash
-curl -fsSL https://platform.claude.com/install/ant.sh | sh -s 2.23.0
+curl -fsSL https://platform.claude.com/install/ant.sh | sh -s 2.24.0
 ```
 
 ## Authentication

@@ -109,7 +109,7 @@ The same key stops the requests for Anthropic's list of plugins that Claude Code
 
 #### Claude Code usage telemetry
 
-Claude Code's usage telemetry is part of non-essential telemetry and goes to `api.anthropic.com`. While the category is on, [allow that host at the perimeter](https://claude.com/docs/third-party/claude-desktop/firewall.md#non-essential-telemetry-hosts). Claude Code sends this telemetry from outside the agent's sandbox, so the host needs no entry in `coworkEgressAllowedHosts`.
+Claude Code's usage telemetry is part of non-essential telemetry and goes to `api.anthropic.com`. While the category is on, [allow that host at the perimeter](https://claude.com/docs/third-party/claude-desktop/firewall.md#non-essential-telemetry-hosts). Claude Code sends this telemetry from outside the agent's sandbox, so the host needs no entry in `allowedEgressHosts`.
 
 Claude Code's usage telemetry includes these names:
 

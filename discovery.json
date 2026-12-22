@@ -127,6 +127,7 @@
       "anthropics/claudes-c-compiler",
       "anthropics/code-migration-kit-with-claude-code",
       "anthropics/commerce-agents",
+      "anthropics/crypto-notes",
       "anthropics/cryptography-research-demo",
       "anthropics/defending-code-reference-harness",
       "anthropics/devcontainer-features",

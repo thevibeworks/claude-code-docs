@@ -383,3 +383,25 @@ print(page.id)
   "last_id": "last_id"
 }
 ```
+
+## Example (Claude Platform on AWS)
+
+```python
+from anthropic import AnthropicAWS
+
+client = AnthropicAWS()
+page = client.models.list()
+page = page.data[0]
+print(page.id)
+```
+
+## Example (Google Cloud, Anthropic managed)
+
+```python
+from anthropic import AnthropicGoogleCloud
+
+client = AnthropicGoogleCloud()
+page = client.models.list()
+page = page.data[0]
+print(page.id)
+```

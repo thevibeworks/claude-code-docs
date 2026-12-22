@@ -141,6 +141,8 @@ Replace the GitHub repositories a Bundle grants Claude write access or read-only
 
   - `"user-profiles-billing-2026-10-01"`
 
+  - `"resumption-2026-10-08"`
+
 ## Body parameters
 
 - `read_only_repositories: optional array of string or null`

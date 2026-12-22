@@ -194,3 +194,91 @@ var_dump($betaEnvironment);
   "scope": "organization"
 }
 ```
+
+## Example (Claude Platform on AWS)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\Aws;
+
+$client = new Aws\Client();
+
+$betaEnvironment = $client->beta->environments->update(
+  'env_011CZkZ9X2dpNyB7HsEFoRfW',
+  config: [
+    'type' => 'cloud',
+    'networking' => [
+      'type' => 'limited',
+      'allowMCPServers' => true,
+      'allowPackageManagers' => true,
+      'allowedHosts' => ['api.example.com'],
+    ],
+    'packages' => [
+      'apt' => ['string'],
+      'cargo' => ['string'],
+      'gem' => ['string'],
+      'go' => ['string'],
+      'npm' => ['string'],
+      'pip' => ['pandas', 'numpy'],
+      'type' => 'packages',
+    ],
+  ],
+  description: 'Python environment with data-analysis packages.',
+  metadata: ['foo' => 'string'],
+  name: 'x',
+  scope: 'organization',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($betaEnvironment);
+```
+
+## Example (Google Cloud, Anthropic managed)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\GoogleCloud;
+
+$client = new GoogleCloud\Client();
+
+$betaEnvironment = $client->beta->environments->update(
+  'env_011CZkZ9X2dpNyB7HsEFoRfW',
+  config: [
+    'type' => 'cloud',
+    'networking' => [
+      'type' => 'limited',
+      'allowMCPServers' => true,
+      'allowPackageManagers' => true,
+      'allowedHosts' => ['api.example.com'],
+    ],
+    'packages' => [
+      'apt' => ['string'],
+      'cargo' => ['string'],
+      'gem' => ['string'],
+      'go' => ['string'],
+      'npm' => ['string'],
+      'pip' => ['pandas', 'numpy'],
+      'type' => 'packages',
+    ],
+  ],
+  description: 'Python environment with data-analysis packages.',
+  metadata: ['foo' => 'string'],
+  name: 'x',
+  scope: 'organization',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($betaEnvironment);
+```

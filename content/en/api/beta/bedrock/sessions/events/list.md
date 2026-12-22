@@ -261,6 +261,8 @@ Lists the session's events. The result of a built-in tool call can be a `user.to
 
   - `"user-profiles-billing-2026-10-01"`
 
+  - `"resumption-2026-10-08"`
+
 ## Returns
 
 - `data: array of BetaManagedAgentsBedrockSessionEvent`

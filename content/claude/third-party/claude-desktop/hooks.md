@@ -34,14 +34,14 @@ Deliver the hook in Claude Code managed settings or in a plugin. Either way, it 
 > 1. Put the hook in a plugin's `hooks/` folder or manifest.
 > 2. Add the plugin's marketplace to [`allowedPluginMarketplaces`](https://claude.com/docs/third-party/claude-desktop/plugin-marketplaces#configure-the-marketplace) with `installationPreference` set to [`"required"`](https://claude.com/docs/third-party/claude-desktop/plugin-marketplaces#marketplace-installation-preferences).
 >
-> Once Claude Desktop has fetched the marketplace, the hooks run from each session's first message. In a local Code session, a user can turn them off with [`disableAllHooks`](https://code.claude.com/docs/en/settings-reference#disableallhooks) in their own or a project's Claude Code settings.
+> Once Claude Desktop has fetched the marketplace, the hooks run in each session, from its first message at the latest. In a local Code session, a user can turn them off with [`disableAllHooks`](https://code.claude.com/docs/en/settings-reference#disableallhooks) in their own or a project's Claude Code settings.
 
 Check your hook against these cases:
 
 * **Shell commands in the Claude tab**: a hook whose `if` names a shell command, such as `Bash(git push *)`, doesn't run. Leave out `if`, keep `Bash` as the matcher, and have the hook's script check `tool_input.command`. The script sees the tool name `mcp__workspace__bash`.
 * **SSH remote sessions**: Claude Code on the host doesn't read the device's managed settings. For a hook that has to run in every remote session, deploy Claude Code managed settings [on the host](https://code.claude.com/docs/en/managed-settings#where-each-mechanism-stores-the-policy) in the same way.
 * **Blocked prompts**: a `UserPromptSubmit` hook that blocks a prompt stops that turn and shows the hook's reason to the user. A blocked first message still reaches your inference provider, because Claude Desktop sends each session's first message in a separate request to generate the session's title. That request has no tools and doesn't pass through hooks.
-* **Early start in Code**: in Claude Desktop 19.28495.1 or later, a new Code session in a folder on the device that the user already trusts can start while the user types the first message. The session's `SessionStart` hooks and MCP servers then run even if the user never sends the message, but Claude begins no turn before the user sends it. No configuration key turns the early start off. A session with the worktree option on, over SSH, in WSL, or through a [corporate launcher](https://claude.com/docs/third-party/claude-desktop/code-launcher.md) still starts at the first message.
+* **Early start**: in Claude Desktop 19.28495.1 or later, a new Code session in a folder on the device that the user already trusts can start while the user types the first message. In Claude Desktop 19.56994.0 or later, a new task in the Claude tab can start early too. `SessionStart` hooks and MCP servers then run even if the user never sends the message, but Claude begins no turn before the user sends it. No configuration key turns the early start off. A Code session with the worktree option on, over SSH, in WSL, or through a [corporate launcher](https://claude.com/docs/third-party/claude-desktop/code-launcher.md) still starts at the first message.
 
 ## Plugin hooks
 

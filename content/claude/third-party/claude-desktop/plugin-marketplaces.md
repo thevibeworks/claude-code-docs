@@ -207,7 +207,7 @@ Claude Desktop picks up a newly published version without a configuration change
 
 ## Marketplace credentials
 
-Claude Desktop fetches the marketplaces in `allowedPluginMarketplaces` on the host operating system, outside the sandbox VM. The credential is used only for this fetch and is never passed into the VM or exposed to the model. Devices must be able to reach the marketplace's host, but the host needs no entry in [`coworkEgressAllowedHosts`](https://claude.com/docs/third-party/claude-desktop/configuration#coworkegressallowedhosts).
+Claude Desktop fetches the marketplaces in `allowedPluginMarketplaces` on the host operating system, outside the sandbox VM. The credential is used only for this fetch and is never passed into the VM or exposed to the model. Devices must be able to reach the marketplace's host, but the host needs no entry in [`allowedEgressHosts`](https://claude.com/docs/third-party/claude-desktop/configuration#allowedegresshosts).
 
 Set `credentialKind` to match your host:
 

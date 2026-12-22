@@ -16,6 +16,38 @@ agent:
 
 Configuration keys by Claude Desktop release. Each section lists keys added in that release, with the MDM key name (for plist/registry deployment) and the equivalent JSON shape (for local-file or bootstrap remote configuration).
 
+**v19.56994.1**
+
+2026-12-22
+
+This section also covers 19.56994.0, which some computers got first.
+
+| MDM key | Type | Description |
+| - | - | - |
+| [`strictPluginOnlyCustomization`](https://claude.com/docs/third-party/claude-desktop/configuration#strictpluginonlycustomization) | `enum[]` | Block MCP servers from users’ and repositories’ Claude Code files |
+
+**JSON (e.g. for non-MDM users or Bootstrap):**
+
+```json theme={null}
+{
+  "workspace": {
+    "strictPluginOnlyCustomization": ["mcp"]
+  }
+}
+```
+
+**Changed:**
+
+* Four settings now show their newer names in the settings reference, the policy templates, and the Setup window's macOS and Windows exports: `allowedEgressHosts` for `coworkEgressAllowedHosts`, `taskSessionRetentionDays` for `coworkSessionRetentionDays`, `workspaceVmDiskSizeGB` for `coworkVmDiskSizeGB`, and `workspaceVmIpv6Enabled` for `coworkVmIpv6Enabled`. Both names work from 19.28495.0 on. Versions before that read only the old ones, and on Linux they can refuse a whole settings file that holds a new one.
+* `autoModeEnabled`: if it's `true`, new scheduled tasks, and projects with a main chat, now start in Auto mode.
+* `toolSearchEnabled`: if it's unset, tool search and Claude Code's other experimental betas are now on where the base URL of Amazon Bedrock or Vertex AI is Amazon's or Google's own host, such as a VPC endpoint.
+* `mcpFileUploadsEnabled` and `mcpFileDownloadsEnabled`: Claude now asks once per server before the first file it sends, and before the first it saves. A scheduled task moves no files until a user approves.
+* `mcpToolTimeoutSec`: if it's unset, calls in the Claude tab to servers that exchange files can now run for an hour, not 180 seconds.
+
+**Removed:**
+
+* **Breaking:** `chatAdvancedFileAnalysisEnabled`: use `desktopHome` instead. Versions from 4.16336.0 on have ignored the removed setting since December 17, 2026.
+
 **v19.39161.7**
 
 2026-12-21

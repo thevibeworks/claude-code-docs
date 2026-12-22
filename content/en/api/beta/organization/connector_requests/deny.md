@@ -153,6 +153,8 @@ Every request must include the beta header `anthropic-beta: ce-connectors-2026-0
 
   - `"user-profiles-billing-2026-10-01"`
 
+  - `"resumption-2026-10-08"`
+
 ## Body parameters
 
 - `block: optional boolean`

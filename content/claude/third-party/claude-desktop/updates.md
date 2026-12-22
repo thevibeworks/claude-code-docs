@@ -50,6 +50,12 @@ To switch, set [`releaseChannel`](https://claude.com/docs/third-party/claude-des
 >
 > `stable` is the default. Moving a device from `staggered` to `stable` updates it to a newer release, and setting `staggered` again doesn't move it back to the older one. Removing `releaseChannel`, or setting it only where the device doesn't read it, does the same. A device on `staggered` that's ahead of the `staggered` release gets no updates until `staggered` passes its version.
 
+### See which release is next
+
+You can usually tell a week ahead which release devices on `staggered` get next, so you have time to tell your users. Anthropic aims to move `staggered` every Thursday, to the newest `stable` release that has been out for at least a week. That's usually the release that the [changelog](https://claude.com/docs/cowork/changelog.md) dates to the Thursday before. If Anthropic has fixed something in that release since, `staggered` gets the fixed version, and only the last part of the version number differs. For example, v19.9903.0 and its fix v19.9903.1 came out on a Thursday, and Anthropic moved `staggered` to v19.9903.1 on the next Thursday.
+
+Use this weekly pattern as a guide. Anthropic may choose another day or another release, for example because of a critical security fix. To hear about each release when it comes out, subscribe to the changelog's [RSS feed](https://claude.com/docs/cowork/changelog/rss.xml).
+
 ### Where to set the release channel
 
 App versions from before `releaseChannel` existed may reject a Windows or Linux machine policy that names it, and then turn off local settings.

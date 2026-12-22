@@ -459,6 +459,30 @@ puts(page)
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+page = anthropic.beta.deployment_runs.list
+
+puts(page)
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+page = anthropic.beta.deployment_runs.list
+
+puts(page)
+```
+
 ## Get Deployment Run
 
 `beta.deployment_runs.retrieve(deployment_run_id, **kwargs) -> BetaManagedAgentsDeploymentRun`
@@ -856,6 +880,30 @@ puts(beta_managed_agents_deployment_run)
   },
   "type": "deployment_run"
 }
+```
+
+### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_managed_agents_deployment_run = anthropic.beta.deployment_runs.retrieve("deployment_run_id")
+
+puts(beta_managed_agents_deployment_run)
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_managed_agents_deployment_run = anthropic.beta.deployment_runs.retrieve("deployment_run_id")
+
+puts(beta_managed_agents_deployment_run)
 ```
 
 ## Domain types
