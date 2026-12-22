@@ -77,3 +77,41 @@ $messageBatchIndividualResponse = $client->messages->batches->resultsStream(
 
 var_dump($messageBatchIndividualResponse);
 ```
+
+## Example (Claude Platform on AWS)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Aws;
+
+$client = new Aws\Client();
+
+$messageBatchIndividualResponse = $client->messages->batches->resultsStream(
+  'message_batch_id',
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($messageBatchIndividualResponse);
+```
+
+## Example (Google Cloud, Anthropic managed)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\GoogleCloud;
+
+$client = new GoogleCloud\Client();
+
+$messageBatchIndividualResponse = $client->messages->batches->resultsStream(
+  'message_batch_id',
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($messageBatchIndividualResponse);
+```

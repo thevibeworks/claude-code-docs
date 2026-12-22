@@ -89,7 +89,7 @@ const PROFILES = {
   power: {
     ...BASE,
     inferenceModels: ["claude-opus-5", "claude-sonnet-5"],
-    coworkEgressAllowedHosts: ["pypi.org", "registry.npmjs.org"],
+    allowedEgressHosts: ["pypi.org", "registry.npmjs.org"],
   },
 };
 const ENTITLED_ROLES = new Set(["cowork-user", "cowork-power-user"]);
@@ -283,7 +283,7 @@ The path is whatever you set in `bootstrapUrl`; there is no required path. Redir
 
 ### Response
 
-Return `200 OK` with `Content-Type: application/json` and a JSON object whose keys are a subset of the [published response schema](#response-schema). Keys use the exact managed-configuration key names. The app ignores keys that it doesn't recognize. An [invalid value](#invalid-values-in-a-response) can turn a restriction on.
+Return `200 OK` with `Content-Type: application/json` and a JSON object whose keys are a subset of the [published response schema](#response-schema). Keys use the exact managed-configuration key names. For a device before Claude Desktop 19.28495.0, return the [earlier name](https://claude.com/docs/third-party/claude-desktop/configuration.md#earlier-names-of-six-keys) of a key that has one. The app ignores keys that it doesn't recognize. An [invalid value](#invalid-values-in-a-response) can turn a restriction on.
 
 ```json theme={null}
 {
@@ -292,7 +292,7 @@ Return `200 OK` with `Content-Type: application/json` and a JSON object whose ke
   "inferenceCredentialKind": "interactive",
   "inferenceModels": ["claude-opus-5", "claude-sonnet-5"],
   "managedMcpServers": [{ "name": "internal-tools", "url": "https://mcp.example.corp/sse", "transport": "sse" }],
-  "coworkEgressAllowedHosts": ["*.example.corp", "pypi.org"],
+  "allowedEgressHosts": ["*.example.corp", "pypi.org"],
   "otlpResourceAttributes": { "user.email": "alice@example.corp", "team": "trading" },
   "expiresAt": 1778700000
 }
@@ -314,7 +314,7 @@ Return `200 OK` with `Content-Type: application/json` and a JSON object whose ke
 The full set of bootstrap-settable keys is published as a machine-readable JSON Schema, generated from the same source as the [configuration reference](https://claude.com/docs/third-party/claude-desktop/configuration.md) and updated with each release:
 
 * [`/third-party/claude-desktop/schemas/bootstrap-config-v2.schema.json`](https://claude.com/docs/third-party/claude-desktop/schemas/bootstrap-config-v2.schema.json) (recommended): nested response format with a discriminated `inference` object.
-* [`/third-party/claude-desktop/schemas/bootstrap-config-v1.schema.json`](https://claude.com/docs/third-party/claude-desktop/schemas/bootstrap-config-v1.schema.json): flat format, with the managed-configuration key names at the top level as in the example above and in the [configuration reference](https://claude.com/docs/third-party/claude-desktop/configuration.md). The app accepts either format.
+* [`/third-party/claude-desktop/schemas/bootstrap-config-v1.schema.json`](https://claude.com/docs/third-party/claude-desktop/schemas/bootstrap-config-v1.schema.json): flat format, with the managed-configuration key names at the top level as in the example above and in the [configuration reference](https://claude.com/docs/third-party/claude-desktop/configuration.md). The app accepts either format. This schema lists `coworkEgressAllowedHosts`, `coworkSessionRetentionDays`, `coworkVmDiskSizeGB`, and `coworkVmIpv6Enabled`, which are [earlier names](https://claude.com/docs/third-party/claude-desktop/configuration.md#earlier-names-of-six-keys). Claude Desktop 19.28495.0 or later accepts the newer names of these four keys too. The other two renamed keys, for endpoint detection and response (EDR), aren't in the bootstrap schemas.
 
 Reference the schema with `"$schema"` in your response template, or with `# yaml-language-server: $schema=…` in YAML, for autocomplete and validation.
 

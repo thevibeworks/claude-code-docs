@@ -282,6 +282,32 @@ print(beta_self_hosted_work.id)
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```python
+from anthropic import AnthropicAWS
+
+client = AnthropicAWS()
+beta_self_hosted_work = client.beta.environments.work.retrieve(
+    work_id="work_id",
+    environment_id="env_011CZkZ9X2dpNyB7HsEFoRfW",
+)
+print(beta_self_hosted_work.id)
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```python
+from anthropic import AnthropicGoogleCloud
+
+client = AnthropicGoogleCloud()
+beta_self_hosted_work = client.beta.environments.work.retrieve(
+    work_id="work_id",
+    environment_id="env_011CZkZ9X2dpNyB7HsEFoRfW",
+)
+print(beta_self_hosted_work.id)
+```
+
 ## Poll for Work
 
 `beta.environments.work.poll(environment_id, **kwargs) -> BetaSelfHostedWork`
@@ -554,6 +580,30 @@ print(beta_self_hosted_work)
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```python
+from anthropic import AnthropicAWS
+
+client = AnthropicAWS()
+beta_self_hosted_work = client.beta.environments.work.poll(
+    environment_id="env_011CZkZ9X2dpNyB7HsEFoRfW",
+)
+print(beta_self_hosted_work)
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```python
+from anthropic import AnthropicGoogleCloud
+
+client = AnthropicGoogleCloud()
+beta_self_hosted_work = client.beta.environments.work.poll(
+    environment_id="env_011CZkZ9X2dpNyB7HsEFoRfW",
+)
+print(beta_self_hosted_work)
+```
+
 ## Acknowledge Work
 
 `beta.environments.work.ack(work_id, **kwargs) -> BetaSelfHostedWork`
@@ -813,6 +863,32 @@ print(beta_self_hosted_work.id)
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```python
+from anthropic import AnthropicAWS
+
+client = AnthropicAWS()
+beta_self_hosted_work = client.beta.environments.work.ack(
+    work_id="work_id",
+    environment_id="env_011CZkZ9X2dpNyB7HsEFoRfW",
+)
+print(beta_self_hosted_work.id)
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```python
+from anthropic import AnthropicGoogleCloud
+
+client = AnthropicGoogleCloud()
+beta_self_hosted_work = client.beta.environments.work.ack(
+    work_id="work_id",
+    environment_id="env_011CZkZ9X2dpNyB7HsEFoRfW",
+)
+print(beta_self_hosted_work.id)
+```
+
 ## Record Heartbeat
 
 `beta.environments.work.heartbeat(work_id, **kwargs) -> BetaSelfHostedWorkHeartbeatResponse`
@@ -1029,6 +1105,32 @@ print(beta_self_hosted_work_heartbeat_response.last_heartbeat)
   "ttl_seconds": 0,
   "type": "work_heartbeat"
 }
+```
+
+### Example (Claude Platform on AWS)
+
+```python
+from anthropic import AnthropicAWS
+
+client = AnthropicAWS()
+beta_self_hosted_work_heartbeat_response = client.beta.environments.work.heartbeat(
+    work_id="work_id",
+    environment_id="env_011CZkZ9X2dpNyB7HsEFoRfW",
+)
+print(beta_self_hosted_work_heartbeat_response.last_heartbeat)
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```python
+from anthropic import AnthropicGoogleCloud
+
+client = AnthropicGoogleCloud()
+beta_self_hosted_work_heartbeat_response = client.beta.environments.work.heartbeat(
+    work_id="work_id",
+    environment_id="env_011CZkZ9X2dpNyB7HsEFoRfW",
+)
+print(beta_self_hosted_work_heartbeat_response.last_heartbeat)
 ```
 
 ## Stop Work
@@ -1312,6 +1414,32 @@ print(beta_self_hosted_work.id)
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```python
+from anthropic import AnthropicAWS
+
+client = AnthropicAWS()
+beta_self_hosted_work = client.beta.environments.work.stop(
+    work_id="work_id",
+    environment_id="env_011CZkZ9X2dpNyB7HsEFoRfW",
+)
+print(beta_self_hosted_work.id)
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```python
+from anthropic import AnthropicGoogleCloud
+
+client = AnthropicGoogleCloud()
+beta_self_hosted_work = client.beta.environments.work.stop(
+    work_id="work_id",
+    environment_id="env_011CZkZ9X2dpNyB7HsEFoRfW",
+)
+print(beta_self_hosted_work.id)
+```
+
 ## List Work Items
 
 `beta.environments.work.list(environment_id, **kwargs) -> SyncPageCursor[BetaSelfHostedWork]`
@@ -1582,6 +1710,32 @@ print(page.id)
   ],
   "next_page": "next_page"
 }
+```
+
+### Example (Claude Platform on AWS)
+
+```python
+from anthropic import AnthropicAWS
+
+client = AnthropicAWS()
+page = client.beta.environments.work.list(
+    environment_id="env_011CZkZ9X2dpNyB7HsEFoRfW",
+)
+page = page.data[0]
+print(page.id)
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```python
+from anthropic import AnthropicGoogleCloud
+
+client = AnthropicGoogleCloud()
+page = client.beta.environments.work.list(
+    environment_id="env_011CZkZ9X2dpNyB7HsEFoRfW",
+)
+page = page.data[0]
+print(page.id)
 ```
 
 ## Update Work Item
@@ -1870,6 +2024,34 @@ print(beta_self_hosted_work.id)
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```python
+from anthropic import AnthropicAWS
+
+client = AnthropicAWS()
+beta_self_hosted_work = client.beta.environments.work.update(
+    work_id="work_id",
+    environment_id="env_011CZkZ9X2dpNyB7HsEFoRfW",
+    metadata={"foo": "string"},
+)
+print(beta_self_hosted_work.id)
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```python
+from anthropic import AnthropicGoogleCloud
+
+client = AnthropicGoogleCloud()
+beta_self_hosted_work = client.beta.environments.work.update(
+    work_id="work_id",
+    environment_id="env_011CZkZ9X2dpNyB7HsEFoRfW",
+    metadata={"foo": "string"},
+)
+print(beta_self_hosted_work.id)
+```
+
 ## Get Queue Statistics
 
 `beta.environments.work.stats(environment_id, **kwargs) -> BetaSelfHostedWorkQueueStats`
@@ -2075,6 +2257,30 @@ print(beta_self_hosted_work_queue_stats.depth)
   "type": "work_queue_stats",
   "workers_polling": 0
 }
+```
+
+### Example (Claude Platform on AWS)
+
+```python
+from anthropic import AnthropicAWS
+
+client = AnthropicAWS()
+beta_self_hosted_work_queue_stats = client.beta.environments.work.stats(
+    environment_id="env_011CZkZ9X2dpNyB7HsEFoRfW",
+)
+print(beta_self_hosted_work_queue_stats.depth)
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```python
+from anthropic import AnthropicGoogleCloud
+
+client = AnthropicGoogleCloud()
+beta_self_hosted_work_queue_stats = client.beta.environments.work.stats(
+    environment_id="env_011CZkZ9X2dpNyB7HsEFoRfW",
+)
+print(beta_self_hosted_work_queue_stats.depth)
 ```
 
 ## Domain types

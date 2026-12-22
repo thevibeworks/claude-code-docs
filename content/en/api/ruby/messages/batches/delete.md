@@ -80,3 +80,27 @@ puts(deleted_message_batch)
   "type": "message_batch_deleted"
 }
 ```
+
+## Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+deleted_message_batch = anthropic.messages.batches.delete("message_batch_id")
+
+puts(deleted_message_batch)
+```
+
+## Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+deleted_message_batch = anthropic.messages.batches.delete("message_batch_id")
+
+puts(deleted_message_batch)
+```

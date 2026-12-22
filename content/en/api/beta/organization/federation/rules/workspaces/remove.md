@@ -152,6 +152,8 @@ Console session.
 
   - `"user-profiles-billing-2026-10-01"`
 
+  - `"resumption-2026-10-08"`
+
 ## Returns
 
 - `type: "federation_rule_workspace_deleted"`

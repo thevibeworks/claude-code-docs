@@ -161,6 +161,8 @@ Every request must include the beta header `anthropic-beta: ce-project-tags-2026
 
   - `"user-profiles-billing-2026-10-01"`
 
+  - `"resumption-2026-10-08"`
+
 ## Returns
 
 - `data: array of BetaProjectTagKey`

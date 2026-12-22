@@ -135,6 +135,8 @@ Delete File
 
   - `:"user-profiles-billing-2026-10-01"`
 
+  - `:"resumption-2026-10-08"`
+
 - `workspace_id: optional String` (header parameter)
 
   Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`).
@@ -194,4 +196,40 @@ puts(beta_deleted_file)
   "id": "file_011CNha8iCJcU1wXNR6q4V8w",
   "type": "file_deleted"
 }
+```
+
+## Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_deleted_file = anthropic.beta.files.delete("file_id")
+
+puts(beta_deleted_file)
+```
+
+## Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_deleted_file = anthropic.beta.files.delete("file_id")
+
+puts(beta_deleted_file)
+```
+
+## Example (Microsoft Foundry)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::FoundryClient.new
+
+beta_deleted_file = anthropic.beta.files.delete("file_id")
+
+puts(beta_deleted_file)
 ```

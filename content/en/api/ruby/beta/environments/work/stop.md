@@ -139,6 +139,8 @@ Stop a work item, initiating graceful or forced shutdown.
 
   - `:"user-profiles-billing-2026-10-01"`
 
+  - `:"resumption-2026-10-08"`
+
 - `workspace_id: optional String` (header parameter)
 
   Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`).
@@ -275,4 +277,34 @@ puts(beta_self_hosted_work)
   "stopped_at": "stopped_at",
   "type": "work"
 }
+```
+
+## Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_self_hosted_work = anthropic.beta.environments.work.stop(
+  "work_id",
+  environment_id: "env_011CZkZ9X2dpNyB7HsEFoRfW"
+)
+
+puts(beta_self_hosted_work)
+```
+
+## Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_self_hosted_work = anthropic.beta.environments.work.stop(
+  "work_id",
+  environment_id: "env_011CZkZ9X2dpNyB7HsEFoRfW"
+)
+
+puts(beta_self_hosted_work)
 ```

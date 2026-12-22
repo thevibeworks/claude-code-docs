@@ -86,7 +86,10 @@ Under **Tool policy**, switch each of the server's tools on or off, or leave it 
 
 * A tool you switch off is blocked, so Claude cannot use it.
 * A tool you switch on is available and [needs approval](https://claude.com/docs/third-party/claude-desktop/configuration.md#tool-permissions-for-managed-mcp-servers) each time Claude uses it, and members are not offered a lasting approval for it. Its permission control is locked, and hovering over it shows **Permission set by your admin**.
-* A tool you do not list is left to the member to turn on or off, and its approval prompts follow the member's own choices, which can include lasting approval. To return a listed tool to each member's control, remove its row.
+* A tool you do not list has no rule from your organization: nothing here blocks it or makes it ask first. When Claude uses it, the member's own choices decide whether Claude asks first, and can include lasting approval. To block a tool, list it and switch it off. To take your rule off a listed tool, remove its row.
+* A tool with the **Widget tool** badge is made for the connector's widgets, the interactive pages it shows in Claude Desktop. When you switch one on, Claude Desktop treats it like a tool you do not list.
+
+A widget can use an unlisted tool, or a tool that shows the badge and is switched on, without asking the member. It can't use any other listed tool, so a widget button that needs one fails. To let widgets use that tool, remove its row, which also removes your rule for it.
 
 A saved connector reaches members as described under [When changes take effect](https://claude.com/docs/government/config/overview.md#when-changes-take-effect).
 

@@ -397,6 +397,58 @@ func main() {
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+
+	"github.com/anthropics/anthropic-sdk-go/v2"
+	"github.com/anthropics/anthropic-sdk-go/v2/aws"
+)
+
+func main() {
+	client, err := aws.NewClient(context.TODO(), aws.ClientConfig{})
+	if err != nil {
+		panic(err.Error())
+	}
+	page, err := client.Models.List(context.TODO(), anthropic.ModelListParams{})
+	if err != nil {
+		panic(err.Error())
+	}
+	fmt.Printf("%+v\n", page)
+}
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+
+	"github.com/anthropics/anthropic-sdk-go/v2"
+	"github.com/anthropics/anthropic-sdk-go/v2/googlecloud"
+)
+
+func main() {
+	client, err := googlecloud.NewClient(context.TODO(), googlecloud.ClientConfig{})
+	if err != nil {
+		panic(err.Error())
+	}
+	page, err := client.Models.List(context.TODO(), anthropic.ModelListParams{})
+	if err != nil {
+		panic(err.Error())
+	}
+	fmt.Printf("%+v\n", page)
+}
+```
+
 ## Get a Model
 
 `client.Models.Get(ctx, modelID, query) (*ModelInfo, error)`
@@ -759,6 +811,66 @@ func main() {
   "max_tokens": 0,
   "retires_at": "2019-12-27T18:11:19.117Z",
   "type": "model"
+}
+```
+
+### Example (Claude Platform on AWS)
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+
+	"github.com/anthropics/anthropic-sdk-go/v2"
+	"github.com/anthropics/anthropic-sdk-go/v2/aws"
+)
+
+func main() {
+	client, err := aws.NewClient(context.TODO(), aws.ClientConfig{})
+	if err != nil {
+		panic(err.Error())
+	}
+	modelInfo, err := client.Models.Get(
+		context.TODO(),
+		"model_id",
+		anthropic.ModelGetParams{},
+	)
+	if err != nil {
+		panic(err.Error())
+	}
+	fmt.Printf("%+v\n", modelInfo.ID)
+}
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+
+	"github.com/anthropics/anthropic-sdk-go/v2"
+	"github.com/anthropics/anthropic-sdk-go/v2/googlecloud"
+)
+
+func main() {
+	client, err := googlecloud.NewClient(context.TODO(), googlecloud.ClientConfig{})
+	if err != nil {
+		panic(err.Error())
+	}
+	modelInfo, err := client.Models.Get(
+		context.TODO(),
+		"model_id",
+		anthropic.ModelGetParams{},
+	)
+	if err != nil {
+		panic(err.Error())
+	}
+	fmt.Printf("%+v\n", modelInfo.ID)
 }
 ```
 

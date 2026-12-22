@@ -2007,6 +2007,40 @@ print(beta_managed_agents_agent.id)
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```python
+from anthropic import AnthropicAWS
+
+client = AnthropicAWS()
+beta_managed_agents_agent = client.beta.agents.create(
+    model={
+        "id": "claude-opus-5-5",
+        "effort": "high",
+        "speed": "standard",
+    },
+    name="My First Agent",
+)
+print(beta_managed_agents_agent.id)
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```python
+from anthropic import AnthropicGoogleCloud
+
+client = AnthropicGoogleCloud()
+beta_managed_agents_agent = client.beta.agents.create(
+    model={
+        "id": "claude-opus-5-5",
+        "effort": "high",
+        "speed": "standard",
+    },
+    name="My First Agent",
+)
+print(beta_managed_agents_agent.id)
+```
+
 ## List Agents
 
 `beta.agents.list(**kwargs) -> SyncPageCursor[BetaManagedAgentsAgent]`
@@ -3060,6 +3094,28 @@ print(page.id)
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```python
+from anthropic import AnthropicAWS
+
+client = AnthropicAWS()
+page = client.beta.agents.list()
+page = page.data[0]
+print(page.id)
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```python
+from anthropic import AnthropicGoogleCloud
+
+client = AnthropicGoogleCloud()
+page = client.beta.agents.list()
+page = page.data[0]
+print(page.id)
+```
+
 ## Get Agent
 
 `beta.agents.retrieve(agent_id, **kwargs) -> BetaManagedAgentsAgent`
@@ -4091,6 +4147,30 @@ print(beta_managed_agents_agent.id)
   "updated_at": "2026-03-15T10:00:00Z",
   "version": 1
 }
+```
+
+### Example (Claude Platform on AWS)
+
+```python
+from anthropic import AnthropicAWS
+
+client = AnthropicAWS()
+beta_managed_agents_agent = client.beta.agents.retrieve(
+    agent_id="agent_011CZkYpogX7uDKUyvBTophP",
+)
+print(beta_managed_agents_agent.id)
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```python
+from anthropic import AnthropicGoogleCloud
+
+client = AnthropicGoogleCloud()
+beta_managed_agents_agent = client.beta.agents.retrieve(
+    agent_id="agent_011CZkYpogX7uDKUyvBTophP",
+)
+print(beta_managed_agents_agent.id)
 ```
 
 ## Update Agent
@@ -6099,6 +6179,32 @@ print(beta_managed_agents_agent.id)
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```python
+from anthropic import AnthropicAWS
+
+client = AnthropicAWS()
+beta_managed_agents_agent = client.beta.agents.update(
+    agent_id="agent_011CZkYpogX7uDKUyvBTophP",
+    description="updated",
+)
+print(beta_managed_agents_agent.id)
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```python
+from anthropic import AnthropicGoogleCloud
+
+client = AnthropicGoogleCloud()
+beta_managed_agents_agent = client.beta.agents.update(
+    agent_id="agent_011CZkYpogX7uDKUyvBTophP",
+    description="updated",
+)
+print(beta_managed_agents_agent.id)
+```
+
 ## Archive Agent
 
 `beta.agents.archive(agent_id, **kwargs) -> BetaManagedAgentsAgent`
@@ -7124,6 +7230,30 @@ print(beta_managed_agents_agent.id)
   "updated_at": "2026-03-15T10:00:00Z",
   "version": 1
 }
+```
+
+### Example (Claude Platform on AWS)
+
+```python
+from anthropic import AnthropicAWS
+
+client = AnthropicAWS()
+beta_managed_agents_agent = client.beta.agents.archive(
+    agent_id="agent_011CZkYpogX7uDKUyvBTophP",
+)
+print(beta_managed_agents_agent.id)
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```python
+from anthropic import AnthropicGoogleCloud
+
+client = AnthropicGoogleCloud()
+beta_managed_agents_agent = client.beta.agents.archive(
+    agent_id="agent_011CZkYpogX7uDKUyvBTophP",
+)
+print(beta_managed_agents_agent.id)
 ```
 
 ## Domain types
@@ -14671,4 +14801,30 @@ print(page.id)
   ],
   "next_page": "next_page"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```python
+from anthropic import AnthropicAWS
+
+client = AnthropicAWS()
+page = client.beta.agents.versions.list(
+    agent_id="agent_011CZkYpogX7uDKUyvBTophP",
+)
+page = page.data[0]
+print(page.id)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```python
+from anthropic import AnthropicGoogleCloud
+
+client = AnthropicGoogleCloud()
+page = client.beta.agents.versions.list(
+    agent_id="agent_011CZkYpogX7uDKUyvBTophP",
+)
+page = page.data[0]
+print(page.id)
 ```

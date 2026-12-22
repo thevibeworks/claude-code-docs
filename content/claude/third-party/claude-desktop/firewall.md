@@ -52,7 +52,7 @@ If devices connect through a proxy, see [Network proxy](https://claude.com/docs/
 Claude Desktop on 3P has two independent network boundaries:
 
 * **Perimeter firewall**: your corporate network controls what the device can reach. Allow [the app's hosts](#build-your-allowlist) on this firewall.
-* **Agent egress allowlist**: the [`coworkEgressAllowedHosts`](https://claude.com/docs/third-party/claude-desktop/configuration#coworkegressallowedhosts) key controls what the agent's web-fetch and shell tools can reach. A host that the key allows still isn't reachable if your perimeter firewall blocks it.
+* **Agent egress allowlist**: the [`allowedEgressHosts`](https://claude.com/docs/third-party/claude-desktop/configuration#allowedegresshosts) key controls what the agent's web-fetch and shell tools can reach. A host that the key allows still isn't reachable if your perimeter firewall blocks it.
 
 The agent egress allowlist doesn't limit all traffic from a device, and the diagram shows only the main cases. For where the key applies, see [Web Fetch](https://claude.com/docs/third-party/claude-desktop/web-tools.md#web-fetch) and [How the egress allowlist applies in Code sessions](https://claude.com/docs/third-party/claude-desktop/web-tools.md#how-the-egress-allowlist-applies-in-code-sessions).
 
@@ -211,11 +211,11 @@ Allow these hosts, and the [hosts that the **Egress** list can leave out](#hosts
 | Required when | Host |
 | - | - |
 | [OpenTelemetry export](https://claude.com/docs/third-party/claude-desktop/telemetry-export.md) is configured | Host of `otlpEndpoint` |
-| Python-based desktop extensions are enabled | `github.com`, `objects.githubusercontent.com`, `pypi.org`, `files.pythonhosted.org` |
-| Managed MCP servers are configured | Hosts of each entry in `managedMcpServers` (server URL, plus `oauth.authorizationServer` and `login.microsoftonline.com` if configured) |
+| Python-based desktop extensions are enabled | `github.com`, `objects.githubusercontent.com`, `release-assets.githubusercontent.com`, `pypi.org`, `files.pythonhosted.org` |
+| Managed MCP servers are configured | Hosts of each entry in `managedMcpServers` (server URL, plus `oauth.authorizationServer` and `login.microsoftonline.com` if configured, and `gmail.googleapis.com` for Google's Gmail server) |
 | The [remote Microsoft 365 connector](https://claude.com/docs/third-party/claude-desktop/connectors-m365-remote.md) is configured | See [Allow the required network hosts](https://claude.com/docs/third-party/claude-desktop/connectors-m365-remote.md#allow-the-required-network-hosts) |
 | [Built-in web search](https://claude.com/docs/third-party/claude-desktop/web-tools.md#built-in-web-search) is configured | Search provider host of a built-in `websearch` server (`api.search.brave.com`, `api.tavily.com`, `api.exa.ai`, or the host of your `customUrl`) |
-| Sandbox web access is configured | Hosts in `coworkEgressAllowedHosts` |
+| Sandbox web access is configured | Hosts in `allowedEgressHosts` |
 | [Code](https://claude.com/docs/third-party/claude-desktop/code.md) sessions can use Web Fetch and [`skipWebFetchPreflight`](https://claude.com/docs/third-party/claude-desktop/configuration#skipwebfetchpreflight) is not `true` | `api.anthropic.com`, for Claude Code's Web Fetch [domain check](https://claude.com/docs/third-party/claude-desktop/web-tools.md#web-fetch) |
 | The [built-in browser](https://claude.com/docs/third-party/claude-desktop/browser.md) is turned on (`builtinBrowserEnabled` set to `true`) | `releases.claude.com`, for its [site safety check](https://claude.com/docs/third-party/claude-desktop/browser.md#site-safety-check) |
 | [SSH remote sessions](https://claude.com/docs/third-party/claude-desktop/ssh-remote-sessions.md) are enabled (`sshHostAllowlist` set) | `downloads.claude.ai`. See [Network access](https://claude.com/docs/third-party/claude-desktop/ssh-hosts.md#network-access) for what devices and hosts download, and for the offline installer. |
@@ -254,7 +254,7 @@ The virtual machine that runs the shell commands of tasks checks these hosts for
 | `archive.ubuntu.com`, `security.ubuntu.com` | HTTPS, port 443 | Ubuntu updates on x64 devices |
 | `ports.ubuntu.com` | HTTPS, port 443 | Ubuntu updates on Arm devices, including Macs with Apple silicon |
 
-These requests connect directly from the device. They don't use your [proxy](https://claude.com/docs/third-party/claude-desktop/network-proxy.md#what-is-and-is-not-routed), and `coworkEgressAllowedHosts` doesn't limit them. If your firewall blocks the hosts, tasks keep working, and the virtual machine's operating system gets updates only when a Claude Desktop update brings a new version of the virtual machine.
+These requests connect directly from the device. They don't use your [proxy](https://claude.com/docs/third-party/claude-desktop/network-proxy.md#what-is-and-is-not-routed), and `allowedEgressHosts` doesn't limit them. If your firewall blocks the hosts, tasks keep working, and the virtual machine's operating system gets updates only when a Claude Desktop update brings a new version of the virtual machine.
 
 Earlier versions differ:
 

@@ -135,6 +135,8 @@ Delete File
 
   - `"user-profiles-billing-2026-10-01"`
 
+  - `"resumption-2026-10-08"`
+
 - `workspace_id: Optional[str]` (header parameter)
 
   Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`).
@@ -201,4 +203,40 @@ print(beta_deleted_file.id)
   "id": "file_011CNha8iCJcU1wXNR6q4V8w",
   "type": "file_deleted"
 }
+```
+
+## Example (Claude Platform on AWS)
+
+```python
+from anthropic import AnthropicAWS
+
+client = AnthropicAWS()
+beta_deleted_file = client.beta.files.delete(
+    file_id="file_id",
+)
+print(beta_deleted_file.id)
+```
+
+## Example (Google Cloud, Anthropic managed)
+
+```python
+from anthropic import AnthropicGoogleCloud
+
+client = AnthropicGoogleCloud()
+beta_deleted_file = client.beta.files.delete(
+    file_id="file_id",
+)
+print(beta_deleted_file.id)
+```
+
+## Example (Microsoft Foundry)
+
+```python
+from anthropic import AnthropicFoundry
+
+client = AnthropicFoundry()
+beta_deleted_file = client.beta.files.delete(
+    file_id="file_id",
+)
+print(beta_deleted_file.id)
 ```

@@ -177,6 +177,56 @@ url: https://platform.claude.com/docs/en/api/ruby/beta
 
   - `error_code: :cmek_operation_unsupported`
 
+### Beta Credential Already Exists Error Details
+
+- `class BetaCredentialAlreadyExistsErrorDetails`
+
+  - `credential_id: String`
+
+    That credential's identifier, starting with `apc_`.
+
+  - `error_code: :credential_already_exists`
+
+### Beta Credential Auth Required Error Details
+
+- `class BetaCredentialAuthRequiredErrorDetails`
+
+  - `error_code: :credential_auth_required`
+
+### Beta Credential Host In Use Error Details
+
+- `class BetaCredentialHostInUseErrorDetails`
+
+  - `credential_id: String`
+
+    That credential's identifier, starting with `apc_`.
+
+  - `error_code: :credential_host_in_use`
+
+### Beta Credential Host Not Allowed Error Details
+
+- `class BetaCredentialHostNotAllowedErrorDetails`
+
+  - `error_code: :credential_host_not_allowed`
+
+### Beta Credential Host Restricted Error Details
+
+- `class BetaCredentialHostRestrictedErrorDetails`
+
+  - `error_code: :credential_host_restricted`
+
+### Beta Credential Limit Exceeded Error Details
+
+- `class BetaCredentialLimitExceededErrorDetails`
+
+  - `error_code: :credential_limit_exceeded`
+
+### Beta Credential Read Only Error Details
+
+- `class BetaCredentialReadOnlyErrorDetails`
+
+  - `error_code: :credential_read_only`
+
 ### Beta Currency
 
 - `type BetaCurrency = :USD`
@@ -571,6 +621,76 @@ HTTP status 400, error code `cmek_operation_unsupported`
 
     - `error_code: :cmek_operation_unsupported`
 
+### BetaCredentialAuthRequiredError
+
+HTTP status 400, error code `credential_auth_required`
+
+- `class BetaCredentialAuthRequiredError < Anthropic::Errors::BadRequestError`
+
+  The update lets the credential match a request that it did not match before, or changes a setting in `auth`, and leaves the secret out.
+
+  - `error_code: :credential_auth_required`
+
+  - `details: BetaCredentialAuthRequiredErrorDetails`
+
+    - `error_code: :credential_auth_required`
+
+### BetaCredentialHostNotAllowedError
+
+HTTP status 400, error code `credential_host_not_allowed`
+
+- `class BetaCredentialHostNotAllowedError < Anthropic::Errors::BadRequestError`
+
+  The request includes a host that no credential may reach.
+
+  - `error_code: :credential_host_not_allowed`
+
+  - `details: BetaCredentialHostNotAllowedErrorDetails`
+
+    - `error_code: :credential_host_not_allowed`
+
+### BetaCredentialHostRestrictedError
+
+HTTP status 400, error code `credential_host_restricted`
+
+- `class BetaCredentialHostRestrictedError < Anthropic::Errors::BadRequestError`
+
+  The organization has a network rule that blocks requests to a host in the request or requires approval for them.
+
+  - `error_code: :credential_host_restricted`
+
+  - `details: BetaCredentialHostRestrictedErrorDetails`
+
+    - `error_code: :credential_host_restricted`
+
+### BetaCredentialLimitExceededError
+
+HTTP status 400, error code `credential_limit_exceeded`
+
+- `class BetaCredentialLimitExceededError < Anthropic::Errors::BadRequestError`
+
+  The Bundle holds as many credentials as it can. Only a create returns this.
+
+  - `error_code: :credential_limit_exceeded`
+
+  - `details: BetaCredentialLimitExceededErrorDetails`
+
+    - `error_code: :credential_limit_exceeded`
+
+### BetaCredentialReadOnlyError
+
+HTTP status 400, error code `credential_read_only`
+
+- `class BetaCredentialReadOnlyError < Anthropic::Errors::BadRequestError`
+
+  The credential is read-only: it is changed in claude.ai.
+
+  - `error_code: :credential_read_only`
+
+  - `details: BetaCredentialReadOnlyErrorDetails`
+
+    - `error_code: :credential_read_only`
+
 ### BetaExternalKeyNotFoundError
 
 HTTP status 400, error code `external_key_not_found`
@@ -724,6 +844,42 @@ HTTP status 403, error code `remote_sessions_not_enabled`
   - `details: BetaRemoteSessionsNotEnabledErrorDetails`
 
     - `error_code: :remote_sessions_not_enabled`
+
+### BetaCredentialAlreadyExistsError
+
+HTTP status 409, error code `credential_already_exists`
+
+- `class BetaCredentialAlreadyExistsError < Anthropic::Errors::ConflictError`
+
+  Another credential of the Bundle has the same `allowed_hosts` and `path_prefixes`.
+
+  - `error_code: :credential_already_exists`
+
+  - `details: BetaCredentialAlreadyExistsErrorDetails`
+
+    - `credential_id: String`
+
+      That credential's identifier, starting with `apc_`.
+
+    - `error_code: :credential_already_exists`
+
+### BetaCredentialHostInUseError
+
+HTTP status 409, error code `credential_host_in_use`
+
+- `class BetaCredentialHostInUseError < Anthropic::Errors::ConflictError`
+
+  `allowed_hosts` covers a host that a read-only credential of the Bundle also covers.
+
+  - `error_code: :credential_host_in_use`
+
+  - `details: BetaCredentialHostInUseErrorDetails`
+
+    - `credential_id: String`
+
+      That credential's identifier, starting with `apc_`.
+
+    - `error_code: :credential_host_in_use`
 
 ### BetaGCPProjectControlledByAnotherOrganizationError
 
@@ -1271,6 +1427,30 @@ puts(page)
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+page = anthropic.beta.models.list
+
+puts(page)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+page = anthropic.beta.models.list
+
+puts(page)
+```
+
 ### Get a Model
 
 `beta.models.retrieve(model_id, **kwargs) -> BetaModelInfo`
@@ -1756,6 +1936,30 @@ puts(beta_model_info)
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_model_info = anthropic.beta.models.retrieve("model_id")
+
+puts(beta_model_info)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_model_info = anthropic.beta.models.retrieve("model_id")
+
+puts(beta_model_info)
+```
+
 ## Beta › Messages
 
 ### Create a Message
@@ -1805,6 +2009,70 @@ result = anthropic.beta.messages.stream(
   max_tokens: 1024,
   messages: [{content: "Hello, world", role: :user}],
   model: :"anthropic.claude-opus-5-5"
+)
+
+puts(result)
+```
+
+##### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+result = anthropic.beta.messages.stream(
+  max_tokens: 1024,
+  messages: [{content: "Hello, world", role: :user}],
+  model: Anthropic::Model::CLAUDE_OPUS_5_5
+)
+
+puts(result)
+```
+
+##### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+result = anthropic.beta.messages.stream(
+  max_tokens: 1024,
+  messages: [{content: "Hello, world", role: :user}],
+  model: Anthropic::Model::CLAUDE_OPUS_5_5
+)
+
+puts(result)
+```
+
+##### Example (Microsoft Foundry)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::FoundryClient.new
+
+result = anthropic.beta.messages.stream(
+  max_tokens: 1024,
+  messages: [{content: "Hello, world", role: :user}],
+  model: Anthropic::Model::CLAUDE_OPUS_5_5
+)
+
+puts(result)
+```
+
+##### Example (Google Cloud, Google managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::VertexClient.new(region: "global")
+
+result = anthropic.beta.messages.stream(
+  max_tokens: 1024,
+  messages: [{content: "Hello, world", role: :user}],
+  model: Anthropic::Model::CLAUDE_OPUS_5_5
 )
 
 puts(result)
@@ -10543,6 +10811,70 @@ beta_message = anthropic.beta.messages.create(
 puts(beta_message)
 ```
 
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_message = anthropic.beta.messages.create(
+  max_tokens: 1024,
+  messages: [{content: "Hello, world", role: :user}],
+  model: Anthropic::Model::CLAUDE_OPUS_5_5
+)
+
+puts(beta_message)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_message = anthropic.beta.messages.create(
+  max_tokens: 1024,
+  messages: [{content: "Hello, world", role: :user}],
+  model: Anthropic::Model::CLAUDE_OPUS_5_5
+)
+
+puts(beta_message)
+```
+
+#### Example (Microsoft Foundry)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::FoundryClient.new
+
+beta_message = anthropic.beta.messages.create(
+  max_tokens: 1024,
+  messages: [{content: "Hello, world", role: :user}],
+  model: Anthropic::Model::CLAUDE_OPUS_5_5
+)
+
+puts(beta_message)
+```
+
+#### Example (Google Cloud, Google managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::VertexClient.new(region: "global")
+
+beta_message = anthropic.beta.messages.create(
+  max_tokens: 1024,
+  messages: [{content: "Hello, world", role: :user}],
+  model: Anthropic::Model::CLAUDE_OPUS_5_5
+)
+
+puts(beta_message)
+```
+
 ### Count tokens in a Message
 
 `beta.messages.count_tokens(**kwargs) -> BetaMessageTokensCount`
@@ -14844,6 +15176,66 @@ anthropic = Anthropic::BedrockMantleClient.new
 beta_message_tokens_count = anthropic.beta.messages.count_tokens(
   messages: [{content: "Hello, world", role: :user}],
   model: :"anthropic.claude-opus-5-5"
+)
+
+puts(beta_message_tokens_count)
+```
+
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_message_tokens_count = anthropic.beta.messages.count_tokens(
+  messages: [{content: "Hello, world", role: :user}],
+  model: Anthropic::Model::CLAUDE_OPUS_5_5
+)
+
+puts(beta_message_tokens_count)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_message_tokens_count = anthropic.beta.messages.count_tokens(
+  messages: [{content: "Hello, world", role: :user}],
+  model: Anthropic::Model::CLAUDE_OPUS_5_5
+)
+
+puts(beta_message_tokens_count)
+```
+
+#### Example (Microsoft Foundry)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::FoundryClient.new
+
+beta_message_tokens_count = anthropic.beta.messages.count_tokens(
+  messages: [{content: "Hello, world", role: :user}],
+  model: Anthropic::Model::CLAUDE_OPUS_5_5
+)
+
+puts(beta_message_tokens_count)
+```
+
+#### Example (Google Cloud, Google managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::VertexClient.new(region: "global")
+
+beta_message_tokens_count = anthropic.beta.messages.count_tokens(
+  messages: [{content: "Hello, world", role: :user}],
+  model: Anthropic::Model::CLAUDE_OPUS_5_5
 )
 
 puts(beta_message_tokens_count)
@@ -19429,6 +19821,52 @@ puts(beta_message_batch)
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_message_batch = anthropic.beta.messages.batches.create(
+  requests: [
+    {
+      custom_id: "my-custom-id-1",
+      params: {
+        max_tokens: 1024,
+        messages: [{content: "Hello, world", role: :user}],
+        model: Anthropic::Model::CLAUDE_OPUS_5_5
+      }
+    }
+  ]
+)
+
+puts(beta_message_batch)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_message_batch = anthropic.beta.messages.batches.create(
+  requests: [
+    {
+      custom_id: "my-custom-id-1",
+      params: {
+        max_tokens: 1024,
+        messages: [{content: "Hello, world", role: :user}],
+        model: Anthropic::Model::CLAUDE_OPUS_5_5
+      }
+    }
+  ]
+)
+
+puts(beta_message_batch)
+```
+
 ### Retrieve a Message Batch
 
 `beta.messages.batches.retrieve(message_batch_id, **kwargs) -> BetaMessageBatch`
@@ -19712,6 +20150,30 @@ puts(beta_message_batch)
   "results_url": "https://api.anthropic.com/v1/messages/batches/msgbatch_013Zva2CMHLNnXjNJJKqJ2EF/results",
   "type": "message_batch"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_message_batch = anthropic.beta.messages.batches.retrieve("message_batch_id")
+
+puts(beta_message_batch)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_message_batch = anthropic.beta.messages.batches.retrieve("message_batch_id")
+
+puts(beta_message_batch)
 ```
 
 ### List Message Batches
@@ -20018,6 +20480,30 @@ puts(page)
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+page = anthropic.beta.messages.batches.list
+
+puts(page)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+page = anthropic.beta.messages.batches.list
+
+puts(page)
+```
+
 ### Cancel a Message Batch
 
 `beta.messages.batches.cancel(message_batch_id, **kwargs) -> BetaMessageBatch`
@@ -20305,6 +20791,30 @@ puts(beta_message_batch)
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_message_batch = anthropic.beta.messages.batches.cancel("message_batch_id")
+
+puts(beta_message_batch)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_message_batch = anthropic.beta.messages.batches.cancel("message_batch_id")
+
+puts(beta_message_batch)
+```
+
 ### Delete a Message Batch
 
 `beta.messages.batches.delete(message_batch_id, **kwargs) -> BetaDeletedMessageBatch`
@@ -20499,6 +21009,30 @@ puts(beta_deleted_message_batch)
   "message_batch_id": "msgbatch_013Zva2CMHLNnXjNJJKqJ2EF",
   "type": "message_batch_deleted"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_deleted_message_batch = anthropic.beta.messages.batches.delete("message_batch_id")
+
+puts(beta_deleted_message_batch)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_deleted_message_batch = anthropic.beta.messages.batches.delete("message_batch_id")
+
+puts(beta_deleted_message_batch)
 ```
 
 ### Retrieve Message Batch results
@@ -24582,6 +25116,34 @@ stream.each do |batch|
 end
 ```
 
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+stream = anthropic.beta.messages.batches.results_streaming("message_batch_id")
+
+stream.each do |batch|
+  puts(batch)
+end
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+stream = anthropic.beta.messages.batches.results_streaming("message_batch_id")
+
+stream.each do |batch|
+  puts(batch)
+end
+```
+
 ## Beta › Agents
 
 ### Create Agent
@@ -26575,6 +27137,36 @@ puts(beta_managed_agents_agent)
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_managed_agents_agent = anthropic.beta.agents.create(
+  model: {id: Anthropic::Beta::BetaManagedAgentsModel::CLAUDE_OPUS_5_5},
+  name: "My First Agent"
+)
+
+puts(beta_managed_agents_agent)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_managed_agents_agent = anthropic.beta.agents.create(
+  model: {id: Anthropic::Beta::BetaManagedAgentsModel::CLAUDE_OPUS_5_5},
+  name: "My First Agent"
+)
+
+puts(beta_managed_agents_agent)
+```
+
 ### List Agents
 
 `beta.agents.list(**kwargs) -> PageCursor<BetaManagedAgentsAgent>`
@@ -27624,6 +28216,30 @@ puts(page)
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+page = anthropic.beta.agents.list
+
+puts(page)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+page = anthropic.beta.agents.list
+
+puts(page)
+```
+
 ### Get Agent
 
 `beta.agents.retrieve(agent_id, **kwargs) -> BetaManagedAgentsAgent`
@@ -28650,6 +29266,30 @@ puts(beta_managed_agents_agent)
   "updated_at": "2026-03-15T10:00:00Z",
   "version": 1
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_managed_agents_agent = anthropic.beta.agents.retrieve("agent_011CZkYpogX7uDKUyvBTophP")
+
+puts(beta_managed_agents_agent)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_managed_agents_agent = anthropic.beta.agents.retrieve("agent_011CZkYpogX7uDKUyvBTophP")
+
+puts(beta_managed_agents_agent)
 ```
 
 ### Update Agent
@@ -30650,6 +31290,30 @@ puts(beta_managed_agents_agent)
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_managed_agents_agent = anthropic.beta.agents.update("agent_011CZkYpogX7uDKUyvBTophP")
+
+puts(beta_managed_agents_agent)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_managed_agents_agent = anthropic.beta.agents.update("agent_011CZkYpogX7uDKUyvBTophP")
+
+puts(beta_managed_agents_agent)
+```
+
 ### Archive Agent
 
 `beta.agents.archive(agent_id, **kwargs) -> BetaManagedAgentsAgent`
@@ -31670,6 +32334,30 @@ puts(beta_managed_agents_agent)
   "updated_at": "2026-03-15T10:00:00Z",
   "version": 1
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_managed_agents_agent = anthropic.beta.agents.archive("agent_011CZkYpogX7uDKUyvBTophP")
+
+puts(beta_managed_agents_agent)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_managed_agents_agent = anthropic.beta.agents.archive("agent_011CZkYpogX7uDKUyvBTophP")
+
+puts(beta_managed_agents_agent)
 ```
 
 ## Beta › Agents › Versions
@@ -32711,6 +33399,30 @@ puts(page)
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+page = anthropic.beta.agents.versions.list("agent_011CZkYpogX7uDKUyvBTophP")
+
+puts(page)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+page = anthropic.beta.agents.versions.list("agent_011CZkYpogX7uDKUyvBTophP")
+
+puts(page)
+```
+
 ## Beta › Environments
 
 ### Create Environment
@@ -33158,6 +33870,30 @@ puts(beta_environment)
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_environment = anthropic.beta.environments.create(name: "python-data-analysis")
+
+puts(beta_environment)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_environment = anthropic.beta.environments.create(name: "python-data-analysis")
+
+puts(beta_environment)
+```
+
 ### List Environments
 
 `beta.environments.list(**kwargs) -> PageCursor<BetaEnvironment>`
@@ -33504,6 +34240,30 @@ puts(page)
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+page = anthropic.beta.environments.list
+
+puts(page)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+page = anthropic.beta.environments.list
+
+puts(page)
+```
+
 ### Get Environment
 
 `beta.environments.retrieve(environment_id, **kwargs) -> BetaEnvironment`
@@ -33831,6 +34591,30 @@ puts(beta_environment)
   "updated_at": "2026-03-15T10:00:00Z",
   "scope": "organization"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_environment = anthropic.beta.environments.retrieve("env_011CZkZ9X2dpNyB7HsEFoRfW")
+
+puts(beta_environment)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_environment = anthropic.beta.environments.retrieve("env_011CZkZ9X2dpNyB7HsEFoRfW")
+
+puts(beta_environment)
 ```
 
 ### Update Environment
@@ -34288,6 +35072,30 @@ puts(beta_environment)
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_environment = anthropic.beta.environments.update("env_011CZkZ9X2dpNyB7HsEFoRfW")
+
+puts(beta_environment)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_environment = anthropic.beta.environments.update("env_011CZkZ9X2dpNyB7HsEFoRfW")
+
+puts(beta_environment)
+```
+
 ### Delete Environment
 
 `beta.environments.delete(environment_id, **kwargs) -> BetaEnvironmentDeleteResponse`
@@ -34476,6 +35284,30 @@ puts(beta_environment_delete_response)
   "environment_id": "env_011CZkZ9X2dpNyB7HsEFoRfW",
   "type": "environment_deleted"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_environment_delete_response = anthropic.beta.environments.delete("env_011CZkZ9X2dpNyB7HsEFoRfW")
+
+puts(beta_environment_delete_response)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_environment_delete_response = anthropic.beta.environments.delete("env_011CZkZ9X2dpNyB7HsEFoRfW")
+
+puts(beta_environment_delete_response)
 ```
 
 ### Archive Environment
@@ -34807,6 +35639,30 @@ puts(beta_environment)
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_environment = anthropic.beta.environments.archive("env_011CZkZ9X2dpNyB7HsEFoRfW")
+
+puts(beta_environment)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_environment = anthropic.beta.environments.archive("env_011CZkZ9X2dpNyB7HsEFoRfW")
+
+puts(beta_environment)
+```
+
 ## Beta › Environments › Work
 
 ### Get Work Item
@@ -35081,6 +35937,36 @@ puts(beta_self_hosted_work)
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_self_hosted_work = anthropic.beta.environments.work.retrieve(
+  "work_id",
+  environment_id: "env_011CZkZ9X2dpNyB7HsEFoRfW"
+)
+
+puts(beta_self_hosted_work)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_self_hosted_work = anthropic.beta.environments.work.retrieve(
+  "work_id",
+  environment_id: "env_011CZkZ9X2dpNyB7HsEFoRfW"
+)
+
+puts(beta_self_hosted_work)
+```
+
 ### Poll for Work
 
 `beta.environments.work.poll(environment_id, **kwargs) -> BetaSelfHostedWork | nil`
@@ -35346,6 +36232,30 @@ puts(beta_self_hosted_work)
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_self_hosted_work = anthropic.beta.environments.work.poll("env_011CZkZ9X2dpNyB7HsEFoRfW")
+
+puts(beta_self_hosted_work)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_self_hosted_work = anthropic.beta.environments.work.poll("env_011CZkZ9X2dpNyB7HsEFoRfW")
+
+puts(beta_self_hosted_work)
+```
+
 ### Acknowledge Work
 
 `beta.environments.work.ack(work_id, **kwargs) -> BetaSelfHostedWork`
@@ -35600,6 +36510,36 @@ puts(beta_self_hosted_work)
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_self_hosted_work = anthropic.beta.environments.work.ack(
+  "work_id",
+  environment_id: "env_011CZkZ9X2dpNyB7HsEFoRfW"
+)
+
+puts(beta_self_hosted_work)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_self_hosted_work = anthropic.beta.environments.work.ack(
+  "work_id",
+  environment_id: "env_011CZkZ9X2dpNyB7HsEFoRfW"
+)
+
+puts(beta_self_hosted_work)
+```
+
 ### Record Heartbeat
 
 `beta.environments.work.heartbeat(work_id, **kwargs) -> BetaSelfHostedWorkHeartbeatResponse`
@@ -35811,6 +36751,36 @@ puts(beta_self_hosted_work_heartbeat_response)
   "ttl_seconds": 0,
   "type": "work_heartbeat"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_self_hosted_work_heartbeat_response = anthropic.beta.environments.work.heartbeat(
+  "work_id",
+  environment_id: "env_011CZkZ9X2dpNyB7HsEFoRfW"
+)
+
+puts(beta_self_hosted_work_heartbeat_response)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_self_hosted_work_heartbeat_response = anthropic.beta.environments.work.heartbeat(
+  "work_id",
+  environment_id: "env_011CZkZ9X2dpNyB7HsEFoRfW"
+)
+
+puts(beta_self_hosted_work_heartbeat_response)
 ```
 
 ### Stop Work
@@ -36087,6 +37057,36 @@ puts(beta_self_hosted_work)
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_self_hosted_work = anthropic.beta.environments.work.stop(
+  "work_id",
+  environment_id: "env_011CZkZ9X2dpNyB7HsEFoRfW"
+)
+
+puts(beta_self_hosted_work)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_self_hosted_work = anthropic.beta.environments.work.stop(
+  "work_id",
+  environment_id: "env_011CZkZ9X2dpNyB7HsEFoRfW"
+)
+
+puts(beta_self_hosted_work)
+```
+
 ### List Work Items
 
 `beta.environments.work.list(environment_id, **kwargs) -> PageCursor<BetaSelfHostedWork>`
@@ -36349,6 +37349,30 @@ puts(page)
   ],
   "next_page": "next_page"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+page = anthropic.beta.environments.work.list("env_011CZkZ9X2dpNyB7HsEFoRfW")
+
+puts(page)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+page = anthropic.beta.environments.work.list("env_011CZkZ9X2dpNyB7HsEFoRfW")
+
+puts(page)
 ```
 
 ### Update Work Item
@@ -36632,6 +37656,38 @@ puts(beta_self_hosted_work)
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_self_hosted_work = anthropic.beta.environments.work.update(
+  "work_id",
+  environment_id: "env_011CZkZ9X2dpNyB7HsEFoRfW",
+  metadata: {foo: "string"}
+)
+
+puts(beta_self_hosted_work)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_self_hosted_work = anthropic.beta.environments.work.update(
+  "work_id",
+  environment_id: "env_011CZkZ9X2dpNyB7HsEFoRfW",
+  metadata: {foo: "string"}
+)
+
+puts(beta_self_hosted_work)
+```
+
 ### Get Queue Statistics
 
 `beta.environments.work.stats(environment_id, **kwargs) -> BetaSelfHostedWorkQueueStats`
@@ -36828,6 +37884,30 @@ puts(beta_self_hosted_work_queue_stats)
   "type": "work_queue_stats",
   "workers_polling": 0
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_self_hosted_work_queue_stats = anthropic.beta.environments.work.stats("env_011CZkZ9X2dpNyB7HsEFoRfW")
+
+puts(beta_self_hosted_work_queue_stats)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_self_hosted_work_queue_stats = anthropic.beta.environments.work.stats("env_011CZkZ9X2dpNyB7HsEFoRfW")
+
+puts(beta_self_hosted_work_queue_stats)
 ```
 
 ## Beta › Sessions
@@ -39463,6 +40543,36 @@ puts(beta_managed_agents_session)
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_managed_agents_session = anthropic.beta.sessions.create(
+  agent: "agent_011CZkYpogX7uDKUyvBTophP",
+  environment_id: "env_011CZkZ9X2dpNyB7HsEFoRfW"
+)
+
+puts(beta_managed_agents_session)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_managed_agents_session = anthropic.beta.sessions.create(
+  agent: "agent_011CZkYpogX7uDKUyvBTophP",
+  environment_id: "env_011CZkZ9X2dpNyB7HsEFoRfW"
+)
+
+puts(beta_managed_agents_session)
+```
+
 ### List Sessions
 
 `beta.sessions.list(**kwargs) -> BidirectionalPageCursor<BetaManagedAgentsSession>`
@@ -41013,6 +42123,30 @@ puts(page)
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+page = anthropic.beta.sessions.list
+
+puts(page)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+page = anthropic.beta.sessions.list
+
+puts(page)
+```
+
 ### Get Session
 
 `beta.sessions.retrieve(session_id, **kwargs) -> BetaManagedAgentsSession`
@@ -42473,6 +43607,30 @@ puts(beta_managed_agents_session)
   ],
   "deployment_id": "deployment_id"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_managed_agents_session = anthropic.beta.sessions.retrieve("sesn_011CZkZAtmR3yMPDzynEDxu7")
+
+puts(beta_managed_agents_session)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_managed_agents_session = anthropic.beta.sessions.retrieve("sesn_011CZkZAtmR3yMPDzynEDxu7")
+
+puts(beta_managed_agents_session)
 ```
 
 ### Update Session
@@ -44537,6 +45695,30 @@ puts(beta_managed_agents_session)
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_managed_agents_session = anthropic.beta.sessions.update("sesn_011CZkZAtmR3yMPDzynEDxu7")
+
+puts(beta_managed_agents_session)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_managed_agents_session = anthropic.beta.sessions.update("sesn_011CZkZAtmR3yMPDzynEDxu7")
+
+puts(beta_managed_agents_session)
+```
+
 ### Delete Session
 
 `beta.sessions.delete(session_id, **kwargs) -> BetaManagedAgentsDeletedSession`
@@ -44702,6 +45884,30 @@ puts(beta_managed_agents_deleted_session)
   "id": "sesn_011CZkZAtmR3yMPDzynEDxu7",
   "type": "session_deleted"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_managed_agents_deleted_session = anthropic.beta.sessions.delete("sesn_011CZkZAtmR3yMPDzynEDxu7")
+
+puts(beta_managed_agents_deleted_session)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_managed_agents_deleted_session = anthropic.beta.sessions.delete("sesn_011CZkZAtmR3yMPDzynEDxu7")
+
+puts(beta_managed_agents_deleted_session)
 ```
 
 ### Archive Session
@@ -46164,6 +47370,30 @@ puts(beta_managed_agents_session)
   ],
   "deployment_id": "deployment_id"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_managed_agents_session = anthropic.beta.sessions.archive("sesn_011CZkZAtmR3yMPDzynEDxu7")
+
+puts(beta_managed_agents_session)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_managed_agents_session = anthropic.beta.sessions.archive("sesn_011CZkZAtmR3yMPDzynEDxu7")
+
+puts(beta_managed_agents_session)
 ```
 
 ## Beta › Sessions › Events
@@ -49666,6 +50896,30 @@ puts(page)
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+page = anthropic.beta.sessions.events.list("sesn_011CZkZAtmR3yMPDzynEDxu7")
+
+puts(page)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+page = anthropic.beta.sessions.events.list("sesn_011CZkZAtmR3yMPDzynEDxu7")
+
+puts(page)
+```
+
 ### Send Events
 
 `beta.sessions.events.send_(session_id, **kwargs) -> BetaManagedAgentsSendSessionEvents`
@@ -50643,6 +51897,36 @@ puts(beta_managed_agents_send_session_events)
     }
   ]
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_managed_agents_send_session_events = anthropic.beta.sessions.events.send_(
+  "sesn_011CZkZAtmR3yMPDzynEDxu7",
+  events: [{content: [{text: "Where is my order #1234?", type: :text}], type: :"user.message"}]
+)
+
+puts(beta_managed_agents_send_session_events)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_managed_agents_send_session_events = anthropic.beta.sessions.events.send_(
+  "sesn_011CZkZAtmR3yMPDzynEDxu7",
+  events: [{content: [{text: "Where is my order #1234?", type: :text}], type: :"user.message"}]
+)
+
+puts(beta_managed_agents_send_session_events)
 ```
 
 ### Stream Events
@@ -54061,6 +55345,34 @@ end
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+stream = anthropic.beta.sessions.events.stream_events("sesn_011CZkZAtmR3yMPDzynEDxu7")
+
+stream.each do |event|
+  puts(event)
+end
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+stream = anthropic.beta.sessions.events.stream_events("sesn_011CZkZAtmR3yMPDzynEDxu7")
+
+stream.each do |event|
+  puts(event)
+end
+```
+
 ## Beta › Sessions › Resources
 
 ### Add Session Resource
@@ -54264,6 +55576,38 @@ puts(beta_managed_agents_file_resource)
   "type": "file",
   "updated_at": "2026-03-15T10:00:00Z"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_managed_agents_file_resource = anthropic.beta.sessions.resources.add(
+  "sesn_011CZkZAtmR3yMPDzynEDxu7",
+  file_id: "file_011CNha8iCJcU1wXNR6q4V8w",
+  type: :file
+)
+
+puts(beta_managed_agents_file_resource)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_managed_agents_file_resource = anthropic.beta.sessions.resources.add(
+  "sesn_011CZkZAtmR3yMPDzynEDxu7",
+  file_id: "file_011CNha8iCJcU1wXNR6q4V8w",
+  type: :file
+)
+
+puts(beta_managed_agents_file_resource)
 ```
 
 ### List Session Resources
@@ -54562,6 +55906,30 @@ puts(page)
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+page = anthropic.beta.sessions.resources.list("sesn_011CZkZAtmR3yMPDzynEDxu7")
+
+puts(page)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+page = anthropic.beta.sessions.resources.list("sesn_011CZkZAtmR3yMPDzynEDxu7")
+
+puts(page)
+```
+
 ### Get Session Resource
 
 `beta.sessions.resources.retrieve(resource_id, **kwargs) -> ResourceRetrieveResponse`
@@ -54840,6 +56208,36 @@ puts(resource)
     "type": "branch"
   }
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+resource = anthropic.beta.sessions.resources.retrieve(
+  "sesrsc_011CZkZBJq5dWxk9fVLNcPht",
+  session_id: "sesn_011CZkZAtmR3yMPDzynEDxu7"
+)
+
+puts(resource)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+resource = anthropic.beta.sessions.resources.retrieve(
+  "sesrsc_011CZkZBJq5dWxk9fVLNcPht",
+  session_id: "sesn_011CZkZAtmR3yMPDzynEDxu7"
+)
+
+puts(resource)
 ```
 
 ### Update Session Resource
@@ -55129,6 +56527,38 @@ puts(resource)
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+resource = anthropic.beta.sessions.resources.update(
+  "sesrsc_011CZkZBJq5dWxk9fVLNcPht",
+  session_id: "sesn_011CZkZAtmR3yMPDzynEDxu7",
+  authorization_token: "ghp_exampletoken"
+)
+
+puts(resource)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+resource = anthropic.beta.sessions.resources.update(
+  "sesrsc_011CZkZBJq5dWxk9fVLNcPht",
+  session_id: "sesn_011CZkZAtmR3yMPDzynEDxu7",
+  authorization_token: "ghp_exampletoken"
+)
+
+puts(resource)
+```
+
 ### Delete Session Resource
 
 `beta.sessions.resources.delete(resource_id, **kwargs) -> BetaManagedAgentsDeleteSessionResource`
@@ -55306,6 +56736,36 @@ puts(beta_managed_agents_delete_session_resource)
   "session_resource_id": "sesrsc_011CZkZBJq5dWxk9fVLNcPht",
   "type": "session_resource_deleted"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_managed_agents_delete_session_resource = anthropic.beta.sessions.resources.delete(
+  "sesrsc_011CZkZBJq5dWxk9fVLNcPht",
+  session_id: "sesn_011CZkZAtmR3yMPDzynEDxu7"
+)
+
+puts(beta_managed_agents_delete_session_resource)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_managed_agents_delete_session_resource = anthropic.beta.sessions.resources.delete(
+  "sesrsc_011CZkZBJq5dWxk9fVLNcPht",
+  session_id: "sesn_011CZkZAtmR3yMPDzynEDxu7"
+)
+
+puts(beta_managed_agents_delete_session_resource)
 ```
 
 ## Beta › Sessions › Threads
@@ -56421,6 +57881,30 @@ puts(page)
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+page = anthropic.beta.sessions.threads.list("sesn_011CZkZAtmR3yMPDzynEDxu7")
+
+puts(page)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+page = anthropic.beta.sessions.threads.list("sesn_011CZkZAtmR3yMPDzynEDxu7")
+
+puts(page)
+```
+
 ### Get Session Thread
 
 `beta.sessions.threads.retrieve(thread_id, **kwargs) -> BetaManagedAgentsSessionThread`
@@ -57508,6 +58992,36 @@ puts(beta_managed_agents_session_thread)
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_managed_agents_session_thread = anthropic.beta.sessions.threads.retrieve(
+  "sthr_011CZkZVWa6oJjw1rgXZpnBt",
+  session_id: "sesn_011CZkZAtmR3yMPDzynEDxu7"
+)
+
+puts(beta_managed_agents_session_thread)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_managed_agents_session_thread = anthropic.beta.sessions.threads.retrieve(
+  "sthr_011CZkZVWa6oJjw1rgXZpnBt",
+  session_id: "sesn_011CZkZAtmR3yMPDzynEDxu7"
+)
+
+puts(beta_managed_agents_session_thread)
+```
+
 ### Archive Session Thread
 
 `beta.sessions.threads.archive(thread_id, **kwargs) -> BetaManagedAgentsSessionThread`
@@ -58593,6 +60107,36 @@ puts(beta_managed_agents_session_thread)
   },
   "workflow_run_id": null
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_managed_agents_session_thread = anthropic.beta.sessions.threads.archive(
+  "sthr_011CZkZVWa6oJjw1rgXZpnBt",
+  session_id: "sesn_011CZkZAtmR3yMPDzynEDxu7"
+)
+
+puts(beta_managed_agents_session_thread)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_managed_agents_session_thread = anthropic.beta.sessions.threads.archive(
+  "sthr_011CZkZVWa6oJjw1rgXZpnBt",
+  session_id: "sesn_011CZkZAtmR3yMPDzynEDxu7"
+)
+
+puts(beta_managed_agents_session_thread)
 ```
 
 ## Beta › Sessions › Threads › Events
@@ -61978,6 +63522,36 @@ puts(page)
   ],
   "next_page": "page_MjAyNS0wNS0xNFQwMDowMDowMFo="
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+page = anthropic.beta.sessions.threads.events.list(
+  "sthr_011CZkZVWa6oJjw1rgXZpnBt",
+  session_id: "sesn_011CZkZAtmR3yMPDzynEDxu7"
+)
+
+puts(page)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+page = anthropic.beta.sessions.threads.events.list(
+  "sthr_011CZkZVWa6oJjw1rgXZpnBt",
+  session_id: "sesn_011CZkZAtmR3yMPDzynEDxu7"
+)
+
+puts(page)
 ```
 
 ### Stream Session Thread Events
@@ -65401,6 +66975,40 @@ end
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+stream = anthropic.beta.sessions.threads.events.stream_events(
+  "sthr_011CZkZVWa6oJjw1rgXZpnBt",
+  session_id: "sesn_011CZkZAtmR3yMPDzynEDxu7"
+)
+
+stream.each do |event|
+  puts(event)
+end
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+stream = anthropic.beta.sessions.threads.events.stream_events(
+  "sthr_011CZkZVWa6oJjw1rgXZpnBt",
+  session_id: "sesn_011CZkZAtmR3yMPDzynEDxu7"
+)
+
+stream.each do |event|
+  puts(event)
+end
+```
+
 ## Beta › Deployments
 
 ### Create Deployment
@@ -66572,6 +68180,44 @@ puts(beta_managed_agents_deployment)
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_managed_agents_deployment = anthropic.beta.deployments.create(
+  agent: {id: "agent_011CZkYpogX7uDKUyvBTophP", type: :agent},
+  environment_id: "env_011CZkZ9X2dpNyB7HsEFoRfW",
+  initial_events: [
+    {content: [{text: "Compile yesterday's orders into report.md.", type: :text}], type: :"user.message"}
+  ],
+  name: "Daily order report"
+)
+
+puts(beta_managed_agents_deployment)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_managed_agents_deployment = anthropic.beta.deployments.create(
+  agent: {id: "agent_011CZkYpogX7uDKUyvBTophP", type: :agent},
+  environment_id: "env_011CZkZ9X2dpNyB7HsEFoRfW",
+  initial_events: [
+    {content: [{text: "Compile yesterday's orders into report.md.", type: :text}], type: :"user.message"}
+  ],
+  name: "Daily order report"
+)
+
+puts(beta_managed_agents_deployment)
+```
+
 ### List Deployments
 
 `beta.deployments.list(**kwargs) -> PageCursor<BetaManagedAgentsDeployment>`
@@ -67361,6 +69007,30 @@ puts(page)
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+page = anthropic.beta.deployments.list
+
+puts(page)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+page = anthropic.beta.deployments.list
+
+puts(page)
+```
+
 ### Get Deployment
 
 `beta.deployments.retrieve(deployment_id, **kwargs) -> BetaManagedAgentsDeployment`
@@ -68105,6 +69775,30 @@ puts(beta_managed_agents_deployment)
     "type": "limit"
   }
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_managed_agents_deployment = anthropic.beta.deployments.retrieve("depl_011CZkZcDH3vPqd7xnEfwTai")
+
+puts(beta_managed_agents_deployment)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_managed_agents_deployment = anthropic.beta.deployments.retrieve("depl_011CZkZcDH3vPqd7xnEfwTai")
+
+puts(beta_managed_agents_deployment)
 ```
 
 ### Update Deployment
@@ -69273,6 +70967,30 @@ puts(beta_managed_agents_deployment)
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_managed_agents_deployment = anthropic.beta.deployments.update("depl_011CZkZcDH3vPqd7xnEfwTai")
+
+puts(beta_managed_agents_deployment)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_managed_agents_deployment = anthropic.beta.deployments.update("depl_011CZkZcDH3vPqd7xnEfwTai")
+
+puts(beta_managed_agents_deployment)
+```
+
 ### Archive Deployment
 
 `beta.deployments.archive(deployment_id, **kwargs) -> BetaManagedAgentsDeployment`
@@ -70019,6 +71737,30 @@ puts(beta_managed_agents_deployment)
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_managed_agents_deployment = anthropic.beta.deployments.archive("depl_011CZkZcDH3vPqd7xnEfwTai")
+
+puts(beta_managed_agents_deployment)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_managed_agents_deployment = anthropic.beta.deployments.archive("depl_011CZkZcDH3vPqd7xnEfwTai")
+
+puts(beta_managed_agents_deployment)
+```
+
 ### Run Deployment Now
 
 `beta.deployments.run(deployment_id, **kwargs) -> BetaManagedAgentsDeploymentRun`
@@ -70416,6 +72158,30 @@ puts(beta_managed_agents_deployment_run)
   },
   "type": "deployment_run"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_managed_agents_deployment_run = anthropic.beta.deployments.run("depl_011CZkZcDH3vPqd7xnEfwTai")
+
+puts(beta_managed_agents_deployment_run)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_managed_agents_deployment_run = anthropic.beta.deployments.run("depl_011CZkZcDH3vPqd7xnEfwTai")
+
+puts(beta_managed_agents_deployment_run)
 ```
 
 ### Pause Deployment
@@ -71164,6 +72930,30 @@ puts(beta_managed_agents_deployment)
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_managed_agents_deployment = anthropic.beta.deployments.pause("depl_011CZkZcDH3vPqd7xnEfwTai")
+
+puts(beta_managed_agents_deployment)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_managed_agents_deployment = anthropic.beta.deployments.pause("depl_011CZkZcDH3vPqd7xnEfwTai")
+
+puts(beta_managed_agents_deployment)
+```
+
 ### Unpause Deployment
 
 `beta.deployments.unpause(deployment_id, **kwargs) -> BetaManagedAgentsDeployment`
@@ -71910,6 +73700,30 @@ puts(beta_managed_agents_deployment)
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_managed_agents_deployment = anthropic.beta.deployments.unpause("depl_011CZkZcDH3vPqd7xnEfwTai")
+
+puts(beta_managed_agents_deployment)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_managed_agents_deployment = anthropic.beta.deployments.unpause("depl_011CZkZcDH3vPqd7xnEfwTai")
+
+puts(beta_managed_agents_deployment)
+```
+
 ## Beta › Deployment Runs
 
 ### List Deployment Runs
@@ -72366,6 +74180,30 @@ puts(page)
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+page = anthropic.beta.deployment_runs.list
+
+puts(page)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+page = anthropic.beta.deployment_runs.list
+
+puts(page)
+```
+
 ### Get Deployment Run
 
 `beta.deployment_runs.retrieve(deployment_run_id, **kwargs) -> BetaManagedAgentsDeploymentRun`
@@ -72765,6 +74603,30 @@ puts(beta_managed_agents_deployment_run)
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_managed_agents_deployment_run = anthropic.beta.deployment_runs.retrieve("deployment_run_id")
+
+puts(beta_managed_agents_deployment_run)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_managed_agents_deployment_run = anthropic.beta.deployment_runs.retrieve("deployment_run_id")
+
+puts(beta_managed_agents_deployment_run)
+```
+
 ## Beta › Vaults
 
 ### Create a Vault
@@ -72975,6 +74837,30 @@ puts(beta_managed_agents_vault)
   "type": "vault",
   "updated_at": "2026-03-15T10:00:00Z"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_managed_agents_vault = anthropic.beta.vaults.create(display_name: "Example vault")
+
+puts(beta_managed_agents_vault)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_managed_agents_vault = anthropic.beta.vaults.create(display_name: "Example vault")
+
+puts(beta_managed_agents_vault)
 ```
 
 ### List Vaults
@@ -73196,6 +75082,30 @@ puts(page)
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+page = anthropic.beta.vaults.list
+
+puts(page)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+page = anthropic.beta.vaults.list
+
+puts(page)
+```
+
 ### Retrieve a Vault
 
 `beta.vaults.retrieve(vault_id, **kwargs) -> BetaManagedAgentsVault`
@@ -73398,6 +75308,30 @@ puts(beta_managed_agents_vault)
   "type": "vault",
   "updated_at": "2026-03-15T10:00:00Z"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_managed_agents_vault = anthropic.beta.vaults.retrieve("vlt_011CZkZDLs7fYzm1hXNPeRjv")
+
+puts(beta_managed_agents_vault)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_managed_agents_vault = anthropic.beta.vaults.retrieve("vlt_011CZkZDLs7fYzm1hXNPeRjv")
+
+puts(beta_managed_agents_vault)
 ```
 
 ### Update a Vault
@@ -73614,6 +75548,30 @@ puts(beta_managed_agents_vault)
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_managed_agents_vault = anthropic.beta.vaults.update("vlt_011CZkZDLs7fYzm1hXNPeRjv")
+
+puts(beta_managed_agents_vault)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_managed_agents_vault = anthropic.beta.vaults.update("vlt_011CZkZDLs7fYzm1hXNPeRjv")
+
+puts(beta_managed_agents_vault)
+```
+
 ### Delete a Vault
 
 `beta.vaults.delete(vault_id, **kwargs) -> BetaManagedAgentsDeletedVault`
@@ -73790,6 +75748,30 @@ puts(beta_managed_agents_deleted_vault)
   "type": "vault_deleted",
   "vault_id": "vlt_011CZkZDLs7fYzm1hXNPeRjv"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_managed_agents_deleted_vault = anthropic.beta.vaults.delete("vlt_011CZkZDLs7fYzm1hXNPeRjv")
+
+puts(beta_managed_agents_deleted_vault)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_managed_agents_deleted_vault = anthropic.beta.vaults.delete("vlt_011CZkZDLs7fYzm1hXNPeRjv")
+
+puts(beta_managed_agents_deleted_vault)
 ```
 
 ### Archive a Vault
@@ -73994,6 +75976,30 @@ puts(beta_managed_agents_vault)
   "type": "vault",
   "updated_at": "2026-03-15T10:00:00Z"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_managed_agents_vault = anthropic.beta.vaults.archive("vlt_011CZkZDLs7fYzm1hXNPeRjv")
+
+puts(beta_managed_agents_vault)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_managed_agents_vault = anthropic.beta.vaults.archive("vlt_011CZkZDLs7fYzm1hXNPeRjv")
+
+puts(beta_managed_agents_vault)
 ```
 
 ## Beta › Vaults › Credentials
@@ -74508,6 +76514,44 @@ puts(beta_managed_agents_credential)
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_managed_agents_credential = anthropic.beta.vaults.credentials.create(
+  "vlt_011CZkZDLs7fYzm1hXNPeRjv",
+  auth: {
+    token: "bearer_exampletoken",
+    mcp_server_url: "https://example-server.modelcontextprotocol.io/sse",
+    type: :static_bearer
+  }
+)
+
+puts(beta_managed_agents_credential)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_managed_agents_credential = anthropic.beta.vaults.credentials.create(
+  "vlt_011CZkZDLs7fYzm1hXNPeRjv",
+  auth: {
+    token: "bearer_exampletoken",
+    mcp_server_url: "https://example-server.modelcontextprotocol.io/sse",
+    type: :static_bearer
+  }
+)
+
+puts(beta_managed_agents_credential)
+```
+
 ### List Credentials
 
 `beta.vaults.credentials.list(vault_id, **kwargs) -> PageCursor<BetaManagedAgentsCredential>`
@@ -74854,6 +76898,30 @@ puts(page)
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+page = anthropic.beta.vaults.credentials.list("vlt_011CZkZDLs7fYzm1hXNPeRjv")
+
+puts(page)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+page = anthropic.beta.vaults.credentials.list("vlt_011CZkZDLs7fYzm1hXNPeRjv")
+
+puts(page)
+```
+
 ### Retrieve a Credential
 
 `beta.vaults.credentials.retrieve(credential_id, **kwargs) -> BetaManagedAgentsCredential`
@@ -75186,6 +77254,36 @@ puts(beta_managed_agents_credential)
   "vault_id": "vlt_011CZkZDLs7fYzm1hXNPeRjv",
   "display_name": "Example credential"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_managed_agents_credential = anthropic.beta.vaults.credentials.retrieve(
+  "vcrd_011CZkZEMt8gZan2iYPQfSkw",
+  vault_id: "vlt_011CZkZDLs7fYzm1hXNPeRjv"
+)
+
+puts(beta_managed_agents_credential)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_managed_agents_credential = anthropic.beta.vaults.credentials.retrieve(
+  "vcrd_011CZkZEMt8gZan2iYPQfSkw",
+  vault_id: "vlt_011CZkZDLs7fYzm1hXNPeRjv"
+)
+
+puts(beta_managed_agents_credential)
 ```
 
 ### Update a Credential
@@ -75662,6 +77760,36 @@ puts(beta_managed_agents_credential)
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_managed_agents_credential = anthropic.beta.vaults.credentials.update(
+  "vcrd_011CZkZEMt8gZan2iYPQfSkw",
+  vault_id: "vlt_011CZkZDLs7fYzm1hXNPeRjv"
+)
+
+puts(beta_managed_agents_credential)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_managed_agents_credential = anthropic.beta.vaults.credentials.update(
+  "vcrd_011CZkZEMt8gZan2iYPQfSkw",
+  vault_id: "vlt_011CZkZDLs7fYzm1hXNPeRjv"
+)
+
+puts(beta_managed_agents_credential)
+```
+
 ### Delete a Credential
 
 `beta.vaults.credentials.delete(credential_id, **kwargs) -> BetaManagedAgentsDeletedCredential`
@@ -75845,6 +77973,36 @@ puts(beta_managed_agents_deleted_credential)
   "type": "vault_credential_deleted",
   "vault_credential_id": "vcrd_011CZkZEMt8gZan2iYPQfSkw"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_managed_agents_deleted_credential = anthropic.beta.vaults.credentials.delete(
+  "vcrd_011CZkZEMt8gZan2iYPQfSkw",
+  vault_id: "vlt_011CZkZDLs7fYzm1hXNPeRjv"
+)
+
+puts(beta_managed_agents_deleted_credential)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_managed_agents_deleted_credential = anthropic.beta.vaults.credentials.delete(
+  "vcrd_011CZkZEMt8gZan2iYPQfSkw",
+  vault_id: "vlt_011CZkZDLs7fYzm1hXNPeRjv"
+)
+
+puts(beta_managed_agents_deleted_credential)
 ```
 
 ### Archive a Credential
@@ -76181,6 +78339,36 @@ puts(beta_managed_agents_credential)
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_managed_agents_credential = anthropic.beta.vaults.credentials.archive(
+  "vcrd_011CZkZEMt8gZan2iYPQfSkw",
+  vault_id: "vlt_011CZkZDLs7fYzm1hXNPeRjv"
+)
+
+puts(beta_managed_agents_credential)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_managed_agents_credential = anthropic.beta.vaults.credentials.archive(
+  "vcrd_011CZkZEMt8gZan2iYPQfSkw",
+  vault_id: "vlt_011CZkZDLs7fYzm1hXNPeRjv"
+)
+
+puts(beta_managed_agents_credential)
+```
+
 ### Validate an MCP OAuth Credential
 
 `beta.vaults.credentials.mcp_oauth_validate(credential_id, **kwargs) -> BetaManagedAgentsCredentialValidation`
@@ -76453,6 +78641,36 @@ puts(beta_managed_agents_credential_validation)
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_managed_agents_credential_validation = anthropic.beta.vaults.credentials.mcp_oauth_validate(
+  "vcrd_011CZkZEMt8gZan2iYPQfSkw",
+  vault_id: "vlt_011CZkZDLs7fYzm1hXNPeRjv"
+)
+
+puts(beta_managed_agents_credential_validation)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_managed_agents_credential_validation = anthropic.beta.vaults.credentials.mcp_oauth_validate(
+  "vcrd_011CZkZEMt8gZan2iYPQfSkw",
+  vault_id: "vlt_011CZkZDLs7fYzm1hXNPeRjv"
+)
+
+puts(beta_managed_agents_credential_validation)
+```
+
 ## Beta › Memory Stores
 
 ### Create a Memory Store
@@ -76688,6 +78906,30 @@ puts(beta_managed_agents_memory_store)
   "type": "memory_store",
   "updated_at": "2019-12-27T18:11:19.117Z"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_managed_agents_memory_store = anthropic.beta.memory_stores.create(name: "x")
+
+puts(beta_managed_agents_memory_store)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_managed_agents_memory_store = anthropic.beta.memory_stores.create(name: "x")
+
+puts(beta_managed_agents_memory_store)
 ```
 
 ### List Memory Stores
@@ -76932,6 +79174,30 @@ puts(page)
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+page = anthropic.beta.memory_stores.list
+
+puts(page)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+page = anthropic.beta.memory_stores.list
+
+puts(page)
+```
+
 ### Retrieve a Memory Store
 
 `beta.memory_stores.retrieve(memory_store_id, **kwargs) -> BetaManagedAgentsMemoryStore`
@@ -77147,6 +79413,30 @@ puts(beta_managed_agents_memory_store)
   "type": "memory_store",
   "updated_at": "2019-12-27T18:11:19.117Z"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_managed_agents_memory_store = anthropic.beta.memory_stores.retrieve("memory_store_id")
+
+puts(beta_managed_agents_memory_store)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_managed_agents_memory_store = anthropic.beta.memory_stores.retrieve("memory_store_id")
+
+puts(beta_managed_agents_memory_store)
 ```
 
 ### Update a Memory Store
@@ -77388,6 +79678,30 @@ puts(beta_managed_agents_memory_store)
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_managed_agents_memory_store = anthropic.beta.memory_stores.update("memory_store_id")
+
+puts(beta_managed_agents_memory_store)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_managed_agents_memory_store = anthropic.beta.memory_stores.update("memory_store_id")
+
+puts(beta_managed_agents_memory_store)
+```
+
 ### Delete a Memory Store
 
 `beta.memory_stores.delete(memory_store_id, **kwargs) -> BetaManagedAgentsDeletedMemoryStore`
@@ -77559,6 +79873,30 @@ puts(beta_managed_agents_deleted_memory_store)
   "id": "id",
   "type": "memory_store_deleted"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_managed_agents_deleted_memory_store = anthropic.beta.memory_stores.delete("memory_store_id")
+
+puts(beta_managed_agents_deleted_memory_store)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_managed_agents_deleted_memory_store = anthropic.beta.memory_stores.delete("memory_store_id")
+
+puts(beta_managed_agents_deleted_memory_store)
 ```
 
 ### Archive a Memory Store
@@ -77778,6 +80116,30 @@ puts(beta_managed_agents_memory_store)
   "type": "memory_store",
   "updated_at": "2019-12-27T18:11:19.117Z"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_managed_agents_memory_store = anthropic.beta.memory_stores.archive("memory_store_id")
+
+puts(beta_managed_agents_memory_store)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_managed_agents_memory_store = anthropic.beta.memory_stores.archive("memory_store_id")
+
+puts(beta_managed_agents_memory_store)
 ```
 
 ## Beta › Memory Stores › Memories
@@ -78043,6 +80405,38 @@ puts(beta_managed_agents_memory)
   "updated_at": "2019-12-27T18:11:19.117Z",
   "content": "content"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_managed_agents_memory = anthropic.beta.memory_stores.memories.create(
+  "memory_store_id",
+  content: "content",
+  path: "/P"
+)
+
+puts(beta_managed_agents_memory)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_managed_agents_memory = anthropic.beta.memory_stores.memories.create(
+  "memory_store_id",
+  content: "content",
+  path: "/P"
+)
+
+puts(beta_managed_agents_memory)
 ```
 
 ### List Memories
@@ -78337,6 +80731,30 @@ puts(page)
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+page = anthropic.beta.memory_stores.memories.list("memory_store_id")
+
+puts(page)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+page = anthropic.beta.memory_stores.memories.list("memory_store_id")
+
+puts(page)
+```
+
 ### Retrieve a Memory
 
 `beta.memory_stores.memories.retrieve(memory_id, **kwargs) -> BetaManagedAgentsMemory`
@@ -78587,6 +81005,36 @@ puts(beta_managed_agents_memory)
   "updated_at": "2019-12-27T18:11:19.117Z",
   "content": "content"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_managed_agents_memory = anthropic.beta.memory_stores.memories.retrieve(
+  "memory_id",
+  memory_store_id: "memory_store_id"
+)
+
+puts(beta_managed_agents_memory)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_managed_agents_memory = anthropic.beta.memory_stores.memories.retrieve(
+  "memory_id",
+  memory_store_id: "memory_store_id"
+)
+
+puts(beta_managed_agents_memory)
 ```
 
 ### Update a Memory
@@ -78867,6 +81315,36 @@ puts(beta_managed_agents_memory)
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_managed_agents_memory = anthropic.beta.memory_stores.memories.update(
+  "memory_id",
+  memory_store_id: "memory_store_id"
+)
+
+puts(beta_managed_agents_memory)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_managed_agents_memory = anthropic.beta.memory_stores.memories.update(
+  "memory_id",
+  memory_store_id: "memory_store_id"
+)
+
+puts(beta_managed_agents_memory)
+```
+
 ### Delete a Memory
 
 `beta.memory_stores.memories.delete(memory_id, **kwargs) -> BetaManagedAgentsDeletedMemory`
@@ -79053,6 +81531,36 @@ puts(beta_managed_agents_deleted_memory)
   "id": "id",
   "type": "memory_deleted"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_managed_agents_deleted_memory = anthropic.beta.memory_stores.memories.delete(
+  "memory_id",
+  memory_store_id: "memory_store_id"
+)
+
+puts(beta_managed_agents_deleted_memory)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_managed_agents_deleted_memory = anthropic.beta.memory_stores.memories.delete(
+  "memory_id",
+  memory_store_id: "memory_store_id"
+)
+
+puts(beta_managed_agents_deleted_memory)
 ```
 
 ## Beta › Memory Stores › Memory Versions
@@ -79448,6 +81956,30 @@ puts(page)
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+page = anthropic.beta.memory_stores.memory_versions.list("memory_store_id")
+
+puts(page)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+page = anthropic.beta.memory_stores.memory_versions.list("memory_store_id")
+
+puts(page)
+```
+
 ### Retrieve a Memory Version
 
 `beta.memory_stores.memory_versions.retrieve(memory_version_id, **kwargs) -> BetaManagedAgentsMemoryVersion`
@@ -79783,6 +82315,36 @@ puts(beta_managed_agents_memory_version)
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_managed_agents_memory_version = anthropic.beta.memory_stores.memory_versions.retrieve(
+  "memory_version_id",
+  memory_store_id: "memory_store_id"
+)
+
+puts(beta_managed_agents_memory_version)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_managed_agents_memory_version = anthropic.beta.memory_stores.memory_versions.retrieve(
+  "memory_version_id",
+  memory_store_id: "memory_store_id"
+)
+
+puts(beta_managed_agents_memory_version)
+```
+
 ### Redact a Memory Version
 
 `beta.memory_stores.memory_versions.redact(memory_version_id, **kwargs) -> BetaManagedAgentsMemoryVersion`
@@ -80104,6 +82666,36 @@ puts(beta_managed_agents_memory_version)
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_managed_agents_memory_version = anthropic.beta.memory_stores.memory_versions.redact(
+  "memory_version_id",
+  memory_store_id: "memory_store_id"
+)
+
+puts(beta_managed_agents_memory_version)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_managed_agents_memory_version = anthropic.beta.memory_stores.memory_versions.redact(
+  "memory_version_id",
+  memory_store_id: "memory_store_id"
+)
+
+puts(beta_managed_agents_memory_version)
+```
+
 ## Beta › Files
 
 ### Upload File
@@ -80367,6 +82959,42 @@ puts(beta_file_metadata)
     "type": "session"
   }
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_file_metadata = anthropic.beta.files.upload(file: StringIO.new("Example data"))
+
+puts(beta_file_metadata)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_file_metadata = anthropic.beta.files.upload(file: StringIO.new("Example data"))
+
+puts(beta_file_metadata)
+```
+
+#### Example (Microsoft Foundry)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::FoundryClient.new
+
+beta_file_metadata = anthropic.beta.files.upload(file: StringIO.new("Example data"))
+
+puts(beta_file_metadata)
 ```
 
 ### List Files
@@ -80641,6 +83269,42 @@ puts(page)
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+page = anthropic.beta.files.list
+
+puts(page)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+page = anthropic.beta.files.list
+
+puts(page)
+```
+
+#### Example (Microsoft Foundry)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::FoundryClient.new
+
+page = anthropic.beta.files.list
+
+puts(page)
+```
+
 ### Download File
 
 `beta.files.download(file_id, **kwargs) -> StringIO`
@@ -80817,6 +83481,42 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 require "anthropic"
 
 anthropic = Anthropic::Client.new(api_key: "my-anthropic-api-key")
+
+response = anthropic.beta.files.download("file_id")
+
+puts(response)
+```
+
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+response = anthropic.beta.files.download("file_id")
+
+puts(response)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+response = anthropic.beta.files.download("file_id")
+
+puts(response)
+```
+
+#### Example (Microsoft Foundry)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::FoundryClient.new
 
 response = anthropic.beta.files.download("file_id")
 
@@ -81074,6 +83774,42 @@ puts(beta_file_metadata)
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_file_metadata = anthropic.beta.files.retrieve_metadata("file_id")
+
+puts(beta_file_metadata)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_file_metadata = anthropic.beta.files.retrieve_metadata("file_id")
+
+puts(beta_file_metadata)
+```
+
+#### Example (Microsoft Foundry)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::FoundryClient.new
+
+beta_file_metadata = anthropic.beta.files.retrieve_metadata("file_id")
+
+puts(beta_file_metadata)
+```
+
 ### Delete File
 
 `beta.files.delete(file_id, **kwargs) -> BetaDeletedFile`
@@ -81265,6 +84001,42 @@ puts(beta_deleted_file)
   "id": "file_011CNha8iCJcU1wXNR6q4V8w",
   "type": "file_deleted"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_deleted_file = anthropic.beta.files.delete("file_id")
+
+puts(beta_deleted_file)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_deleted_file = anthropic.beta.files.delete("file_id")
+
+puts(beta_deleted_file)
+```
+
+#### Example (Microsoft Foundry)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::FoundryClient.new
+
+beta_deleted_file = anthropic.beta.files.delete("file_id")
+
+puts(beta_deleted_file)
 ```
 
 ## Beta › Skills
@@ -81539,6 +84311,42 @@ puts(beta_skill)
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_skill = anthropic.beta.skills.create(files: [StringIO.new("Example data")])
+
+puts(beta_skill)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_skill = anthropic.beta.skills.create(files: [StringIO.new("Example data")])
+
+puts(beta_skill)
+```
+
+#### Example (Microsoft Foundry)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::FoundryClient.new
+
+beta_skill = anthropic.beta.skills.create(files: [StringIO.new("Example data")])
+
+puts(beta_skill)
+```
+
 ### List Skills
 
 `beta.skills.list(**kwargs) -> PageCursor<BetaSkill>`
@@ -81809,6 +84617,42 @@ puts(page)
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+page = anthropic.beta.skills.list
+
+puts(page)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+page = anthropic.beta.skills.list
+
+puts(page)
+```
+
+#### Example (Microsoft Foundry)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::FoundryClient.new
+
+page = anthropic.beta.skills.list
+
+puts(page)
+```
+
 ### Get Skill
 
 `beta.skills.retrieve(skill_id, **kwargs) -> BetaSkill`
@@ -82057,6 +84901,42 @@ puts(beta_skill)
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_skill = anthropic.beta.skills.retrieve("skill_id")
+
+puts(beta_skill)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_skill = anthropic.beta.skills.retrieve("skill_id")
+
+puts(beta_skill)
+```
+
+#### Example (Microsoft Foundry)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::FoundryClient.new
+
+beta_skill = anthropic.beta.skills.retrieve("skill_id")
+
+puts(beta_skill)
+```
+
 ### Delete Skill
 
 `beta.skills.delete(skill_id, **kwargs) -> BetaDeletedSkill`
@@ -82251,6 +85131,42 @@ puts(beta_deleted_skill)
   "skill_id": "skill_01JAbcdefghijklmnopqrstuvw",
   "type": "skill_deleted"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_deleted_skill = anthropic.beta.skills.delete("skill_id")
+
+puts(beta_deleted_skill)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_deleted_skill = anthropic.beta.skills.delete("skill_id")
+
+puts(beta_deleted_skill)
+```
+
+#### Example (Microsoft Foundry)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::FoundryClient.new
+
+beta_deleted_skill = anthropic.beta.skills.delete("skill_id")
+
+puts(beta_deleted_skill)
 ```
 
 ## Beta › Skills › Versions
@@ -82494,6 +85410,42 @@ puts(beta_skill_version)
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_skill_version = anthropic.beta.skills.versions.create("skill_id", files: [StringIO.new("Example data")])
+
+puts(beta_skill_version)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_skill_version = anthropic.beta.skills.versions.create("skill_id", files: [StringIO.new("Example data")])
+
+puts(beta_skill_version)
+```
+
+#### Example (Microsoft Foundry)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::FoundryClient.new
+
+beta_skill_version = anthropic.beta.skills.versions.create("skill_id", files: [StringIO.new("Example data")])
+
+puts(beta_skill_version)
+```
+
 ### List Skill Versions
 
 `beta.skills.versions.list(skill_id, **kwargs) -> PageCursor<BetaSkillVersion>`
@@ -82728,6 +85680,42 @@ puts(page)
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+page = anthropic.beta.skills.versions.list("skill_id")
+
+puts(page)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+page = anthropic.beta.skills.versions.list("skill_id")
+
+puts(page)
+```
+
+#### Example (Microsoft Foundry)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::FoundryClient.new
+
+page = anthropic.beta.skills.versions.list("skill_id")
+
+puts(page)
+```
+
 ### Download Skill Version Content
 
 `beta.skills.versions.download(version, **kwargs) -> StringIO`
@@ -82884,6 +85872,42 @@ Download a skill version's content as a zip archive.
 require "anthropic"
 
 anthropic = Anthropic::Client.new(api_key: "my-anthropic-api-key")
+
+response = anthropic.beta.skills.versions.download("version", skill_id: "skill_id")
+
+puts(response)
+```
+
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+response = anthropic.beta.skills.versions.download("version", skill_id: "skill_id")
+
+puts(response)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+response = anthropic.beta.skills.versions.download("version", skill_id: "skill_id")
+
+puts(response)
+```
+
+#### Example (Microsoft Foundry)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::FoundryClient.new
 
 response = anthropic.beta.skills.versions.download("version", skill_id: "skill_id")
 
@@ -83113,6 +86137,42 @@ puts(beta_skill_version)
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_skill_version = anthropic.beta.skills.versions.retrieve("version", skill_id: "skill_id")
+
+puts(beta_skill_version)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_skill_version = anthropic.beta.skills.versions.retrieve("version", skill_id: "skill_id")
+
+puts(beta_skill_version)
+```
+
+#### Example (Microsoft Foundry)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::FoundryClient.new
+
+beta_skill_version = anthropic.beta.skills.versions.retrieve("version", skill_id: "skill_id")
+
+puts(beta_skill_version)
+```
+
 ### Delete Skill Version
 
 `beta.skills.versions.delete(version, **kwargs) -> BetaDeletedSkillVersion`
@@ -83312,6 +86372,42 @@ puts(beta_deleted_skill_version)
   "skill_version_id": "skill_version_id",
   "type": "skill_version_deleted"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_deleted_skill_version = anthropic.beta.skills.versions.delete("version", skill_id: "skill_id")
+
+puts(beta_deleted_skill_version)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_deleted_skill_version = anthropic.beta.skills.versions.delete("version", skill_id: "skill_id")
+
+puts(beta_deleted_skill_version)
+```
+
+#### Example (Microsoft Foundry)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::FoundryClient.new
+
+beta_deleted_skill_version = anthropic.beta.skills.versions.delete("version", skill_id: "skill_id")
+
+puts(beta_deleted_skill_version)
 ```
 
 ## Beta › Webhooks
@@ -85888,6 +88984,30 @@ puts(beta_user_profile)
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_user_profile = anthropic.beta.user_profiles.create
+
+puts(beta_user_profile)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_user_profile = anthropic.beta.user_profiles.create
+
+puts(beta_user_profile)
+```
+
 ### List User Profiles
 
 `beta.user_profiles.list(**kwargs) -> PageCursor<BetaUserProfile>`
@@ -86407,6 +89527,30 @@ puts(page)
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+page = anthropic.beta.user_profiles.list
+
+puts(page)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+page = anthropic.beta.user_profiles.list
+
+puts(page)
+```
+
 ### Get User Profile
 
 `beta.user_profiles.retrieve(user_profile_id, **kwargs) -> BetaUserProfile`
@@ -86885,6 +90029,30 @@ puts(beta_user_profile)
   "type": "user_profile",
   "updated_at": "2026-03-15T10:00:00Z"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_user_profile = anthropic.beta.user_profiles.retrieve("uprof_011CZkZCu8hGbp5mYRQgUmz9")
+
+puts(beta_user_profile)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_user_profile = anthropic.beta.user_profiles.retrieve("uprof_011CZkZCu8hGbp5mYRQgUmz9")
+
+puts(beta_user_profile)
 ```
 
 ### Update User Profile
@@ -87471,6 +90639,30 @@ puts(beta_user_profile)
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_user_profile = anthropic.beta.user_profiles.update("uprof_011CZkZCu8hGbp5mYRQgUmz9")
+
+puts(beta_user_profile)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_user_profile = anthropic.beta.user_profiles.update("uprof_011CZkZCu8hGbp5mYRQgUmz9")
+
+puts(beta_user_profile)
+```
+
 ### Delete User Profile
 
 `beta.user_profiles.delete(user_profile_id, **kwargs) -> BetaDeletedUserProfile`
@@ -87649,6 +90841,30 @@ puts(beta_deleted_user_profile)
   "type": "user_profile_deleted",
   "user_profile_id": "uprof_011CZkZCu8hGbp5mYRQgUmz9"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_deleted_user_profile = anthropic.beta.user_profiles.delete("uprof_011CZkZCu8hGbp5mYRQgUmz9")
+
+puts(beta_deleted_user_profile)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_deleted_user_profile = anthropic.beta.user_profiles.delete("uprof_011CZkZCu8hGbp5mYRQgUmz9")
+
+puts(beta_deleted_user_profile)
 ```
 
 ### Create Enrollment URL
@@ -87833,6 +91049,34 @@ puts(beta_user_profile_enrollment_url)
   "type": "enrollment_url",
   "url": "https://platform.claude.com/user-profiles/enrollment/M3J0bGJxZ2ppMnptbnB1"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_user_profile_enrollment_url = anthropic.beta.user_profiles.create_enrollment_url(
+  "uprof_011CZkZCu8hGbp5mYRQgUmz9"
+)
+
+puts(beta_user_profile_enrollment_url)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_user_profile_enrollment_url = anthropic.beta.user_profiles.create_enrollment_url(
+  "uprof_011CZkZCu8hGbp5mYRQgUmz9"
+)
+
+puts(beta_user_profile_enrollment_url)
 ```
 
 ## Beta › User Profiles › Action URLs
@@ -88026,6 +91270,21 @@ puts(beta_user_profile_action_url)
   "type": "user_profile_action_url",
   "url": "https://platform.claude.com/user-profiles/enrollment/M3J0bGJxZ2ppMnptbnB1"
 }
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_user_profile_action_url = anthropic.beta.user_profiles.action_urls.create(
+  "uprof_011CZkZCu8hGbp5mYRQgUmz9",
+  action: {type: :enroll_end_user}
+)
+
+puts(beta_user_profile_action_url)
 ```
 
 ## Beta › User Profiles › Eligibility Lists
@@ -88258,6 +91517,30 @@ puts(page)
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+page = anthropic.beta.user_profiles.eligibility_lists.list(policy: "policy")
+
+puts(page)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+page = anthropic.beta.user_profiles.eligibility_lists.list(policy: "policy")
+
+puts(page)
+```
+
 ### Get Eligibility List
 
 `beta.user_profiles.eligibility_lists.retrieve(eligibility_list_id, **kwargs) -> BetaEligibilityList`
@@ -88475,6 +91758,34 @@ puts(beta_eligibility_list)
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_eligibility_list = anthropic.beta.user_profiles.eligibility_lists.retrieve(
+  "elst_011CZkZEw1jJdr7oATSiWoB2"
+)
+
+puts(beta_eligibility_list)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_eligibility_list = anthropic.beta.user_profiles.eligibility_lists.retrieve(
+  "elst_011CZkZEw1jJdr7oATSiWoB2"
+)
+
+puts(beta_eligibility_list)
+```
+
 ### Download Eligibility List
 
 `beta.user_profiles.eligibility_lists.download(eligibility_list_id, **kwargs) -> StringIO`
@@ -88639,6 +91950,30 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 require "anthropic"
 
 anthropic = Anthropic::Client.new(api_key: "my-anthropic-api-key")
+
+response = anthropic.beta.user_profiles.eligibility_lists.download("elst_011CZkZEw1jJdr7oATSiWoB2")
+
+puts(response)
+```
+
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+response = anthropic.beta.user_profiles.eligibility_lists.download("elst_011CZkZEw1jJdr7oATSiWoB2")
+
+puts(response)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
 
 response = anthropic.beta.user_profiles.eligibility_lists.download("elst_011CZkZEw1jJdr7oATSiWoB2")
 
@@ -90350,6 +93685,36 @@ puts(beta_dream)
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_dream = anthropic.beta.dreams.create(
+  inputs: [{memory_store_id: "x", type: :memory_store}],
+  model: "string"
+)
+
+puts(beta_dream)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_dream = anthropic.beta.dreams.create(
+  inputs: [{memory_store_id: "x", type: :memory_store}],
+  model: "string"
+)
+
+puts(beta_dream)
+```
+
 ### List Dreams
 
 `beta.dreams.list(**kwargs) -> PageCursor<BetaDream>`
@@ -90833,6 +94198,30 @@ puts(page)
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+page = anthropic.beta.dreams.list
+
+puts(page)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+page = anthropic.beta.dreams.list
+
+puts(page)
+```
+
 ### Get a Dream
 
 `beta.dreams.retrieve(dream_id, **kwargs) -> BetaDream`
@@ -91251,6 +94640,30 @@ puts(beta_dream)
     "output_tokens": 0
   }
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_dream = anthropic.beta.dreams.retrieve("dream_id")
+
+puts(beta_dream)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_dream = anthropic.beta.dreams.retrieve("dream_id")
+
+puts(beta_dream)
 ```
 
 ### Cancel a Dream
@@ -91673,6 +95086,30 @@ puts(beta_dream)
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_dream = anthropic.beta.dreams.cancel("dream_id")
+
+puts(beta_dream)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_dream = anthropic.beta.dreams.cancel("dream_id")
+
+puts(beta_dream)
+```
+
 ### Archive a Dream
 
 `beta.dreams.archive(dream_id, **kwargs) -> BetaDream`
@@ -92091,6 +95528,30 @@ puts(beta_dream)
     "output_tokens": 0
   }
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_dream = anthropic.beta.dreams.archive("dream_id")
+
+puts(beta_dream)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_dream = anthropic.beta.dreams.archive("dream_id")
+
+puts(beta_dream)
 ```
 
 ## Beta › Tunnels
@@ -94525,6 +97986,30 @@ puts(page)
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+page = anthropic.beta.compliance.review.cases.list
+
+puts(page)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+page = anthropic.beta.compliance.review.cases.list
+
+puts(page)
+```
+
 ### Get Review Case
 
 `beta.compliance.review.cases.retrieve(case_id, **kwargs) -> BetaComplianceReviewCase`
@@ -94823,6 +98308,30 @@ puts(beta_compliance_review_case)
   "updated_at": "2019-12-27T18:11:19.117Z",
   "workspace_id": "workspace_id"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_compliance_review_case = anthropic.beta.compliance.review.cases.retrieve("case_id")
+
+puts(beta_compliance_review_case)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_compliance_review_case = anthropic.beta.compliance.review.cases.retrieve("case_id")
+
+puts(beta_compliance_review_case)
 ```
 
 ### Respond to Review Case
@@ -95230,6 +98739,36 @@ puts(beta_compliance_review_case)
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_compliance_review_case = anthropic.beta.compliance.review.cases.respond(
+  "case_id",
+  determination: :no_violation
+)
+
+puts(beta_compliance_review_case)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_compliance_review_case = anthropic.beta.compliance.review.cases.respond(
+  "case_id",
+  determination: :no_violation
+)
+
+puts(beta_compliance_review_case)
+```
+
 ## Beta › Compliance › Review › Notices
 
 ### List Review Notices
@@ -95500,6 +99039,30 @@ puts(page)
   ],
   "next_page": "next_page"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+page = anthropic.beta.compliance.review.notices.list
+
+puts(page)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+page = anthropic.beta.compliance.review.notices.list
+
+puts(page)
 ```
 
 ## Beta › Compliance › Review › Items
@@ -99669,6 +103232,30 @@ puts(beta_compliance_review_item)
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_compliance_review_item = anthropic.beta.compliance.review.items.retrieve("item_id")
+
+puts(beta_compliance_review_item)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_compliance_review_item = anthropic.beta.compliance.review.items.retrieve("item_id")
+
+puts(beta_compliance_review_item)
+```
+
 ## Beta › Organization
 
 ### Get Current Organization
@@ -100584,6 +104171,40 @@ puts(beta_external_key)
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_external_key = anthropic.beta.organization.external_keys.create(
+  provider_config: {
+    kms_arn: "arn:aws:kms:us-east-1:111122223333:key/abcd1234-5678-90ab-cdef-000011112222",
+    type: :aws
+  }
+)
+
+puts(beta_external_key)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_external_key = anthropic.beta.organization.external_keys.create(
+  provider_config: {
+    kms_arn: "arn:aws:kms:us-east-1:111122223333:key/abcd1234-5678-90ab-cdef-000011112222",
+    type: :aws
+  }
+)
+
+puts(beta_external_key)
+```
+
 ### List External Keys
 
 `beta.organization.external_keys.list(**kwargs) -> PageCursor<BetaExternalKey>`
@@ -100747,6 +104368,30 @@ puts(page)
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+page = anthropic.beta.organization.external_keys.list
+
+puts(page)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+page = anthropic.beta.organization.external_keys.list
+
+puts(page)
+```
+
 ### Get External Key
 
 `beta.organization.external_keys.retrieve(external_key_id) -> BetaExternalKey`
@@ -100896,6 +104541,30 @@ puts(beta_external_key)
   "updated_at": "2024-10-30T23:58:27.427722Z",
   "user_profile_id": "uprof_01SDCCSbTxrXDpWc1phhtcfK"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_external_key = anthropic.beta.organization.external_keys.retrieve("external_key_id")
+
+puts(beta_external_key)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_external_key = anthropic.beta.organization.external_keys.retrieve("external_key_id")
+
+puts(beta_external_key)
 ```
 
 ### Update External Key
@@ -101129,6 +104798,30 @@ puts(beta_external_key)
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_external_key = anthropic.beta.organization.external_keys.update("external_key_id")
+
+puts(beta_external_key)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_external_key = anthropic.beta.organization.external_keys.update("external_key_id")
+
+puts(beta_external_key)
+```
+
 ### Delete External Key
 
 `beta.organization.external_keys.delete(external_key_id) -> ExternalKeyDeleteResponse`
@@ -101195,6 +104888,30 @@ puts(external_key)
   "external_key_id": "ekey_01AbCdEfGhIjKlMnOpQrStUv",
   "type": "external_key_deleted"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+external_key = anthropic.beta.organization.external_keys.delete("external_key_id")
+
+puts(external_key)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+external_key = anthropic.beta.organization.external_keys.delete("external_key_id")
+
+puts(external_key)
 ```
 
 ### Validate External Key
@@ -101269,6 +104986,18 @@ puts(response)
   "status": "failure",
   "type": "external_key_validation"
 }
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+response = anthropic.beta.organization.external_keys.validate("external_key_id")
+
+puts(response)
 ```
 
 ## Beta › Organization › Federation › Issuers
@@ -108281,6 +112010,25 @@ puts(beta_external_storage)
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_external_storage = anthropic.beta.organization.external_storage.create(
+  provider_config: {
+    account_id: "111122223333",
+    bucket_name: "acme-safety-retention",
+    region: "us-east-1",
+    type: :aws
+  }
+)
+
+puts(beta_external_storage)
+```
+
 ### List External Storage
 
 `beta.organization.external_storage.list(**kwargs) -> PageCursor<BetaExternalStorage>`
@@ -108598,6 +112346,18 @@ puts(page)
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+page = anthropic.beta.organization.external_storage.list
+
+puts(page)
+```
+
 ### Get External Storage
 
 `beta.organization.external_storage.retrieve(external_storage_id, **kwargs) -> BetaExternalStorage`
@@ -108904,6 +112664,18 @@ puts(beta_external_storage)
   "updated_at": "2024-10-30T23:58:27.427722Z",
   "user_profile_id": "uprof_01SDCCSbTxrXDpWc1phhtcfK"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_external_storage = anthropic.beta.organization.external_storage.retrieve("external_storage_id")
+
+puts(beta_external_storage)
 ```
 
 ### Update External Storage
@@ -109227,6 +112999,21 @@ puts(beta_external_storage)
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_external_storage = anthropic.beta.organization.external_storage.update(
+  "external_storage_id",
+  display_name: "x"
+)
+
+puts(beta_external_storage)
+```
+
 ### Delete External Storage
 
 `beta.organization.external_storage.delete(external_storage_id, **kwargs) -> BetaDeletedExternalStorage`
@@ -109419,6 +113206,18 @@ puts(beta_deleted_external_storage)
   "external_storage_id": "estrg_01SDCCSbTxrXDpWc1phhtcfK",
   "type": "external_storage_deleted"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_deleted_external_storage = anthropic.beta.organization.external_storage.delete("external_storage_id")
+
+puts(beta_deleted_external_storage)
 ```
 
 ### Activate External Storage
@@ -109757,6 +113556,18 @@ puts(beta_external_storage)
   "updated_at": "2024-10-30T23:58:27.427722Z",
   "user_profile_id": "uprof_01SDCCSbTxrXDpWc1phhtcfK"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_external_storage = anthropic.beta.organization.external_storage.activate("external_storage_id")
+
+puts(beta_external_storage)
 ```
 
 ## Beta › Organization › Providers › Google › Projects › Data Controls
@@ -111907,7 +115718,7 @@ List Workspaces
 
   - `inference_data_privacy: optional BetaInferenceDataPrivacy`
 
-    Where the Workspace's retained inference data and transcript copies go, and whether Anthropic's human review applies. Returned only to requests that send the `efs-2026-10-01` `anthropic-beta` value, and each member only to organizations enabled for it.
+    Where the Workspace's retained inference data and transcript copies go, and whether Anthropic's human review applies. The API returns this object only if you send `efs-2026-10-01` in the `anthropic-beta` header. The object includes `safeguards_storage` even if your organization doesn't have External Storage enabled. Each of the object's other fields appears only if the corresponding feature is enabled.
 
     - `human_review: optional BetaAnthropicHumanReview`
 
@@ -111921,7 +115732,7 @@ List Workspaces
 
     - `safeguards_storage: optional BetaStorageMember`
 
-      Where the data Anthropic's safeguards systems retain for the Workspace goes. `external` sends it to the External Storage that `external_storage_id` names. `internal` means no External Storage: it goes to Anthropic's storage or, on a cloud provider's platform, to that provider's storage. `none` means that the organization's zero data retention applies. A recent change may not have taken effect yet.
+      Where the data Anthropic's safeguards systems retain for the Workspace goes. `external` sends it to the External Storage that `external_storage_id` names. `internal` means no External Storage: it goes to Anthropic's storage or, on a cloud provider's platform, to that provider's storage. `none` means that the organization's zero data retention applies, even if External Storage is still attached. A recent change may not have taken effect yet.
 
       - `class BetaInternalStorage`
 
@@ -112004,6 +115815,30 @@ puts(page)
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+page = anthropic.beta.organization.workspaces.list
+
+puts(page)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+page = anthropic.beta.organization.workspaces.list
+
+puts(page)
+```
+
 ### Create Workspace
 
 `beta.organization.workspaces.create(**kwargs) -> BetaWorkspace`
@@ -112071,7 +115906,7 @@ Create Workspace
 
 - `inference_data_privacy: optional BetaInferenceDataPrivacyCreateParam | nil`
 
-  Where the Workspace's retained inference data and transcript copies go, and whether Anthropic's human review applies. Requires `efs-2026-10-01` in the `anthropic-beta` header. The field can't be null. If you omit it, `human_review` defaults to `enabled`, and both `safeguards_storage` and `transcripts_storage` default to `internal`. With zero data retention, `safeguards_storage` defaults to `none` instead. An Admin API key can't set this field, because it doesn't belong to a user or a service account. Use an API key that belongs to one, or an OAuth token.
+  Where the Workspace's retained inference data and transcript copies go, and whether Anthropic's human review applies. Requires `efs-2026-10-01` in the `anthropic-beta` header. The field can't be null. If you omit it, `human_review` defaults to `enabled`, and both `safeguards_storage` and `transcripts_storage` default to `internal`. With zero data retention, `safeguards_storage` defaults to `none` instead. To set this field, use an OAuth token or an API key that belongs to a user or a service account. An Admin API key can only set `safeguards_storage` to `none`, and only if the organization is on zero data retention and the change doesn't detach storage.
 
   - `human_review: optional BetaAnthropicHumanReviewParam`
 
@@ -112340,7 +116175,7 @@ Create Workspace
 
   - `inference_data_privacy: optional BetaInferenceDataPrivacy`
 
-    Where the Workspace's retained inference data and transcript copies go, and whether Anthropic's human review applies. Returned only to requests that send the `efs-2026-10-01` `anthropic-beta` value, and each member only to organizations enabled for it.
+    Where the Workspace's retained inference data and transcript copies go, and whether Anthropic's human review applies. The API returns this object only if you send `efs-2026-10-01` in the `anthropic-beta` header. The object includes `safeguards_storage` even if your organization doesn't have External Storage enabled. Each of the object's other fields appears only if the corresponding feature is enabled.
 
     - `human_review: optional BetaAnthropicHumanReview`
 
@@ -112354,7 +116189,7 @@ Create Workspace
 
     - `safeguards_storage: optional BetaStorageMember`
 
-      Where the data Anthropic's safeguards systems retain for the Workspace goes. `external` sends it to the External Storage that `external_storage_id` names. `internal` means no External Storage: it goes to Anthropic's storage or, on a cloud provider's platform, to that provider's storage. `none` means that the organization's zero data retention applies. A recent change may not have taken effect yet.
+      Where the data Anthropic's safeguards systems retain for the Workspace goes. `external` sends it to the External Storage that `external_storage_id` names. `internal` means no External Storage: it goes to Anthropic's storage or, on a cloud provider's platform, to that provider's storage. `none` means that the organization's zero data retention applies, even if External Storage is still attached. A recent change may not have taken effect yet.
 
       - `class BetaInternalStorage`
 
@@ -112520,6 +116355,30 @@ puts(beta_workspace)
     }
   }
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_workspace = anthropic.beta.organization.workspaces.create(name: "Workspace Name")
+
+puts(beta_workspace)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_workspace = anthropic.beta.organization.workspaces.create(name: "Workspace Name")
+
+puts(beta_workspace)
 ```
 
 ### Get Workspace
@@ -112755,7 +116614,7 @@ Get Workspace
 
   - `inference_data_privacy: optional BetaInferenceDataPrivacy`
 
-    Where the Workspace's retained inference data and transcript copies go, and whether Anthropic's human review applies. Returned only to requests that send the `efs-2026-10-01` `anthropic-beta` value, and each member only to organizations enabled for it.
+    Where the Workspace's retained inference data and transcript copies go, and whether Anthropic's human review applies. The API returns this object only if you send `efs-2026-10-01` in the `anthropic-beta` header. The object includes `safeguards_storage` even if your organization doesn't have External Storage enabled. Each of the object's other fields appears only if the corresponding feature is enabled.
 
     - `human_review: optional BetaAnthropicHumanReview`
 
@@ -112769,7 +116628,7 @@ Get Workspace
 
     - `safeguards_storage: optional BetaStorageMember`
 
-      Where the data Anthropic's safeguards systems retain for the Workspace goes. `external` sends it to the External Storage that `external_storage_id` names. `internal` means no External Storage: it goes to Anthropic's storage or, on a cloud provider's platform, to that provider's storage. `none` means that the organization's zero data retention applies. A recent change may not have taken effect yet.
+      Where the data Anthropic's safeguards systems retain for the Workspace goes. `external` sends it to the External Storage that `external_storage_id` names. `internal` means no External Storage: it goes to Anthropic's storage or, on a cloud provider's platform, to that provider's storage. `none` means that the organization's zero data retention applies, even if External Storage is still attached. A recent change may not have taken effect yet.
 
       - `class BetaInternalStorage`
 
@@ -112845,6 +116704,30 @@ puts(beta_workspace)
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_workspace = anthropic.beta.organization.workspaces.retrieve("workspace_id")
+
+puts(beta_workspace)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_workspace = anthropic.beta.organization.workspaces.retrieve("workspace_id")
+
+puts(beta_workspace)
+```
+
 ### Update Workspace
 
 `beta.organization.workspaces.update(workspace_id, **kwargs) -> BetaWorkspace`
@@ -112904,7 +116787,7 @@ Update Workspace
 
 - `inference_data_privacy: optional BetaInferenceDataPrivacyUpdateParam | nil`
 
-  Changes to where the Workspace's retained inference data and transcript copies go, and to whether Anthropic's human review applies. Requires the `efs-2026-10-01` `anthropic-beta` value. An omitted member is unchanged. Cannot be null. An Admin API key can't set this field, because it doesn't belong to a user or a service account. Use an API key that belongs to one, or an OAuth token.
+  Changes to where the Workspace's retained inference data and transcript copies go, and to whether Anthropic's human review applies. Requires the `efs-2026-10-01` `anthropic-beta` value. An omitted member is unchanged. Cannot be null. To set this field, use an OAuth token or an API key that belongs to a user or a service account. An Admin API key can only set `safeguards_storage` to `none`, and only if the organization is on zero data retention and the change doesn't detach storage.
 
   - `human_review: optional BetaAnthropicHumanReviewParam`
 
@@ -113179,7 +117062,7 @@ Update Workspace
 
   - `inference_data_privacy: optional BetaInferenceDataPrivacy`
 
-    Where the Workspace's retained inference data and transcript copies go, and whether Anthropic's human review applies. Returned only to requests that send the `efs-2026-10-01` `anthropic-beta` value, and each member only to organizations enabled for it.
+    Where the Workspace's retained inference data and transcript copies go, and whether Anthropic's human review applies. The API returns this object only if you send `efs-2026-10-01` in the `anthropic-beta` header. The object includes `safeguards_storage` even if your organization doesn't have External Storage enabled. Each of the object's other fields appears only if the corresponding feature is enabled.
 
     - `human_review: optional BetaAnthropicHumanReview`
 
@@ -113193,7 +117076,7 @@ Update Workspace
 
     - `safeguards_storage: optional BetaStorageMember`
 
-      Where the data Anthropic's safeguards systems retain for the Workspace goes. `external` sends it to the External Storage that `external_storage_id` names. `internal` means no External Storage: it goes to Anthropic's storage or, on a cloud provider's platform, to that provider's storage. `none` means that the organization's zero data retention applies. A recent change may not have taken effect yet.
+      Where the data Anthropic's safeguards systems retain for the Workspace goes. `external` sends it to the External Storage that `external_storage_id` names. `internal` means no External Storage: it goes to Anthropic's storage or, on a cloud provider's platform, to that provider's storage. `none` means that the organization's zero data retention applies, even if External Storage is still attached. A recent change may not have taken effect yet.
 
       - `class BetaInternalStorage`
 
@@ -113379,6 +117262,30 @@ puts(beta_workspace)
     }
   }
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_workspace = anthropic.beta.organization.workspaces.update("workspace_id")
+
+puts(beta_workspace)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_workspace = anthropic.beta.organization.workspaces.update("workspace_id")
+
+puts(beta_workspace)
 ```
 
 ### Archive Workspace
@@ -113612,7 +117519,7 @@ Archive Workspace
 
   - `inference_data_privacy: optional BetaInferenceDataPrivacy`
 
-    Where the Workspace's retained inference data and transcript copies go, and whether Anthropic's human review applies. Returned only to requests that send the `efs-2026-10-01` `anthropic-beta` value, and each member only to organizations enabled for it.
+    Where the Workspace's retained inference data and transcript copies go, and whether Anthropic's human review applies. The API returns this object only if you send `efs-2026-10-01` in the `anthropic-beta` header. The object includes `safeguards_storage` even if your organization doesn't have External Storage enabled. Each of the object's other fields appears only if the corresponding feature is enabled.
 
     - `human_review: optional BetaAnthropicHumanReview`
 
@@ -113626,7 +117533,7 @@ Archive Workspace
 
     - `safeguards_storage: optional BetaStorageMember`
 
-      Where the data Anthropic's safeguards systems retain for the Workspace goes. `external` sends it to the External Storage that `external_storage_id` names. `internal` means no External Storage: it goes to Anthropic's storage or, on a cloud provider's platform, to that provider's storage. `none` means that the organization's zero data retention applies. A recent change may not have taken effect yet.
+      Where the data Anthropic's safeguards systems retain for the Workspace goes. `external` sends it to the External Storage that `external_storage_id` names. `internal` means no External Storage: it goes to Anthropic's storage or, on a cloud provider's platform, to that provider's storage. `none` means that the organization's zero data retention applies, even if External Storage is still attached. A recent change may not have taken effect yet.
 
       - `class BetaInternalStorage`
 
@@ -113712,6 +117619,30 @@ puts(beta_workspace)
     }
   }
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_workspace = anthropic.beta.organization.workspaces.archive("workspace_id")
+
+puts(beta_workspace)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_workspace = anthropic.beta.organization.workspaces.archive("workspace_id")
+
+puts(beta_workspace)
 ```
 
 ## Beta › Organization › Workspaces › Rate Limits
@@ -113935,6 +117866,30 @@ puts(page)
   ],
   "next_page": "next_page"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+page = anthropic.beta.organization.workspaces.rate_limits.list("workspace_id")
+
+puts(page)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+page = anthropic.beta.organization.workspaces.rate_limits.list("workspace_id")
+
+puts(page)
 ```
 
 ### Set Workspace Rate Limits
@@ -114169,6 +118124,22 @@ puts(beta_workspace_rate_limit)
   "type": "workspace_rate_limit",
   "workspace_id": "workspace_id"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_workspace_rate_limit = anthropic.beta.organization.workspaces.rate_limits.update(
+  "rate_limit_id",
+  workspace_id: "workspace_id",
+  limits: [{type: :fast_itpmca, value: 0}]
+)
+
+puts(beta_workspace_rate_limit)
 ```
 
 ## Beta › Organization › Workspaces › Members
@@ -115880,6 +119851,30 @@ puts(page)
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+page = anthropic.beta.organization.rate_limits.list
+
+puts(page)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+page = anthropic.beta.organization.rate_limits.list
+
+puts(page)
+```
+
 ## Beta › Organization › Compliance Settings
 
 ### Get Compliance Settings
@@ -116067,6 +120062,18 @@ puts(beta_compliance_settings)
     "type": "disabled"
   }
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_compliance_settings = anthropic.beta.organization.compliance_settings.retrieve
+
+puts(beta_compliance_settings)
 ```
 
 ### Update Compliance Settings
@@ -116288,6 +120295,18 @@ puts(beta_compliance_settings)
     "type": "disabled"
   }
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_compliance_settings = anthropic.beta.organization.compliance_settings.update(state: {type: :enabled})
+
+puts(beta_compliance_settings)
 ```
 
 ## Beta › Organization › IP Allowlist
@@ -119200,7 +123219,7 @@ returns a 400 error.
 
 - `ending_at: optional Time | nil` (query parameter)
 
-  End of range, exclusive. Required when `time_bucket_width` is set. Without `time_bucket_width`, defaults to the earlier of now and `starting_at` + 31 days. The range may span at most 31 days. With `claude_project_id` or a tag in `group_by[]`, the limit can be lower and `ending_at` can be required: see the `claude_project_id` row field and `group_by[]`.
+  End of range, exclusive. Required when `time_bucket_width` is set. Without `time_bucket_width`, defaults to the earlier of now and `starting_at` + 31 days. The range may span at most 31 days. With `claude_project_id` or a tag in `group_by[]`, the limit can be lower and `ending_at` can be required: see the `claude_project_id` row field and `group_by[]`. A `starting_at` or `ending_at` in the last second of a minute, such as 23:59:59, counts as the start of the next minute.
 
   format: date-time
 
@@ -119576,15 +123595,15 @@ returns a 400 error.
 
         - `deleted: bool`
 
-          True when the account has been deleted, or when the user is no longer a member of the organization or its associated organizations (for example, their membership was removed or they were deprovisioned via your identity provider). `email_address` stays populated for removed users and is null when the account has been deleted. `name` follows the rules described on that field. The `user_id` is still populated for reconciliation.
+          True when the account has been deleted, or when the user is no longer a member of the organization or its associated organizations (for example, their membership was removed or they were deprovisioned via your identity provider). `email_address` and `name` follow the rules described on those fields. The `user_id` is still populated for reconciliation.
 
         - `email_address: String | nil`
 
-          The user's current email address, including for users who are no longer members of the organization. Null when the account has been deleted and for system-minted service accounts.
+          The user's current email address, including for most users who are no longer members of the organization. Null when the account has been deleted and for system-minted service accounts. Can also be withheld (null) for a user who is no longer a member.
 
         - `name: String | nil`
 
-          The user's current full name. Null when the user has not set one. `"Deleted User"` when the account has been deleted, or when the user is no longer a member and the organization hides removed users' names.
+          The user's current full name. `"Deleted User"` when the account has been deleted, or when the user is no longer a member and the organization hides removed users' names. Otherwise null when the user has not set one, or when `email_address` is withheld.
 
         - `user_id: String`
 
@@ -119910,6 +123929,30 @@ puts(page)
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+page = anthropic.beta.organization.analytics.usage.list(starting_at: Time.parse("2026-09-01T00:00:00Z"))
+
+puts(page)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+page = anthropic.beta.organization.analytics.usage.list(starting_at: Time.parse("2026-09-01T00:00:00Z"))
+
+puts(page)
+```
+
 ## Beta › Organization › Analytics › Cost
 
 ### Get Cost By Dimension
@@ -120020,7 +124063,7 @@ returns a 400 error.
 
 - `ending_at: optional Time | nil` (query parameter)
 
-  End of range, exclusive. Required when `time_bucket_width` is set. Without `time_bucket_width`, defaults to the earlier of now and `starting_at` + 31 days. The range may span at most 31 days. With `claude_project_id` or a tag in `group_by[]`, the limit can be lower and `ending_at` can be required: see the `claude_project_id` row field and `group_by[]`.
+  End of range, exclusive. Required when `time_bucket_width` is set. Without `time_bucket_width`, defaults to the earlier of now and `starting_at` + 31 days. The range may span at most 31 days. With `claude_project_id` or a tag in `group_by[]`, the limit can be lower and `ending_at` can be required: see the `claude_project_id` row field and `group_by[]`. A `starting_at` or `ending_at` in the last second of a minute, such as 23:59:59, counts as the start of the next minute.
 
   format: date-time
 
@@ -120416,15 +124459,15 @@ returns a 400 error.
 
         - `deleted: bool`
 
-          True when the account has been deleted, or when the user is no longer a member of the organization or its associated organizations (for example, their membership was removed or they were deprovisioned via your identity provider). `email_address` stays populated for removed users and is null when the account has been deleted. `name` follows the rules described on that field. The `user_id` is still populated for reconciliation.
+          True when the account has been deleted, or when the user is no longer a member of the organization or its associated organizations (for example, their membership was removed or they were deprovisioned via your identity provider). `email_address` and `name` follow the rules described on those fields. The `user_id` is still populated for reconciliation.
 
         - `email_address: String | nil`
 
-          The user's current email address, including for users who are no longer members of the organization. Null when the account has been deleted and for system-minted service accounts.
+          The user's current email address, including for most users who are no longer members of the organization. Null when the account has been deleted and for system-minted service accounts. Can also be withheld (null) for a user who is no longer a member.
 
         - `name: String | nil`
 
-          The user's current full name. Null when the user has not set one. `"Deleted User"` when the account has been deleted, or when the user is no longer a member and the organization hides removed users' names.
+          The user's current full name. `"Deleted User"` when the account has been deleted, or when the user is no longer a member and the organization hides removed users' names. Otherwise null when the user has not set one, or when `email_address` is withheld.
 
         - `user_id: String`
 
@@ -120722,6 +124765,30 @@ puts(page)
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+page = anthropic.beta.organization.analytics.cost.list(starting_at: Time.parse("2026-09-01T00:00:00Z"))
+
+puts(page)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+page = anthropic.beta.organization.analytics.cost.list(starting_at: Time.parse("2026-09-01T00:00:00Z"))
+
+puts(page)
+```
+
 ## Beta › Organization › Analytics › Usage Report
 
 ### Get Token Usage Over Time
@@ -120788,7 +124855,7 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 
 - `ending_at: optional Time | nil` (query parameter)
 
-  End of range, exclusive. When omitted, defaults to the earlier of now and `starting_at` + 31 days. The range may span at most 31 days.
+  End of range, exclusive. When omitted, defaults to the earlier of now and `starting_at` + 31 days. The range may span at most 31 days. A `starting_at` or `ending_at` in the last second of a minute, such as 23:59:59, counts as the start of the next minute.
 
   format: date-time
 
@@ -121095,7 +125162,7 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 
 - `bucket_width: optional :"1d" | :"1h" | :"1m" | nil` (query parameter)
 
-  Time-bucket granularity. When set, each row's `starting_at` and `ending_at` are populated and one actor may span several rows (one per time bucket with usage). The time bucket counts toward `limit`, so one page can return multiple rows for the same actor. `ending_at` is required when `bucket_width` is set, and with `bucket_width="1m"` the range may span at most 24 hours. When omitted, each row aggregates the full `[starting_at, ending_at)` range.
+  Time-bucket granularity. When set, each row's `starting_at` and `ending_at` are populated and one actor may span several rows (one per time bucket with usage). The time bucket counts toward `limit`, so one page can return multiple rows for the same actor. `ending_at` is required when `bucket_width` is set, and with `bucket_width="1m"` the range may span at most 24 hours. When omitted, each row aggregates the requested range with `starting_at` and `ending_at` each rounded down to the hour.
 
   - `:"1d"`
 
@@ -121137,7 +125204,7 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 
 - `ending_at: optional Time | nil` (query parameter)
 
-  End of range, exclusive. When omitted, defaults to the earlier of now and `starting_at` + 31 days. The range may span at most 31 days.
+  End of range, exclusive. When omitted, defaults to the earlier of now and `starting_at` + 31 days. The range may span at most 31 days. A `starting_at` or `ending_at` in the last second of a minute, such as 23:59:59, counts as the start of the next minute.
 
   format: date-time
 
@@ -121285,15 +125352,15 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 
     - `deleted: bool`
 
-      True when the account has been deleted, or when the user is no longer a member of the organization or its associated organizations (for example, their membership was removed or they were deprovisioned via your identity provider). `email_address` stays populated for removed users and is null when the account has been deleted. `name` follows the rules described on that field. The `user_id` is still populated for reconciliation.
+      True when the account has been deleted, or when the user is no longer a member of the organization or its associated organizations (for example, their membership was removed or they were deprovisioned via your identity provider). `email_address` and `name` follow the rules described on those fields. The `user_id` is still populated for reconciliation.
 
     - `email_address: String | nil`
 
-      The user's email address, including for users who are no longer members of the organization or its associated organizations. Null when the account has been deleted (check `deleted`) and for system-minted service accounts, which have no person's mailbox behind them (check `name`).
+      The user's email address, including for most users who are no longer members of the organization or its associated organizations. Null when the account has been deleted and for system-minted service accounts, which have no person's mailbox behind them (check `name`). Can also be withheld (null) for a user who is no longer a member.
 
     - `name: String | nil`
 
-      The user's full name. Null when the user has not set a name. Returns `"Deleted User"` when the account itself has been deleted, or when the user is no longer a member of the organization or its associated organizations and the organization has chosen to hide the names of removed users. Otherwise, the name stays populated for removed users. Rows for system-minted service accounts render the service name (for example, `"Claude Security"`) or null.
+      The user's full name. Null when the user has not set a name. Returns `"Deleted User"` when the account itself has been deleted, or when the user is no longer a member of the organization or its associated organizations and the organization has chosen to hide the names of removed users. Otherwise, the name stays populated for removed users, unless `email_address` is withheld. The name is then null too. Rows for system-minted service accounts render the service name (for example, `"Claude Security"`) or null.
 
     - `user_id: String`
 
@@ -121401,7 +125468,7 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 
   - `starting_at: Time | nil`
 
-    Start of the row's UTC time bucket (inclusive), as an RFC 3339 timestamp. Null unless `bucket_width` is set; without `bucket_width`, each row aggregates the full requested range.
+    Start of the row's UTC time bucket (inclusive), as an RFC 3339 timestamp. Null unless `bucket_width` is set; without `bucket_width`, each row aggregates the requested range with `starting_at` and `ending_at` each rounded down to the hour.
 
     format: date-time
 
@@ -121538,7 +125605,7 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 
 - `ending_at: optional Time | nil` (query parameter)
 
-  End of range, exclusive. When omitted, defaults to the earlier of now and `starting_at` + 31 days. The range may span at most 31 days.
+  End of range, exclusive. When omitted, defaults to the earlier of now and `starting_at` + 31 days. The range may span at most 31 days. A `starting_at` or `ending_at` in the last second of a minute, such as 23:59:59, counts as the start of the next minute.
 
   format: date-time
 
@@ -121842,7 +125909,7 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 
 - `bucket_width: optional :"1d" | :"1h" | :"1m" | nil` (query parameter)
 
-  Time-bucket granularity. When set, each row's `starting_at` and `ending_at` are populated and one actor may span several rows (one per time bucket with usage). The time bucket counts toward `limit`, so one page can return multiple rows for the same actor. `ending_at` is required when `bucket_width` is set, and with `bucket_width="1m"` the range may span at most 24 hours. When omitted, each row aggregates the full `[starting_at, ending_at)` range.
+  Time-bucket granularity. When set, each row's `starting_at` and `ending_at` are populated and one actor may span several rows (one per time bucket with usage). The time bucket counts toward `limit`, so one page can return multiple rows for the same actor. `ending_at` is required when `bucket_width` is set, and with `bucket_width="1m"` the range may span at most 24 hours. When omitted, each row aggregates the requested range with `starting_at` and `ending_at` each rounded down to the hour.
 
   - `:"1d"`
 
@@ -121884,7 +125951,7 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 
 - `ending_at: optional Time | nil` (query parameter)
 
-  End of range, exclusive. When omitted, defaults to the earlier of now and `starting_at` + 31 days. The range may span at most 31 days.
+  End of range, exclusive. When omitted, defaults to the earlier of now and `starting_at` + 31 days. The range may span at most 31 days. A `starting_at` or `ending_at` in the last second of a minute, such as 23:59:59, counts as the start of the next minute.
 
   format: date-time
 
@@ -122032,15 +126099,15 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 
     - `deleted: bool`
 
-      True when the account has been deleted, or when the user is no longer a member of the organization or its associated organizations (for example, their membership was removed or they were deprovisioned via your identity provider). `email_address` stays populated for removed users and is null when the account has been deleted. `name` follows the rules described on that field. The `user_id` is still populated for reconciliation.
+      True when the account has been deleted, or when the user is no longer a member of the organization or its associated organizations (for example, their membership was removed or they were deprovisioned via your identity provider). `email_address` and `name` follow the rules described on those fields. The `user_id` is still populated for reconciliation.
 
     - `email_address: String | nil`
 
-      The user's email address, including for users who are no longer members of the organization or its associated organizations. Null when the account has been deleted (check `deleted`) and for system-minted service accounts, which have no person's mailbox behind them (check `name`).
+      The user's email address, including for most users who are no longer members of the organization or its associated organizations. Null when the account has been deleted and for system-minted service accounts, which have no person's mailbox behind them (check `name`). Can also be withheld (null) for a user who is no longer a member.
 
     - `name: String | nil`
 
-      The user's full name. Null when the user has not set a name. Returns `"Deleted User"` when the account itself has been deleted, or when the user is no longer a member of the organization or its associated organizations and the organization has chosen to hide the names of removed users. Otherwise, the name stays populated for removed users. Rows for system-minted service accounts render the service name (for example, `"Claude Security"`) or null.
+      The user's full name. Null when the user has not set a name. Returns `"Deleted User"` when the account itself has been deleted, or when the user is no longer a member of the organization or its associated organizations and the organization has chosen to hide the names of removed users. Otherwise, the name stays populated for removed users, unless `email_address` is withheld. The name is then null too. Rows for system-minted service accounts render the service name (for example, `"Claude Security"`) or null.
 
     - `user_id: String`
 
@@ -122138,7 +126205,7 @@ This endpoint is one of the legacy Claude Enterprise usage and cost reports. For
 
   - `starting_at: Time | nil`
 
-    Start of the row's UTC time bucket (inclusive), as an RFC 3339 timestamp. Null unless `bucket_width` is set; without `bucket_width`, each row aggregates the full requested range.
+    Start of the row's UTC time bucket (inclusive), as an RFC 3339 timestamp. Null unless `bucket_width` is set; without `bucket_width`, each row aggregates the requested range with `starting_at` and `ending_at` each rounded down to the hour.
 
     format: date-time
 
@@ -136648,6 +140715,36 @@ puts(beta_telemetry_destination)
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_telemetry_destination = anthropic.beta.organization.telemetry_destinations.create(
+  endpoint_url: "https://gateway.example.com",
+  workspaces: {type: :all}
+)
+
+puts(beta_telemetry_destination)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_telemetry_destination = anthropic.beta.organization.telemetry_destinations.create(
+  endpoint_url: "https://gateway.example.com",
+  workspaces: {type: :all}
+)
+
+puts(beta_telemetry_destination)
+```
+
 ### List Telemetry Destinations
 
 `beta.organization.telemetry_destinations.list(**kwargs) -> PageCursor<BetaTelemetryDestination>`
@@ -137020,6 +141117,30 @@ puts(page)
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+page = anthropic.beta.organization.telemetry_destinations.list
+
+puts(page)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+page = anthropic.beta.organization.telemetry_destinations.list
+
+puts(page)
+```
+
 ### Retrieve a Telemetry Destination
 
 `beta.organization.telemetry_destinations.retrieve(destination_id, **kwargs) -> BetaTelemetryDestination`
@@ -137373,6 +141494,30 @@ puts(beta_telemetry_destination)
     "type": "all"
   }
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_telemetry_destination = anthropic.beta.organization.telemetry_destinations.retrieve("destination_id")
+
+puts(beta_telemetry_destination)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_telemetry_destination = anthropic.beta.organization.telemetry_destinations.retrieve("destination_id")
+
+puts(beta_telemetry_destination)
 ```
 
 ### Update a Telemetry Destination
@@ -137866,6 +142011,30 @@ puts(beta_telemetry_destination)
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_telemetry_destination = anthropic.beta.organization.telemetry_destinations.update("destination_id")
+
+puts(beta_telemetry_destination)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_telemetry_destination = anthropic.beta.organization.telemetry_destinations.update("destination_id")
+
+puts(beta_telemetry_destination)
+```
+
 ### Delete a Telemetry Destination
 
 `beta.organization.telemetry_destinations.delete(destination_id, **kwargs) -> BetaDeletedTelemetryDestination`
@@ -138035,6 +142204,34 @@ puts(beta_deleted_telemetry_destination)
   "telemetry_destination_id": "telemetry_destination_id",
   "type": "telemetry_destination_deleted"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_deleted_telemetry_destination = anthropic.beta.organization.telemetry_destinations.delete(
+  "destination_id"
+)
+
+puts(beta_deleted_telemetry_destination)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_deleted_telemetry_destination = anthropic.beta.organization.telemetry_destinations.delete(
+  "destination_id"
+)
+
+puts(beta_deleted_telemetry_destination)
 ```
 
 ### Test a Telemetry Destination
@@ -138220,6 +142417,34 @@ puts(beta_telemetry_destination_test_response)
   },
   "type": "telemetry_destination_test"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_telemetry_destination_test_response = anthropic.beta.organization.telemetry_destinations.test_(
+  "destination_id"
+)
+
+puts(beta_telemetry_destination_test_response)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_telemetry_destination_test_response = anthropic.beta.organization.telemetry_destinations.test_(
+  "destination_id"
+)
+
+puts(beta_telemetry_destination_test_response)
 ```
 
 ## Beta › Organization › Telemetry Destinations › Workspaces
@@ -138422,6 +142647,30 @@ puts(page)
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+page = anthropic.beta.organization.telemetry_destinations.workspaces.list("destination_id")
+
+puts(page)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+page = anthropic.beta.organization.telemetry_destinations.workspaces.list("destination_id")
+
+puts(page)
+```
+
 ### Add a Telemetry Destination Workspace
 
 `beta.organization.telemetry_destinations.workspaces.add(workspace_id, **kwargs) -> BetaTelemetryDestinationWorkspace`
@@ -138614,6 +142863,36 @@ puts(beta_telemetry_destination_workspace)
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_telemetry_destination_workspace = anthropic.beta.organization.telemetry_destinations.workspaces.add(
+  "workspace_id",
+  destination_id: "destination_id"
+)
+
+puts(beta_telemetry_destination_workspace)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_telemetry_destination_workspace = anthropic.beta.organization.telemetry_destinations.workspaces.add(
+  "workspace_id",
+  destination_id: "destination_id"
+)
+
+puts(beta_telemetry_destination_workspace)
+```
+
 ### Remove a Telemetry Destination Workspace
 
 `beta.organization.telemetry_destinations.workspaces.remove(workspace_id, **kwargs) -> BetaDeletedTelemetryDestinationWorkspace`
@@ -138795,6 +143074,36 @@ puts(beta_deleted_telemetry_destination_workspace)
   "type": "telemetry_destination_workspace_deleted",
   "workspace_id": "workspace_id"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_deleted_telemetry_destination_workspace = anthropic.beta.organization.telemetry_destinations.workspaces.remove(
+  "workspace_id",
+  destination_id: "destination_id"
+)
+
+puts(beta_deleted_telemetry_destination_workspace)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_deleted_telemetry_destination_workspace = anthropic.beta.organization.telemetry_destinations.workspaces.remove(
+  "workspace_id",
+  destination_id: "destination_id"
+)
+
+puts(beta_deleted_telemetry_destination_workspace)
 ```
 
 ## Beta › Organization › Webhooks
@@ -146994,7 +151303,7 @@ List the organization's Bundles, newest first by `created_at`. A Bundle that Cla
 
 - `class BetaClaudeTagBundle`
 
-  A named set of access that Claude can use in a Slack channel or a Slack workspace: connectors, Plugins, repositories and credentials. Created and edited in claude.ai; this API also changes its instructions, Plugins and repositories.
+  A named set of access that Claude can use in a Slack channel or a Slack workspace: connectors, Plugins, repositories, credentials, and domains. You can create and edit a Bundle in claude.ai or through this API. You can change its connectors or delete the Bundle only in claude.ai.
 
   - `type: :bundle`
 
@@ -147010,11 +151319,11 @@ List the organization's Bundles, newest first by `created_at`. A Bundle that Cla
 
   - `description: String | nil`
 
-    What the Bundle is for. Null when it has none. Read-only.
+    What the Bundle is for. Null when it has none.
 
   - `display_name: String`
 
-    The Bundle's name. Always set. Read-only.
+    The Bundle's name. Always set.
 
   - `instructions: String | nil`
 
@@ -147077,13 +151386,251 @@ puts(page)
 }
 ```
 
+### Create Bundle
+
+`beta.organization.claude_tag.bundles.create(**kwargs) -> BetaClaudeTagBundle`
+
+**POST** `/v1/organizations/claude_tag/bundles`
+
+Create a Bundle. The new Bundle grants nothing and is not attached to anything. Two Bundles can have the same `display_name`, so sending the request again creates a second Bundle. After a timeout or a 5xx error, wait briefly, then list the Bundles before you send the request again. The request returns 400 if the organization already has 400 or more Bundles.
+
+#### Parameters
+
+- `display_name: String`
+
+  The Bundle's name: a single line of up to 200 bytes (UTF-8) that is not blank. Another Bundle can have the same name.
+
+- `description: optional String | nil`
+
+  What the Bundle is for, up to 2,000 bytes (UTF-8). Leading and trailing white space is removed. If null or blank, the Bundle has no description.
+
+- `instructions: optional String | nil`
+
+  Instructions for Claude, up to 10,000 bytes (UTF-8), added to the instructions of every session that can use the Bundle. If null or empty, the Bundle has no instructions.
+
+- `betas: optional Array[AnthropicBeta]` (header parameter)
+
+  This endpoint is in beta: requests must send `experimental-claude-tag-2026-10-21` in this header.
+
+  - `String = String`
+
+  - `:"computer-use-2024-10-22"`
+
+  - `:"computer-use-2025-01-24"`
+
+  - `:"output-128k-2025-02-19"`
+
+  - `:"mcp-client-2025-04-04"`
+
+  - `:"mcp-client-2025-11-20"`
+
+  - `:"dev-full-thinking-2025-05-14"`
+
+  - `:"interleaved-thinking-2025-05-14"`
+
+  - `:"code-execution-2025-05-22"`
+
+  - `:"context-1m-2025-08-07"`
+
+  - `:"context-management-2025-06-27"`
+
+  - `:"model-context-window-exceeded-2025-08-26"`
+
+  - `:"fast-mode-2026-02-01"`
+
+  - `:"output-300k-2026-03-24"`
+
+  - `:"user-profiles-2026-03-24"`
+
+  - `:"user-profiles-2026-08-18"`
+
+  - `:"user-profiles-2026-09-04"`
+
+  - `:"advisor-tool-2026-03-01"`
+
+  - `:"managed-agents-2026-04-01"`
+
+  - `:"dreaming-2026-04-21"`
+
+  - `:"thinking-token-count-2026-05-13"`
+
+  - `:"server-side-fallback-2026-06-01"`
+
+  - `:"server-side-fallback-2026-07-01"`
+
+  - `:"fallback-credit-2026-06-01"`
+
+  - `:"fallback-credit-2026-07-01"`
+
+  - `:"agent-memory-2026-07-22"`
+
+  - `:"mid-conversation-tool-changes-2026-07-01"`
+
+  - `:"compact-2026-01-12"`
+
+  - `:"computer-use-2025-11-24"`
+
+  - `:"mcp-tunnels-2026-06-22"`
+
+  - `:"structured-outputs-2025-11-13"`
+
+  - `:"task-budgets-2026-03-13"`
+
+  - `:"thinking-display-updates-2026-08-18"`
+
+  - `:"mid-conversation-output-config-2026-07-01"`
+
+  - `:"thinking-binding-controls-2026-08-01"`
+
+  - `:"mid-conversation-system-clear-at-2026-08-21"`
+
+  - `:"compact-2026-09-04"`
+
+  - `:"inline-tools-2026-09-15"`
+
+  - `:"mcp-client-2026-09-15"`
+
+  - `:"ce-plugins-2026-09-01"`
+
+  - `:"spend-limit-reads-2026-09-26"`
+
+  - `:"telemetry-destinations-2026-08-11"`
+
+  - `:"webhooks-2026-10-07"`
+
+  - `:"admin-user-sign-out-2026-10-08"`
+
+  - `:"message-threads-2026-08-12"`
+
+  - `:"analytics-usage-cost-2026-08-24"`
+
+  - `:"experimental-claude-tag-2026-10-21"`
+
+  - `:"admin-ip-allowlist-2026-10-22"`
+
+  - `:"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `:"ce-connectors-2026-09-16"`
+
+  - `:"ce-project-tags-2026-10-09"`
+
+  - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
+
+  - `:"mcp-client-2026-11-21"`
+
+  - `:"platform-efs-attestation-2026-11-05"`
+
+  - `:"thinking-display-titles-2026-12-01"`
+
+  - `:"user-profiles-billing-2026-10-01"`
+
+#### Returns
+
+- `class BetaClaudeTagBundle`
+
+  A named set of access that Claude can use in a Slack channel or a Slack workspace: connectors, Plugins, repositories, credentials, and domains. You can create and edit a Bundle in claude.ai or through this API. You can change its connectors or delete the Bundle only in claude.ai.
+
+  - `type: :bundle`
+
+  - `id: String`
+
+    The Bundle's identifier. Starts with `capp_`.
+
+  - `created_at: Time`
+
+    Time the Bundle was created.
+
+    format: date-time
+
+  - `description: String | nil`
+
+    What the Bundle is for. Null when it has none.
+
+  - `display_name: String`
+
+    The Bundle's name. Always set.
+
+  - `instructions: String | nil`
+
+    Instructions for Claude, added to the instructions of every session that can use the Bundle. Null when it has none.
+
+  - `updated_at: Time`
+
+    Time of the last change to the Bundle.
+
+    format: date-time
+
+#### Errors
+
+Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=ruby).
+
+- `BetaBundleLimitExceededError` (HTTP status 400, error code `bundle_limit_exceeded`)
+
+  The organization has reached the limit on Bundles.
+
+- `BetaCMEKNotRuledOutError` (HTTP status 400, error code `cmek_not_ruled_out`)
+
+  The request is not supported for an organization that may use customer-managed encryption keys.
+
+- `BetaCMEKOperationUnsupportedError` (HTTP status 400, error code `cmek_operation_unsupported`)
+
+  The request is not supported for an organization that uses customer-managed encryption keys.
+
+- `BetaAPIKeyScopeMissingError` (HTTP status 403, error code `api_key_scope_missing`)
+
+  The API key lacks the scope the request needs: `read:claude_tag` for a read, `write:claude_tag` for a change.
+
+- `BetaClaudeTagWritesNotEnabledError` (HTTP status 403, error code `claude_tag_writes_not_enabled`)
+
+  Changes through the Claude Tag API are not enabled for the organization.
+
+- `BetaComplianceConfigurationRestrictedError` (HTTP status 403, error code `compliance_configuration_restricted`)
+
+  The organization's compliance configuration does not let Claude Tag store anything new.
+
+- `BetaOrganizationLevelScopedAPIKeyRequiredError` (HTTP status 403, error code `organization_level_scoped_api_key_required`)
+
+  The credential is not a scoped API key that is bound at the organization level.
+
+- `BetaRemoteSessionsNotEnabledError` (HTTP status 403, error code `remote_sessions_not_enabled`)
+
+  Remote sessions are not enabled for the organization.
+
+#### Example
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::Client.new(api_key: "my-anthropic-api-key")
+
+beta_claude_tag_bundle = anthropic.beta.organization.claude_tag.bundles.create(display_name: "display_name")
+
+puts(beta_claude_tag_bundle)
+```
+
+##### Response (200)
+
+```json
+{
+  "id": "id",
+  "created_at": "2019-12-27T18:11:19.117Z",
+  "description": "description",
+  "display_name": "display_name",
+  "instructions": "instructions",
+  "type": "bundle",
+  "updated_at": "2019-12-27T18:11:19.117Z"
+}
+```
+
 ### Get Bundle
 
 `beta.organization.claude_tag.bundles.retrieve(bundle_id, **kwargs) -> BetaClaudeTagBundle`
 
 **GET** `/v1/organizations/claude_tag/bundles/{bundle_id}`
 
-Get one Bundle. What the Bundle grants is not returned. Get Bundle Plugins and Get Bundle Repositories return its Plugins and repositories.
+Get one Bundle. What the Bundle grants is not returned. Get Bundle Plugins, Get Bundle Repositories, List Bundle Credentials, and List Bundle Domains return its Plugins, repositories, credentials (without any secret), and domains.
 
 #### Parameters
 
@@ -147213,7 +151760,7 @@ Get one Bundle. What the Bundle grants is not returned. Get Bundle Plugins and G
 
 - `class BetaClaudeTagBundle`
 
-  A named set of access that Claude can use in a Slack channel or a Slack workspace: connectors, Plugins, repositories and credentials. Created and edited in claude.ai; this API also changes its instructions, Plugins and repositories.
+  A named set of access that Claude can use in a Slack channel or a Slack workspace: connectors, Plugins, repositories, credentials, and domains. You can create and edit a Bundle in claude.ai or through this API. You can change its connectors or delete the Bundle only in claude.ai.
 
   - `type: :bundle`
 
@@ -147229,11 +151776,11 @@ Get one Bundle. What the Bundle grants is not returned. Get Bundle Plugins and G
 
   - `description: String | nil`
 
-    What the Bundle is for. Null when it has none. Read-only.
+    What the Bundle is for. Null when it has none.
 
   - `display_name: String`
 
-    The Bundle's name. Always set. Read-only.
+    The Bundle's name. Always set.
 
   - `instructions: String | nil`
 
@@ -147299,13 +151846,21 @@ puts(beta_claude_tag_bundle)
 
 **POST** `/v1/organizations/claude_tag/bundles/{bundle_id}`
 
-Change a Bundle's instructions. The update is partial: a field left out is unchanged, and `instructions` sent as null or as an empty string clears them. The later of two updates wins. Sessions that start after the change use the new instructions; sessions already running keep the ones they started with. Some Bundles are managed in claude.ai, and an update of one returns 400.
+Change a Bundle's name, description, or instructions. The update is partial: a field left out is unchanged. To clear `description` or `instructions`, send null or an empty string. The later of two updates wins. Sessions that start after the change use the new instructions; sessions already running keep the ones they started with. Some Bundles are managed in claude.ai, and an update of one returns 400.
 
 #### Parameters
 
 - `bundle_id: String` (path parameter)
 
   The Bundle's identifier, starting with `capp_`.
+
+- `description: optional String | nil`
+
+  What the Bundle is for, up to 2,000 bytes (UTF-8). Leading and trailing white space is removed. Null or blank clears it.
+
+- `display_name: optional String`
+
+  The Bundle's name: a single line of up to 200 bytes (UTF-8) that is not blank. Another Bundle can have the same name.
 
 - `instructions: optional String | nil`
 
@@ -147433,7 +151988,7 @@ Change a Bundle's instructions. The update is partial: a field left out is uncha
 
 - `class BetaClaudeTagBundle`
 
-  A named set of access that Claude can use in a Slack channel or a Slack workspace: connectors, Plugins, repositories and credentials. Created and edited in claude.ai; this API also changes its instructions, Plugins and repositories.
+  A named set of access that Claude can use in a Slack channel or a Slack workspace: connectors, Plugins, repositories, credentials, and domains. You can create and edit a Bundle in claude.ai or through this API. You can change its connectors or delete the Bundle only in claude.ai.
 
   - `type: :bundle`
 
@@ -147449,11 +152004,11 @@ Change a Bundle's instructions. The update is partial: a field left out is uncha
 
   - `description: String | nil`
 
-    What the Bundle is for. Null when it has none. Read-only.
+    What the Bundle is for. Null when it has none.
 
   - `display_name: String`
 
-    The Bundle's name. Always set. Read-only.
+    The Bundle's name. Always set.
 
   - `instructions: String | nil`
 
@@ -147477,6 +152032,14 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
   This Bundle is managed in claude.ai and can't be changed through the API.
 
+- `BetaCMEKNotRuledOutError` (HTTP status 400, error code `cmek_not_ruled_out`)
+
+  The request is not supported for an organization that may use customer-managed encryption keys.
+
+- `BetaCMEKOperationUnsupportedError` (HTTP status 400, error code `cmek_operation_unsupported`)
+
+  The request is not supported for an organization that uses customer-managed encryption keys.
+
 - `BetaAPIKeyScopeMissingError` (HTTP status 403, error code `api_key_scope_missing`)
 
   The API key lacks the scope the request needs: `read:claude_tag` for a read, `write:claude_tag` for a change.
@@ -147492,6 +152055,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 - `BetaOrganizationLevelScopedAPIKeyRequiredError` (HTTP status 403, error code `organization_level_scoped_api_key_required`)
 
   The credential is not a scoped API key that is bound at the organization level.
+
+- `BetaRemoteSessionsNotEnabledError` (HTTP status 403, error code `remote_sessions_not_enabled`)
+
+  Remote sessions are not enabled for the organization.
 
 - `BetaSlackChannelSetUpSettingsConflictError` (HTTP status 409, error code `slack_channel_set_up_settings_conflict`)
 
@@ -148406,6 +152973,3521 @@ puts(beta_claude_tag_bundle_repositories)
     "acme-labs/*"
   ],
   "type": "bundle_repositories"
+}
+```
+
+## Beta › Organization › Claude Tag › Bundles › Credentials
+
+### List Bundle Credentials
+
+`beta.organization.claude_tag.bundles.credentials.list(bundle_id, **kwargs) -> PageCursor<BetaClaudeTagBundleCredential>`
+
+**GET** `/v1/organizations/claude_tag/bundles/{bundle_id}/credentials`
+
+List the credentials a Bundle holds, newest first by `created_at`. No secret is returned.
+
+#### Parameters
+
+- `bundle_id: String` (path parameter)
+
+  The Bundle's identifier, starting with `capp_`.
+
+- `limit: optional Integer` (query parameter)
+
+  Number of items to return per page, between 1 and 100. Defaults to 20.
+
+  format: int32
+
+- `page: optional String` (query parameter)
+
+  Opaque cursor from a previous response's `next_page`.
+
+- `betas: optional Array[AnthropicBeta]` (header parameter)
+
+  This endpoint is in beta: requests must send `experimental-claude-tag-2026-10-21` in this header.
+
+  - `String = String`
+
+  - `:"computer-use-2024-10-22"`
+
+  - `:"computer-use-2025-01-24"`
+
+  - `:"output-128k-2025-02-19"`
+
+  - `:"mcp-client-2025-04-04"`
+
+  - `:"mcp-client-2025-11-20"`
+
+  - `:"dev-full-thinking-2025-05-14"`
+
+  - `:"interleaved-thinking-2025-05-14"`
+
+  - `:"code-execution-2025-05-22"`
+
+  - `:"context-1m-2025-08-07"`
+
+  - `:"context-management-2025-06-27"`
+
+  - `:"model-context-window-exceeded-2025-08-26"`
+
+  - `:"fast-mode-2026-02-01"`
+
+  - `:"output-300k-2026-03-24"`
+
+  - `:"user-profiles-2026-03-24"`
+
+  - `:"user-profiles-2026-08-18"`
+
+  - `:"user-profiles-2026-09-04"`
+
+  - `:"advisor-tool-2026-03-01"`
+
+  - `:"managed-agents-2026-04-01"`
+
+  - `:"dreaming-2026-04-21"`
+
+  - `:"thinking-token-count-2026-05-13"`
+
+  - `:"server-side-fallback-2026-06-01"`
+
+  - `:"server-side-fallback-2026-07-01"`
+
+  - `:"fallback-credit-2026-06-01"`
+
+  - `:"fallback-credit-2026-07-01"`
+
+  - `:"agent-memory-2026-07-22"`
+
+  - `:"mid-conversation-tool-changes-2026-07-01"`
+
+  - `:"compact-2026-01-12"`
+
+  - `:"computer-use-2025-11-24"`
+
+  - `:"mcp-tunnels-2026-06-22"`
+
+  - `:"structured-outputs-2025-11-13"`
+
+  - `:"task-budgets-2026-03-13"`
+
+  - `:"thinking-display-updates-2026-08-18"`
+
+  - `:"mid-conversation-output-config-2026-07-01"`
+
+  - `:"thinking-binding-controls-2026-08-01"`
+
+  - `:"mid-conversation-system-clear-at-2026-08-21"`
+
+  - `:"compact-2026-09-04"`
+
+  - `:"inline-tools-2026-09-15"`
+
+  - `:"mcp-client-2026-09-15"`
+
+  - `:"ce-plugins-2026-09-01"`
+
+  - `:"spend-limit-reads-2026-09-26"`
+
+  - `:"telemetry-destinations-2026-08-11"`
+
+  - `:"webhooks-2026-10-07"`
+
+  - `:"admin-user-sign-out-2026-10-08"`
+
+  - `:"message-threads-2026-08-12"`
+
+  - `:"analytics-usage-cost-2026-08-24"`
+
+  - `:"experimental-claude-tag-2026-10-21"`
+
+  - `:"admin-ip-allowlist-2026-10-22"`
+
+  - `:"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `:"ce-connectors-2026-09-16"`
+
+  - `:"ce-project-tags-2026-10-09"`
+
+  - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
+
+  - `:"mcp-client-2026-11-21"`
+
+  - `:"platform-efs-attestation-2026-11-05"`
+
+  - `:"thinking-display-titles-2026-12-01"`
+
+  - `:"user-profiles-billing-2026-10-01"`
+
+#### Returns
+
+- `class BetaClaudeTagBundleCredential`
+
+  A secret a Bundle holds for an outside service. Claude Tag adds it to the requests that a session sends to that service, and does not give it to the session.
+
+  - `type: :bundle_credential`
+
+  - `id: String`
+
+    The credential's identifier. Starts with `apc_`.
+
+  - `allowed_hosts: Array[String]`
+
+    The hosts the credential is sent to. An entry is a hostname, or `*.` followed by a domain, which covers the hosts under that domain and not the domain itself. Never empty.
+
+  - `auth: BetaClaudeTagBundleCredentialAuth`
+
+    How the credential authenticates.
+
+    - `class BetaClaudeTagBundleCredentialBearerAuth`
+
+      The credential sends fixed headers.
+
+      - `type: :bearer`
+
+      - `headers: Array[BetaClaudeTagBundleCredentialHeader]`
+
+        The headers it sends. Their values are never returned.
+
+        - `name: String`
+
+          The header's name.
+
+    - `class BetaClaudeTagBundleCredentialBasicAuth`
+
+      The credential sends a username and password by HTTP Basic authentication. Neither is returned.
+
+      - `type: :basic`
+
+    - `class BetaClaudeTagBundleCredentialAnthropicOIDCAuth`
+
+      A credential of the type `anthropic_oidc`, which is managed in claude.ai.
+
+      - `type: :anthropic_oidc`
+
+    - `class BetaClaudeTagBundleCredentialAWSSigV4Auth`
+
+      A credential of the type `aws_sigv4`, which is managed in claude.ai.
+
+      - `type: :aws_sigv4`
+
+    - `class BetaClaudeTagBundleCredentialBodyParamAuth`
+
+      A credential of the type `body_param`, which is managed in claude.ai.
+
+      - `type: :body_param`
+
+    - `class BetaClaudeTagBundleCredentialGCPServiceAccountKeyAuth`
+
+      An access token that Claude Tag gets with a Google Cloud service-account key.
+
+      - `type: :gcp_service_account_key`
+
+      - `scope: String`
+
+        The scope of its access tokens.
+
+      - `subject: String | nil`
+
+        The email address of the Google Workspace user it acts as. Null when it acts as the service account.
+
+    - `class BetaClaudeTagBundleCredentialMCPOAuthAuth`
+
+      A credential of the type `mcp_oauth`, which is managed in claude.ai.
+
+      - `type: :mcp_oauth`
+
+    - `class BetaClaudeTagBundleCredentialOAuth2AuthorizationCodeAuth`
+
+      A credential of the type `oauth2_authorization_code`, which is managed in claude.ai.
+
+      - `type: :oauth2_authorization_code`
+
+    - `class BetaClaudeTagBundleCredentialOAuth2ClientCredentialsAuth`
+
+      A credential of the type `oauth2_client_credentials`, which is managed in claude.ai.
+
+      - `type: :oauth2_client_credentials`
+
+    - `class BetaClaudeTagBundleCredentialOAuth2JWTBearerAuth`
+
+      An access token that Claude Tag gets with a signed JWT (RFC 7523).
+
+      - `type: :oauth2_jwt_bearer`
+
+      - `audience: String`
+
+        The JWT's `aud` claim.
+
+      - `issuer: String`
+
+        The JWT's `iss` claim.
+
+      - `jwt_lifetime_seconds: Integer`
+
+        How many seconds each JWT is valid.
+
+        format: int32
+
+      - `scope: String | nil`
+
+        The JWT's `scope` claim. Null when it has none.
+
+      - `subject: String | nil`
+
+        The JWT's `sub` claim. Null when it has none.
+
+      - `token_endpoint: String`
+
+        The URL that exchanges the JWT for an access token.
+
+    - `class BetaClaudeTagBundleCredentialGCPIAPAuth`
+
+      A credential of the type `gcp_iap`, which is managed in claude.ai.
+
+      - `type: :gcp_iap`
+
+  - `bundle_id: String`
+
+    The Bundle's identifier. Starts with `capp_`.
+
+  - `created_at: Time`
+
+    Time the credential was created.
+
+    format: date-time
+
+  - `display_name: String`
+
+    The credential's name. Always set.
+
+  - `last_used_at: Time | nil`
+
+    Time the credential was last sent. Null when it never was. It can trail the last use.
+
+    format: date-time
+
+  - `path_prefixes: Array[String] | nil`
+
+    The starts of the paths the credential is sent to. Empty when every path is allowed. Null when `read_only` is true.
+
+  - `read_only: bool`
+
+    True when this API cannot update or delete the credential. A person changes it in claude.ai.
+
+  - `updated_at: Time`
+
+    Time of the last change to the credential.
+
+    format: date-time
+
+#### Errors
+
+Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=ruby).
+
+- `BetaAPIKeyScopeMissingError` (HTTP status 403, error code `api_key_scope_missing`)
+
+  The API key lacks the scope the request needs: `read:claude_tag` for a read, `write:claude_tag` for a change.
+
+- `BetaClaudeTagWritesNotEnabledError` (HTTP status 403, error code `claude_tag_writes_not_enabled`)
+
+  Changes through the Claude Tag API are not enabled for the organization.
+
+- `BetaComplianceConfigurationRestrictedError` (HTTP status 403, error code `compliance_configuration_restricted`)
+
+  The organization's compliance configuration does not let Claude Tag store anything new.
+
+- `BetaOrganizationLevelScopedAPIKeyRequiredError` (HTTP status 403, error code `organization_level_scoped_api_key_required`)
+
+  The credential is not a scoped API key that is bound at the organization level.
+
+#### Example
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::Client.new(api_key: "my-anthropic-api-key")
+
+page = anthropic.beta.organization.claude_tag.bundles.credentials.list("capp_011CZkZjLP1cWxj5EtMmdgbq")
+
+puts(page)
+```
+
+##### Response (200)
+
+```json
+{
+  "data": [
+    {
+      "id": "apc_01SvpyRQK3nN6eH9uhRA7n1q",
+      "allowed_hosts": [
+        "api.example.com"
+      ],
+      "auth": {
+        "headers": [
+          {
+            "name": "Authorization"
+          }
+        ],
+        "type": "bearer"
+      },
+      "bundle_id": "capp_011CZkZjLP1cWxj5EtMmdgbq",
+      "created_at": "2026-12-09T18:00:00Z",
+      "display_name": "Internal billing API",
+      "last_used_at": null,
+      "path_prefixes": [
+        "/api/v1/"
+      ],
+      "read_only": false,
+      "type": "bundle_credential",
+      "updated_at": "2026-12-09T18:00:00Z"
+    }
+  ],
+  "next_page": "next_page"
+}
+```
+
+### Create Bundle Credential
+
+`beta.organization.claude_tag.bundles.credentials.create(bundle_id, **kwargs) -> BetaClaudeTagBundleCredential`
+
+**POST** `/v1/organizations/claude_tag/bundles/{bundle_id}/credentials`
+
+Add a credential to a Bundle. Sessions that use the Bundle can then reach the credential's hosts and paths with any HTTP method. Claude Tag adds the credential to those requests. In an Anthropic-hosted environment, this does not apply to Claude's fetch tool or to API requests and Git operations on GitHub. The secret is not tried against the service, and no response returns it. The request can be sent again after a timeout or a 5xx: it returns 409 if the credential was stored.
+
+#### Parameters
+
+- `bundle_id: String` (path parameter)
+
+  The Bundle's identifier, starting with `capp_`.
+
+- `allowed_hosts: Array[String]`
+
+  The hosts to send the credential to. 1 to 100 entries. An entry is a hostname, or `*.` followed by a domain.
+
+- `auth: BetaClaudeTagBundleCredentialAuthParam`
+
+  How the credential authenticates.
+
+  - `class BetaClaudeTagBundleCredentialBearerAuthParam`
+
+    Send fixed headers. Each replaces a header of the same name that the session sent.
+
+    - `type: :bearer`
+
+    - `headers: Array[BetaClaudeTagBundleCredentialHeaderParam]`
+
+      The headers to send, 1 to 16.
+
+      - `name: String`
+
+        An HTTP header name, up to 128 bytes.
+
+      - `value: String`
+
+        The header's whole value, with any scheme, as in `Bearer sk_...`. Up to 8,192 bytes. Never returned.
+
+  - `class BetaClaudeTagBundleCredentialBasicAuthParam`
+
+    Send a username and password by HTTP Basic authentication.
+
+    - `type: :basic`
+
+    - `password: String`
+
+      The password, up to 8,192 bytes. It can be empty. Never returned.
+
+    - `username: String`
+
+      The username, 1 to 512 bytes. Never returned.
+
+  - `class BetaClaudeTagBundleCredentialGCPServiceAccountKeyAuthParam`
+
+    Send an access token that Claude Tag gets with a Google Cloud service-account key.
+
+    - `type: :gcp_service_account_key`
+
+    - `key: String`
+
+      The JSON key file of a Google Cloud service account. Never returned.
+
+    - `scope: String`
+
+      One or more OAuth scopes, separated by spaces.
+
+    - `subject: optional String | nil`
+
+      The email address of the Google Workspace user to act as. Null acts as the service account.
+
+  - `class BetaClaudeTagBundleCredentialOAuth2JWTBearerAuthParam`
+
+    Send an access token that Claude Tag gets with a signed JWT (RFC 7523).
+
+    - `type: :oauth2_jwt_bearer`
+
+    - `audience: String`
+
+      The JWT's `aud` claim.
+
+    - `issuer: String`
+
+      The JWT's `iss` claim.
+
+    - `private_key: String`
+
+      An unencrypted RSA private key in PEM format. Never returned.
+
+    - `token_endpoint: String`
+
+      The HTTPS URL that exchanges the JWT for an access token.
+
+    - `jwt_lifetime_seconds: optional Integer | nil`
+
+      How many seconds each JWT is valid, 1 to 3,600. Defaults to 300.
+
+      format: int32
+
+    - `scope: optional String | nil`
+
+      The JWT's `scope` claim. Null sends none.
+
+    - `subject: optional String | nil`
+
+      The JWT's `sub` claim. Null sends none.
+
+- `display_name: String`
+
+  A single-line name, up to 255 characters.
+
+- `path_prefixes: optional Array[String] | nil`
+
+  The starts of the paths to send the credential to. Up to 8 entries of up to 128 bytes, each starting with `/`. Null or an empty list allows every path.
+
+- `betas: optional Array[AnthropicBeta]` (header parameter)
+
+  This endpoint is in beta: requests must send `experimental-claude-tag-2026-10-21` in this header.
+
+  - `String = String`
+
+  - `:"computer-use-2024-10-22"`
+
+  - `:"computer-use-2025-01-24"`
+
+  - `:"output-128k-2025-02-19"`
+
+  - `:"mcp-client-2025-04-04"`
+
+  - `:"mcp-client-2025-11-20"`
+
+  - `:"dev-full-thinking-2025-05-14"`
+
+  - `:"interleaved-thinking-2025-05-14"`
+
+  - `:"code-execution-2025-05-22"`
+
+  - `:"context-1m-2025-08-07"`
+
+  - `:"context-management-2025-06-27"`
+
+  - `:"model-context-window-exceeded-2025-08-26"`
+
+  - `:"fast-mode-2026-02-01"`
+
+  - `:"output-300k-2026-03-24"`
+
+  - `:"user-profiles-2026-03-24"`
+
+  - `:"user-profiles-2026-08-18"`
+
+  - `:"user-profiles-2026-09-04"`
+
+  - `:"advisor-tool-2026-03-01"`
+
+  - `:"managed-agents-2026-04-01"`
+
+  - `:"dreaming-2026-04-21"`
+
+  - `:"thinking-token-count-2026-05-13"`
+
+  - `:"server-side-fallback-2026-06-01"`
+
+  - `:"server-side-fallback-2026-07-01"`
+
+  - `:"fallback-credit-2026-06-01"`
+
+  - `:"fallback-credit-2026-07-01"`
+
+  - `:"agent-memory-2026-07-22"`
+
+  - `:"mid-conversation-tool-changes-2026-07-01"`
+
+  - `:"compact-2026-01-12"`
+
+  - `:"computer-use-2025-11-24"`
+
+  - `:"mcp-tunnels-2026-06-22"`
+
+  - `:"structured-outputs-2025-11-13"`
+
+  - `:"task-budgets-2026-03-13"`
+
+  - `:"thinking-display-updates-2026-08-18"`
+
+  - `:"mid-conversation-output-config-2026-07-01"`
+
+  - `:"thinking-binding-controls-2026-08-01"`
+
+  - `:"mid-conversation-system-clear-at-2026-08-21"`
+
+  - `:"compact-2026-09-04"`
+
+  - `:"inline-tools-2026-09-15"`
+
+  - `:"mcp-client-2026-09-15"`
+
+  - `:"ce-plugins-2026-09-01"`
+
+  - `:"spend-limit-reads-2026-09-26"`
+
+  - `:"telemetry-destinations-2026-08-11"`
+
+  - `:"webhooks-2026-10-07"`
+
+  - `:"admin-user-sign-out-2026-10-08"`
+
+  - `:"message-threads-2026-08-12"`
+
+  - `:"analytics-usage-cost-2026-08-24"`
+
+  - `:"experimental-claude-tag-2026-10-21"`
+
+  - `:"admin-ip-allowlist-2026-10-22"`
+
+  - `:"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `:"ce-connectors-2026-09-16"`
+
+  - `:"ce-project-tags-2026-10-09"`
+
+  - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
+
+  - `:"mcp-client-2026-11-21"`
+
+  - `:"platform-efs-attestation-2026-11-05"`
+
+  - `:"thinking-display-titles-2026-12-01"`
+
+  - `:"user-profiles-billing-2026-10-01"`
+
+#### Returns
+
+- `class BetaClaudeTagBundleCredential`
+
+  A secret a Bundle holds for an outside service. Claude Tag adds it to the requests that a session sends to that service, and does not give it to the session.
+
+  - `type: :bundle_credential`
+
+  - `id: String`
+
+    The credential's identifier. Starts with `apc_`.
+
+  - `allowed_hosts: Array[String]`
+
+    The hosts the credential is sent to. An entry is a hostname, or `*.` followed by a domain, which covers the hosts under that domain and not the domain itself. Never empty.
+
+  - `auth: BetaClaudeTagBundleCredentialAuth`
+
+    How the credential authenticates.
+
+    - `class BetaClaudeTagBundleCredentialBearerAuth`
+
+      The credential sends fixed headers.
+
+      - `type: :bearer`
+
+      - `headers: Array[BetaClaudeTagBundleCredentialHeader]`
+
+        The headers it sends. Their values are never returned.
+
+        - `name: String`
+
+          The header's name.
+
+    - `class BetaClaudeTagBundleCredentialBasicAuth`
+
+      The credential sends a username and password by HTTP Basic authentication. Neither is returned.
+
+      - `type: :basic`
+
+    - `class BetaClaudeTagBundleCredentialAnthropicOIDCAuth`
+
+      A credential of the type `anthropic_oidc`, which is managed in claude.ai.
+
+      - `type: :anthropic_oidc`
+
+    - `class BetaClaudeTagBundleCredentialAWSSigV4Auth`
+
+      A credential of the type `aws_sigv4`, which is managed in claude.ai.
+
+      - `type: :aws_sigv4`
+
+    - `class BetaClaudeTagBundleCredentialBodyParamAuth`
+
+      A credential of the type `body_param`, which is managed in claude.ai.
+
+      - `type: :body_param`
+
+    - `class BetaClaudeTagBundleCredentialGCPServiceAccountKeyAuth`
+
+      An access token that Claude Tag gets with a Google Cloud service-account key.
+
+      - `type: :gcp_service_account_key`
+
+      - `scope: String`
+
+        The scope of its access tokens.
+
+      - `subject: String | nil`
+
+        The email address of the Google Workspace user it acts as. Null when it acts as the service account.
+
+    - `class BetaClaudeTagBundleCredentialMCPOAuthAuth`
+
+      A credential of the type `mcp_oauth`, which is managed in claude.ai.
+
+      - `type: :mcp_oauth`
+
+    - `class BetaClaudeTagBundleCredentialOAuth2AuthorizationCodeAuth`
+
+      A credential of the type `oauth2_authorization_code`, which is managed in claude.ai.
+
+      - `type: :oauth2_authorization_code`
+
+    - `class BetaClaudeTagBundleCredentialOAuth2ClientCredentialsAuth`
+
+      A credential of the type `oauth2_client_credentials`, which is managed in claude.ai.
+
+      - `type: :oauth2_client_credentials`
+
+    - `class BetaClaudeTagBundleCredentialOAuth2JWTBearerAuth`
+
+      An access token that Claude Tag gets with a signed JWT (RFC 7523).
+
+      - `type: :oauth2_jwt_bearer`
+
+      - `audience: String`
+
+        The JWT's `aud` claim.
+
+      - `issuer: String`
+
+        The JWT's `iss` claim.
+
+      - `jwt_lifetime_seconds: Integer`
+
+        How many seconds each JWT is valid.
+
+        format: int32
+
+      - `scope: String | nil`
+
+        The JWT's `scope` claim. Null when it has none.
+
+      - `subject: String | nil`
+
+        The JWT's `sub` claim. Null when it has none.
+
+      - `token_endpoint: String`
+
+        The URL that exchanges the JWT for an access token.
+
+    - `class BetaClaudeTagBundleCredentialGCPIAPAuth`
+
+      A credential of the type `gcp_iap`, which is managed in claude.ai.
+
+      - `type: :gcp_iap`
+
+  - `bundle_id: String`
+
+    The Bundle's identifier. Starts with `capp_`.
+
+  - `created_at: Time`
+
+    Time the credential was created.
+
+    format: date-time
+
+  - `display_name: String`
+
+    The credential's name. Always set.
+
+  - `last_used_at: Time | nil`
+
+    Time the credential was last sent. Null when it never was. It can trail the last use.
+
+    format: date-time
+
+  - `path_prefixes: Array[String] | nil`
+
+    The starts of the paths the credential is sent to. Empty when every path is allowed. Null when `read_only` is true.
+
+  - `read_only: bool`
+
+    True when this API cannot update or delete the credential. A person changes it in claude.ai.
+
+  - `updated_at: Time`
+
+    Time of the last change to the credential.
+
+    format: date-time
+
+#### Errors
+
+Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=ruby).
+
+- `BetaBundleAttachmentNotSupportedError` (HTTP status 400, error code `bundle_attachment_not_supported`)
+
+  The Bundle has an attachment this API does not support editing, so the Bundle can be changed only in claude.ai.
+
+- `BetaBundleOnCallError` (HTTP status 400, error code `bundle_on_call`)
+
+  This Bundle is managed in claude.ai and can't be changed through the API.
+
+- `BetaCMEKNotRuledOutError` (HTTP status 400, error code `cmek_not_ruled_out`)
+
+  The request is not supported for an organization that may use customer-managed encryption keys.
+
+- `BetaCMEKOperationUnsupportedError` (HTTP status 400, error code `cmek_operation_unsupported`)
+
+  The request is not supported for an organization that uses customer-managed encryption keys.
+
+- `BetaCredentialAuthRequiredError` (HTTP status 400, error code `credential_auth_required`)
+
+  The update lets the credential match a request that it did not match before, or changes a setting in `auth`, and leaves the secret out.
+
+- `BetaCredentialHostNotAllowedError` (HTTP status 400, error code `credential_host_not_allowed`)
+
+  The request includes a host that no credential may reach.
+
+- `BetaCredentialHostRestrictedError` (HTTP status 400, error code `credential_host_restricted`)
+
+  The organization has a network rule that blocks requests to a host in the request or requires approval for them.
+
+- `BetaCredentialLimitExceededError` (HTTP status 400, error code `credential_limit_exceeded`)
+
+  The Bundle holds as many credentials as it can. Only a create returns this.
+
+- `BetaAPIKeyScopeMissingError` (HTTP status 403, error code `api_key_scope_missing`)
+
+  The API key lacks the scope the request needs: `read:claude_tag` for a read, `write:claude_tag` for a change.
+
+- `BetaClaudeTagWritesNotEnabledError` (HTTP status 403, error code `claude_tag_writes_not_enabled`)
+
+  Changes through the Claude Tag API are not enabled for the organization.
+
+- `BetaComplianceConfigurationRestrictedError` (HTTP status 403, error code `compliance_configuration_restricted`)
+
+  The organization's compliance configuration does not let Claude Tag store anything new.
+
+- `BetaOrganizationLevelScopedAPIKeyRequiredError` (HTTP status 403, error code `organization_level_scoped_api_key_required`)
+
+  The credential is not a scoped API key that is bound at the organization level.
+
+- `BetaRemoteSessionsNotEnabledError` (HTTP status 403, error code `remote_sessions_not_enabled`)
+
+  Remote sessions are not enabled for the organization.
+
+- `BetaCredentialAlreadyExistsError` (HTTP status 409, error code `credential_already_exists`)
+
+  Another credential of the Bundle has the same `allowed_hosts` and `path_prefixes`.
+
+- `BetaCredentialHostInUseError` (HTTP status 409, error code `credential_host_in_use`)
+
+  `allowed_hosts` covers a host that a read-only credential of the Bundle also covers.
+
+#### Example
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::Client.new(api_key: "my-anthropic-api-key")
+
+beta_claude_tag_bundle_credential = anthropic.beta.organization.claude_tag.bundles.credentials.create(
+  "capp_011CZkZjLP1cWxj5EtMmdgbq",
+  allowed_hosts: ["api.example.com"],
+  auth: {headers: [{name: "Authorization", value: "Bearer YOUR_TOKEN"}], type: :bearer},
+  display_name: "Internal billing API"
+)
+
+puts(beta_claude_tag_bundle_credential)
+```
+
+##### Response (200)
+
+```json
+{
+  "id": "apc_01SvpyRQK3nN6eH9uhRA7n1q",
+  "allowed_hosts": [
+    "api.example.com"
+  ],
+  "auth": {
+    "headers": [
+      {
+        "name": "Authorization"
+      }
+    ],
+    "type": "bearer"
+  },
+  "bundle_id": "capp_011CZkZjLP1cWxj5EtMmdgbq",
+  "created_at": "2026-12-09T18:00:00Z",
+  "display_name": "Internal billing API",
+  "last_used_at": null,
+  "path_prefixes": [
+    "/api/v1/"
+  ],
+  "read_only": false,
+  "type": "bundle_credential",
+  "updated_at": "2026-12-09T18:00:00Z"
+}
+```
+
+### Get Bundle Credential
+
+`beta.organization.claude_tag.bundles.credentials.retrieve(credential_id, **kwargs) -> BetaClaudeTagBundleCredential`
+
+**GET** `/v1/organizations/claude_tag/bundles/{bundle_id}/credentials/{credential_id}`
+
+Get one credential of a Bundle. No secret is returned.
+
+#### Parameters
+
+- `bundle_id: String` (path parameter)
+
+  The Bundle's identifier, starting with `capp_`.
+
+- `credential_id: String` (path parameter)
+
+  The credential's identifier, starting with `apc_`.
+
+- `betas: optional Array[AnthropicBeta]` (header parameter)
+
+  This endpoint is in beta: requests must send `experimental-claude-tag-2026-10-21` in this header.
+
+  - `String = String`
+
+  - `:"computer-use-2024-10-22"`
+
+  - `:"computer-use-2025-01-24"`
+
+  - `:"output-128k-2025-02-19"`
+
+  - `:"mcp-client-2025-04-04"`
+
+  - `:"mcp-client-2025-11-20"`
+
+  - `:"dev-full-thinking-2025-05-14"`
+
+  - `:"interleaved-thinking-2025-05-14"`
+
+  - `:"code-execution-2025-05-22"`
+
+  - `:"context-1m-2025-08-07"`
+
+  - `:"context-management-2025-06-27"`
+
+  - `:"model-context-window-exceeded-2025-08-26"`
+
+  - `:"fast-mode-2026-02-01"`
+
+  - `:"output-300k-2026-03-24"`
+
+  - `:"user-profiles-2026-03-24"`
+
+  - `:"user-profiles-2026-08-18"`
+
+  - `:"user-profiles-2026-09-04"`
+
+  - `:"advisor-tool-2026-03-01"`
+
+  - `:"managed-agents-2026-04-01"`
+
+  - `:"dreaming-2026-04-21"`
+
+  - `:"thinking-token-count-2026-05-13"`
+
+  - `:"server-side-fallback-2026-06-01"`
+
+  - `:"server-side-fallback-2026-07-01"`
+
+  - `:"fallback-credit-2026-06-01"`
+
+  - `:"fallback-credit-2026-07-01"`
+
+  - `:"agent-memory-2026-07-22"`
+
+  - `:"mid-conversation-tool-changes-2026-07-01"`
+
+  - `:"compact-2026-01-12"`
+
+  - `:"computer-use-2025-11-24"`
+
+  - `:"mcp-tunnels-2026-06-22"`
+
+  - `:"structured-outputs-2025-11-13"`
+
+  - `:"task-budgets-2026-03-13"`
+
+  - `:"thinking-display-updates-2026-08-18"`
+
+  - `:"mid-conversation-output-config-2026-07-01"`
+
+  - `:"thinking-binding-controls-2026-08-01"`
+
+  - `:"mid-conversation-system-clear-at-2026-08-21"`
+
+  - `:"compact-2026-09-04"`
+
+  - `:"inline-tools-2026-09-15"`
+
+  - `:"mcp-client-2026-09-15"`
+
+  - `:"ce-plugins-2026-09-01"`
+
+  - `:"spend-limit-reads-2026-09-26"`
+
+  - `:"telemetry-destinations-2026-08-11"`
+
+  - `:"webhooks-2026-10-07"`
+
+  - `:"admin-user-sign-out-2026-10-08"`
+
+  - `:"message-threads-2026-08-12"`
+
+  - `:"analytics-usage-cost-2026-08-24"`
+
+  - `:"experimental-claude-tag-2026-10-21"`
+
+  - `:"admin-ip-allowlist-2026-10-22"`
+
+  - `:"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `:"ce-connectors-2026-09-16"`
+
+  - `:"ce-project-tags-2026-10-09"`
+
+  - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
+
+  - `:"mcp-client-2026-11-21"`
+
+  - `:"platform-efs-attestation-2026-11-05"`
+
+  - `:"thinking-display-titles-2026-12-01"`
+
+  - `:"user-profiles-billing-2026-10-01"`
+
+#### Returns
+
+- `class BetaClaudeTagBundleCredential`
+
+  A secret a Bundle holds for an outside service. Claude Tag adds it to the requests that a session sends to that service, and does not give it to the session.
+
+  - `type: :bundle_credential`
+
+  - `id: String`
+
+    The credential's identifier. Starts with `apc_`.
+
+  - `allowed_hosts: Array[String]`
+
+    The hosts the credential is sent to. An entry is a hostname, or `*.` followed by a domain, which covers the hosts under that domain and not the domain itself. Never empty.
+
+  - `auth: BetaClaudeTagBundleCredentialAuth`
+
+    How the credential authenticates.
+
+    - `class BetaClaudeTagBundleCredentialBearerAuth`
+
+      The credential sends fixed headers.
+
+      - `type: :bearer`
+
+      - `headers: Array[BetaClaudeTagBundleCredentialHeader]`
+
+        The headers it sends. Their values are never returned.
+
+        - `name: String`
+
+          The header's name.
+
+    - `class BetaClaudeTagBundleCredentialBasicAuth`
+
+      The credential sends a username and password by HTTP Basic authentication. Neither is returned.
+
+      - `type: :basic`
+
+    - `class BetaClaudeTagBundleCredentialAnthropicOIDCAuth`
+
+      A credential of the type `anthropic_oidc`, which is managed in claude.ai.
+
+      - `type: :anthropic_oidc`
+
+    - `class BetaClaudeTagBundleCredentialAWSSigV4Auth`
+
+      A credential of the type `aws_sigv4`, which is managed in claude.ai.
+
+      - `type: :aws_sigv4`
+
+    - `class BetaClaudeTagBundleCredentialBodyParamAuth`
+
+      A credential of the type `body_param`, which is managed in claude.ai.
+
+      - `type: :body_param`
+
+    - `class BetaClaudeTagBundleCredentialGCPServiceAccountKeyAuth`
+
+      An access token that Claude Tag gets with a Google Cloud service-account key.
+
+      - `type: :gcp_service_account_key`
+
+      - `scope: String`
+
+        The scope of its access tokens.
+
+      - `subject: String | nil`
+
+        The email address of the Google Workspace user it acts as. Null when it acts as the service account.
+
+    - `class BetaClaudeTagBundleCredentialMCPOAuthAuth`
+
+      A credential of the type `mcp_oauth`, which is managed in claude.ai.
+
+      - `type: :mcp_oauth`
+
+    - `class BetaClaudeTagBundleCredentialOAuth2AuthorizationCodeAuth`
+
+      A credential of the type `oauth2_authorization_code`, which is managed in claude.ai.
+
+      - `type: :oauth2_authorization_code`
+
+    - `class BetaClaudeTagBundleCredentialOAuth2ClientCredentialsAuth`
+
+      A credential of the type `oauth2_client_credentials`, which is managed in claude.ai.
+
+      - `type: :oauth2_client_credentials`
+
+    - `class BetaClaudeTagBundleCredentialOAuth2JWTBearerAuth`
+
+      An access token that Claude Tag gets with a signed JWT (RFC 7523).
+
+      - `type: :oauth2_jwt_bearer`
+
+      - `audience: String`
+
+        The JWT's `aud` claim.
+
+      - `issuer: String`
+
+        The JWT's `iss` claim.
+
+      - `jwt_lifetime_seconds: Integer`
+
+        How many seconds each JWT is valid.
+
+        format: int32
+
+      - `scope: String | nil`
+
+        The JWT's `scope` claim. Null when it has none.
+
+      - `subject: String | nil`
+
+        The JWT's `sub` claim. Null when it has none.
+
+      - `token_endpoint: String`
+
+        The URL that exchanges the JWT for an access token.
+
+    - `class BetaClaudeTagBundleCredentialGCPIAPAuth`
+
+      A credential of the type `gcp_iap`, which is managed in claude.ai.
+
+      - `type: :gcp_iap`
+
+  - `bundle_id: String`
+
+    The Bundle's identifier. Starts with `capp_`.
+
+  - `created_at: Time`
+
+    Time the credential was created.
+
+    format: date-time
+
+  - `display_name: String`
+
+    The credential's name. Always set.
+
+  - `last_used_at: Time | nil`
+
+    Time the credential was last sent. Null when it never was. It can trail the last use.
+
+    format: date-time
+
+  - `path_prefixes: Array[String] | nil`
+
+    The starts of the paths the credential is sent to. Empty when every path is allowed. Null when `read_only` is true.
+
+  - `read_only: bool`
+
+    True when this API cannot update or delete the credential. A person changes it in claude.ai.
+
+  - `updated_at: Time`
+
+    Time of the last change to the credential.
+
+    format: date-time
+
+#### Errors
+
+Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=ruby).
+
+- `BetaAPIKeyScopeMissingError` (HTTP status 403, error code `api_key_scope_missing`)
+
+  The API key lacks the scope the request needs: `read:claude_tag` for a read, `write:claude_tag` for a change.
+
+- `BetaClaudeTagWritesNotEnabledError` (HTTP status 403, error code `claude_tag_writes_not_enabled`)
+
+  Changes through the Claude Tag API are not enabled for the organization.
+
+- `BetaComplianceConfigurationRestrictedError` (HTTP status 403, error code `compliance_configuration_restricted`)
+
+  The organization's compliance configuration does not let Claude Tag store anything new.
+
+- `BetaOrganizationLevelScopedAPIKeyRequiredError` (HTTP status 403, error code `organization_level_scoped_api_key_required`)
+
+  The credential is not a scoped API key that is bound at the organization level.
+
+#### Example
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::Client.new(api_key: "my-anthropic-api-key")
+
+beta_claude_tag_bundle_credential = anthropic.beta.organization.claude_tag.bundles.credentials.retrieve(
+  "apc_01SvpyRQK3nN6eH9uhRA7n1q",
+  bundle_id: "capp_011CZkZjLP1cWxj5EtMmdgbq"
+)
+
+puts(beta_claude_tag_bundle_credential)
+```
+
+##### Response (200)
+
+```json
+{
+  "id": "apc_01SvpyRQK3nN6eH9uhRA7n1q",
+  "allowed_hosts": [
+    "api.example.com"
+  ],
+  "auth": {
+    "headers": [
+      {
+        "name": "Authorization"
+      }
+    ],
+    "type": "bearer"
+  },
+  "bundle_id": "capp_011CZkZjLP1cWxj5EtMmdgbq",
+  "created_at": "2026-12-09T18:00:00Z",
+  "display_name": "Internal billing API",
+  "last_used_at": null,
+  "path_prefixes": [
+    "/api/v1/"
+  ],
+  "read_only": false,
+  "type": "bundle_credential",
+  "updated_at": "2026-12-09T18:00:00Z"
+}
+```
+
+### Update Bundle Credential
+
+`beta.organization.claude_tag.bundles.credentials.update(credential_id, **kwargs) -> BetaClaudeTagBundleCredential`
+
+**POST** `/v1/organizations/claude_tag/bundles/{bundle_id}/credentials/{credential_id}`
+
+Change a credential of a Bundle. It keeps its identifier. If any field is refused, no field is stored. A field left out is unchanged. You must include the secret if the update lets the credential match requests that it did not match before or changes a setting in `auth`. A credential whose `read_only` is true is changed in claude.ai.
+
+#### Parameters
+
+- `bundle_id: String` (path parameter)
+
+  The Bundle's identifier, starting with `capp_`.
+
+- `credential_id: String` (path parameter)
+
+  The credential's identifier, starting with `apc_`.
+
+- `allowed_hosts: optional Array[String]`
+
+  The hosts to send the credential to, as the whole list. 1 to 100 entries. An entry is a hostname, or `*.` followed by a domain.
+
+- `auth: optional BetaClaudeTagBundleCredentialAuthUpdate`
+
+  How the credential authenticates. Its `type` must match the credential's. For `bearer` and `basic`, it replaces the whole object. For `gcp_service_account_key` and `oauth2_jwt_bearer`, a field left out is unchanged.
+
+  - `class BetaClaudeTagBundleCredentialBearerAuthParam`
+
+    Send fixed headers. Each replaces a header of the same name that the session sent.
+
+    - `type: :bearer`
+
+    - `headers: Array[BetaClaudeTagBundleCredentialHeaderParam]`
+
+      The headers to send, 1 to 16.
+
+      - `name: String`
+
+        An HTTP header name, up to 128 bytes.
+
+      - `value: String`
+
+        The header's whole value, with any scheme, as in `Bearer sk_...`. Up to 8,192 bytes. Never returned.
+
+  - `class BetaClaudeTagBundleCredentialBasicAuthParam`
+
+    Send a username and password by HTTP Basic authentication.
+
+    - `type: :basic`
+
+    - `password: String`
+
+      The password, up to 8,192 bytes. It can be empty. Never returned.
+
+    - `username: String`
+
+      The username, 1 to 512 bytes. Never returned.
+
+  - `class BetaClaudeTagBundleCredentialGCPServiceAccountKeyAuthUpdate`
+
+    Send an access token that Claude Tag gets with a Google Cloud service-account key. A field left out is unchanged.
+
+    - `type: :gcp_service_account_key`
+
+    - `key: optional String`
+
+      The JSON key file of a Google Cloud service account. Required when the update changes another field of `auth` or lets the credential match requests that it did not match before. Never returned.
+
+    - `scope: optional String`
+
+      One or more OAuth scopes, separated by spaces.
+
+    - `subject: optional String | nil`
+
+      The email address of the Google Workspace user to act as. Null acts as the service account.
+
+  - `class BetaClaudeTagBundleCredentialOAuth2JWTBearerAuthUpdate`
+
+    Send an access token that Claude Tag gets with a signed JWT (RFC 7523). A field left out is unchanged.
+
+    - `type: :oauth2_jwt_bearer`
+
+    - `audience: optional String`
+
+      The JWT's `aud` claim.
+
+    - `issuer: optional String`
+
+      The JWT's `iss` claim.
+
+    - `jwt_lifetime_seconds: optional Integer | nil`
+
+      How many seconds each JWT is valid, 1 to 3,600. Null resets it to 300.
+
+      format: int32
+
+    - `private_key: optional String`
+
+      An unencrypted RSA private key in PEM format. Required when the update changes another field of `auth` or lets the credential match requests that it did not match before. A new key sent alone keeps the current `token_endpoint`, so check that URL first. Never returned.
+
+    - `scope: optional String | nil`
+
+      The JWT's `scope` claim. Null sends none.
+
+    - `subject: optional String | nil`
+
+      The JWT's `sub` claim. Null sends none.
+
+    - `token_endpoint: optional String`
+
+      The HTTPS URL that exchanges the JWT for an access token.
+
+- `display_name: optional String`
+
+  A single-line name, up to 255 characters.
+
+- `path_prefixes: optional Array[String] | nil`
+
+  The starts of the paths to send the credential to, as the whole list. Up to 8 entries of up to 128 bytes, each starting with `/`. Null or an empty list allows every path.
+
+- `betas: optional Array[AnthropicBeta]` (header parameter)
+
+  This endpoint is in beta: requests must send `experimental-claude-tag-2026-10-21` in this header.
+
+  - `String = String`
+
+  - `:"computer-use-2024-10-22"`
+
+  - `:"computer-use-2025-01-24"`
+
+  - `:"output-128k-2025-02-19"`
+
+  - `:"mcp-client-2025-04-04"`
+
+  - `:"mcp-client-2025-11-20"`
+
+  - `:"dev-full-thinking-2025-05-14"`
+
+  - `:"interleaved-thinking-2025-05-14"`
+
+  - `:"code-execution-2025-05-22"`
+
+  - `:"context-1m-2025-08-07"`
+
+  - `:"context-management-2025-06-27"`
+
+  - `:"model-context-window-exceeded-2025-08-26"`
+
+  - `:"fast-mode-2026-02-01"`
+
+  - `:"output-300k-2026-03-24"`
+
+  - `:"user-profiles-2026-03-24"`
+
+  - `:"user-profiles-2026-08-18"`
+
+  - `:"user-profiles-2026-09-04"`
+
+  - `:"advisor-tool-2026-03-01"`
+
+  - `:"managed-agents-2026-04-01"`
+
+  - `:"dreaming-2026-04-21"`
+
+  - `:"thinking-token-count-2026-05-13"`
+
+  - `:"server-side-fallback-2026-06-01"`
+
+  - `:"server-side-fallback-2026-07-01"`
+
+  - `:"fallback-credit-2026-06-01"`
+
+  - `:"fallback-credit-2026-07-01"`
+
+  - `:"agent-memory-2026-07-22"`
+
+  - `:"mid-conversation-tool-changes-2026-07-01"`
+
+  - `:"compact-2026-01-12"`
+
+  - `:"computer-use-2025-11-24"`
+
+  - `:"mcp-tunnels-2026-06-22"`
+
+  - `:"structured-outputs-2025-11-13"`
+
+  - `:"task-budgets-2026-03-13"`
+
+  - `:"thinking-display-updates-2026-08-18"`
+
+  - `:"mid-conversation-output-config-2026-07-01"`
+
+  - `:"thinking-binding-controls-2026-08-01"`
+
+  - `:"mid-conversation-system-clear-at-2026-08-21"`
+
+  - `:"compact-2026-09-04"`
+
+  - `:"inline-tools-2026-09-15"`
+
+  - `:"mcp-client-2026-09-15"`
+
+  - `:"ce-plugins-2026-09-01"`
+
+  - `:"spend-limit-reads-2026-09-26"`
+
+  - `:"telemetry-destinations-2026-08-11"`
+
+  - `:"webhooks-2026-10-07"`
+
+  - `:"admin-user-sign-out-2026-10-08"`
+
+  - `:"message-threads-2026-08-12"`
+
+  - `:"analytics-usage-cost-2026-08-24"`
+
+  - `:"experimental-claude-tag-2026-10-21"`
+
+  - `:"admin-ip-allowlist-2026-10-22"`
+
+  - `:"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `:"ce-connectors-2026-09-16"`
+
+  - `:"ce-project-tags-2026-10-09"`
+
+  - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
+
+  - `:"mcp-client-2026-11-21"`
+
+  - `:"platform-efs-attestation-2026-11-05"`
+
+  - `:"thinking-display-titles-2026-12-01"`
+
+  - `:"user-profiles-billing-2026-10-01"`
+
+#### Returns
+
+- `class BetaClaudeTagBundleCredential`
+
+  A secret a Bundle holds for an outside service. Claude Tag adds it to the requests that a session sends to that service, and does not give it to the session.
+
+  - `type: :bundle_credential`
+
+  - `id: String`
+
+    The credential's identifier. Starts with `apc_`.
+
+  - `allowed_hosts: Array[String]`
+
+    The hosts the credential is sent to. An entry is a hostname, or `*.` followed by a domain, which covers the hosts under that domain and not the domain itself. Never empty.
+
+  - `auth: BetaClaudeTagBundleCredentialAuth`
+
+    How the credential authenticates.
+
+    - `class BetaClaudeTagBundleCredentialBearerAuth`
+
+      The credential sends fixed headers.
+
+      - `type: :bearer`
+
+      - `headers: Array[BetaClaudeTagBundleCredentialHeader]`
+
+        The headers it sends. Their values are never returned.
+
+        - `name: String`
+
+          The header's name.
+
+    - `class BetaClaudeTagBundleCredentialBasicAuth`
+
+      The credential sends a username and password by HTTP Basic authentication. Neither is returned.
+
+      - `type: :basic`
+
+    - `class BetaClaudeTagBundleCredentialAnthropicOIDCAuth`
+
+      A credential of the type `anthropic_oidc`, which is managed in claude.ai.
+
+      - `type: :anthropic_oidc`
+
+    - `class BetaClaudeTagBundleCredentialAWSSigV4Auth`
+
+      A credential of the type `aws_sigv4`, which is managed in claude.ai.
+
+      - `type: :aws_sigv4`
+
+    - `class BetaClaudeTagBundleCredentialBodyParamAuth`
+
+      A credential of the type `body_param`, which is managed in claude.ai.
+
+      - `type: :body_param`
+
+    - `class BetaClaudeTagBundleCredentialGCPServiceAccountKeyAuth`
+
+      An access token that Claude Tag gets with a Google Cloud service-account key.
+
+      - `type: :gcp_service_account_key`
+
+      - `scope: String`
+
+        The scope of its access tokens.
+
+      - `subject: String | nil`
+
+        The email address of the Google Workspace user it acts as. Null when it acts as the service account.
+
+    - `class BetaClaudeTagBundleCredentialMCPOAuthAuth`
+
+      A credential of the type `mcp_oauth`, which is managed in claude.ai.
+
+      - `type: :mcp_oauth`
+
+    - `class BetaClaudeTagBundleCredentialOAuth2AuthorizationCodeAuth`
+
+      A credential of the type `oauth2_authorization_code`, which is managed in claude.ai.
+
+      - `type: :oauth2_authorization_code`
+
+    - `class BetaClaudeTagBundleCredentialOAuth2ClientCredentialsAuth`
+
+      A credential of the type `oauth2_client_credentials`, which is managed in claude.ai.
+
+      - `type: :oauth2_client_credentials`
+
+    - `class BetaClaudeTagBundleCredentialOAuth2JWTBearerAuth`
+
+      An access token that Claude Tag gets with a signed JWT (RFC 7523).
+
+      - `type: :oauth2_jwt_bearer`
+
+      - `audience: String`
+
+        The JWT's `aud` claim.
+
+      - `issuer: String`
+
+        The JWT's `iss` claim.
+
+      - `jwt_lifetime_seconds: Integer`
+
+        How many seconds each JWT is valid.
+
+        format: int32
+
+      - `scope: String | nil`
+
+        The JWT's `scope` claim. Null when it has none.
+
+      - `subject: String | nil`
+
+        The JWT's `sub` claim. Null when it has none.
+
+      - `token_endpoint: String`
+
+        The URL that exchanges the JWT for an access token.
+
+    - `class BetaClaudeTagBundleCredentialGCPIAPAuth`
+
+      A credential of the type `gcp_iap`, which is managed in claude.ai.
+
+      - `type: :gcp_iap`
+
+  - `bundle_id: String`
+
+    The Bundle's identifier. Starts with `capp_`.
+
+  - `created_at: Time`
+
+    Time the credential was created.
+
+    format: date-time
+
+  - `display_name: String`
+
+    The credential's name. Always set.
+
+  - `last_used_at: Time | nil`
+
+    Time the credential was last sent. Null when it never was. It can trail the last use.
+
+    format: date-time
+
+  - `path_prefixes: Array[String] | nil`
+
+    The starts of the paths the credential is sent to. Empty when every path is allowed. Null when `read_only` is true.
+
+  - `read_only: bool`
+
+    True when this API cannot update or delete the credential. A person changes it in claude.ai.
+
+  - `updated_at: Time`
+
+    Time of the last change to the credential.
+
+    format: date-time
+
+#### Errors
+
+Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=ruby).
+
+- `BetaBundleAttachmentNotSupportedError` (HTTP status 400, error code `bundle_attachment_not_supported`)
+
+  The Bundle has an attachment this API does not support editing, so the Bundle can be changed only in claude.ai.
+
+- `BetaBundleOnCallError` (HTTP status 400, error code `bundle_on_call`)
+
+  This Bundle is managed in claude.ai and can't be changed through the API.
+
+- `BetaCMEKNotRuledOutError` (HTTP status 400, error code `cmek_not_ruled_out`)
+
+  The request is not supported for an organization that may use customer-managed encryption keys.
+
+- `BetaCMEKOperationUnsupportedError` (HTTP status 400, error code `cmek_operation_unsupported`)
+
+  The request is not supported for an organization that uses customer-managed encryption keys.
+
+- `BetaCredentialAuthRequiredError` (HTTP status 400, error code `credential_auth_required`)
+
+  The update lets the credential match a request that it did not match before, or changes a setting in `auth`, and leaves the secret out.
+
+- `BetaCredentialHostNotAllowedError` (HTTP status 400, error code `credential_host_not_allowed`)
+
+  The request includes a host that no credential may reach.
+
+- `BetaCredentialHostRestrictedError` (HTTP status 400, error code `credential_host_restricted`)
+
+  The organization has a network rule that blocks requests to a host in the request or requires approval for them.
+
+- `BetaCredentialLimitExceededError` (HTTP status 400, error code `credential_limit_exceeded`)
+
+  The Bundle holds as many credentials as it can. Only a create returns this.
+
+- `BetaCredentialReadOnlyError` (HTTP status 400, error code `credential_read_only`)
+
+  The credential is read-only: it is changed in claude.ai.
+
+- `BetaAPIKeyScopeMissingError` (HTTP status 403, error code `api_key_scope_missing`)
+
+  The API key lacks the scope the request needs: `read:claude_tag` for a read, `write:claude_tag` for a change.
+
+- `BetaClaudeTagWritesNotEnabledError` (HTTP status 403, error code `claude_tag_writes_not_enabled`)
+
+  Changes through the Claude Tag API are not enabled for the organization.
+
+- `BetaComplianceConfigurationRestrictedError` (HTTP status 403, error code `compliance_configuration_restricted`)
+
+  The organization's compliance configuration does not let Claude Tag store anything new.
+
+- `BetaOrganizationLevelScopedAPIKeyRequiredError` (HTTP status 403, error code `organization_level_scoped_api_key_required`)
+
+  The credential is not a scoped API key that is bound at the organization level.
+
+- `BetaRemoteSessionsNotEnabledError` (HTTP status 403, error code `remote_sessions_not_enabled`)
+
+  Remote sessions are not enabled for the organization.
+
+- `BetaCredentialAlreadyExistsError` (HTTP status 409, error code `credential_already_exists`)
+
+  Another credential of the Bundle has the same `allowed_hosts` and `path_prefixes`.
+
+- `BetaCredentialHostInUseError` (HTTP status 409, error code `credential_host_in_use`)
+
+  `allowed_hosts` covers a host that a read-only credential of the Bundle also covers.
+
+- `BetaSlackChannelSetUpSettingsConflictError` (HTTP status 409, error code `slack_channel_set_up_settings_conflict`)
+
+  The request set the channel up, and something else then changed the channel or removed it. Nothing of `settings` was stored.
+
+#### Example
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::Client.new(api_key: "my-anthropic-api-key")
+
+beta_claude_tag_bundle_credential = anthropic.beta.organization.claude_tag.bundles.credentials.update(
+  "apc_01SvpyRQK3nN6eH9uhRA7n1q",
+  bundle_id: "capp_011CZkZjLP1cWxj5EtMmdgbq"
+)
+
+puts(beta_claude_tag_bundle_credential)
+```
+
+##### Response (200)
+
+```json
+{
+  "id": "apc_01SvpyRQK3nN6eH9uhRA7n1q",
+  "allowed_hosts": [
+    "api.example.com"
+  ],
+  "auth": {
+    "headers": [
+      {
+        "name": "Authorization"
+      }
+    ],
+    "type": "bearer"
+  },
+  "bundle_id": "capp_011CZkZjLP1cWxj5EtMmdgbq",
+  "created_at": "2026-12-09T18:00:00Z",
+  "display_name": "Internal billing API",
+  "last_used_at": null,
+  "path_prefixes": [
+    "/api/v1/"
+  ],
+  "read_only": false,
+  "type": "bundle_credential",
+  "updated_at": "2026-12-09T18:00:00Z"
+}
+```
+
+### Delete Bundle Credential
+
+`beta.organization.claude_tag.bundles.credentials.delete(credential_id, **kwargs) -> BetaClaudeTagDeletedBundleCredential`
+
+**DELETE** `/v1/organizations/claude_tag/bundles/{bundle_id}/credentials/{credential_id}`
+
+Delete a credential and the access to hosts that it gave. Claude Tag stops sending it within about a minute. This does not revoke the secret at the service. You cannot undo a deletion.
+
+#### Parameters
+
+- `bundle_id: String` (path parameter)
+
+  The Bundle's identifier, starting with `capp_`.
+
+- `credential_id: String` (path parameter)
+
+  The credential's identifier, starting with `apc_`.
+
+- `betas: optional Array[AnthropicBeta]` (header parameter)
+
+  This endpoint is in beta: requests must send `experimental-claude-tag-2026-10-21` in this header.
+
+  - `String = String`
+
+  - `:"computer-use-2024-10-22"`
+
+  - `:"computer-use-2025-01-24"`
+
+  - `:"output-128k-2025-02-19"`
+
+  - `:"mcp-client-2025-04-04"`
+
+  - `:"mcp-client-2025-11-20"`
+
+  - `:"dev-full-thinking-2025-05-14"`
+
+  - `:"interleaved-thinking-2025-05-14"`
+
+  - `:"code-execution-2025-05-22"`
+
+  - `:"context-1m-2025-08-07"`
+
+  - `:"context-management-2025-06-27"`
+
+  - `:"model-context-window-exceeded-2025-08-26"`
+
+  - `:"fast-mode-2026-02-01"`
+
+  - `:"output-300k-2026-03-24"`
+
+  - `:"user-profiles-2026-03-24"`
+
+  - `:"user-profiles-2026-08-18"`
+
+  - `:"user-profiles-2026-09-04"`
+
+  - `:"advisor-tool-2026-03-01"`
+
+  - `:"managed-agents-2026-04-01"`
+
+  - `:"dreaming-2026-04-21"`
+
+  - `:"thinking-token-count-2026-05-13"`
+
+  - `:"server-side-fallback-2026-06-01"`
+
+  - `:"server-side-fallback-2026-07-01"`
+
+  - `:"fallback-credit-2026-06-01"`
+
+  - `:"fallback-credit-2026-07-01"`
+
+  - `:"agent-memory-2026-07-22"`
+
+  - `:"mid-conversation-tool-changes-2026-07-01"`
+
+  - `:"compact-2026-01-12"`
+
+  - `:"computer-use-2025-11-24"`
+
+  - `:"mcp-tunnels-2026-06-22"`
+
+  - `:"structured-outputs-2025-11-13"`
+
+  - `:"task-budgets-2026-03-13"`
+
+  - `:"thinking-display-updates-2026-08-18"`
+
+  - `:"mid-conversation-output-config-2026-07-01"`
+
+  - `:"thinking-binding-controls-2026-08-01"`
+
+  - `:"mid-conversation-system-clear-at-2026-08-21"`
+
+  - `:"compact-2026-09-04"`
+
+  - `:"inline-tools-2026-09-15"`
+
+  - `:"mcp-client-2026-09-15"`
+
+  - `:"ce-plugins-2026-09-01"`
+
+  - `:"spend-limit-reads-2026-09-26"`
+
+  - `:"telemetry-destinations-2026-08-11"`
+
+  - `:"webhooks-2026-10-07"`
+
+  - `:"admin-user-sign-out-2026-10-08"`
+
+  - `:"message-threads-2026-08-12"`
+
+  - `:"analytics-usage-cost-2026-08-24"`
+
+  - `:"experimental-claude-tag-2026-10-21"`
+
+  - `:"admin-ip-allowlist-2026-10-22"`
+
+  - `:"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `:"ce-connectors-2026-09-16"`
+
+  - `:"ce-project-tags-2026-10-09"`
+
+  - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
+
+  - `:"mcp-client-2026-11-21"`
+
+  - `:"platform-efs-attestation-2026-11-05"`
+
+  - `:"thinking-display-titles-2026-12-01"`
+
+  - `:"user-profiles-billing-2026-10-01"`
+
+#### Returns
+
+- `class BetaClaudeTagDeletedBundleCredential`
+
+  Confirms that a credential was deleted.
+
+  - `type: :bundle_credential_deleted`
+
+  - `bundle_credential_id: String`
+
+    The identifier the credential had.
+
+#### Errors
+
+Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=ruby).
+
+- `BetaBundleAttachmentNotSupportedError` (HTTP status 400, error code `bundle_attachment_not_supported`)
+
+  The Bundle has an attachment this API does not support editing, so the Bundle can be changed only in claude.ai.
+
+- `BetaBundleOnCallError` (HTTP status 400, error code `bundle_on_call`)
+
+  This Bundle is managed in claude.ai and can't be changed through the API.
+
+- `BetaCredentialReadOnlyError` (HTTP status 400, error code `credential_read_only`)
+
+  The credential is read-only: it is changed in claude.ai.
+
+- `BetaAPIKeyScopeMissingError` (HTTP status 403, error code `api_key_scope_missing`)
+
+  The API key lacks the scope the request needs: `read:claude_tag` for a read, `write:claude_tag` for a change.
+
+- `BetaClaudeTagCredentialsNotEnabledError` (HTTP status 403, error code `claude_tag_credentials_not_enabled`)
+
+  Bundle Credentials are not enabled for the organization. An organization owner can delete the credential in claude.ai.
+
+- `BetaClaudeTagWritesNotEnabledError` (HTTP status 403, error code `claude_tag_writes_not_enabled`)
+
+  Changes through the Claude Tag API are not enabled for the organization.
+
+- `BetaComplianceConfigurationRestrictedError` (HTTP status 403, error code `compliance_configuration_restricted`)
+
+  The organization's compliance configuration does not let Claude Tag store anything new.
+
+- `BetaOrganizationLevelScopedAPIKeyRequiredError` (HTTP status 403, error code `organization_level_scoped_api_key_required`)
+
+  The credential is not a scoped API key that is bound at the organization level.
+
+- `BetaSlackChannelSetUpSettingsConflictError` (HTTP status 409, error code `slack_channel_set_up_settings_conflict`)
+
+  The request set the channel up, and something else then changed the channel or removed it. Nothing of `settings` was stored.
+
+#### Example
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::Client.new(api_key: "my-anthropic-api-key")
+
+beta_claude_tag_deleted_bundle_credential = anthropic.beta.organization.claude_tag.bundles.credentials.delete(
+  "apc_01SvpyRQK3nN6eH9uhRA7n1q",
+  bundle_id: "capp_011CZkZjLP1cWxj5EtMmdgbq"
+)
+
+puts(beta_claude_tag_deleted_bundle_credential)
+```
+
+##### Response (200)
+
+```json
+{
+  "bundle_credential_id": "bundle_credential_id",
+  "type": "bundle_credential_deleted"
+}
+```
+
+## Beta › Organization › Claude Tag › Bundles › Domains
+
+### List Bundle Domains
+
+`beta.organization.claude_tag.bundles.domains.list(bundle_id, **kwargs) -> PageCursor<BetaClaudeTagBundleDomain>`
+
+**GET** `/v1/organizations/claude_tag/bundles/{bundle_id}/domains`
+
+List the hosts that a Bundle allows or blocks, newest first by `created_at`.
+
+#### Parameters
+
+- `bundle_id: String` (path parameter)
+
+  The Bundle's identifier, starting with `capp_`.
+
+- `limit: optional Integer` (query parameter)
+
+  Number of items to return per page, between 1 and 100. Defaults to 20.
+
+  format: int32
+
+- `page: optional String` (query parameter)
+
+  Opaque cursor from a previous response's `next_page`.
+
+- `betas: optional Array[AnthropicBeta]` (header parameter)
+
+  This endpoint is in beta: requests must send `experimental-claude-tag-2026-10-21` in this header.
+
+  - `String = String`
+
+  - `:"computer-use-2024-10-22"`
+
+  - `:"computer-use-2025-01-24"`
+
+  - `:"output-128k-2025-02-19"`
+
+  - `:"mcp-client-2025-04-04"`
+
+  - `:"mcp-client-2025-11-20"`
+
+  - `:"dev-full-thinking-2025-05-14"`
+
+  - `:"interleaved-thinking-2025-05-14"`
+
+  - `:"code-execution-2025-05-22"`
+
+  - `:"context-1m-2025-08-07"`
+
+  - `:"context-management-2025-06-27"`
+
+  - `:"model-context-window-exceeded-2025-08-26"`
+
+  - `:"fast-mode-2026-02-01"`
+
+  - `:"output-300k-2026-03-24"`
+
+  - `:"user-profiles-2026-03-24"`
+
+  - `:"user-profiles-2026-08-18"`
+
+  - `:"user-profiles-2026-09-04"`
+
+  - `:"advisor-tool-2026-03-01"`
+
+  - `:"managed-agents-2026-04-01"`
+
+  - `:"dreaming-2026-04-21"`
+
+  - `:"thinking-token-count-2026-05-13"`
+
+  - `:"server-side-fallback-2026-06-01"`
+
+  - `:"server-side-fallback-2026-07-01"`
+
+  - `:"fallback-credit-2026-06-01"`
+
+  - `:"fallback-credit-2026-07-01"`
+
+  - `:"agent-memory-2026-07-22"`
+
+  - `:"mid-conversation-tool-changes-2026-07-01"`
+
+  - `:"compact-2026-01-12"`
+
+  - `:"computer-use-2025-11-24"`
+
+  - `:"mcp-tunnels-2026-06-22"`
+
+  - `:"structured-outputs-2025-11-13"`
+
+  - `:"task-budgets-2026-03-13"`
+
+  - `:"thinking-display-updates-2026-08-18"`
+
+  - `:"mid-conversation-output-config-2026-07-01"`
+
+  - `:"thinking-binding-controls-2026-08-01"`
+
+  - `:"mid-conversation-system-clear-at-2026-08-21"`
+
+  - `:"compact-2026-09-04"`
+
+  - `:"inline-tools-2026-09-15"`
+
+  - `:"mcp-client-2026-09-15"`
+
+  - `:"ce-plugins-2026-09-01"`
+
+  - `:"spend-limit-reads-2026-09-26"`
+
+  - `:"telemetry-destinations-2026-08-11"`
+
+  - `:"webhooks-2026-10-07"`
+
+  - `:"admin-user-sign-out-2026-10-08"`
+
+  - `:"message-threads-2026-08-12"`
+
+  - `:"analytics-usage-cost-2026-08-24"`
+
+  - `:"experimental-claude-tag-2026-10-21"`
+
+  - `:"admin-ip-allowlist-2026-10-22"`
+
+  - `:"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `:"ce-connectors-2026-09-16"`
+
+  - `:"ce-project-tags-2026-10-09"`
+
+  - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
+
+  - `:"mcp-client-2026-11-21"`
+
+  - `:"platform-efs-attestation-2026-11-05"`
+
+  - `:"thinking-display-titles-2026-12-01"`
+
+  - `:"user-profiles-billing-2026-10-01"`
+
+#### Returns
+
+- `class BetaClaudeTagBundleDomain`
+
+  A network rule of a Bundle. It allows or blocks requests in the sessions that can use the Bundle.
+
+  - `type: :bundle_domain`
+
+  - `id: String`
+
+    The Bundle Domain's identifier. Starts with `apr_`.
+
+  - `action: BetaClaudeTagBundleDomainAction`
+
+    What happens to those requests.
+
+    - `class BetaClaudeTagBundleDomainAllow`
+
+      Let the requests through.
+
+      - `type: :allow`
+
+    - `class BetaClaudeTagBundleDomainBlock`
+
+      Refuse the requests.
+
+      - `type: :block`
+
+  - `bundle_id: String`
+
+    The Bundle's identifier. Starts with `capp_`.
+
+  - `created_at: Time`
+
+    Time the Bundle Domain was created.
+
+    format: date-time
+
+  - `match: BetaClaudeTagBundleDomainMatch`
+
+    The requests it covers.
+
+    - `condition: String | nil`
+
+      A CEL expression that the requests also fit. Null when there is none. This API cannot set it.
+
+    - `hosts: Array[String]`
+
+      The hosts. An entry is a hostname, or `*.` followed by a domain, which covers the hosts under that domain and not the domain itself. `["*"]` covers every host. Never empty.
+
+    - `http_methods: Array[BetaClaudeTagBundleDomainMethod] | nil`
+
+      The HTTP methods. Null for every method.
+
+      - `:GET`
+
+      - `:HEAD`
+
+      - `:POST`
+
+      - `:PUT`
+
+      - `:PATCH`
+
+      - `:DELETE`
+
+      - `:OPTIONS`
+
+    - `path_patterns: Array[String] | nil`
+
+      RE2 regular expressions for the paths. Null for every path.
+
+    - `ports: Array[Integer] | nil`
+
+      The ports. Null for every port.
+
+  - `read_only: bool`
+
+    True when this API cannot update or delete the Bundle Domain.
+
+  - `updated_at: Time`
+
+    Time of the last change to the Bundle Domain.
+
+    format: date-time
+
+#### Errors
+
+Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=ruby).
+
+- `BetaAPIKeyScopeMissingError` (HTTP status 403, error code `api_key_scope_missing`)
+
+  The API key lacks the scope the request needs: `read:claude_tag` for a read, `write:claude_tag` for a change.
+
+- `BetaClaudeTagWritesNotEnabledError` (HTTP status 403, error code `claude_tag_writes_not_enabled`)
+
+  Changes through the Claude Tag API are not enabled for the organization.
+
+- `BetaComplianceConfigurationRestrictedError` (HTTP status 403, error code `compliance_configuration_restricted`)
+
+  The organization's compliance configuration does not let Claude Tag store anything new.
+
+- `BetaOrganizationLevelScopedAPIKeyRequiredError` (HTTP status 403, error code `organization_level_scoped_api_key_required`)
+
+  The credential is not a scoped API key that is bound at the organization level.
+
+#### Example
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::Client.new(api_key: "my-anthropic-api-key")
+
+page = anthropic.beta.organization.claude_tag.bundles.domains.list("capp_011CZkZjLP1cWxj5EtMmdgbq")
+
+puts(page)
+```
+
+##### Response (200)
+
+```json
+{
+  "data": [
+    {
+      "id": "apr_01SvpyRQK3nN6eH9uhRA7n1q",
+      "action": {
+        "type": "allow"
+      },
+      "bundle_id": "capp_011CZkZjLP1cWxj5EtMmdgbq",
+      "created_at": "2026-12-01T17:00:00Z",
+      "match": {
+        "condition": null,
+        "hosts": [
+          "example.com"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "OPTIONS"
+        ],
+        "path_patterns": [
+          "^/docs(/|$)"
+        ],
+        "ports": [
+          443
+        ]
+      },
+      "read_only": false,
+      "type": "bundle_domain",
+      "updated_at": "2026-12-01T17:00:00Z"
+    }
+  ],
+  "next_page": "next_page"
+}
+```
+
+### Create Bundle Domain
+
+`beta.organization.claude_tag.bundles.domains.create(bundle_id, **kwargs) -> BetaClaudeTagBundleDomain`
+
+**POST** `/v1/organizations/claude_tag/bundles/{bundle_id}/domains`
+
+Allow or block requests in the sessions that can use a Bundle. In an Anthropic-hosted environment, this does not apply to Claude's fetch tool or to API requests and Git operations on GitHub. A Bundle attached closer to the channel can override a block. Allowing a named host covers only `GET`, `HEAD`, and `OPTIONS` by default and stops other methods that only the environment allowed. The request can be sent again after a timeout or a 5xx: it returns 409 if the Bundle Domain was stored.
+
+#### Parameters
+
+- `bundle_id: String` (path parameter)
+
+  The Bundle's identifier, starting with `capp_`.
+
+- `action: BetaClaudeTagBundleDomainAction`
+
+  What happens to those requests.
+
+  - `class BetaClaudeTagBundleDomainAllow`
+
+    Let the requests through.
+
+    - `type: :allow`
+
+  - `class BetaClaudeTagBundleDomainBlock`
+
+    Refuse the requests.
+
+    - `type: :block`
+
+- `match: BetaClaudeTagBundleDomainMatchParam`
+
+  The requests to cover.
+
+  - `hosts: Array[String]`
+
+    The hosts. An entry is a hostname, or `*.` followed by a domain. `*.example.com` does not cover `example.com` itself. To allow every host, send `["*"]`. You cannot use `*` in a block or with other hosts.
+
+  - `http_methods: optional Array[BetaClaudeTagBundleDomainMethod] | nil`
+
+    The HTTP methods. Null covers every method, including `POST` and `DELETE`. Defaults to `GET`, `HEAD`, and `OPTIONS` for an allow and to every method for a block.
+
+    - `:GET`
+
+    - `:HEAD`
+
+    - `:POST`
+
+    - `:PUT`
+
+    - `:PATCH`
+
+    - `:DELETE`
+
+    - `:OPTIONS`
+
+  - `path_patterns: optional Array[String] | nil`
+
+    RE2 regular expressions for the paths. A pattern can match anywhere in the path. Null, the default, covers every path.
+
+  - `ports: optional Array[Integer] | nil`
+
+    The port numbers. Defaults to `[443]` for an allow, and to null, which covers every port, for a block. It cannot be null for an allow.
+
+- `betas: optional Array[AnthropicBeta]` (header parameter)
+
+  This endpoint is in beta: requests must send `experimental-claude-tag-2026-10-21` in this header.
+
+  - `String = String`
+
+  - `:"computer-use-2024-10-22"`
+
+  - `:"computer-use-2025-01-24"`
+
+  - `:"output-128k-2025-02-19"`
+
+  - `:"mcp-client-2025-04-04"`
+
+  - `:"mcp-client-2025-11-20"`
+
+  - `:"dev-full-thinking-2025-05-14"`
+
+  - `:"interleaved-thinking-2025-05-14"`
+
+  - `:"code-execution-2025-05-22"`
+
+  - `:"context-1m-2025-08-07"`
+
+  - `:"context-management-2025-06-27"`
+
+  - `:"model-context-window-exceeded-2025-08-26"`
+
+  - `:"fast-mode-2026-02-01"`
+
+  - `:"output-300k-2026-03-24"`
+
+  - `:"user-profiles-2026-03-24"`
+
+  - `:"user-profiles-2026-08-18"`
+
+  - `:"user-profiles-2026-09-04"`
+
+  - `:"advisor-tool-2026-03-01"`
+
+  - `:"managed-agents-2026-04-01"`
+
+  - `:"dreaming-2026-04-21"`
+
+  - `:"thinking-token-count-2026-05-13"`
+
+  - `:"server-side-fallback-2026-06-01"`
+
+  - `:"server-side-fallback-2026-07-01"`
+
+  - `:"fallback-credit-2026-06-01"`
+
+  - `:"fallback-credit-2026-07-01"`
+
+  - `:"agent-memory-2026-07-22"`
+
+  - `:"mid-conversation-tool-changes-2026-07-01"`
+
+  - `:"compact-2026-01-12"`
+
+  - `:"computer-use-2025-11-24"`
+
+  - `:"mcp-tunnels-2026-06-22"`
+
+  - `:"structured-outputs-2025-11-13"`
+
+  - `:"task-budgets-2026-03-13"`
+
+  - `:"thinking-display-updates-2026-08-18"`
+
+  - `:"mid-conversation-output-config-2026-07-01"`
+
+  - `:"thinking-binding-controls-2026-08-01"`
+
+  - `:"mid-conversation-system-clear-at-2026-08-21"`
+
+  - `:"compact-2026-09-04"`
+
+  - `:"inline-tools-2026-09-15"`
+
+  - `:"mcp-client-2026-09-15"`
+
+  - `:"ce-plugins-2026-09-01"`
+
+  - `:"spend-limit-reads-2026-09-26"`
+
+  - `:"telemetry-destinations-2026-08-11"`
+
+  - `:"webhooks-2026-10-07"`
+
+  - `:"admin-user-sign-out-2026-10-08"`
+
+  - `:"message-threads-2026-08-12"`
+
+  - `:"analytics-usage-cost-2026-08-24"`
+
+  - `:"experimental-claude-tag-2026-10-21"`
+
+  - `:"admin-ip-allowlist-2026-10-22"`
+
+  - `:"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `:"ce-connectors-2026-09-16"`
+
+  - `:"ce-project-tags-2026-10-09"`
+
+  - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
+
+  - `:"mcp-client-2026-11-21"`
+
+  - `:"platform-efs-attestation-2026-11-05"`
+
+  - `:"thinking-display-titles-2026-12-01"`
+
+  - `:"user-profiles-billing-2026-10-01"`
+
+#### Returns
+
+- `class BetaClaudeTagBundleDomain`
+
+  A network rule of a Bundle. It allows or blocks requests in the sessions that can use the Bundle.
+
+  - `type: :bundle_domain`
+
+  - `id: String`
+
+    The Bundle Domain's identifier. Starts with `apr_`.
+
+  - `action: BetaClaudeTagBundleDomainAction`
+
+    What happens to those requests.
+
+    - `class BetaClaudeTagBundleDomainAllow`
+
+      Let the requests through.
+
+      - `type: :allow`
+
+    - `class BetaClaudeTagBundleDomainBlock`
+
+      Refuse the requests.
+
+      - `type: :block`
+
+  - `bundle_id: String`
+
+    The Bundle's identifier. Starts with `capp_`.
+
+  - `created_at: Time`
+
+    Time the Bundle Domain was created.
+
+    format: date-time
+
+  - `match: BetaClaudeTagBundleDomainMatch`
+
+    The requests it covers.
+
+    - `condition: String | nil`
+
+      A CEL expression that the requests also fit. Null when there is none. This API cannot set it.
+
+    - `hosts: Array[String]`
+
+      The hosts. An entry is a hostname, or `*.` followed by a domain, which covers the hosts under that domain and not the domain itself. `["*"]` covers every host. Never empty.
+
+    - `http_methods: Array[BetaClaudeTagBundleDomainMethod] | nil`
+
+      The HTTP methods. Null for every method.
+
+      - `:GET`
+
+      - `:HEAD`
+
+      - `:POST`
+
+      - `:PUT`
+
+      - `:PATCH`
+
+      - `:DELETE`
+
+      - `:OPTIONS`
+
+    - `path_patterns: Array[String] | nil`
+
+      RE2 regular expressions for the paths. Null for every path.
+
+    - `ports: Array[Integer] | nil`
+
+      The ports. Null for every port.
+
+  - `read_only: bool`
+
+    True when this API cannot update or delete the Bundle Domain.
+
+  - `updated_at: Time`
+
+    Time of the last change to the Bundle Domain.
+
+    format: date-time
+
+#### Errors
+
+Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=ruby).
+
+- `BetaBundleAttachmentNotSupportedError` (HTTP status 400, error code `bundle_attachment_not_supported`)
+
+  The Bundle has an attachment this API does not support editing, so the Bundle can be changed only in claude.ai.
+
+- `BetaBundleOnCallError` (HTTP status 400, error code `bundle_on_call`)
+
+  This Bundle is managed in claude.ai and can't be changed through the API.
+
+- `BetaCMEKNotRuledOutError` (HTTP status 400, error code `cmek_not_ruled_out`)
+
+  The request is not supported for an organization that may use customer-managed encryption keys.
+
+- `BetaCMEKOperationUnsupportedError` (HTTP status 400, error code `cmek_operation_unsupported`)
+
+  The request is not supported for an organization that uses customer-managed encryption keys.
+
+- `BetaCredentialHostRestrictedError` (HTTP status 400, error code `credential_host_restricted`)
+
+  The organization has a network rule that blocks requests to a host in the request or requires approval for them.
+
+- `BetaDomainLimitExceededError` (HTTP status 400, error code `domain_limit_exceeded`)
+
+  The Bundle holds as many Bundle Domains as it can. Only a create returns this.
+
+- `BetaAPIKeyScopeMissingError` (HTTP status 403, error code `api_key_scope_missing`)
+
+  The API key lacks the scope the request needs: `read:claude_tag` for a read, `write:claude_tag` for a change.
+
+- `BetaClaudeTagWritesNotEnabledError` (HTTP status 403, error code `claude_tag_writes_not_enabled`)
+
+  Changes through the Claude Tag API are not enabled for the organization.
+
+- `BetaComplianceConfigurationRestrictedError` (HTTP status 403, error code `compliance_configuration_restricted`)
+
+  The organization's compliance configuration does not let Claude Tag store anything new.
+
+- `BetaOrganizationLevelScopedAPIKeyRequiredError` (HTTP status 403, error code `organization_level_scoped_api_key_required`)
+
+  The credential is not a scoped API key that is bound at the organization level.
+
+- `BetaRemoteSessionsNotEnabledError` (HTTP status 403, error code `remote_sessions_not_enabled`)
+
+  Remote sessions are not enabled for the organization.
+
+- `BetaDomainAlreadyExistsError` (HTTP status 409, error code `domain_already_exists`)
+
+  Another Bundle Domain of the Bundle has the same `match` and `action`.
+
+#### Example
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::Client.new(api_key: "my-anthropic-api-key")
+
+beta_claude_tag_bundle_domain = anthropic.beta.organization.claude_tag.bundles.domains.create(
+  "capp_011CZkZjLP1cWxj5EtMmdgbq",
+  action: {type: :allow},
+  match: {hosts: ["example.com"]}
+)
+
+puts(beta_claude_tag_bundle_domain)
+```
+
+##### Response (200)
+
+```json
+{
+  "id": "apr_01SvpyRQK3nN6eH9uhRA7n1q",
+  "action": {
+    "type": "allow"
+  },
+  "bundle_id": "capp_011CZkZjLP1cWxj5EtMmdgbq",
+  "created_at": "2026-12-01T17:00:00Z",
+  "match": {
+    "condition": null,
+    "hosts": [
+      "example.com"
+    ],
+    "methods": [
+      "GET",
+      "HEAD",
+      "OPTIONS"
+    ],
+    "path_patterns": [
+      "^/docs(/|$)"
+    ],
+    "ports": [
+      443
+    ]
+  },
+  "read_only": false,
+  "type": "bundle_domain",
+  "updated_at": "2026-12-01T17:00:00Z"
+}
+```
+
+### Get Bundle Domain
+
+`beta.organization.claude_tag.bundles.domains.retrieve(domain_id, **kwargs) -> BetaClaudeTagBundleDomain`
+
+**GET** `/v1/organizations/claude_tag/bundles/{bundle_id}/domains/{domain_id}`
+
+Get one Bundle Domain.
+
+#### Parameters
+
+- `bundle_id: String` (path parameter)
+
+  The Bundle's identifier, starting with `capp_`.
+
+- `domain_id: String` (path parameter)
+
+  The Bundle Domain's identifier, starting with `apr_`.
+
+- `betas: optional Array[AnthropicBeta]` (header parameter)
+
+  This endpoint is in beta: requests must send `experimental-claude-tag-2026-10-21` in this header.
+
+  - `String = String`
+
+  - `:"computer-use-2024-10-22"`
+
+  - `:"computer-use-2025-01-24"`
+
+  - `:"output-128k-2025-02-19"`
+
+  - `:"mcp-client-2025-04-04"`
+
+  - `:"mcp-client-2025-11-20"`
+
+  - `:"dev-full-thinking-2025-05-14"`
+
+  - `:"interleaved-thinking-2025-05-14"`
+
+  - `:"code-execution-2025-05-22"`
+
+  - `:"context-1m-2025-08-07"`
+
+  - `:"context-management-2025-06-27"`
+
+  - `:"model-context-window-exceeded-2025-08-26"`
+
+  - `:"fast-mode-2026-02-01"`
+
+  - `:"output-300k-2026-03-24"`
+
+  - `:"user-profiles-2026-03-24"`
+
+  - `:"user-profiles-2026-08-18"`
+
+  - `:"user-profiles-2026-09-04"`
+
+  - `:"advisor-tool-2026-03-01"`
+
+  - `:"managed-agents-2026-04-01"`
+
+  - `:"dreaming-2026-04-21"`
+
+  - `:"thinking-token-count-2026-05-13"`
+
+  - `:"server-side-fallback-2026-06-01"`
+
+  - `:"server-side-fallback-2026-07-01"`
+
+  - `:"fallback-credit-2026-06-01"`
+
+  - `:"fallback-credit-2026-07-01"`
+
+  - `:"agent-memory-2026-07-22"`
+
+  - `:"mid-conversation-tool-changes-2026-07-01"`
+
+  - `:"compact-2026-01-12"`
+
+  - `:"computer-use-2025-11-24"`
+
+  - `:"mcp-tunnels-2026-06-22"`
+
+  - `:"structured-outputs-2025-11-13"`
+
+  - `:"task-budgets-2026-03-13"`
+
+  - `:"thinking-display-updates-2026-08-18"`
+
+  - `:"mid-conversation-output-config-2026-07-01"`
+
+  - `:"thinking-binding-controls-2026-08-01"`
+
+  - `:"mid-conversation-system-clear-at-2026-08-21"`
+
+  - `:"compact-2026-09-04"`
+
+  - `:"inline-tools-2026-09-15"`
+
+  - `:"mcp-client-2026-09-15"`
+
+  - `:"ce-plugins-2026-09-01"`
+
+  - `:"spend-limit-reads-2026-09-26"`
+
+  - `:"telemetry-destinations-2026-08-11"`
+
+  - `:"webhooks-2026-10-07"`
+
+  - `:"admin-user-sign-out-2026-10-08"`
+
+  - `:"message-threads-2026-08-12"`
+
+  - `:"analytics-usage-cost-2026-08-24"`
+
+  - `:"experimental-claude-tag-2026-10-21"`
+
+  - `:"admin-ip-allowlist-2026-10-22"`
+
+  - `:"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `:"ce-connectors-2026-09-16"`
+
+  - `:"ce-project-tags-2026-10-09"`
+
+  - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
+
+  - `:"mcp-client-2026-11-21"`
+
+  - `:"platform-efs-attestation-2026-11-05"`
+
+  - `:"thinking-display-titles-2026-12-01"`
+
+  - `:"user-profiles-billing-2026-10-01"`
+
+#### Returns
+
+- `class BetaClaudeTagBundleDomain`
+
+  A network rule of a Bundle. It allows or blocks requests in the sessions that can use the Bundle.
+
+  - `type: :bundle_domain`
+
+  - `id: String`
+
+    The Bundle Domain's identifier. Starts with `apr_`.
+
+  - `action: BetaClaudeTagBundleDomainAction`
+
+    What happens to those requests.
+
+    - `class BetaClaudeTagBundleDomainAllow`
+
+      Let the requests through.
+
+      - `type: :allow`
+
+    - `class BetaClaudeTagBundleDomainBlock`
+
+      Refuse the requests.
+
+      - `type: :block`
+
+  - `bundle_id: String`
+
+    The Bundle's identifier. Starts with `capp_`.
+
+  - `created_at: Time`
+
+    Time the Bundle Domain was created.
+
+    format: date-time
+
+  - `match: BetaClaudeTagBundleDomainMatch`
+
+    The requests it covers.
+
+    - `condition: String | nil`
+
+      A CEL expression that the requests also fit. Null when there is none. This API cannot set it.
+
+    - `hosts: Array[String]`
+
+      The hosts. An entry is a hostname, or `*.` followed by a domain, which covers the hosts under that domain and not the domain itself. `["*"]` covers every host. Never empty.
+
+    - `http_methods: Array[BetaClaudeTagBundleDomainMethod] | nil`
+
+      The HTTP methods. Null for every method.
+
+      - `:GET`
+
+      - `:HEAD`
+
+      - `:POST`
+
+      - `:PUT`
+
+      - `:PATCH`
+
+      - `:DELETE`
+
+      - `:OPTIONS`
+
+    - `path_patterns: Array[String] | nil`
+
+      RE2 regular expressions for the paths. Null for every path.
+
+    - `ports: Array[Integer] | nil`
+
+      The ports. Null for every port.
+
+  - `read_only: bool`
+
+    True when this API cannot update or delete the Bundle Domain.
+
+  - `updated_at: Time`
+
+    Time of the last change to the Bundle Domain.
+
+    format: date-time
+
+#### Errors
+
+Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=ruby).
+
+- `BetaAPIKeyScopeMissingError` (HTTP status 403, error code `api_key_scope_missing`)
+
+  The API key lacks the scope the request needs: `read:claude_tag` for a read, `write:claude_tag` for a change.
+
+- `BetaClaudeTagWritesNotEnabledError` (HTTP status 403, error code `claude_tag_writes_not_enabled`)
+
+  Changes through the Claude Tag API are not enabled for the organization.
+
+- `BetaComplianceConfigurationRestrictedError` (HTTP status 403, error code `compliance_configuration_restricted`)
+
+  The organization's compliance configuration does not let Claude Tag store anything new.
+
+- `BetaOrganizationLevelScopedAPIKeyRequiredError` (HTTP status 403, error code `organization_level_scoped_api_key_required`)
+
+  The credential is not a scoped API key that is bound at the organization level.
+
+#### Example
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::Client.new(api_key: "my-anthropic-api-key")
+
+beta_claude_tag_bundle_domain = anthropic.beta.organization.claude_tag.bundles.domains.retrieve(
+  "apr_01SvpyRQK3nN6eH9uhRA7n1q",
+  bundle_id: "capp_011CZkZjLP1cWxj5EtMmdgbq"
+)
+
+puts(beta_claude_tag_bundle_domain)
+```
+
+##### Response (200)
+
+```json
+{
+  "id": "apr_01SvpyRQK3nN6eH9uhRA7n1q",
+  "action": {
+    "type": "allow"
+  },
+  "bundle_id": "capp_011CZkZjLP1cWxj5EtMmdgbq",
+  "created_at": "2026-12-01T17:00:00Z",
+  "match": {
+    "condition": null,
+    "hosts": [
+      "example.com"
+    ],
+    "methods": [
+      "GET",
+      "HEAD",
+      "OPTIONS"
+    ],
+    "path_patterns": [
+      "^/docs(/|$)"
+    ],
+    "ports": [
+      443
+    ]
+  },
+  "read_only": false,
+  "type": "bundle_domain",
+  "updated_at": "2026-12-01T17:00:00Z"
+}
+```
+
+### Update Bundle Domain
+
+`beta.organization.claude_tag.bundles.domains.update(domain_id, **kwargs) -> BetaClaudeTagBundleDomain`
+
+**POST** `/v1/organizations/claude_tag/bundles/{bundle_id}/domains/{domain_id}`
+
+Change a Bundle Domain. It keeps its identifier. A field left out is unchanged, also inside `match`. A change of `action` must also send `ports`, `methods`, and `path_patterns`.
+
+#### Parameters
+
+- `bundle_id: String` (path parameter)
+
+  The Bundle's identifier, starting with `capp_`.
+
+- `domain_id: String` (path parameter)
+
+  The Bundle Domain's identifier, starting with `apr_`.
+
+- `action: optional BetaClaudeTagBundleDomainAction`
+
+  What happens to those requests.
+
+  - `class BetaClaudeTagBundleDomainAllow`
+
+    Let the requests through.
+
+    - `type: :allow`
+
+  - `class BetaClaudeTagBundleDomainBlock`
+
+    Refuse the requests.
+
+    - `type: :block`
+
+- `match: optional BetaClaudeTagBundleDomainMatchUpdate`
+
+  The requests to cover.
+
+  - `hosts: optional Array[String]`
+
+    The hosts, as the whole list. An entry is a hostname, or `*.` followed by a domain. `*.example.com` does not cover `example.com` itself. To allow every host, send `["*"]`. You cannot use `*` in a block or with other hosts.
+
+  - `http_methods: optional Array[BetaClaudeTagBundleDomainMethod] | nil`
+
+    The HTTP methods, as the whole list. Null covers every method, including `POST` and `DELETE`.
+
+    - `:GET`
+
+    - `:HEAD`
+
+    - `:POST`
+
+    - `:PUT`
+
+    - `:PATCH`
+
+    - `:DELETE`
+
+    - `:OPTIONS`
+
+  - `path_patterns: optional Array[String] | nil`
+
+    RE2 regular expressions for the paths, as the whole list. A pattern can match anywhere in the path. Null covers every path.
+
+  - `ports: optional Array[Integer] | nil`
+
+    The port numbers, as the whole list. Null covers every port. It cannot be null for an allow.
+
+- `betas: optional Array[AnthropicBeta]` (header parameter)
+
+  This endpoint is in beta: requests must send `experimental-claude-tag-2026-10-21` in this header.
+
+  - `String = String`
+
+  - `:"computer-use-2024-10-22"`
+
+  - `:"computer-use-2025-01-24"`
+
+  - `:"output-128k-2025-02-19"`
+
+  - `:"mcp-client-2025-04-04"`
+
+  - `:"mcp-client-2025-11-20"`
+
+  - `:"dev-full-thinking-2025-05-14"`
+
+  - `:"interleaved-thinking-2025-05-14"`
+
+  - `:"code-execution-2025-05-22"`
+
+  - `:"context-1m-2025-08-07"`
+
+  - `:"context-management-2025-06-27"`
+
+  - `:"model-context-window-exceeded-2025-08-26"`
+
+  - `:"fast-mode-2026-02-01"`
+
+  - `:"output-300k-2026-03-24"`
+
+  - `:"user-profiles-2026-03-24"`
+
+  - `:"user-profiles-2026-08-18"`
+
+  - `:"user-profiles-2026-09-04"`
+
+  - `:"advisor-tool-2026-03-01"`
+
+  - `:"managed-agents-2026-04-01"`
+
+  - `:"dreaming-2026-04-21"`
+
+  - `:"thinking-token-count-2026-05-13"`
+
+  - `:"server-side-fallback-2026-06-01"`
+
+  - `:"server-side-fallback-2026-07-01"`
+
+  - `:"fallback-credit-2026-06-01"`
+
+  - `:"fallback-credit-2026-07-01"`
+
+  - `:"agent-memory-2026-07-22"`
+
+  - `:"mid-conversation-tool-changes-2026-07-01"`
+
+  - `:"compact-2026-01-12"`
+
+  - `:"computer-use-2025-11-24"`
+
+  - `:"mcp-tunnels-2026-06-22"`
+
+  - `:"structured-outputs-2025-11-13"`
+
+  - `:"task-budgets-2026-03-13"`
+
+  - `:"thinking-display-updates-2026-08-18"`
+
+  - `:"mid-conversation-output-config-2026-07-01"`
+
+  - `:"thinking-binding-controls-2026-08-01"`
+
+  - `:"mid-conversation-system-clear-at-2026-08-21"`
+
+  - `:"compact-2026-09-04"`
+
+  - `:"inline-tools-2026-09-15"`
+
+  - `:"mcp-client-2026-09-15"`
+
+  - `:"ce-plugins-2026-09-01"`
+
+  - `:"spend-limit-reads-2026-09-26"`
+
+  - `:"telemetry-destinations-2026-08-11"`
+
+  - `:"webhooks-2026-10-07"`
+
+  - `:"admin-user-sign-out-2026-10-08"`
+
+  - `:"message-threads-2026-08-12"`
+
+  - `:"analytics-usage-cost-2026-08-24"`
+
+  - `:"experimental-claude-tag-2026-10-21"`
+
+  - `:"admin-ip-allowlist-2026-10-22"`
+
+  - `:"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `:"ce-connectors-2026-09-16"`
+
+  - `:"ce-project-tags-2026-10-09"`
+
+  - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
+
+  - `:"mcp-client-2026-11-21"`
+
+  - `:"platform-efs-attestation-2026-11-05"`
+
+  - `:"thinking-display-titles-2026-12-01"`
+
+  - `:"user-profiles-billing-2026-10-01"`
+
+#### Returns
+
+- `class BetaClaudeTagBundleDomain`
+
+  A network rule of a Bundle. It allows or blocks requests in the sessions that can use the Bundle.
+
+  - `type: :bundle_domain`
+
+  - `id: String`
+
+    The Bundle Domain's identifier. Starts with `apr_`.
+
+  - `action: BetaClaudeTagBundleDomainAction`
+
+    What happens to those requests.
+
+    - `class BetaClaudeTagBundleDomainAllow`
+
+      Let the requests through.
+
+      - `type: :allow`
+
+    - `class BetaClaudeTagBundleDomainBlock`
+
+      Refuse the requests.
+
+      - `type: :block`
+
+  - `bundle_id: String`
+
+    The Bundle's identifier. Starts with `capp_`.
+
+  - `created_at: Time`
+
+    Time the Bundle Domain was created.
+
+    format: date-time
+
+  - `match: BetaClaudeTagBundleDomainMatch`
+
+    The requests it covers.
+
+    - `condition: String | nil`
+
+      A CEL expression that the requests also fit. Null when there is none. This API cannot set it.
+
+    - `hosts: Array[String]`
+
+      The hosts. An entry is a hostname, or `*.` followed by a domain, which covers the hosts under that domain and not the domain itself. `["*"]` covers every host. Never empty.
+
+    - `http_methods: Array[BetaClaudeTagBundleDomainMethod] | nil`
+
+      The HTTP methods. Null for every method.
+
+      - `:GET`
+
+      - `:HEAD`
+
+      - `:POST`
+
+      - `:PUT`
+
+      - `:PATCH`
+
+      - `:DELETE`
+
+      - `:OPTIONS`
+
+    - `path_patterns: Array[String] | nil`
+
+      RE2 regular expressions for the paths. Null for every path.
+
+    - `ports: Array[Integer] | nil`
+
+      The ports. Null for every port.
+
+  - `read_only: bool`
+
+    True when this API cannot update or delete the Bundle Domain.
+
+  - `updated_at: Time`
+
+    Time of the last change to the Bundle Domain.
+
+    format: date-time
+
+#### Errors
+
+Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=ruby).
+
+- `BetaBundleAttachmentNotSupportedError` (HTTP status 400, error code `bundle_attachment_not_supported`)
+
+  The Bundle has an attachment this API does not support editing, so the Bundle can be changed only in claude.ai.
+
+- `BetaBundleOnCallError` (HTTP status 400, error code `bundle_on_call`)
+
+  This Bundle is managed in claude.ai and can't be changed through the API.
+
+- `BetaCMEKNotRuledOutError` (HTTP status 400, error code `cmek_not_ruled_out`)
+
+  The request is not supported for an organization that may use customer-managed encryption keys.
+
+- `BetaCMEKOperationUnsupportedError` (HTTP status 400, error code `cmek_operation_unsupported`)
+
+  The request is not supported for an organization that uses customer-managed encryption keys.
+
+- `BetaCredentialHostRestrictedError` (HTTP status 400, error code `credential_host_restricted`)
+
+  The organization has a network rule that blocks requests to a host in the request or requires approval for them.
+
+- `BetaDomainLimitExceededError` (HTTP status 400, error code `domain_limit_exceeded`)
+
+  The Bundle holds as many Bundle Domains as it can. Only a create returns this.
+
+- `BetaDomainReadOnlyError` (HTTP status 400, error code `domain_read_only`)
+
+  The Bundle Domain is read-only.
+
+- `BetaAPIKeyScopeMissingError` (HTTP status 403, error code `api_key_scope_missing`)
+
+  The API key lacks the scope the request needs: `read:claude_tag` for a read, `write:claude_tag` for a change.
+
+- `BetaClaudeTagWritesNotEnabledError` (HTTP status 403, error code `claude_tag_writes_not_enabled`)
+
+  Changes through the Claude Tag API are not enabled for the organization.
+
+- `BetaComplianceConfigurationRestrictedError` (HTTP status 403, error code `compliance_configuration_restricted`)
+
+  The organization's compliance configuration does not let Claude Tag store anything new.
+
+- `BetaOrganizationLevelScopedAPIKeyRequiredError` (HTTP status 403, error code `organization_level_scoped_api_key_required`)
+
+  The credential is not a scoped API key that is bound at the organization level.
+
+- `BetaRemoteSessionsNotEnabledError` (HTTP status 403, error code `remote_sessions_not_enabled`)
+
+  Remote sessions are not enabled for the organization.
+
+- `BetaDomainAlreadyExistsError` (HTTP status 409, error code `domain_already_exists`)
+
+  Another Bundle Domain of the Bundle has the same `match` and `action`.
+
+- `BetaSlackChannelSetUpSettingsConflictError` (HTTP status 409, error code `slack_channel_set_up_settings_conflict`)
+
+  The request set the channel up, and something else then changed the channel or removed it. Nothing of `settings` was stored.
+
+#### Example
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::Client.new(api_key: "my-anthropic-api-key")
+
+beta_claude_tag_bundle_domain = anthropic.beta.organization.claude_tag.bundles.domains.update(
+  "apr_01SvpyRQK3nN6eH9uhRA7n1q",
+  bundle_id: "capp_011CZkZjLP1cWxj5EtMmdgbq"
+)
+
+puts(beta_claude_tag_bundle_domain)
+```
+
+##### Response (200)
+
+```json
+{
+  "id": "apr_01SvpyRQK3nN6eH9uhRA7n1q",
+  "action": {
+    "type": "allow"
+  },
+  "bundle_id": "capp_011CZkZjLP1cWxj5EtMmdgbq",
+  "created_at": "2026-12-01T17:00:00Z",
+  "match": {
+    "condition": null,
+    "hosts": [
+      "example.com"
+    ],
+    "methods": [
+      "GET",
+      "HEAD",
+      "OPTIONS"
+    ],
+    "path_patterns": [
+      "^/docs(/|$)"
+    ],
+    "ports": [
+      443
+    ]
+  },
+  "read_only": false,
+  "type": "bundle_domain",
+  "updated_at": "2026-12-01T17:00:00Z"
+}
+```
+
+### Delete Bundle Domain
+
+`beta.organization.claude_tag.bundles.domains.delete(domain_id, **kwargs) -> BetaClaudeTagDeletedBundleDomain`
+
+**DELETE** `/v1/organizations/claude_tag/bundles/{bundle_id}/domains/{domain_id}`
+
+Delete a Bundle Domain. Requests that it allowed or blocked are then decided by what else covers them.
+
+#### Parameters
+
+- `bundle_id: String` (path parameter)
+
+  The Bundle's identifier, starting with `capp_`.
+
+- `domain_id: String` (path parameter)
+
+  The Bundle Domain's identifier, starting with `apr_`.
+
+- `betas: optional Array[AnthropicBeta]` (header parameter)
+
+  This endpoint is in beta: requests must send `experimental-claude-tag-2026-10-21` in this header.
+
+  - `String = String`
+
+  - `:"computer-use-2024-10-22"`
+
+  - `:"computer-use-2025-01-24"`
+
+  - `:"output-128k-2025-02-19"`
+
+  - `:"mcp-client-2025-04-04"`
+
+  - `:"mcp-client-2025-11-20"`
+
+  - `:"dev-full-thinking-2025-05-14"`
+
+  - `:"interleaved-thinking-2025-05-14"`
+
+  - `:"code-execution-2025-05-22"`
+
+  - `:"context-1m-2025-08-07"`
+
+  - `:"context-management-2025-06-27"`
+
+  - `:"model-context-window-exceeded-2025-08-26"`
+
+  - `:"fast-mode-2026-02-01"`
+
+  - `:"output-300k-2026-03-24"`
+
+  - `:"user-profiles-2026-03-24"`
+
+  - `:"user-profiles-2026-08-18"`
+
+  - `:"user-profiles-2026-09-04"`
+
+  - `:"advisor-tool-2026-03-01"`
+
+  - `:"managed-agents-2026-04-01"`
+
+  - `:"dreaming-2026-04-21"`
+
+  - `:"thinking-token-count-2026-05-13"`
+
+  - `:"server-side-fallback-2026-06-01"`
+
+  - `:"server-side-fallback-2026-07-01"`
+
+  - `:"fallback-credit-2026-06-01"`
+
+  - `:"fallback-credit-2026-07-01"`
+
+  - `:"agent-memory-2026-07-22"`
+
+  - `:"mid-conversation-tool-changes-2026-07-01"`
+
+  - `:"compact-2026-01-12"`
+
+  - `:"computer-use-2025-11-24"`
+
+  - `:"mcp-tunnels-2026-06-22"`
+
+  - `:"structured-outputs-2025-11-13"`
+
+  - `:"task-budgets-2026-03-13"`
+
+  - `:"thinking-display-updates-2026-08-18"`
+
+  - `:"mid-conversation-output-config-2026-07-01"`
+
+  - `:"thinking-binding-controls-2026-08-01"`
+
+  - `:"mid-conversation-system-clear-at-2026-08-21"`
+
+  - `:"compact-2026-09-04"`
+
+  - `:"inline-tools-2026-09-15"`
+
+  - `:"mcp-client-2026-09-15"`
+
+  - `:"ce-plugins-2026-09-01"`
+
+  - `:"spend-limit-reads-2026-09-26"`
+
+  - `:"telemetry-destinations-2026-08-11"`
+
+  - `:"webhooks-2026-10-07"`
+
+  - `:"admin-user-sign-out-2026-10-08"`
+
+  - `:"message-threads-2026-08-12"`
+
+  - `:"analytics-usage-cost-2026-08-24"`
+
+  - `:"experimental-claude-tag-2026-10-21"`
+
+  - `:"admin-ip-allowlist-2026-10-22"`
+
+  - `:"ce-claude-code-managed-settings-2026-10-06"`
+
+  - `:"ce-connectors-2026-09-16"`
+
+  - `:"ce-project-tags-2026-10-09"`
+
+  - `:"efs-2026-10-01"`
+
+  - `:"google-managed-data-controls-2026-09-01"`
+
+  - `:"mcp-client-2026-11-21"`
+
+  - `:"platform-efs-attestation-2026-11-05"`
+
+  - `:"thinking-display-titles-2026-12-01"`
+
+  - `:"user-profiles-billing-2026-10-01"`
+
+#### Returns
+
+- `class BetaClaudeTagDeletedBundleDomain`
+
+  Confirms that a Bundle Domain was deleted.
+
+  - `type: :bundle_domain_deleted`
+
+  - `bundle_domain_id: String`
+
+    The identifier the Bundle Domain had.
+
+#### Errors
+
+Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=ruby).
+
+- `BetaBundleAttachmentNotSupportedError` (HTTP status 400, error code `bundle_attachment_not_supported`)
+
+  The Bundle has an attachment this API does not support editing, so the Bundle can be changed only in claude.ai.
+
+- `BetaBundleOnCallError` (HTTP status 400, error code `bundle_on_call`)
+
+  This Bundle is managed in claude.ai and can't be changed through the API.
+
+- `BetaDomainReadOnlyError` (HTTP status 400, error code `domain_read_only`)
+
+  The Bundle Domain is read-only.
+
+- `BetaAPIKeyScopeMissingError` (HTTP status 403, error code `api_key_scope_missing`)
+
+  The API key lacks the scope the request needs: `read:claude_tag` for a read, `write:claude_tag` for a change.
+
+- `BetaClaudeTagWritesNotEnabledError` (HTTP status 403, error code `claude_tag_writes_not_enabled`)
+
+  Changes through the Claude Tag API are not enabled for the organization.
+
+- `BetaComplianceConfigurationRestrictedError` (HTTP status 403, error code `compliance_configuration_restricted`)
+
+  The organization's compliance configuration does not let Claude Tag store anything new.
+
+- `BetaOrganizationLevelScopedAPIKeyRequiredError` (HTTP status 403, error code `organization_level_scoped_api_key_required`)
+
+  The credential is not a scoped API key that is bound at the organization level.
+
+- `BetaSlackChannelSetUpSettingsConflictError` (HTTP status 409, error code `slack_channel_set_up_settings_conflict`)
+
+  The request set the channel up, and something else then changed the channel or removed it. Nothing of `settings` was stored.
+
+#### Example
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::Client.new(api_key: "my-anthropic-api-key")
+
+beta_claude_tag_deleted_bundle_domain = anthropic.beta.organization.claude_tag.bundles.domains.delete(
+  "apr_01SvpyRQK3nN6eH9uhRA7n1q",
+  bundle_id: "capp_011CZkZjLP1cWxj5EtMmdgbq"
+)
+
+puts(beta_claude_tag_deleted_bundle_domain)
+```
+
+##### Response (200)
+
+```json
+{
+  "bundle_domain_id": "bundle_domain_id",
+  "type": "bundle_domain_deleted"
 }
 ```
 

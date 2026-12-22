@@ -307,3 +307,71 @@ var_dump($page);
   "prev_page": "page_MjAyNS0wNS0xM1QwMDowMDowMFo="
 }
 ```
+
+## Example (Claude Platform on AWS)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\Aws;
+
+$client = new Aws\Client();
+
+$page = $client->beta->sessions->list(
+  agentID: 'agent_id',
+  agentVersion: 0,
+  createdAtGt: new \DateTimeImmutable('2019-12-27T18:11:19.117Z'),
+  createdAtGte: new \DateTimeImmutable('2019-12-27T18:11:19.117Z'),
+  createdAtLt: new \DateTimeImmutable('2019-12-27T18:11:19.117Z'),
+  createdAtLte: new \DateTimeImmutable('2019-12-27T18:11:19.117Z'),
+  deploymentID: 'deployment_id',
+  includeArchived: true,
+  limit: 0,
+  memoryStoreID: 'memory_store_id',
+  order: 'asc',
+  page: 'page',
+  statuses: ['rescheduling'],
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($page);
+```
+
+## Example (Google Cloud, Anthropic managed)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\GoogleCloud;
+
+$client = new GoogleCloud\Client();
+
+$page = $client->beta->sessions->list(
+  agentID: 'agent_id',
+  agentVersion: 0,
+  createdAtGt: new \DateTimeImmutable('2019-12-27T18:11:19.117Z'),
+  createdAtGte: new \DateTimeImmutable('2019-12-27T18:11:19.117Z'),
+  createdAtLt: new \DateTimeImmutable('2019-12-27T18:11:19.117Z'),
+  createdAtLte: new \DateTimeImmutable('2019-12-27T18:11:19.117Z'),
+  deploymentID: 'deployment_id',
+  includeArchived: true,
+  limit: 0,
+  memoryStoreID: 'memory_store_id',
+  order: 'asc',
+  page: 'page',
+  statuses: ['rescheduling'],
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($page);
+```

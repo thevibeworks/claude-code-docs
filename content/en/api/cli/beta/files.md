@@ -263,6 +263,30 @@ ant beta:files upload \
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:files upload \
+  --file path/to/file
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:files upload \
+  --file path/to/file
+```
+
+### Example (Microsoft Foundry)
+
+```bash
+# Uses ANTHROPIC_FOUNDRY_RESOURCE and ANTHROPIC_FOUNDRY_API_KEY. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:files upload \
+  --file path/to/file
+```
+
 ## List Files
 
 `$ ant beta:files list`
@@ -537,6 +561,27 @@ ant beta:files list
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:files list
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:files list
+```
+
+### Example (Microsoft Foundry)
+
+```bash
+# Uses ANTHROPIC_FOUNDRY_RESOURCE and ANTHROPIC_FOUNDRY_API_KEY. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:files list
+```
+
 ## Download File
 
 `$ ant beta:files download`
@@ -710,6 +755,30 @@ Each code below is the value of `error.details.error_code` in the response body.
 ### Example
 
 ```bash
+ant beta:files download \
+  --file-id file_id
+```
+
+### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:files download \
+  --file-id file_id
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:files download \
+  --file-id file_id
+```
+
+### Example (Microsoft Foundry)
+
+```bash
+# Uses ANTHROPIC_FOUNDRY_RESOURCE and ANTHROPIC_FOUNDRY_API_KEY. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
 ant beta:files download \
   --file-id file_id
 ```
@@ -960,6 +1029,30 @@ ant beta:files retrieve-metadata \
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:files retrieve-metadata \
+  --file-id file_id
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:files retrieve-metadata \
+  --file-id file_id
+```
+
+### Example (Microsoft Foundry)
+
+```bash
+# Uses ANTHROPIC_FOUNDRY_RESOURCE and ANTHROPIC_FOUNDRY_API_KEY. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:files retrieve-metadata \
+  --file-id file_id
+```
+
 ## Delete File
 
 `$ ant beta:files delete`
@@ -1146,6 +1239,30 @@ ant beta:files delete \
   "id": "file_011CNha8iCJcU1wXNR6q4V8w",
   "type": "file_deleted"
 }
+```
+
+### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:files delete \
+  --file-id file_id
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:files delete \
+  --file-id file_id
+```
+
+### Example (Microsoft Foundry)
+
+```bash
+# Uses ANTHROPIC_FOUNDRY_RESOURCE and ANTHROPIC_FOUNDRY_API_KEY. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:files delete \
+  --file-id file_id
 ```
 
 ## Domain types

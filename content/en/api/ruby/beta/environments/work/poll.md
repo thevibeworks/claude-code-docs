@@ -147,6 +147,8 @@ Long poll for work items in the queue.
 
   - `:"user-profiles-billing-2026-10-01"`
 
+  - `:"resumption-2026-10-08"`
+
 - `anthropic_worker_id: optional String` (header parameter)
 
   Unique identifier for the specific worker polling, used to track aggregated environment-level work metrics in Console
@@ -266,4 +268,28 @@ puts(beta_self_hosted_work)
   "stopped_at": "stopped_at",
   "type": "work"
 }
+```
+
+## Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_self_hosted_work = anthropic.beta.environments.work.poll("env_011CZkZ9X2dpNyB7HsEFoRfW")
+
+puts(beta_self_hosted_work)
+```
+
+## Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_self_hosted_work = anthropic.beta.environments.work.poll("env_011CZkZ9X2dpNyB7HsEFoRfW")
+
+puts(beta_self_hosted_work)
 ```

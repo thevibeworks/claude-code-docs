@@ -135,6 +135,8 @@ Delete a Vault
 
   - `"user-profiles-billing-2026-10-01"`
 
+  - `"resumption-2026-10-08"`
+
 - `workspace_id: Optional[str]` (header parameter)
 
   Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`).
@@ -184,4 +186,28 @@ print(beta_managed_agents_deleted_vault.id)
   "type": "vault_deleted",
   "vault_id": "vlt_011CZkZDLs7fYzm1hXNPeRjv"
 }
+```
+
+## Example (Claude Platform on AWS)
+
+```python
+from anthropic import AnthropicAWS
+
+client = AnthropicAWS()
+beta_managed_agents_deleted_vault = client.beta.vaults.delete(
+    vault_id="vlt_011CZkZDLs7fYzm1hXNPeRjv",
+)
+print(beta_managed_agents_deleted_vault.id)
+```
+
+## Example (Google Cloud, Anthropic managed)
+
+```python
+from anthropic import AnthropicGoogleCloud
+
+client = AnthropicGoogleCloud()
+beta_managed_agents_deleted_vault = client.beta.vaults.delete(
+    vault_id="vlt_011CZkZDLs7fYzm1hXNPeRjv",
+)
+print(beta_managed_agents_deleted_vault.id)
 ```

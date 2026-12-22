@@ -4384,3 +4384,94 @@ var message = await client.Messages.Create(parameters);
 
 Console.WriteLine(message);
 ```
+
+## Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Messages;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+MessageCreateParams parameters = new()
+{
+    MaxTokens = 1024,
+    Messages = [new UserMessageParam("Hello, world")],
+    Model = Model.ClaudeOpus5_5,
+};
+
+var message = await client.Messages.Create(parameters);
+
+Console.WriteLine(message);
+```
+
+## Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Messages;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+MessageCreateParams parameters = new()
+{
+    MaxTokens = 1024,
+    Messages = [new UserMessageParam("Hello, world")],
+    Model = Model.ClaudeOpus5_5,
+};
+
+var message = await client.Messages.Create(parameters);
+
+Console.WriteLine(message);
+```
+
+## Example (Microsoft Foundry)
+
+```csharp
+using System;
+using Anthropic.Models.Messages;
+
+using Anthropic.Foundry;
+
+var client = new AnthropicFoundryClient(
+    DefaultAnthropicFoundryCredentials.FromEnv()
+        ?? throw new InvalidOperationException("Set ANTHROPIC_FOUNDRY_RESOURCE and ANTHROPIC_FOUNDRY_API_KEY.")
+);
+
+MessageCreateParams parameters = new()
+{
+    MaxTokens = 1024,
+    Messages = [new UserMessageParam("Hello, world")],
+    Model = Model.ClaudeOpus5_5,
+};
+
+var message = await client.Messages.Create(parameters);
+
+Console.WriteLine(message);
+```
+
+## Example (Google Cloud, Google managed)
+
+```csharp
+using System;
+using Anthropic.Models.Messages;
+
+using Anthropic.Vertex;
+
+var client = new AnthropicVertexClient(new AnthropicVertexCredentials("global", "MY_PROJECT_ID"));
+
+MessageCreateParams parameters = new()
+{
+    MaxTokens = 1024,
+    Messages = [new UserMessageParam("Hello, world")],
+    Model = Model.ClaudeOpus5_5,
+};
+
+var message = await client.Messages.Create(parameters);
+
+Console.WriteLine(message);
+```

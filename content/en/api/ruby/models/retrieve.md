@@ -344,3 +344,27 @@ puts(model_info)
   "type": "model"
 }
 ```
+
+## Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+model_info = anthropic.models.retrieve("model_id")
+
+puts(model_info)
+```
+
+## Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+model_info = anthropic.models.retrieve("model_id")
+
+puts(model_info)
+```

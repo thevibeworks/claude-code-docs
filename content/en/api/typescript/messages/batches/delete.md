@@ -28,6 +28,30 @@ const deletedMessageBatch = await client.messages.batches.delete("message_batch_
 console.log(deletedMessageBatch.id);
 ```
 
+## Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const deletedMessageBatch = await client.messages.batches.delete("message_batch_id");
+
+console.log(deletedMessageBatch.id);
+```
+
+## Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const deletedMessageBatch = await client.messages.batches.delete("message_batch_id");
+
+console.log(deletedMessageBatch.id);
+```
+
 ## Example response (200)
 
 ```json

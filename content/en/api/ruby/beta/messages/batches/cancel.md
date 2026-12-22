@@ -139,6 +139,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
   - `:"user-profiles-billing-2026-10-01"`
 
+  - `:"resumption-2026-10-08"`
+
 - `workspace_id: optional String` (header parameter)
 
   Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`).
@@ -288,4 +290,28 @@ puts(beta_message_batch)
   "results_url": "https://api.anthropic.com/v1/messages/batches/msgbatch_013Zva2CMHLNnXjNJJKqJ2EF/results",
   "type": "message_batch"
 }
+```
+
+## Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_message_batch = anthropic.beta.messages.batches.cancel("message_batch_id")
+
+puts(beta_message_batch)
+```
+
+## Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_message_batch = anthropic.beta.messages.batches.cancel("message_batch_id")
+
+puts(beta_message_batch)
 ```

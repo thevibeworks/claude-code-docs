@@ -108,3 +108,51 @@ var_dump($page);
   "next_page": "page_MjAyNS0wNS0xNFQwMDowMDowMFo="
 }
 ```
+
+## Example (Claude Platform on AWS)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\Aws;
+
+$client = new Aws\Client();
+
+$page = $client->beta->vaults->list(
+  includeArchived: true,
+  limit: 0,
+  page: 'page',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($page);
+```
+
+## Example (Google Cloud, Anthropic managed)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\GoogleCloud;
+
+$client = new GoogleCloud\Client();
+
+$page = $client->beta->vaults->list(
+  includeArchived: true,
+  limit: 0,
+  page: 'page',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($page);
+```

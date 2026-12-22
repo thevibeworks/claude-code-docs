@@ -141,6 +141,8 @@ Get one External Storage in the organization.
 
   - `"user-profiles-billing-2026-10-01"`
 
+  - `"resumption-2026-10-08"`
+
 ## Returns
 
 - `BetaExternalStorage object`
@@ -330,4 +332,16 @@ curl https://api.anthropic.com/v1/organizations/external_storage/$EXTERNAL_STORA
   "updated_at": "2024-10-30T23:58:27.427722Z",
   "user_profile_id": "uprof_01SDCCSbTxrXDpWc1phhtcfK"
 }
+```
+
+## Example (Claude Platform on AWS)
+
+```bash
+curl https://aws-external-anthropic.$AWS_REGION.api.aws/v1/organizations/external_storage/$EXTERNAL_STORAGE_ID \
+    -H 'anthropic-version: 2026-10-21' \
+    -H 'anthropic-beta: efs-2026-10-01' \
+    --aws-sigv4 "aws:amz:$AWS_REGION:aws-external-anthropic" \
+    --user "$AWS_ACCESS_KEY_ID:$AWS_SECRET_ACCESS_KEY" \
+    -H "x-amz-security-token: $AWS_SESSION_TOKEN" \
+    -H "anthropic-workspace-id: $ANTHROPIC_AWS_WORKSPACE_ID"
 ```

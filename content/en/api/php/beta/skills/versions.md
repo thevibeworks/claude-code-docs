@@ -144,6 +144,93 @@ var_dump($betaSkillVersion);
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Core\FileParam;
+
+use Anthropic\Aws;
+
+$client = new Aws\Client();
+
+$betaSkillVersion = $client->beta->skills->versions->create(
+  'skill_id',
+  files: [
+    FileParam::fromString(
+      'Example data',
+      filename: uniqid('file-upload-', true),
+    ),
+  ],
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($betaSkillVersion);
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Core\FileParam;
+
+use Anthropic\GoogleCloud;
+
+$client = new GoogleCloud\Client();
+
+$betaSkillVersion = $client->beta->skills->versions->create(
+  'skill_id',
+  files: [
+    FileParam::fromString(
+      'Example data',
+      filename: uniqid('file-upload-', true),
+    ),
+  ],
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($betaSkillVersion);
+```
+
+### Example (Microsoft Foundry)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Core\FileParam;
+
+use Anthropic\Foundry;
+
+$client = Foundry\Client::fromEnvironment();
+
+$betaSkillVersion = $client->beta->skills->versions->create(
+  'skill_id',
+  files: [
+    FileParam::fromString(
+      'Example data',
+      filename: uniqid('file-upload-', true),
+    ),
+  ],
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($betaSkillVersion);
+```
+
 ## List Skill Versions
 
 `$client->beta->skills->versions->list(string skillID, ?int limit, ?string page, ?list<AnthropicBeta> betas, ?string workspaceID): PageCursor<SkillVersion>`
@@ -273,6 +360,78 @@ var_dump($page);
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\Aws;
+
+$client = new Aws\Client();
+
+$page = $client->beta->skills->versions->list(
+  'skill_id',
+  limit: 1,
+  page: 'page',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($page);
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\GoogleCloud;
+
+$client = new GoogleCloud\Client();
+
+$page = $client->beta->skills->versions->list(
+  'skill_id',
+  limit: 1,
+  page: 'page',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($page);
+```
+
+### Example (Microsoft Foundry)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\Foundry;
+
+$client = Foundry\Client::fromEnvironment();
+
+$page = $client->beta->skills->versions->list(
+  'skill_id',
+  limit: 1,
+  page: 'page',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($page);
+```
+
 ## Download Skill Version Content
 
 `$client->beta->skills->versions->download(string version, string skillID, ?list<AnthropicBeta> betas, ?string workspaceID): download`
@@ -320,6 +479,75 @@ use Anthropic\Beta\AnthropicBeta;
 use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
+
+$response = $client->beta->skills->versions->download(
+  'version',
+  skillID: 'skill_id',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($response);
+```
+
+### Example (Claude Platform on AWS)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\Aws;
+
+$client = new Aws\Client();
+
+$response = $client->beta->skills->versions->download(
+  'version',
+  skillID: 'skill_id',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($response);
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\GoogleCloud;
+
+$client = new GoogleCloud\Client();
+
+$response = $client->beta->skills->versions->download(
+  'version',
+  skillID: 'skill_id',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($response);
+```
+
+### Example (Microsoft Foundry)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\Foundry;
+
+$client = Foundry\Client::fromEnvironment();
 
 $response = $client->beta->skills->versions->download(
   'version',
@@ -448,6 +676,75 @@ var_dump($betaSkillVersion);
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\Aws;
+
+$client = new Aws\Client();
+
+$betaSkillVersion = $client->beta->skills->versions->retrieve(
+  'version',
+  skillID: 'skill_id',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($betaSkillVersion);
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\GoogleCloud;
+
+$client = new GoogleCloud\Client();
+
+$betaSkillVersion = $client->beta->skills->versions->retrieve(
+  'version',
+  skillID: 'skill_id',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($betaSkillVersion);
+```
+
+### Example (Microsoft Foundry)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\Foundry;
+
+$client = Foundry\Client::fromEnvironment();
+
+$betaSkillVersion = $client->beta->skills->versions->retrieve(
+  'version',
+  skillID: 'skill_id',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($betaSkillVersion);
+```
+
 ## Delete Skill Version
 
 `$client->beta->skills->versions->delete(string version, string skillID, ?list<AnthropicBeta> betas, ?string workspaceID): DeletedSkillVersion`
@@ -543,6 +840,75 @@ var_dump($betaDeletedSkillVersion);
   "skill_version_id": "skill_version_id",
   "type": "skill_version_deleted"
 }
+```
+
+### Example (Claude Platform on AWS)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\Aws;
+
+$client = new Aws\Client();
+
+$betaDeletedSkillVersion = $client->beta->skills->versions->delete(
+  'version',
+  skillID: 'skill_id',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($betaDeletedSkillVersion);
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\GoogleCloud;
+
+$client = new GoogleCloud\Client();
+
+$betaDeletedSkillVersion = $client->beta->skills->versions->delete(
+  'version',
+  skillID: 'skill_id',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($betaDeletedSkillVersion);
+```
+
+### Example (Microsoft Foundry)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\Foundry;
+
+$client = Foundry\Client::fromEnvironment();
+
+$betaDeletedSkillVersion = $client->beta->skills->versions->delete(
+  'version',
+  skillID: 'skill_id',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($betaDeletedSkillVersion);
 ```
 
 ## Domain types

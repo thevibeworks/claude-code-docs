@@ -155,6 +155,8 @@ to the implicit `workspace_user` membership. Archived workspaces return
 
   - `"user-profiles-billing-2026-10-01"`
 
+  - `"resumption-2026-10-08"`
+
 ## Returns
 
 - `type: "service_account_workspace_member_deleted"`

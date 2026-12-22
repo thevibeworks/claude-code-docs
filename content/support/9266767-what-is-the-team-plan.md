@@ -104,7 +104,7 @@ Usage limits differ between Standard and Premium seats in the following ways:
 
 ### Do usage limits apply across the team or to individual members?
 
-Usage limits on Team plans are per-member, rather than applied to the team as a whole.
+Each member of a Team plan has their own usage limits. Some Team plans also have shared daily and weekly limits on the whole team's total usage.
 
 This means:
 
@@ -115,6 +115,8 @@ This means:
 - Other team members can continue to use the service even if one member has reached their seat's included limit.
 
 - Usage limits can't be transferred or shared between team members. Each seat is for one named individual. Learn more about **[who can use a seat](https://support.claude.com/en/articles/12004354-purchase-and-manage-seats-on-team-plans#h_b8a7d07129)**.
+
+If your team reaches a shared limit, you'll continue on usage credits if they're turned on. Otherwise, you'll need to wait until the limit resets, even if you have usage left on your own limits.
 
 ### How do I increase my Team plan usage limits?
 

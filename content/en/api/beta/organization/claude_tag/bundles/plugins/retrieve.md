@@ -141,6 +141,8 @@ Get the identifiers of the Plugins a Bundle holds.
 
   - `"user-profiles-billing-2026-10-01"`
 
+  - `"resumption-2026-10-08"`
+
 ## Returns
 
 - `BetaClaudeTagBundlePlugins object`

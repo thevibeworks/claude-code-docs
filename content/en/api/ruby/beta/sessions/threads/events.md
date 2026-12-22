@@ -3390,6 +3390,36 @@ puts(page)
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+page = anthropic.beta.sessions.threads.events.list(
+  "sthr_011CZkZVWa6oJjw1rgXZpnBt",
+  session_id: "sesn_011CZkZAtmR3yMPDzynEDxu7"
+)
+
+puts(page)
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+page = anthropic.beta.sessions.threads.events.list(
+  "sthr_011CZkZVWa6oJjw1rgXZpnBt",
+  session_id: "sesn_011CZkZAtmR3yMPDzynEDxu7"
+)
+
+puts(page)
+```
+
 ## Stream Session Thread Events
 
 `beta.sessions.threads.events.stream_events(thread_id, **kwargs) -> Stream<BetaManagedAgentsStreamSessionThreadEvents>`
@@ -6809,4 +6839,38 @@ end
   "type": "user.message",
   "processed_at": "2026-03-15T10:00:00Z"
 }
+```
+
+### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+stream = anthropic.beta.sessions.threads.events.stream_events(
+  "sthr_011CZkZVWa6oJjw1rgXZpnBt",
+  session_id: "sesn_011CZkZAtmR3yMPDzynEDxu7"
+)
+
+stream.each do |event|
+  puts(event)
+end
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+stream = anthropic.beta.sessions.threads.events.stream_events(
+  "sthr_011CZkZVWa6oJjw1rgXZpnBt",
+  session_id: "sesn_011CZkZAtmR3yMPDzynEDxu7"
+)
+
+stream.each do |event|
+  puts(event)
+end
 ```

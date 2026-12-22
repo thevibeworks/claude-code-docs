@@ -48,6 +48,7 @@ Video: Signing in for the first time (1 min 12 s). Narrated with an AI-generated
 
 * **Claude Desktop is up to date.** Update Claude Desktop to 4.29.0 or later and restart it, or ask your IT administrator to update it.
 * **You had an account on the web app.** Its work email address must match the one on your account in Claude Desktop.
+* **Your computer has enough free disk space.** Plan for 10 GB free.
 
 > **For administrators:** If a member's app is up to date, and its **Import & export** page is missing or says import is off, contact your Anthropic representative. The import needs Claude Desktop to download a component, so on a network that blocks `downloads.claude.ai`, deploy the offline installer described under [Installer and packaging](https://claude.com/docs/government/deploy-desktop/windows-checklist.md#installer-and-packaging) in the Windows fleet checklist.
 
@@ -206,6 +207,8 @@ The zip file leaves out data such as:
 * **Other folders**: folders you added to a project or task, apart from their paths
 * **Artifacts**: the artifacts that Claude made, apart from the output files that Claude built them from ([export a design or deck](https://claude.com/docs/government/desktop/design-and-slides.md#export-a-design-or-deck) first to keep it)
 
+A Code session that you started without choosing a folder [doesn't move](https://claude.com/docs/third-party/claude-desktop/move-to-new-device.md#problems-when-you-move-to-another-device). Before you give up the old computer, save the files you need from these sessions.
+
 For size limits and more detail, see [What a Claude Desktop export moves](https://claude.com/docs/third-party/claude-desktop/move-to-new-device.md#what-a-claude-desktop-export-moves).
 
 ### Export and import the zip file
@@ -228,6 +231,7 @@ You can run the web app import on the new computer as well. If you clicked **Imp
 | The account does not match your organization | You signed in with a different account or organization | Click **Sign in** in the dialog again and use your work account in the browser tab |
 | **Settings** has no **Import & export** page, or the page says import is off | Your app is out of date, or Anthropic has not yet enabled the import for your organization | Update Claude Desktop to the latest version. If that doesn't fix it, contact your administrator, who can ask Anthropic to enable it |
 | The import dialog has no **Sign in to Claude for Government Web…** button | Anthropic hasn't enabled the web app import for your organization | Contact your administrator, who can ask Anthropic to enable it |
+| Not enough disk space to finish the import | The disk filled up during the import | Free up disk space, then run the import again. Conversations that already arrived are skipped |
 | You want to export, but the **Import & export** page or its **Export…** button is missing | Your app is out of date, or your organization hasn't turned on export and import | Update Claude Desktop to the latest version. If it's still missing, ask your administrator to turn on **Export and import between computers** |
 | That export was made in another organization | The zip file wasn't exported in the tenant you're signed in to | Choose a zip file that was exported in your tenant |
 | Not allowed by your organization | Your organization doesn't allow that kind of data | If you need that data, ask your administrator to allow it. Then restart Claude Desktop, import the same zip file again, and click **Import as my own** |

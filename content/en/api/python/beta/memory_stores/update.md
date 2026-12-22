@@ -159,6 +159,8 @@ Update a Memory Store
 
   - `"user-profiles-billing-2026-10-01"`
 
+  - `"resumption-2026-10-08"`
+
 - `workspace_id: Optional[str]` (header parameter)
 
   Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`).
@@ -247,4 +249,28 @@ print(beta_managed_agents_memory_store.id)
   "type": "memory_store",
   "updated_at": "2019-12-27T18:11:19.117Z"
 }
+```
+
+## Example (Claude Platform on AWS)
+
+```python
+from anthropic import AnthropicAWS
+
+client = AnthropicAWS()
+beta_managed_agents_memory_store = client.beta.memory_stores.update(
+    memory_store_id="memory_store_id",
+)
+print(beta_managed_agents_memory_store.id)
+```
+
+## Example (Google Cloud, Anthropic managed)
+
+```python
+from anthropic import AnthropicGoogleCloud
+
+client = AnthropicGoogleCloud()
+beta_managed_agents_memory_store = client.beta.memory_stores.update(
+    memory_store_id="memory_store_id",
+)
+print(beta_managed_agents_memory_store.id)
 ```

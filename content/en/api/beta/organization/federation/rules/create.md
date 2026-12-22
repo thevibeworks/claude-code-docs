@@ -151,6 +151,8 @@ manage rules whose `oauth_scope` is `workspace:developer` or
 
   - `"user-profiles-billing-2026-10-01"`
 
+  - `"resumption-2026-10-08"`
+
 ## Body parameters
 
 - `issuer_id: string`

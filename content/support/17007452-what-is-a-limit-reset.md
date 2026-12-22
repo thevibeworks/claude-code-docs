@@ -14,6 +14,8 @@ Limit resets are given occasionally to eligible plans. When you use one, it rest
 
 - Your weekly limits still reset on their usual day and time.
 
+- Some Team plans also have shared daily and weekly limits on the whole team's total usage. A limit reset doesn't clear those limits.
+
 - You don’t have to wait until you reach a limit to use it.
 
 - Once you use it, you can’t undo it.

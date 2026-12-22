@@ -3540,6 +3540,10 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
 
     Configuration options for the model's output, such as the output format.
 
+  - `BetaResumptionParam? resumption`
+
+    Accepted here so that you can count the request that continues a paused turn. The request must match the paused request in the fields that this endpoint accepts. The block that the token stands for is counted. Counting does not use the token up.
+
   - `MessageCountTokensParamsSpeed? speed`
 
     The inference speed mode for this request. `"fast"` enables high output-tokens-per-second inference.
@@ -3864,6 +3868,8 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
 
+    - `Resumption2026_10_08("resumption-2026-10-08")`
+
   - `string userProfileID` (header parameter)
 
     The user profile ID to attribute this request to. Use when acting on behalf of a party other than your organization.
@@ -4035,6 +4041,97 @@ MessageCountTokensParams parameters = new()
 {
     Messages = [new BetaUserMessageParam("Hello, world")],
     Model = "anthropic.claude-opus-5-5",
+};
+
+var betaMessageTokensCount = await client.Beta.Messages.CountTokens(parameters);
+
+Console.WriteLine(betaMessageTokensCount);
+```
+
+## Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Messages;
+using Messages = Anthropic.Models.Messages;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+MessageCountTokensParams parameters = new()
+{
+    Messages = [new BetaUserMessageParam("Hello, world")],
+    Model = Messages::Model.ClaudeOpus5_5,
+};
+
+var betaMessageTokensCount = await client.Beta.Messages.CountTokens(parameters);
+
+Console.WriteLine(betaMessageTokensCount);
+```
+
+## Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Messages;
+using Messages = Anthropic.Models.Messages;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+MessageCountTokensParams parameters = new()
+{
+    Messages = [new BetaUserMessageParam("Hello, world")],
+    Model = Messages::Model.ClaudeOpus5_5,
+};
+
+var betaMessageTokensCount = await client.Beta.Messages.CountTokens(parameters);
+
+Console.WriteLine(betaMessageTokensCount);
+```
+
+## Example (Microsoft Foundry)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Messages;
+using Messages = Anthropic.Models.Messages;
+
+using Anthropic.Foundry;
+
+var client = new AnthropicFoundryClient(
+    DefaultAnthropicFoundryCredentials.FromEnv()
+        ?? throw new InvalidOperationException("Set ANTHROPIC_FOUNDRY_RESOURCE and ANTHROPIC_FOUNDRY_API_KEY.")
+);
+
+MessageCountTokensParams parameters = new()
+{
+    Messages = [new BetaUserMessageParam("Hello, world")],
+    Model = Messages::Model.ClaudeOpus5_5,
+};
+
+var betaMessageTokensCount = await client.Beta.Messages.CountTokens(parameters);
+
+Console.WriteLine(betaMessageTokensCount);
+```
+
+## Example (Google Cloud, Google managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Messages;
+using Messages = Anthropic.Models.Messages;
+
+using Anthropic.Vertex;
+
+var client = new AnthropicVertexClient(new AnthropicVertexCredentials("global", "MY_PROJECT_ID"));
+
+MessageCountTokensParams parameters = new()
+{
+    Messages = [new BetaUserMessageParam("Hello, world")],
+    Model = Messages::Model.ClaudeOpus5_5,
 };
 
 var betaMessageTokensCount = await client.Beta.Messages.CountTokens(parameters);

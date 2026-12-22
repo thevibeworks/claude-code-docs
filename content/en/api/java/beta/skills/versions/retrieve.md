@@ -143,6 +143,8 @@ Get Skill Version
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
+    - `RESUMPTION_2026_10_08("resumption-2026-10-08")`
+
   - `Optional<String> workspaceId` (header parameter)
 
     Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`).
@@ -236,5 +238,89 @@ public final class Main {
   "name": "name",
   "skill_id": "skill_01JAbcdefghijklmnopqrstuvw",
   "type": "skill_version"
+}
+```
+
+## Example (Claude Platform on AWS)
+
+```java
+package com.anthropic.example;
+
+import com.anthropic.aws.backends.AwsBackend;
+import com.anthropic.client.AnthropicClient;
+import com.anthropic.client.okhttp.AnthropicOkHttpClient;
+import com.anthropic.models.beta.skills.versions.BetaSkillVersion;
+import com.anthropic.models.beta.skills.versions.VersionRetrieveParams;
+
+public final class Main {
+    private Main() {}
+
+    public static void main(String[] args) {
+        AnthropicClient client = AnthropicOkHttpClient.builder()
+            .backend(AwsBackend.fromEnv())
+            .build();
+
+        VersionRetrieveParams params = VersionRetrieveParams.builder()
+            .skillId("skill_id")
+            .version("version")
+            .build();
+        BetaSkillVersion betaSkillVersion = client.beta().skills().versions().retrieve(params);
+    }
+}
+```
+
+## Example (Google Cloud, Anthropic managed)
+
+```java
+package com.anthropic.example;
+
+import com.anthropic.client.AnthropicClient;
+import com.anthropic.client.okhttp.AnthropicOkHttpClient;
+import com.anthropic.googlecloud.backends.GoogleCloudBackend;
+import com.anthropic.models.beta.skills.versions.BetaSkillVersion;
+import com.anthropic.models.beta.skills.versions.VersionRetrieveParams;
+
+public final class Main {
+    private Main() {}
+
+    public static void main(String[] args) {
+        AnthropicClient client = AnthropicOkHttpClient.builder()
+            .backend(GoogleCloudBackend.fromEnv())
+            .build();
+
+        VersionRetrieveParams params = VersionRetrieveParams.builder()
+            .skillId("skill_id")
+            .version("version")
+            .build();
+        BetaSkillVersion betaSkillVersion = client.beta().skills().versions().retrieve(params);
+    }
+}
+```
+
+## Example (Microsoft Foundry)
+
+```java
+package com.anthropic.example;
+
+import com.anthropic.client.AnthropicClient;
+import com.anthropic.client.okhttp.AnthropicOkHttpClient;
+import com.anthropic.foundry.backends.FoundryBackend;
+import com.anthropic.models.beta.skills.versions.BetaSkillVersion;
+import com.anthropic.models.beta.skills.versions.VersionRetrieveParams;
+
+public final class Main {
+    private Main() {}
+
+    public static void main(String[] args) {
+        AnthropicClient client = AnthropicOkHttpClient.builder()
+            .backend(FoundryBackend.fromEnv())
+            .build();
+
+        VersionRetrieveParams params = VersionRetrieveParams.builder()
+            .skillId("skill_id")
+            .version("version")
+            .build();
+        BetaSkillVersion betaSkillVersion = client.beta().skills().versions().retrieve(params);
+    }
 }
 ```

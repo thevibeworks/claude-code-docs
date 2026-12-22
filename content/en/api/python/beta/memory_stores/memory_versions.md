@@ -404,6 +404,32 @@ print(page.id)
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```python
+from anthropic import AnthropicAWS
+
+client = AnthropicAWS()
+page = client.beta.memory_stores.memory_versions.list(
+    memory_store_id="memory_store_id",
+)
+page = page.data[0]
+print(page.id)
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```python
+from anthropic import AnthropicGoogleCloud
+
+client = AnthropicGoogleCloud()
+page = client.beta.memory_stores.memory_versions.list(
+    memory_store_id="memory_store_id",
+)
+page = page.data[0]
+print(page.id)
+```
+
 ## Retrieve a Memory Version
 
 `beta.memory_stores.memory_versions.retrieve(memory_version_id, **kwargs) -> BetaManagedAgentsMemoryVersion`
@@ -742,6 +768,32 @@ print(beta_managed_agents_memory_version.id)
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```python
+from anthropic import AnthropicAWS
+
+client = AnthropicAWS()
+beta_managed_agents_memory_version = client.beta.memory_stores.memory_versions.retrieve(
+    memory_version_id="memory_version_id",
+    memory_store_id="memory_store_id",
+)
+print(beta_managed_agents_memory_version.id)
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```python
+from anthropic import AnthropicGoogleCloud
+
+client = AnthropicGoogleCloud()
+beta_managed_agents_memory_version = client.beta.memory_stores.memory_versions.retrieve(
+    memory_version_id="memory_version_id",
+    memory_store_id="memory_store_id",
+)
+print(beta_managed_agents_memory_version.id)
+```
+
 ## Redact a Memory Version
 
 `beta.memory_stores.memory_versions.redact(memory_version_id, **kwargs) -> BetaManagedAgentsMemoryVersion`
@@ -1064,6 +1116,32 @@ print(beta_managed_agents_memory_version.id)
     "type": "session_actor"
   }
 }
+```
+
+### Example (Claude Platform on AWS)
+
+```python
+from anthropic import AnthropicAWS
+
+client = AnthropicAWS()
+beta_managed_agents_memory_version = client.beta.memory_stores.memory_versions.redact(
+    memory_version_id="memory_version_id",
+    memory_store_id="memory_store_id",
+)
+print(beta_managed_agents_memory_version.id)
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```python
+from anthropic import AnthropicGoogleCloud
+
+client = AnthropicGoogleCloud()
+beta_managed_agents_memory_version = client.beta.memory_stores.memory_versions.redact(
+    memory_version_id="memory_version_id",
+    memory_store_id="memory_store_id",
+)
+print(beta_managed_agents_memory_version.id)
 ```
 
 ## Domain types

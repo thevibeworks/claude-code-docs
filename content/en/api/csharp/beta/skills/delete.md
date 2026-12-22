@@ -137,6 +137,8 @@ Delete Skill
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
 
+    - `Resumption2026_10_08("resumption-2026-10-08")`
+
   - `string workspaceID` (header parameter)
 
     Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`).
@@ -198,4 +200,58 @@ Console.WriteLine(betaDeletedSkill);
   "skill_id": "skill_01JAbcdefghijklmnopqrstuvw",
   "type": "skill_deleted"
 }
+```
+
+## Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Skills;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+SkillDeleteParams parameters = new() { SkillID = "skill_id" };
+
+var betaDeletedSkill = await client.Beta.Skills.Delete(parameters);
+
+Console.WriteLine(betaDeletedSkill);
+```
+
+## Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Skills;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+SkillDeleteParams parameters = new() { SkillID = "skill_id" };
+
+var betaDeletedSkill = await client.Beta.Skills.Delete(parameters);
+
+Console.WriteLine(betaDeletedSkill);
+```
+
+## Example (Microsoft Foundry)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Skills;
+
+using Anthropic.Foundry;
+
+var client = new AnthropicFoundryClient(
+    DefaultAnthropicFoundryCredentials.FromEnv()
+        ?? throw new InvalidOperationException("Set ANTHROPIC_FOUNDRY_RESOURCE and ANTHROPIC_FOUNDRY_API_KEY.")
+);
+
+SkillDeleteParams parameters = new() { SkillID = "skill_id" };
+
+var betaDeletedSkill = await client.Beta.Skills.Delete(parameters);
+
+Console.WriteLine(betaDeletedSkill);
 ```

@@ -1998,6 +1998,36 @@ puts(beta_managed_agents_agent)
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_managed_agents_agent = anthropic.beta.agents.create(
+  model: {id: Anthropic::Beta::BetaManagedAgentsModel::CLAUDE_OPUS_5_5},
+  name: "My First Agent"
+)
+
+puts(beta_managed_agents_agent)
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_managed_agents_agent = anthropic.beta.agents.create(
+  model: {id: Anthropic::Beta::BetaManagedAgentsModel::CLAUDE_OPUS_5_5},
+  name: "My First Agent"
+)
+
+puts(beta_managed_agents_agent)
+```
+
 ## List Agents
 
 `beta.agents.list(**kwargs) -> PageCursor<BetaManagedAgentsAgent>`
@@ -3047,6 +3077,30 @@ puts(page)
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+page = anthropic.beta.agents.list
+
+puts(page)
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+page = anthropic.beta.agents.list
+
+puts(page)
+```
+
 ## Get Agent
 
 `beta.agents.retrieve(agent_id, **kwargs) -> BetaManagedAgentsAgent`
@@ -4073,6 +4127,30 @@ puts(beta_managed_agents_agent)
   "updated_at": "2026-03-15T10:00:00Z",
   "version": 1
 }
+```
+
+### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_managed_agents_agent = anthropic.beta.agents.retrieve("agent_011CZkYpogX7uDKUyvBTophP")
+
+puts(beta_managed_agents_agent)
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_managed_agents_agent = anthropic.beta.agents.retrieve("agent_011CZkYpogX7uDKUyvBTophP")
+
+puts(beta_managed_agents_agent)
 ```
 
 ## Update Agent
@@ -6073,6 +6151,30 @@ puts(beta_managed_agents_agent)
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_managed_agents_agent = anthropic.beta.agents.update("agent_011CZkYpogX7uDKUyvBTophP")
+
+puts(beta_managed_agents_agent)
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_managed_agents_agent = anthropic.beta.agents.update("agent_011CZkYpogX7uDKUyvBTophP")
+
+puts(beta_managed_agents_agent)
+```
+
 ## Archive Agent
 
 `beta.agents.archive(agent_id, **kwargs) -> BetaManagedAgentsAgent`
@@ -7093,6 +7195,30 @@ puts(beta_managed_agents_agent)
   "updated_at": "2026-03-15T10:00:00Z",
   "version": 1
 }
+```
+
+### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_managed_agents_agent = anthropic.beta.agents.archive("agent_011CZkYpogX7uDKUyvBTophP")
+
+puts(beta_managed_agents_agent)
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_managed_agents_agent = anthropic.beta.agents.archive("agent_011CZkYpogX7uDKUyvBTophP")
+
+puts(beta_managed_agents_agent)
 ```
 
 ## Domain types
@@ -14632,4 +14758,28 @@ puts(page)
   ],
   "next_page": "next_page"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+page = anthropic.beta.agents.versions.list("agent_011CZkYpogX7uDKUyvBTophP")
+
+puts(page)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+page = anthropic.beta.agents.versions.list("agent_011CZkYpogX7uDKUyvBTophP")
+
+puts(page)
 ```

@@ -35,6 +35,76 @@ HTTP status 400, error code `cmek_operation_unsupported`
 
     - `error_code: "cmek_operation_unsupported"`
 
+### BetaCredentialAuthRequiredError
+
+HTTP status 400, error code `credential_auth_required`
+
+- `class BetaCredentialAuthRequiredError extends BadRequestError`
+
+  The update lets the credential match a request that it did not match before, or changes a setting in `auth`, and leaves the secret out.
+
+  - `errorCode: "credential_auth_required"`
+
+  - `details: BetaCredentialAuthRequiredErrorDetails`
+
+    - `error_code: "credential_auth_required"`
+
+### BetaCredentialHostNotAllowedError
+
+HTTP status 400, error code `credential_host_not_allowed`
+
+- `class BetaCredentialHostNotAllowedError extends BadRequestError`
+
+  The request includes a host that no credential may reach.
+
+  - `errorCode: "credential_host_not_allowed"`
+
+  - `details: BetaCredentialHostNotAllowedErrorDetails`
+
+    - `error_code: "credential_host_not_allowed"`
+
+### BetaCredentialHostRestrictedError
+
+HTTP status 400, error code `credential_host_restricted`
+
+- `class BetaCredentialHostRestrictedError extends BadRequestError`
+
+  The organization has a network rule that blocks requests to a host in the request or requires approval for them.
+
+  - `errorCode: "credential_host_restricted"`
+
+  - `details: BetaCredentialHostRestrictedErrorDetails`
+
+    - `error_code: "credential_host_restricted"`
+
+### BetaCredentialLimitExceededError
+
+HTTP status 400, error code `credential_limit_exceeded`
+
+- `class BetaCredentialLimitExceededError extends BadRequestError`
+
+  The Bundle holds as many credentials as it can. Only a create returns this.
+
+  - `errorCode: "credential_limit_exceeded"`
+
+  - `details: BetaCredentialLimitExceededErrorDetails`
+
+    - `error_code: "credential_limit_exceeded"`
+
+### BetaCredentialReadOnlyError
+
+HTTP status 400, error code `credential_read_only`
+
+- `class BetaCredentialReadOnlyError extends BadRequestError`
+
+  The credential is read-only: it is changed in claude.ai.
+
+  - `errorCode: "credential_read_only"`
+
+  - `details: BetaCredentialReadOnlyErrorDetails`
+
+    - `error_code: "credential_read_only"`
+
 ### BetaExternalKeyNotFoundError
 
 HTTP status 400, error code `external_key_not_found`
@@ -189,6 +259,42 @@ HTTP status 403, error code `remote_sessions_not_enabled`
 
     - `error_code: "remote_sessions_not_enabled"`
 
+### BetaCredentialAlreadyExistsError
+
+HTTP status 409, error code `credential_already_exists`
+
+- `class BetaCredentialAlreadyExistsError extends ConflictError`
+
+  Another credential of the Bundle has the same `allowed_hosts` and `path_prefixes`.
+
+  - `errorCode: "credential_already_exists"`
+
+  - `details: BetaCredentialAlreadyExistsErrorDetails`
+
+    - `credential_id: string`
+
+      That credential's identifier, starting with `apc_`.
+
+    - `error_code: "credential_already_exists"`
+
+### BetaCredentialHostInUseError
+
+HTTP status 409, error code `credential_host_in_use`
+
+- `class BetaCredentialHostInUseError extends ConflictError`
+
+  `allowed_hosts` covers a host that a read-only credential of the Bundle also covers.
+
+  - `errorCode: "credential_host_in_use"`
+
+  - `details: BetaCredentialHostInUseErrorDetails`
+
+    - `credential_id: string`
+
+      That credential's identifier, starting with `apc_`.
+
+    - `error_code: "credential_host_in_use"`
+
 ### BetaGCPProjectControlledByAnotherOrganizationError
 
 HTTP status 409, error code `gcp_project_controlled_by_another_organization`
@@ -236,6 +342,32 @@ import Anthropic from "@anthropic-ai/sdk";
 const client = new Anthropic({
   apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
 });
+
+// Automatically fetches more pages as needed.
+for await (const betaModelInfo of client.beta.models.list()) {
+  console.log(betaModelInfo.id);
+}
+```
+
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+// Automatically fetches more pages as needed.
+for await (const betaModelInfo of client.beta.models.list()) {
+  console.log(betaModelInfo.id);
+}
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
 
 // Automatically fetches more pages as needed.
 for await (const betaModelInfo of client.beta.models.list()) {
@@ -550,6 +682,30 @@ const betaModelInfo = await client.beta.models.retrieve("model_id");
 console.log(betaModelInfo.id);
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaModelInfo = await client.beta.models.retrieve("model_id");
+
+console.log(betaModelInfo.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const betaModelInfo = await client.beta.models.retrieve("model_id");
+
+console.log(betaModelInfo.id);
+```
+
 #### Example response (200)
 
 ```json
@@ -723,6 +879,70 @@ const betaMessage = await client.beta.messages.create({
   max_tokens: 1024,
   messages: [{ content: "Hello, world", role: "user" }],
   model: "anthropic.claude-opus-5-5"
+});
+
+console.log(betaMessage.id);
+```
+
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaMessage = await client.beta.messages.create({
+  max_tokens: 1024,
+  messages: [{ content: "Hello, world", role: "user" }],
+  model: "claude-opus-5-5"
+});
+
+console.log(betaMessage.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const betaMessage = await client.beta.messages.create({
+  max_tokens: 1024,
+  messages: [{ content: "Hello, world", role: "user" }],
+  model: "claude-opus-5-5"
+});
+
+console.log(betaMessage.id);
+```
+
+#### Example request (Microsoft Foundry)
+
+```ts
+import { AnthropicFoundry } from "@anthropic-ai/foundry-sdk";
+
+const client = new AnthropicFoundry();
+
+const betaMessage = await client.beta.messages.create({
+  max_tokens: 1024,
+  messages: [{ content: "Hello, world", role: "user" }],
+  model: "claude-opus-5-5"
+});
+
+console.log(betaMessage.id);
+```
+
+#### Example request (Google Cloud, Google managed)
+
+```ts
+import { AnthropicVertex } from "@anthropic-ai/vertex-sdk";
+
+const client = new AnthropicVertex({ region: "global" });
+
+const betaMessage = await client.beta.messages.create({
+  max_tokens: 1024,
+  messages: [{ content: "Hello, world", role: "user" }],
+  model: "claude-opus-5-5"
 });
 
 console.log(betaMessage.id);
@@ -4266,6 +4486,66 @@ const betaMessageTokensCount = await client.beta.messages.countTokens({
 console.log(betaMessageTokensCount.context_management);
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaMessageTokensCount = await client.beta.messages.countTokens({
+  messages: [{ content: "Hello, world", role: "user" }],
+  model: "claude-opus-5-5"
+});
+
+console.log(betaMessageTokensCount.context_management);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const betaMessageTokensCount = await client.beta.messages.countTokens({
+  messages: [{ content: "Hello, world", role: "user" }],
+  model: "claude-opus-5-5"
+});
+
+console.log(betaMessageTokensCount.context_management);
+```
+
+#### Example request (Microsoft Foundry)
+
+```ts
+import { AnthropicFoundry } from "@anthropic-ai/foundry-sdk";
+
+const client = new AnthropicFoundry();
+
+const betaMessageTokensCount = await client.beta.messages.countTokens({
+  messages: [{ content: "Hello, world", role: "user" }],
+  model: "claude-opus-5-5"
+});
+
+console.log(betaMessageTokensCount.context_management);
+```
+
+#### Example request (Google Cloud, Google managed)
+
+```ts
+import { AnthropicVertex } from "@anthropic-ai/vertex-sdk";
+
+const client = new AnthropicVertex({ region: "global" });
+
+const betaMessageTokensCount = await client.beta.messages.countTokens({
+  messages: [{ content: "Hello, world", role: "user" }],
+  model: "claude-opus-5-5"
+});
+
+console.log(betaMessageTokensCount.context_management);
+```
+
 #### Example response (200)
 
 ```json
@@ -4593,6 +4873,52 @@ const betaMessageBatch = await client.beta.messages.batches.create({
 console.log(betaMessageBatch.id);
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaMessageBatch = await client.beta.messages.batches.create({
+  requests: [
+    {
+      custom_id: "my-custom-id-1",
+      params: {
+        max_tokens: 1024,
+        messages: [{ content: "Hello, world", role: "user" }],
+        model: "claude-opus-5-5"
+      }
+    }
+  ]
+});
+
+console.log(betaMessageBatch.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const betaMessageBatch = await client.beta.messages.batches.create({
+  requests: [
+    {
+      custom_id: "my-custom-id-1",
+      params: {
+        max_tokens: 1024,
+        messages: [{ content: "Hello, world", role: "user" }],
+        model: "claude-opus-5-5"
+      }
+    }
+  ]
+});
+
+console.log(betaMessageBatch.id);
+```
+
 #### Example response (200)
 
 ```json
@@ -4900,6 +5226,30 @@ const betaMessageBatch = await client.beta.messages.batches.retrieve("message_ba
 console.log(betaMessageBatch.id);
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaMessageBatch = await client.beta.messages.batches.retrieve("message_batch_id");
+
+console.log(betaMessageBatch.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const betaMessageBatch = await client.beta.messages.batches.retrieve("message_batch_id");
+
+console.log(betaMessageBatch.id);
+```
+
 #### Example response (200)
 
 ```json
@@ -4966,6 +5316,32 @@ import Anthropic from "@anthropic-ai/sdk";
 const client = new Anthropic({
   apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
 });
+
+// Automatically fetches more pages as needed.
+for await (const betaMessageBatch of client.beta.messages.batches.list()) {
+  console.log(betaMessageBatch.id);
+}
+```
+
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+// Automatically fetches more pages as needed.
+for await (const betaMessageBatch of client.beta.messages.batches.list()) {
+  console.log(betaMessageBatch.id);
+}
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
 
 // Automatically fetches more pages as needed.
 for await (const betaMessageBatch of client.beta.messages.batches.list()) {
@@ -5057,6 +5433,30 @@ const betaMessageBatch = await client.beta.messages.batches.cancel("message_batc
 console.log(betaMessageBatch.id);
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaMessageBatch = await client.beta.messages.batches.cancel("message_batch_id");
+
+console.log(betaMessageBatch.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const betaMessageBatch = await client.beta.messages.batches.cancel("message_batch_id");
+
+console.log(betaMessageBatch.id);
+```
+
 #### Example response (200)
 
 ```json
@@ -5125,6 +5525,30 @@ import Anthropic from "@anthropic-ai/sdk";
 const client = new Anthropic({
   apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
 });
+
+const betaDeletedMessageBatch = await client.beta.messages.batches.delete("message_batch_id");
+
+console.log(betaDeletedMessageBatch.id);
+```
+
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaDeletedMessageBatch = await client.beta.messages.batches.delete("message_batch_id");
+
+console.log(betaDeletedMessageBatch.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
 
 const betaDeletedMessageBatch = await client.beta.messages.batches.delete("message_batch_id");
 
@@ -5202,6 +5626,32 @@ import Anthropic from "@anthropic-ai/sdk";
 const client = new Anthropic({
   apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
 });
+
+const stream = await client.beta.messages.batches.results("message_batch_id");
+for await (const betaMessageBatchIndividualResponse of stream) {
+  console.log(betaMessageBatchIndividualResponse.custom_id);
+}
+```
+
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const stream = await client.beta.messages.batches.results("message_batch_id");
+for await (const betaMessageBatchIndividualResponse of stream) {
+  console.log(betaMessageBatchIndividualResponse.custom_id);
+}
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
 
 const stream = await client.beta.messages.batches.results("message_batch_id");
 for await (const betaMessageBatchIndividualResponse of stream) {
@@ -5362,6 +5812,44 @@ import Anthropic from "@anthropic-ai/sdk";
 const client = new Anthropic({
   apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
 });
+
+const betaManagedAgentsAgent = await client.beta.agents.create({
+  model: {
+    id: "claude-opus-5-5",
+    effort: "high",
+    speed: "standard"
+  },
+  name: "My First Agent"
+});
+
+console.log(betaManagedAgentsAgent.id);
+```
+
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaManagedAgentsAgent = await client.beta.agents.create({
+  model: {
+    id: "claude-opus-5-5",
+    effort: "high",
+    speed: "standard"
+  },
+  name: "My First Agent"
+});
+
+console.log(betaManagedAgentsAgent.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
 
 const betaManagedAgentsAgent = await client.beta.agents.create({
   model: {
@@ -6282,6 +6770,32 @@ for await (const betaManagedAgentsAgent of client.beta.agents.list()) {
 }
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+// Automatically fetches more pages as needed.
+for await (const betaManagedAgentsAgent of client.beta.agents.list()) {
+  console.log(betaManagedAgentsAgent.id);
+}
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+// Automatically fetches more pages as needed.
+for await (const betaManagedAgentsAgent of client.beta.agents.list()) {
+  console.log(betaManagedAgentsAgent.id);
+}
+```
+
 #### Example response (200)
 
 ```json
@@ -6392,6 +6906,34 @@ const betaManagedAgentsAgent = await client.beta.agents.retrieve(
 console.log(betaManagedAgentsAgent.id);
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaManagedAgentsAgent = await client.beta.agents.retrieve(
+  "agent_011CZkYpogX7uDKUyvBTophP"
+);
+
+console.log(betaManagedAgentsAgent.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const betaManagedAgentsAgent = await client.beta.agents.retrieve(
+  "agent_011CZkYpogX7uDKUyvBTophP"
+);
+
+console.log(betaManagedAgentsAgent.id);
+```
+
 #### Example response (200)
 
 ```json
@@ -6484,6 +7026,36 @@ import Anthropic from "@anthropic-ai/sdk";
 const client = new Anthropic({
   apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
 });
+
+const betaManagedAgentsAgent = await client.beta.agents.update(
+  "agent_011CZkYpogX7uDKUyvBTophP",
+  { description: "updated" }
+);
+
+console.log(betaManagedAgentsAgent.id);
+```
+
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaManagedAgentsAgent = await client.beta.agents.update(
+  "agent_011CZkYpogX7uDKUyvBTophP",
+  { description: "updated" }
+);
+
+console.log(betaManagedAgentsAgent.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
 
 const betaManagedAgentsAgent = await client.beta.agents.update(
   "agent_011CZkYpogX7uDKUyvBTophP",
@@ -6613,6 +7185,34 @@ const betaManagedAgentsAgent = await client.beta.agents.archive(
 console.log(betaManagedAgentsAgent.id);
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaManagedAgentsAgent = await client.beta.agents.archive(
+  "agent_011CZkYpogX7uDKUyvBTophP"
+);
+
+console.log(betaManagedAgentsAgent.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const betaManagedAgentsAgent = await client.beta.agents.archive(
+  "agent_011CZkYpogX7uDKUyvBTophP"
+);
+
+console.log(betaManagedAgentsAgent.id);
+```
+
 #### Example response (200)
 
 ```json
@@ -6705,6 +7305,36 @@ import Anthropic from "@anthropic-ai/sdk";
 const client = new Anthropic({
   apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
 });
+
+// Automatically fetches more pages as needed.
+for await (const betaManagedAgentsAgent of client.beta.agents.versions.list(
+  "agent_011CZkYpogX7uDKUyvBTophP"
+)) {
+  console.log(betaManagedAgentsAgent.id);
+}
+```
+
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+// Automatically fetches more pages as needed.
+for await (const betaManagedAgentsAgent of client.beta.agents.versions.list(
+  "agent_011CZkYpogX7uDKUyvBTophP"
+)) {
+  console.log(betaManagedAgentsAgent.id);
+}
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
 
 // Automatically fetches more pages as needed.
 for await (const betaManagedAgentsAgent of client.beta.agents.versions.list(
@@ -6816,6 +7446,34 @@ import Anthropic from "@anthropic-ai/sdk";
 const client = new Anthropic({
   apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
 });
+
+const betaEnvironment = await client.beta.environments.create({
+  name: "python-data-analysis"
+});
+
+console.log(betaEnvironment.id);
+```
+
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaEnvironment = await client.beta.environments.create({
+  name: "python-data-analysis"
+});
+
+console.log(betaEnvironment.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
 
 const betaEnvironment = await client.beta.environments.create({
   name: "python-data-analysis"
@@ -7062,6 +7720,32 @@ for await (const betaEnvironment of client.beta.environments.list()) {
 }
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+// Automatically fetches more pages as needed.
+for await (const betaEnvironment of client.beta.environments.list()) {
+  console.log(betaEnvironment.id);
+}
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+// Automatically fetches more pages as needed.
+for await (const betaEnvironment of client.beta.environments.list()) {
+  console.log(betaEnvironment.id);
+}
+```
+
 #### Example response (200)
 
 ```json
@@ -7158,6 +7842,34 @@ const betaEnvironment = await client.beta.environments.retrieve(
 console.log(betaEnvironment.id);
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaEnvironment = await client.beta.environments.retrieve(
+  "env_011CZkZ9X2dpNyB7HsEFoRfW"
+);
+
+console.log(betaEnvironment.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const betaEnvironment = await client.beta.environments.retrieve(
+  "env_011CZkZ9X2dpNyB7HsEFoRfW"
+);
+
+console.log(betaEnvironment.id);
+```
+
 #### Example response (200)
 
 ```json
@@ -7237,6 +7949,36 @@ import Anthropic from "@anthropic-ai/sdk";
 const client = new Anthropic({
   apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
 });
+
+const betaEnvironment = await client.beta.environments.update(
+  "env_011CZkZ9X2dpNyB7HsEFoRfW",
+  {}
+);
+
+console.log(betaEnvironment.id);
+```
+
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaEnvironment = await client.beta.environments.update(
+  "env_011CZkZ9X2dpNyB7HsEFoRfW",
+  {}
+);
+
+console.log(betaEnvironment.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
 
 const betaEnvironment = await client.beta.environments.update(
   "env_011CZkZ9X2dpNyB7HsEFoRfW",
@@ -7358,6 +8100,34 @@ const betaEnvironmentDeleteResponse = await client.beta.environments.delete(
 console.log(betaEnvironmentDeleteResponse.id);
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaEnvironmentDeleteResponse = await client.beta.environments.delete(
+  "env_011CZkZ9X2dpNyB7HsEFoRfW"
+);
+
+console.log(betaEnvironmentDeleteResponse.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const betaEnvironmentDeleteResponse = await client.beta.environments.delete(
+  "env_011CZkZ9X2dpNyB7HsEFoRfW"
+);
+
+console.log(betaEnvironmentDeleteResponse.id);
+```
+
 #### Example response (200)
 
 ```json
@@ -7425,6 +8195,30 @@ import Anthropic from "@anthropic-ai/sdk";
 const client = new Anthropic({
   apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
 });
+
+const betaEnvironment = await client.beta.environments.archive("env_011CZkZ9X2dpNyB7HsEFoRfW");
+
+console.log(betaEnvironment.id);
+```
+
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaEnvironment = await client.beta.environments.archive("env_011CZkZ9X2dpNyB7HsEFoRfW");
+
+console.log(betaEnvironment.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
 
 const betaEnvironment = await client.beta.environments.archive("env_011CZkZ9X2dpNyB7HsEFoRfW");
 
@@ -7514,6 +8308,34 @@ import Anthropic from "@anthropic-ai/sdk";
 const client = new Anthropic({
   apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
 });
+
+const betaSelfHostedWork = await client.beta.environments.work.retrieve("work_id", {
+  environment_id: "env_011CZkZ9X2dpNyB7HsEFoRfW"
+});
+
+console.log(betaSelfHostedWork.id);
+```
+
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaSelfHostedWork = await client.beta.environments.work.retrieve("work_id", {
+  environment_id: "env_011CZkZ9X2dpNyB7HsEFoRfW"
+});
+
+console.log(betaSelfHostedWork.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
 
 const betaSelfHostedWork = await client.beta.environments.work.retrieve("work_id", {
   environment_id: "env_011CZkZ9X2dpNyB7HsEFoRfW"
@@ -7643,6 +8465,34 @@ const betaSelfHostedWork = await client.beta.environments.work.poll(
 console.log(betaSelfHostedWork);
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaSelfHostedWork = await client.beta.environments.work.poll(
+  "env_011CZkZ9X2dpNyB7HsEFoRfW"
+);
+
+console.log(betaSelfHostedWork);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const betaSelfHostedWork = await client.beta.environments.work.poll(
+  "env_011CZkZ9X2dpNyB7HsEFoRfW"
+);
+
+console.log(betaSelfHostedWork);
+```
+
 #### Example response (200)
 
 ```json
@@ -7710,6 +8560,34 @@ const betaSelfHostedWork = await client.beta.environments.work.ack("work_id", {
 console.log(betaSelfHostedWork.id);
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaSelfHostedWork = await client.beta.environments.work.ack("work_id", {
+  environment_id: "env_011CZkZ9X2dpNyB7HsEFoRfW"
+});
+
+console.log(betaSelfHostedWork.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const betaSelfHostedWork = await client.beta.environments.work.ack("work_id", {
+  environment_id: "env_011CZkZ9X2dpNyB7HsEFoRfW"
+});
+
+console.log(betaSelfHostedWork.id);
+```
+
 #### Example response (200)
 
 ```json
@@ -7764,6 +8642,36 @@ import Anthropic from "@anthropic-ai/sdk";
 const client = new Anthropic({
   apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
 });
+
+const betaSelfHostedWorkHeartbeatResponse = await client.beta.environments.work.heartbeat(
+  "work_id",
+  { environment_id: "env_011CZkZ9X2dpNyB7HsEFoRfW" }
+);
+
+console.log(betaSelfHostedWorkHeartbeatResponse.last_heartbeat);
+```
+
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaSelfHostedWorkHeartbeatResponse = await client.beta.environments.work.heartbeat(
+  "work_id",
+  { environment_id: "env_011CZkZ9X2dpNyB7HsEFoRfW" }
+);
+
+console.log(betaSelfHostedWorkHeartbeatResponse.last_heartbeat);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
 
 const betaSelfHostedWorkHeartbeatResponse = await client.beta.environments.work.heartbeat(
   "work_id",
@@ -7842,6 +8750,34 @@ import Anthropic from "@anthropic-ai/sdk";
 const client = new Anthropic({
   apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
 });
+
+const betaSelfHostedWork = await client.beta.environments.work.stop("work_id", {
+  environment_id: "env_011CZkZ9X2dpNyB7HsEFoRfW"
+});
+
+console.log(betaSelfHostedWork.id);
+```
+
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaSelfHostedWork = await client.beta.environments.work.stop("work_id", {
+  environment_id: "env_011CZkZ9X2dpNyB7HsEFoRfW"
+});
+
+console.log(betaSelfHostedWork.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
 
 const betaSelfHostedWork = await client.beta.environments.work.stop("work_id", {
   environment_id: "env_011CZkZ9X2dpNyB7HsEFoRfW"
@@ -7929,6 +8865,36 @@ for await (const betaSelfHostedWork of client.beta.environments.work.list(
 }
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+// Automatically fetches more pages as needed.
+for await (const betaSelfHostedWork of client.beta.environments.work.list(
+  "env_011CZkZ9X2dpNyB7HsEFoRfW"
+)) {
+  console.log(betaSelfHostedWork.id);
+}
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+// Automatically fetches more pages as needed.
+for await (const betaSelfHostedWork of client.beta.environments.work.list(
+  "env_011CZkZ9X2dpNyB7HsEFoRfW"
+)) {
+  console.log(betaSelfHostedWork.id);
+}
+```
+
 #### Example response (200)
 
 ```json
@@ -7991,6 +8957,36 @@ import Anthropic from "@anthropic-ai/sdk";
 const client = new Anthropic({
   apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
 });
+
+const betaSelfHostedWork = await client.beta.environments.work.update("work_id", {
+  environment_id: "env_011CZkZ9X2dpNyB7HsEFoRfW",
+  metadata: { foo: "string" }
+});
+
+console.log(betaSelfHostedWork.id);
+```
+
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaSelfHostedWork = await client.beta.environments.work.update("work_id", {
+  environment_id: "env_011CZkZ9X2dpNyB7HsEFoRfW",
+  metadata: { foo: "string" }
+});
+
+console.log(betaSelfHostedWork.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
 
 const betaSelfHostedWork = await client.beta.environments.work.update("work_id", {
   environment_id: "env_011CZkZ9X2dpNyB7HsEFoRfW",
@@ -8080,6 +9076,34 @@ const betaSelfHostedWorkQueueStats = await client.beta.environments.work.stats(
 console.log(betaSelfHostedWorkQueueStats.depth);
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaSelfHostedWorkQueueStats = await client.beta.environments.work.stats(
+  "env_011CZkZ9X2dpNyB7HsEFoRfW"
+);
+
+console.log(betaSelfHostedWorkQueueStats.depth);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const betaSelfHostedWorkQueueStats = await client.beta.environments.work.stats(
+  "env_011CZkZ9X2dpNyB7HsEFoRfW"
+);
+
+console.log(betaSelfHostedWorkQueueStats.depth);
+```
+
 #### Example response (200)
 
 ```json
@@ -8151,6 +9175,42 @@ import Anthropic from "@anthropic-ai/sdk";
 const client = new Anthropic({
   apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
 });
+
+const betaManagedAgentsSession = await client.beta.sessions.create({
+  agent: "agent_011CZkYpogX7uDKUyvBTophP",
+  environment_id: "env_011CZkZ9X2dpNyB7HsEFoRfW",
+  initial_events: [
+    { type: "user.message", content: [{ type: "text", text: "Where is my order #1234?" }] }
+  ]
+});
+
+console.log(betaManagedAgentsSession.id);
+```
+
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaManagedAgentsSession = await client.beta.sessions.create({
+  agent: "agent_011CZkYpogX7uDKUyvBTophP",
+  environment_id: "env_011CZkZ9X2dpNyB7HsEFoRfW",
+  initial_events: [
+    { type: "user.message", content: [{ type: "text", text: "Where is my order #1234?" }] }
+  ]
+});
+
+console.log(betaManagedAgentsSession.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
 
 const betaManagedAgentsSession = await client.beta.sessions.create({
   agent: "agent_011CZkYpogX7uDKUyvBTophP",
@@ -8784,6 +9844,32 @@ for await (const betaManagedAgentsSession of client.beta.sessions.list()) {
 }
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+// Automatically fetches more pages as needed.
+for await (const betaManagedAgentsSession of client.beta.sessions.list()) {
+  console.log(betaManagedAgentsSession.id);
+}
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+// Automatically fetches more pages as needed.
+for await (const betaManagedAgentsSession of client.beta.sessions.list()) {
+  console.log(betaManagedAgentsSession.id);
+}
+```
+
 #### Example response (200)
 
 ```json
@@ -8985,6 +10071,34 @@ const betaManagedAgentsSession = await client.beta.sessions.retrieve(
 console.log(betaManagedAgentsSession.id);
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaManagedAgentsSession = await client.beta.sessions.retrieve(
+  "sesn_011CZkZAtmR3yMPDzynEDxu7"
+);
+
+console.log(betaManagedAgentsSession.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const betaManagedAgentsSession = await client.beta.sessions.retrieve(
+  "sesn_011CZkZAtmR3yMPDzynEDxu7"
+);
+
+console.log(betaManagedAgentsSession.id);
+```
+
 #### Example response (200)
 
 ```json
@@ -9142,6 +10256,36 @@ import Anthropic from "@anthropic-ai/sdk";
 const client = new Anthropic({
   apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
 });
+
+const betaManagedAgentsSession = await client.beta.sessions.update(
+  "sesn_011CZkZAtmR3yMPDzynEDxu7",
+  {}
+);
+
+console.log(betaManagedAgentsSession.id);
+```
+
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaManagedAgentsSession = await client.beta.sessions.update(
+  "sesn_011CZkZAtmR3yMPDzynEDxu7",
+  {}
+);
+
+console.log(betaManagedAgentsSession.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
 
 const betaManagedAgentsSession = await client.beta.sessions.update(
   "sesn_011CZkZAtmR3yMPDzynEDxu7",
@@ -9337,6 +10481,34 @@ const betaManagedAgentsDeletedSession = await client.beta.sessions.delete(
 console.log(betaManagedAgentsDeletedSession.id);
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaManagedAgentsDeletedSession = await client.beta.sessions.delete(
+  "sesn_011CZkZAtmR3yMPDzynEDxu7"
+);
+
+console.log(betaManagedAgentsDeletedSession.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const betaManagedAgentsDeletedSession = await client.beta.sessions.delete(
+  "sesn_011CZkZAtmR3yMPDzynEDxu7"
+);
+
+console.log(betaManagedAgentsDeletedSession.id);
+```
+
 #### Example response (200)
 
 ```json
@@ -9383,6 +10555,34 @@ import Anthropic from "@anthropic-ai/sdk";
 const client = new Anthropic({
   apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
 });
+
+const betaManagedAgentsSession = await client.beta.sessions.archive(
+  "sesn_011CZkZAtmR3yMPDzynEDxu7"
+);
+
+console.log(betaManagedAgentsSession.id);
+```
+
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaManagedAgentsSession = await client.beta.sessions.archive(
+  "sesn_011CZkZAtmR3yMPDzynEDxu7"
+);
+
+console.log(betaManagedAgentsSession.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
 
 const betaManagedAgentsSession = await client.beta.sessions.archive(
   "sesn_011CZkZAtmR3yMPDzynEDxu7"
@@ -9550,6 +10750,36 @@ import Anthropic from "@anthropic-ai/sdk";
 const client = new Anthropic({
   apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
 });
+
+// Automatically fetches more pages as needed.
+for await (const betaManagedAgentsSessionEvent of client.beta.sessions.events.list(
+  "sesn_011CZkZAtmR3yMPDzynEDxu7"
+)) {
+  console.log(betaManagedAgentsSessionEvent);
+}
+```
+
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+// Automatically fetches more pages as needed.
+for await (const betaManagedAgentsSessionEvent of client.beta.sessions.events.list(
+  "sesn_011CZkZAtmR3yMPDzynEDxu7"
+)) {
+  console.log(betaManagedAgentsSessionEvent);
+}
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
 
 // Automatically fetches more pages as needed.
 for await (const betaManagedAgentsSessionEvent of client.beta.sessions.events.list(
@@ -10679,6 +11909,44 @@ const betaManagedAgentsSendSessionEvents = await client.beta.sessions.events.sen
 console.log(betaManagedAgentsSendSessionEvents.data);
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaManagedAgentsSendSessionEvents = await client.beta.sessions.events.send(
+  "sesn_011CZkZAtmR3yMPDzynEDxu7",
+  {
+    events: [
+      { content: [{ text: "Where is my order #1234?", type: "text" }], type: "user.message" }
+    ]
+  }
+);
+
+console.log(betaManagedAgentsSendSessionEvents.data);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const betaManagedAgentsSendSessionEvents = await client.beta.sessions.events.send(
+  "sesn_011CZkZAtmR3yMPDzynEDxu7",
+  {
+    events: [
+      { content: [{ text: "Where is my order #1234?", type: "text" }], type: "user.message" }
+    ]
+  }
+);
+
+console.log(betaManagedAgentsSendSessionEvents.data);
+```
+
 #### Example response (200)
 
 ```json
@@ -10798,6 +12066,32 @@ for await (const betaManagedAgentsStreamSessionEvents of stream) {
 }
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const stream = await client.beta.sessions.events.stream("sesn_011CZkZAtmR3yMPDzynEDxu7");
+for await (const betaManagedAgentsStreamSessionEvents of stream) {
+  console.log(betaManagedAgentsStreamSessionEvents);
+}
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const stream = await client.beta.sessions.events.stream("sesn_011CZkZAtmR3yMPDzynEDxu7");
+for await (const betaManagedAgentsStreamSessionEvents of stream) {
+  console.log(betaManagedAgentsStreamSessionEvents);
+}
+```
+
 #### Example response (200)
 
 ```json
@@ -10905,6 +12199,36 @@ const betaManagedAgentsFileResource = await client.beta.sessions.resources.add(
 console.log(betaManagedAgentsFileResource.id);
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaManagedAgentsFileResource = await client.beta.sessions.resources.add(
+  "sesn_011CZkZAtmR3yMPDzynEDxu7",
+  { file_id: "file_011CNha8iCJcU1wXNR6q4V8w", type: "file" }
+);
+
+console.log(betaManagedAgentsFileResource.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const betaManagedAgentsFileResource = await client.beta.sessions.resources.add(
+  "sesn_011CZkZAtmR3yMPDzynEDxu7",
+  { file_id: "file_011CNha8iCJcU1wXNR6q4V8w", type: "file" }
+);
+
+console.log(betaManagedAgentsFileResource.id);
+```
+
 #### Example response (200)
 
 ```json
@@ -10950,6 +12274,36 @@ import Anthropic from "@anthropic-ai/sdk";
 const client = new Anthropic({
   apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
 });
+
+// Automatically fetches more pages as needed.
+for await (const betaManagedAgentsSessionResource of client.beta.sessions.resources.list(
+  "sesn_011CZkZAtmR3yMPDzynEDxu7"
+)) {
+  console.log(betaManagedAgentsSessionResource);
+}
+```
+
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+// Automatically fetches more pages as needed.
+for await (const betaManagedAgentsSessionResource of client.beta.sessions.resources.list(
+  "sesn_011CZkZAtmR3yMPDzynEDxu7"
+)) {
+  console.log(betaManagedAgentsSessionResource);
+}
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
 
 // Automatically fetches more pages as needed.
 for await (const betaManagedAgentsSessionResource of client.beta.sessions.resources.list(
@@ -11029,6 +12383,36 @@ const resource = await client.beta.sessions.resources.retrieve(
 console.log(resource);
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const resource = await client.beta.sessions.resources.retrieve(
+  "sesrsc_011CZkZBJq5dWxk9fVLNcPht",
+  { session_id: "sesn_011CZkZAtmR3yMPDzynEDxu7" }
+);
+
+console.log(resource);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const resource = await client.beta.sessions.resources.retrieve(
+  "sesrsc_011CZkZBJq5dWxk9fVLNcPht",
+  { session_id: "sesn_011CZkZAtmR3yMPDzynEDxu7" }
+);
+
+console.log(resource);
+```
+
 #### Example response (200)
 
 ```json
@@ -11081,6 +12465,36 @@ import Anthropic from "@anthropic-ai/sdk";
 const client = new Anthropic({
   apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
 });
+
+const resource = await client.beta.sessions.resources.update(
+  "sesrsc_011CZkZBJq5dWxk9fVLNcPht",
+  { session_id: "sesn_011CZkZAtmR3yMPDzynEDxu7", authorization_token: "ghp_exampletoken" }
+);
+
+console.log(resource);
+```
+
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const resource = await client.beta.sessions.resources.update(
+  "sesrsc_011CZkZBJq5dWxk9fVLNcPht",
+  { session_id: "sesn_011CZkZAtmR3yMPDzynEDxu7", authorization_token: "ghp_exampletoken" }
+);
+
+console.log(resource);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
 
 const resource = await client.beta.sessions.resources.update(
   "sesrsc_011CZkZBJq5dWxk9fVLNcPht",
@@ -11153,6 +12567,36 @@ const betaManagedAgentsDeleteSessionResource = await client.beta.sessions.resour
 console.log(betaManagedAgentsDeleteSessionResource.id);
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaManagedAgentsDeleteSessionResource = await client.beta.sessions.resources.delete(
+  "sesrsc_011CZkZBJq5dWxk9fVLNcPht",
+  { session_id: "sesn_011CZkZAtmR3yMPDzynEDxu7" }
+);
+
+console.log(betaManagedAgentsDeleteSessionResource.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const betaManagedAgentsDeleteSessionResource = await client.beta.sessions.resources.delete(
+  "sesrsc_011CZkZBJq5dWxk9fVLNcPht",
+  { session_id: "sesn_011CZkZAtmR3yMPDzynEDxu7" }
+);
+
+console.log(betaManagedAgentsDeleteSessionResource.id);
+```
+
 #### Example response (200)
 
 ```json
@@ -11206,6 +12650,36 @@ import Anthropic from "@anthropic-ai/sdk";
 const client = new Anthropic({
   apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
 });
+
+// Automatically fetches more pages as needed.
+for await (const betaManagedAgentsSessionThread of client.beta.sessions.threads.list(
+  "sesn_011CZkZAtmR3yMPDzynEDxu7"
+)) {
+  console.log(betaManagedAgentsSessionThread.id);
+}
+```
+
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+// Automatically fetches more pages as needed.
+for await (const betaManagedAgentsSessionThread of client.beta.sessions.threads.list(
+  "sesn_011CZkZAtmR3yMPDzynEDxu7"
+)) {
+  console.log(betaManagedAgentsSessionThread.id);
+}
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
 
 // Automatically fetches more pages as needed.
 for await (const betaManagedAgentsSessionThread of client.beta.sessions.threads.list(
@@ -11413,6 +12887,36 @@ const betaManagedAgentsSessionThread = await client.beta.sessions.threads.retrie
 console.log(betaManagedAgentsSessionThread.id);
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaManagedAgentsSessionThread = await client.beta.sessions.threads.retrieve(
+  "sthr_011CZkZVWa6oJjw1rgXZpnBt",
+  { session_id: "sesn_011CZkZAtmR3yMPDzynEDxu7" }
+);
+
+console.log(betaManagedAgentsSessionThread.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const betaManagedAgentsSessionThread = await client.beta.sessions.threads.retrieve(
+  "sthr_011CZkZVWa6oJjw1rgXZpnBt",
+  { session_id: "sesn_011CZkZAtmR3yMPDzynEDxu7" }
+);
+
+console.log(betaManagedAgentsSessionThread.id);
+```
+
 #### Example response (200)
 
 ```json
@@ -11513,6 +13017,36 @@ import Anthropic from "@anthropic-ai/sdk";
 const client = new Anthropic({
   apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
 });
+
+const betaManagedAgentsSessionThread = await client.beta.sessions.threads.archive(
+  "sthr_011CZkZVWa6oJjw1rgXZpnBt",
+  { session_id: "sesn_011CZkZAtmR3yMPDzynEDxu7" }
+);
+
+console.log(betaManagedAgentsSessionThread.id);
+```
+
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaManagedAgentsSessionThread = await client.beta.sessions.threads.archive(
+  "sthr_011CZkZVWa6oJjw1rgXZpnBt",
+  { session_id: "sesn_011CZkZAtmR3yMPDzynEDxu7" }
+);
+
+console.log(betaManagedAgentsSessionThread.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
 
 const betaManagedAgentsSessionThread = await client.beta.sessions.threads.archive(
   "sthr_011CZkZVWa6oJjw1rgXZpnBt",
@@ -11634,6 +13168,38 @@ for await (const betaManagedAgentsSessionEvent of client.beta.sessions.threads.e
 }
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+// Automatically fetches more pages as needed.
+for await (const betaManagedAgentsSessionEvent of client.beta.sessions.threads.events.list(
+  "sthr_011CZkZVWa6oJjw1rgXZpnBt",
+  { session_id: "sesn_011CZkZAtmR3yMPDzynEDxu7" }
+)) {
+  console.log(betaManagedAgentsSessionEvent);
+}
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+// Automatically fetches more pages as needed.
+for await (const betaManagedAgentsSessionEvent of client.beta.sessions.threads.events.list(
+  "sthr_011CZkZVWa6oJjw1rgXZpnBt",
+  { session_id: "sesn_011CZkZAtmR3yMPDzynEDxu7" }
+)) {
+  console.log(betaManagedAgentsSessionEvent);
+}
+```
+
 #### Example response (200)
 
 ```json
@@ -11706,6 +13272,38 @@ for await (const betaManagedAgentsStreamSessionThreadEvents of stream) {
 }
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const stream = await client.beta.sessions.threads.events.stream(
+  "sthr_011CZkZVWa6oJjw1rgXZpnBt",
+  { session_id: "sesn_011CZkZAtmR3yMPDzynEDxu7" }
+);
+for await (const betaManagedAgentsStreamSessionThreadEvents of stream) {
+  console.log(betaManagedAgentsStreamSessionThreadEvents);
+}
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const stream = await client.beta.sessions.threads.events.stream(
+  "sthr_011CZkZVWa6oJjw1rgXZpnBt",
+  { session_id: "sesn_011CZkZAtmR3yMPDzynEDxu7" }
+);
+for await (const betaManagedAgentsStreamSessionThreadEvents of stream) {
+  console.log(betaManagedAgentsStreamSessionThreadEvents);
+}
+```
+
 #### Example response (200)
 
 ```json
@@ -11761,6 +13359,50 @@ import Anthropic from "@anthropic-ai/sdk";
 const client = new Anthropic({
   apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
 });
+
+const betaManagedAgentsDeployment = await client.beta.deployments.create({
+  agent: { id: "agent_011CZkYpogX7uDKUyvBTophP", type: "agent" },
+  environment_id: "env_011CZkZ9X2dpNyB7HsEFoRfW",
+  initial_events: [
+    {
+      content: [{ text: "Compile yesterday's orders into report.md.", type: "text" }],
+      type: "user.message"
+    }
+  ],
+  name: "Daily order report"
+});
+
+console.log(betaManagedAgentsDeployment.id);
+```
+
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaManagedAgentsDeployment = await client.beta.deployments.create({
+  agent: { id: "agent_011CZkYpogX7uDKUyvBTophP", type: "agent" },
+  environment_id: "env_011CZkZ9X2dpNyB7HsEFoRfW",
+  initial_events: [
+    {
+      content: [{ text: "Compile yesterday's orders into report.md.", type: "text" }],
+      type: "user.message"
+    }
+  ],
+  name: "Daily order report"
+});
+
+console.log(betaManagedAgentsDeployment.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
 
 const betaManagedAgentsDeployment = await client.beta.deployments.create({
   agent: { id: "agent_011CZkYpogX7uDKUyvBTophP", type: "agent" },
@@ -12110,6 +13752,32 @@ for await (const betaManagedAgentsDeployment of client.beta.deployments.list()) 
 }
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+// Automatically fetches more pages as needed.
+for await (const betaManagedAgentsDeployment of client.beta.deployments.list()) {
+  console.log(betaManagedAgentsDeployment.id);
+}
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+// Automatically fetches more pages as needed.
+for await (const betaManagedAgentsDeployment of client.beta.deployments.list()) {
+  console.log(betaManagedAgentsDeployment.id);
+}
+```
+
 #### Example response (200)
 
 ```json
@@ -12220,6 +13888,34 @@ const betaManagedAgentsDeployment = await client.beta.deployments.retrieve(
 console.log(betaManagedAgentsDeployment.id);
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaManagedAgentsDeployment = await client.beta.deployments.retrieve(
+  "depl_011CZkZcDH3vPqd7xnEfwTai"
+);
+
+console.log(betaManagedAgentsDeployment.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const betaManagedAgentsDeployment = await client.beta.deployments.retrieve(
+  "depl_011CZkZcDH3vPqd7xnEfwTai"
+);
+
+console.log(betaManagedAgentsDeployment.id);
+```
+
 #### Example response (200)
 
 ```json
@@ -12306,6 +14002,36 @@ import Anthropic from "@anthropic-ai/sdk";
 const client = new Anthropic({
   apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
 });
+
+const betaManagedAgentsDeployment = await client.beta.deployments.update(
+  "depl_011CZkZcDH3vPqd7xnEfwTai",
+  {}
+);
+
+console.log(betaManagedAgentsDeployment.id);
+```
+
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaManagedAgentsDeployment = await client.beta.deployments.update(
+  "depl_011CZkZcDH3vPqd7xnEfwTai",
+  {}
+);
+
+console.log(betaManagedAgentsDeployment.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
 
 const betaManagedAgentsDeployment = await client.beta.deployments.update(
   "depl_011CZkZcDH3vPqd7xnEfwTai",
@@ -12431,6 +14157,34 @@ const betaManagedAgentsDeployment = await client.beta.deployments.archive(
 console.log(betaManagedAgentsDeployment.id);
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaManagedAgentsDeployment = await client.beta.deployments.archive(
+  "depl_011CZkZcDH3vPqd7xnEfwTai"
+);
+
+console.log(betaManagedAgentsDeployment.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const betaManagedAgentsDeployment = await client.beta.deployments.archive(
+  "depl_011CZkZcDH3vPqd7xnEfwTai"
+);
+
+console.log(betaManagedAgentsDeployment.id);
+```
+
 #### Example response (200)
 
 ```json
@@ -12517,6 +14271,34 @@ import Anthropic from "@anthropic-ai/sdk";
 const client = new Anthropic({
   apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
 });
+
+const betaManagedAgentsDeploymentRun = await client.beta.deployments.run(
+  "depl_011CZkZcDH3vPqd7xnEfwTai"
+);
+
+console.log(betaManagedAgentsDeploymentRun.id);
+```
+
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaManagedAgentsDeploymentRun = await client.beta.deployments.run(
+  "depl_011CZkZcDH3vPqd7xnEfwTai"
+);
+
+console.log(betaManagedAgentsDeploymentRun.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
 
 const betaManagedAgentsDeploymentRun = await client.beta.deployments.run(
   "depl_011CZkZcDH3vPqd7xnEfwTai"
@@ -12739,6 +14521,34 @@ const betaManagedAgentsDeployment = await client.beta.deployments.pause(
 console.log(betaManagedAgentsDeployment.id);
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaManagedAgentsDeployment = await client.beta.deployments.pause(
+  "depl_011CZkZcDH3vPqd7xnEfwTai"
+);
+
+console.log(betaManagedAgentsDeployment.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const betaManagedAgentsDeployment = await client.beta.deployments.pause(
+  "depl_011CZkZcDH3vPqd7xnEfwTai"
+);
+
+console.log(betaManagedAgentsDeployment.id);
+```
+
 #### Example response (200)
 
 ```json
@@ -12825,6 +14635,34 @@ import Anthropic from "@anthropic-ai/sdk";
 const client = new Anthropic({
   apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
 });
+
+const betaManagedAgentsDeployment = await client.beta.deployments.unpause(
+  "depl_011CZkZcDH3vPqd7xnEfwTai"
+);
+
+console.log(betaManagedAgentsDeployment.id);
+```
+
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaManagedAgentsDeployment = await client.beta.deployments.unpause(
+  "depl_011CZkZcDH3vPqd7xnEfwTai"
+);
+
+console.log(betaManagedAgentsDeployment.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
 
 const betaManagedAgentsDeployment = await client.beta.deployments.unpause(
   "depl_011CZkZcDH3vPqd7xnEfwTai"
@@ -12928,6 +14766,32 @@ for await (const betaManagedAgentsDeploymentRun of client.beta.deploymentRuns.li
 }
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+// Automatically fetches more pages as needed.
+for await (const betaManagedAgentsDeploymentRun of client.beta.deploymentRuns.list()) {
+  console.log(betaManagedAgentsDeploymentRun.id);
+}
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+// Automatically fetches more pages as needed.
+for await (const betaManagedAgentsDeploymentRun of client.beta.deploymentRuns.list()) {
+  console.log(betaManagedAgentsDeploymentRun.id);
+}
+```
+
 #### Example response (200)
 
 ```json
@@ -13019,6 +14883,34 @@ const betaManagedAgentsDeploymentRun = await client.beta.deploymentRuns.retrieve
 console.log(betaManagedAgentsDeploymentRun.id);
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaManagedAgentsDeploymentRun = await client.beta.deploymentRuns.retrieve(
+  "deployment_run_id"
+);
+
+console.log(betaManagedAgentsDeploymentRun.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const betaManagedAgentsDeploymentRun = await client.beta.deploymentRuns.retrieve(
+  "deployment_run_id"
+);
+
+console.log(betaManagedAgentsDeploymentRun.id);
+```
+
 #### Example response (200)
 
 ```json
@@ -13074,6 +14966,34 @@ import Anthropic from "@anthropic-ai/sdk";
 const client = new Anthropic({
   apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
 });
+
+const betaManagedAgentsVault = await client.beta.vaults.create({
+  display_name: "Example vault"
+});
+
+console.log(betaManagedAgentsVault.id);
+```
+
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaManagedAgentsVault = await client.beta.vaults.create({
+  display_name: "Example vault"
+});
+
+console.log(betaManagedAgentsVault.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
 
 const betaManagedAgentsVault = await client.beta.vaults.create({
   display_name: "Example vault"
@@ -13155,6 +15075,32 @@ for await (const betaManagedAgentsVault of client.beta.vaults.list()) {
 }
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+// Automatically fetches more pages as needed.
+for await (const betaManagedAgentsVault of client.beta.vaults.list()) {
+  console.log(betaManagedAgentsVault.id);
+}
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+// Automatically fetches more pages as needed.
+for await (const betaManagedAgentsVault of client.beta.vaults.list()) {
+  console.log(betaManagedAgentsVault.id);
+}
+```
+
 #### Example response (200)
 
 ```json
@@ -13207,6 +15153,34 @@ import Anthropic from "@anthropic-ai/sdk";
 const client = new Anthropic({
   apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
 });
+
+const betaManagedAgentsVault = await client.beta.vaults.retrieve(
+  "vlt_011CZkZDLs7fYzm1hXNPeRjv"
+);
+
+console.log(betaManagedAgentsVault.id);
+```
+
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaManagedAgentsVault = await client.beta.vaults.retrieve(
+  "vlt_011CZkZDLs7fYzm1hXNPeRjv"
+);
+
+console.log(betaManagedAgentsVault.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
 
 const betaManagedAgentsVault = await client.beta.vaults.retrieve(
   "vlt_011CZkZDLs7fYzm1hXNPeRjv"
@@ -13268,6 +15242,36 @@ const betaManagedAgentsVault = await client.beta.vaults.update(
 console.log(betaManagedAgentsVault.id);
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaManagedAgentsVault = await client.beta.vaults.update(
+  "vlt_011CZkZDLs7fYzm1hXNPeRjv",
+  {}
+);
+
+console.log(betaManagedAgentsVault.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const betaManagedAgentsVault = await client.beta.vaults.update(
+  "vlt_011CZkZDLs7fYzm1hXNPeRjv",
+  {}
+);
+
+console.log(betaManagedAgentsVault.id);
+```
+
 #### Example response (200)
 
 ```json
@@ -13316,6 +15320,34 @@ import Anthropic from "@anthropic-ai/sdk";
 const client = new Anthropic({
   apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
 });
+
+const betaManagedAgentsDeletedVault = await client.beta.vaults.delete(
+  "vlt_011CZkZDLs7fYzm1hXNPeRjv"
+);
+
+console.log(betaManagedAgentsDeletedVault.id);
+```
+
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaManagedAgentsDeletedVault = await client.beta.vaults.delete(
+  "vlt_011CZkZDLs7fYzm1hXNPeRjv"
+);
+
+console.log(betaManagedAgentsDeletedVault.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
 
 const betaManagedAgentsDeletedVault = await client.beta.vaults.delete(
   "vlt_011CZkZDLs7fYzm1hXNPeRjv"
@@ -13386,6 +15418,34 @@ const betaManagedAgentsVault = await client.beta.vaults.archive(
 console.log(betaManagedAgentsVault.id);
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaManagedAgentsVault = await client.beta.vaults.archive(
+  "vlt_011CZkZDLs7fYzm1hXNPeRjv"
+);
+
+console.log(betaManagedAgentsVault.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const betaManagedAgentsVault = await client.beta.vaults.archive(
+  "vlt_011CZkZDLs7fYzm1hXNPeRjv"
+);
+
+console.log(betaManagedAgentsVault.id);
+```
+
 #### Example response (200)
 
 ```json
@@ -13432,6 +15492,48 @@ import Anthropic from "@anthropic-ai/sdk";
 const client = new Anthropic({
   apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
 });
+
+const betaManagedAgentsCredential = await client.beta.vaults.credentials.create(
+  "vlt_011CZkZDLs7fYzm1hXNPeRjv",
+  {
+    auth: {
+      token: "bearer_exampletoken",
+      mcp_server_url: "https://example-server.modelcontextprotocol.io/sse",
+      type: "static_bearer"
+    }
+  }
+);
+
+console.log(betaManagedAgentsCredential.id);
+```
+
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaManagedAgentsCredential = await client.beta.vaults.credentials.create(
+  "vlt_011CZkZDLs7fYzm1hXNPeRjv",
+  {
+    auth: {
+      token: "bearer_exampletoken",
+      mcp_server_url: "https://example-server.modelcontextprotocol.io/sse",
+      type: "static_bearer"
+    }
+  }
+);
+
+console.log(betaManagedAgentsCredential.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
 
 const betaManagedAgentsCredential = await client.beta.vaults.credentials.create(
   "vlt_011CZkZDLs7fYzm1hXNPeRjv",
@@ -13704,6 +15806,36 @@ for await (const betaManagedAgentsCredential of client.beta.vaults.credentials.l
 }
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+// Automatically fetches more pages as needed.
+for await (const betaManagedAgentsCredential of client.beta.vaults.credentials.list(
+  "vlt_011CZkZDLs7fYzm1hXNPeRjv"
+)) {
+  console.log(betaManagedAgentsCredential.id);
+}
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+// Automatically fetches more pages as needed.
+for await (const betaManagedAgentsCredential of client.beta.vaults.credentials.list(
+  "vlt_011CZkZDLs7fYzm1hXNPeRjv"
+)) {
+  console.log(betaManagedAgentsCredential.id);
+}
+```
+
 #### Example response (200)
 
 ```json
@@ -13773,6 +15905,36 @@ const betaManagedAgentsCredential = await client.beta.vaults.credentials.retriev
 console.log(betaManagedAgentsCredential.id);
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaManagedAgentsCredential = await client.beta.vaults.credentials.retrieve(
+  "vcrd_011CZkZEMt8gZan2iYPQfSkw",
+  { vault_id: "vlt_011CZkZDLs7fYzm1hXNPeRjv" }
+);
+
+console.log(betaManagedAgentsCredential.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const betaManagedAgentsCredential = await client.beta.vaults.credentials.retrieve(
+  "vcrd_011CZkZEMt8gZan2iYPQfSkw",
+  { vault_id: "vlt_011CZkZDLs7fYzm1hXNPeRjv" }
+);
+
+console.log(betaManagedAgentsCredential.id);
+```
+
 #### Example response (200)
 
 ```json
@@ -13824,6 +15986,36 @@ import Anthropic from "@anthropic-ai/sdk";
 const client = new Anthropic({
   apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
 });
+
+const betaManagedAgentsCredential = await client.beta.vaults.credentials.update(
+  "vcrd_011CZkZEMt8gZan2iYPQfSkw",
+  { vault_id: "vlt_011CZkZDLs7fYzm1hXNPeRjv" }
+);
+
+console.log(betaManagedAgentsCredential.id);
+```
+
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaManagedAgentsCredential = await client.beta.vaults.credentials.update(
+  "vcrd_011CZkZEMt8gZan2iYPQfSkw",
+  { vault_id: "vlt_011CZkZDLs7fYzm1hXNPeRjv" }
+);
+
+console.log(betaManagedAgentsCredential.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
 
 const betaManagedAgentsCredential = await client.beta.vaults.credentials.update(
   "vcrd_011CZkZEMt8gZan2iYPQfSkw",
@@ -13961,6 +16153,36 @@ const betaManagedAgentsDeletedCredential = await client.beta.vaults.credentials.
 console.log(betaManagedAgentsDeletedCredential.id);
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaManagedAgentsDeletedCredential = await client.beta.vaults.credentials.delete(
+  "vcrd_011CZkZEMt8gZan2iYPQfSkw",
+  { vault_id: "vlt_011CZkZDLs7fYzm1hXNPeRjv" }
+);
+
+console.log(betaManagedAgentsDeletedCredential.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const betaManagedAgentsDeletedCredential = await client.beta.vaults.credentials.delete(
+  "vcrd_011CZkZEMt8gZan2iYPQfSkw",
+  { vault_id: "vlt_011CZkZDLs7fYzm1hXNPeRjv" }
+);
+
+console.log(betaManagedAgentsDeletedCredential.id);
+```
+
 #### Example response (200)
 
 ```json
@@ -14026,6 +16248,36 @@ const betaManagedAgentsCredential = await client.beta.vaults.credentials.archive
 console.log(betaManagedAgentsCredential.id);
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaManagedAgentsCredential = await client.beta.vaults.credentials.archive(
+  "vcrd_011CZkZEMt8gZan2iYPQfSkw",
+  { vault_id: "vlt_011CZkZDLs7fYzm1hXNPeRjv" }
+);
+
+console.log(betaManagedAgentsCredential.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const betaManagedAgentsCredential = await client.beta.vaults.credentials.archive(
+  "vcrd_011CZkZEMt8gZan2iYPQfSkw",
+  { vault_id: "vlt_011CZkZDLs7fYzm1hXNPeRjv" }
+);
+
+console.log(betaManagedAgentsCredential.id);
+```
+
 #### Example response (200)
 
 ```json
@@ -14077,6 +16329,36 @@ import Anthropic from "@anthropic-ai/sdk";
 const client = new Anthropic({
   apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
 });
+
+const betaManagedAgentsCredentialValidation =
+  await client.beta.vaults.credentials.mcpOAuthValidate("vcrd_011CZkZEMt8gZan2iYPQfSkw", {
+    vault_id: "vlt_011CZkZDLs7fYzm1hXNPeRjv"
+  });
+
+console.log(betaManagedAgentsCredentialValidation.credential_id);
+```
+
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaManagedAgentsCredentialValidation =
+  await client.beta.vaults.credentials.mcpOAuthValidate("vcrd_011CZkZEMt8gZan2iYPQfSkw", {
+    vault_id: "vlt_011CZkZDLs7fYzm1hXNPeRjv"
+  });
+
+console.log(betaManagedAgentsCredentialValidation.credential_id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
 
 const betaManagedAgentsCredentialValidation =
   await client.beta.vaults.credentials.mcpOAuthValidate("vcrd_011CZkZEMt8gZan2iYPQfSkw", {
@@ -14205,6 +16487,30 @@ const betaManagedAgentsMemoryStore = await client.beta.memoryStores.create({ nam
 console.log(betaManagedAgentsMemoryStore.id);
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaManagedAgentsMemoryStore = await client.beta.memoryStores.create({ name: "x" });
+
+console.log(betaManagedAgentsMemoryStore.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const betaManagedAgentsMemoryStore = await client.beta.memoryStores.create({ name: "x" });
+
+console.log(betaManagedAgentsMemoryStore.id);
+```
+
 #### Example response (200)
 
 ```json
@@ -14283,6 +16589,32 @@ for await (const betaManagedAgentsMemoryStore of client.beta.memoryStores.list()
 }
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+// Automatically fetches more pages as needed.
+for await (const betaManagedAgentsMemoryStore of client.beta.memoryStores.list()) {
+  console.log(betaManagedAgentsMemoryStore.id);
+}
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+// Automatically fetches more pages as needed.
+for await (const betaManagedAgentsMemoryStore of client.beta.memoryStores.list()) {
+  console.log(betaManagedAgentsMemoryStore.id);
+}
+```
+
 #### Example response (200)
 
 ```json
@@ -14346,6 +16678,34 @@ const betaManagedAgentsMemoryStore = await client.beta.memoryStores.retrieve(
 console.log(betaManagedAgentsMemoryStore.id);
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaManagedAgentsMemoryStore = await client.beta.memoryStores.retrieve(
+  "memory_store_id"
+);
+
+console.log(betaManagedAgentsMemoryStore.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const betaManagedAgentsMemoryStore = await client.beta.memoryStores.retrieve(
+  "memory_store_id"
+);
+
+console.log(betaManagedAgentsMemoryStore.id);
+```
+
 #### Example response (200)
 
 ```json
@@ -14391,6 +16751,36 @@ import Anthropic from "@anthropic-ai/sdk";
 const client = new Anthropic({
   apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
 });
+
+const betaManagedAgentsMemoryStore = await client.beta.memoryStores.update(
+  "memory_store_id",
+  {}
+);
+
+console.log(betaManagedAgentsMemoryStore.id);
+```
+
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaManagedAgentsMemoryStore = await client.beta.memoryStores.update(
+  "memory_store_id",
+  {}
+);
+
+console.log(betaManagedAgentsMemoryStore.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
 
 const betaManagedAgentsMemoryStore = await client.beta.memoryStores.update(
   "memory_store_id",
@@ -14459,6 +16849,34 @@ const betaManagedAgentsDeletedMemoryStore = await client.beta.memoryStores.delet
 console.log(betaManagedAgentsDeletedMemoryStore.id);
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaManagedAgentsDeletedMemoryStore = await client.beta.memoryStores.delete(
+  "memory_store_id"
+);
+
+console.log(betaManagedAgentsDeletedMemoryStore.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const betaManagedAgentsDeletedMemoryStore = await client.beta.memoryStores.delete(
+  "memory_store_id"
+);
+
+console.log(betaManagedAgentsDeletedMemoryStore.id);
+```
+
 #### Example response (200)
 
 ```json
@@ -14513,6 +16931,30 @@ const betaManagedAgentsMemoryStore = await client.beta.memoryStores.archive("mem
 console.log(betaManagedAgentsMemoryStore.id);
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaManagedAgentsMemoryStore = await client.beta.memoryStores.archive("memory_store_id");
+
+console.log(betaManagedAgentsMemoryStore.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const betaManagedAgentsMemoryStore = await client.beta.memoryStores.archive("memory_store_id");
+
+console.log(betaManagedAgentsMemoryStore.id);
+```
+
 #### Example response (200)
 
 ```json
@@ -14560,6 +17002,36 @@ import Anthropic from "@anthropic-ai/sdk";
 const client = new Anthropic({
   apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
 });
+
+const betaManagedAgentsMemory = await client.beta.memoryStores.memories.create(
+  "memory_store_id",
+  { content: "content", path: "/P" }
+);
+
+console.log(betaManagedAgentsMemory.id);
+```
+
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaManagedAgentsMemory = await client.beta.memoryStores.memories.create(
+  "memory_store_id",
+  { content: "content", path: "/P" }
+);
+
+console.log(betaManagedAgentsMemory.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
 
 const betaManagedAgentsMemory = await client.beta.memoryStores.memories.create(
   "memory_store_id",
@@ -14666,6 +17138,36 @@ for await (const betaManagedAgentsMemoryListItem of client.beta.memoryStores.mem
 }
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+// Automatically fetches more pages as needed.
+for await (const betaManagedAgentsMemoryListItem of client.beta.memoryStores.memories.list(
+  "memory_store_id"
+)) {
+  console.log(betaManagedAgentsMemoryListItem);
+}
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+// Automatically fetches more pages as needed.
+for await (const betaManagedAgentsMemoryListItem of client.beta.memoryStores.memories.list(
+  "memory_store_id"
+)) {
+  console.log(betaManagedAgentsMemoryListItem);
+}
+```
+
 #### Example response (200)
 
 ```json
@@ -14752,6 +17254,34 @@ const betaManagedAgentsMemory = await client.beta.memoryStores.memories.retrieve
 console.log(betaManagedAgentsMemory.id);
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaManagedAgentsMemory = await client.beta.memoryStores.memories.retrieve("memory_id", {
+  memory_store_id: "memory_store_id"
+});
+
+console.log(betaManagedAgentsMemory.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const betaManagedAgentsMemory = await client.beta.memoryStores.memories.retrieve("memory_id", {
+  memory_store_id: "memory_store_id"
+});
+
+console.log(betaManagedAgentsMemory.id);
+```
+
 #### Example response (200)
 
 ```json
@@ -14801,6 +17331,34 @@ import Anthropic from "@anthropic-ai/sdk";
 const client = new Anthropic({
   apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
 });
+
+const betaManagedAgentsMemory = await client.beta.memoryStores.memories.update("memory_id", {
+  memory_store_id: "memory_store_id"
+});
+
+console.log(betaManagedAgentsMemory.id);
+```
+
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaManagedAgentsMemory = await client.beta.memoryStores.memories.update("memory_id", {
+  memory_store_id: "memory_store_id"
+});
+
+console.log(betaManagedAgentsMemory.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
 
 const betaManagedAgentsMemory = await client.beta.memoryStores.memories.update("memory_id", {
   memory_store_id: "memory_store_id"
@@ -14883,6 +17441,36 @@ const betaManagedAgentsDeletedMemory = await client.beta.memoryStores.memories.d
 console.log(betaManagedAgentsDeletedMemory.id);
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaManagedAgentsDeletedMemory = await client.beta.memoryStores.memories.delete(
+  "memory_id",
+  { memory_store_id: "memory_store_id" }
+);
+
+console.log(betaManagedAgentsDeletedMemory.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const betaManagedAgentsDeletedMemory = await client.beta.memoryStores.memories.delete(
+  "memory_id",
+  { memory_store_id: "memory_store_id" }
+);
+
+console.log(betaManagedAgentsDeletedMemory.id);
+```
+
 #### Example response (200)
 
 ```json
@@ -14937,6 +17525,36 @@ import Anthropic from "@anthropic-ai/sdk";
 const client = new Anthropic({
   apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
 });
+
+// Automatically fetches more pages as needed.
+for await (const betaManagedAgentsMemoryVersion of client.beta.memoryStores.memoryVersions.list(
+  "memory_store_id"
+)) {
+  console.log(betaManagedAgentsMemoryVersion.id);
+}
+```
+
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+// Automatically fetches more pages as needed.
+for await (const betaManagedAgentsMemoryVersion of client.beta.memoryStores.memoryVersions.list(
+  "memory_store_id"
+)) {
+  console.log(betaManagedAgentsMemoryVersion.id);
+}
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
 
 // Automatically fetches more pages as needed.
 for await (const betaManagedAgentsMemoryVersion of client.beta.memoryStores.memoryVersions.list(
@@ -15109,6 +17727,36 @@ const betaManagedAgentsMemoryVersion = await client.beta.memoryStores.memoryVers
 console.log(betaManagedAgentsMemoryVersion.id);
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaManagedAgentsMemoryVersion = await client.beta.memoryStores.memoryVersions.retrieve(
+  "memory_version_id",
+  { memory_store_id: "memory_store_id" }
+);
+
+console.log(betaManagedAgentsMemoryVersion.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const betaManagedAgentsMemoryVersion = await client.beta.memoryStores.memoryVersions.retrieve(
+  "memory_version_id",
+  { memory_store_id: "memory_store_id" }
+);
+
+console.log(betaManagedAgentsMemoryVersion.id);
+```
+
 #### Example response (200)
 
 ```json
@@ -15176,6 +17824,36 @@ const betaManagedAgentsMemoryVersion = await client.beta.memoryStores.memoryVers
 console.log(betaManagedAgentsMemoryVersion.id);
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaManagedAgentsMemoryVersion = await client.beta.memoryStores.memoryVersions.redact(
+  "memory_version_id",
+  { memory_store_id: "memory_store_id" }
+);
+
+console.log(betaManagedAgentsMemoryVersion.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const betaManagedAgentsMemoryVersion = await client.beta.memoryStores.memoryVersions.redact(
+  "memory_version_id",
+  { memory_store_id: "memory_store_id" }
+);
+
+console.log(betaManagedAgentsMemoryVersion.id);
+```
+
 #### Example response (200)
 
 ```json
@@ -15234,6 +17912,51 @@ import Anthropic from "@anthropic-ai/sdk";
 const client = new Anthropic({
   apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
 });
+
+const betaFileMetadata = await client.beta.files.upload({
+  file: fs.createReadStream("path/to/file")
+});
+
+console.log(betaFileMetadata.id);
+```
+
+#### Example request (Claude Platform on AWS)
+
+```ts
+import fs from "fs";
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaFileMetadata = await client.beta.files.upload({
+  file: fs.createReadStream("path/to/file")
+});
+
+console.log(betaFileMetadata.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import fs from "fs";
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const betaFileMetadata = await client.beta.files.upload({
+  file: fs.createReadStream("path/to/file")
+});
+
+console.log(betaFileMetadata.id);
+```
+
+#### Example request (Microsoft Foundry)
+
+```ts
+import fs from "fs";
+import { AnthropicFoundry } from "@anthropic-ai/foundry-sdk";
+
+const client = new AnthropicFoundry();
 
 const betaFileMetadata = await client.beta.files.upload({
   file: fs.createReadStream("path/to/file")
@@ -15356,6 +18079,45 @@ for await (const betaFileMetadata of client.beta.files.list()) {
 }
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+// Automatically fetches more pages as needed.
+for await (const betaFileMetadata of client.beta.files.list()) {
+  console.log(betaFileMetadata.id);
+}
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+// Automatically fetches more pages as needed.
+for await (const betaFileMetadata of client.beta.files.list()) {
+  console.log(betaFileMetadata.id);
+}
+```
+
+#### Example request (Microsoft Foundry)
+
+```ts
+import { AnthropicFoundry } from "@anthropic-ai/foundry-sdk";
+
+const client = new AnthropicFoundry();
+
+// Automatically fetches more pages as needed.
+for await (const betaFileMetadata of client.beta.files.list()) {
+  console.log(betaFileMetadata.id);
+}
+```
+
 #### Example response (200)
 
 ```json
@@ -15441,6 +18203,51 @@ const content = await response.blob();
 console.log(content);
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const response = await client.beta.files.download("file_id");
+
+console.log(response);
+
+const content = await response.blob();
+console.log(content);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const response = await client.beta.files.download("file_id");
+
+console.log(response);
+
+const content = await response.blob();
+console.log(content);
+```
+
+#### Example request (Microsoft Foundry)
+
+```ts
+import { AnthropicFoundry } from "@anthropic-ai/foundry-sdk";
+
+const client = new AnthropicFoundry();
+
+const response = await client.beta.files.download("file_id");
+
+console.log(response);
+
+const content = await response.blob();
+console.log(content);
+```
+
 #### Parameters
 
 ```ts
@@ -15496,6 +18303,42 @@ import Anthropic from "@anthropic-ai/sdk";
 const client = new Anthropic({
   apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
 });
+
+const betaFileMetadata = await client.beta.files.retrieveMetadata("file_id");
+
+console.log(betaFileMetadata.id);
+```
+
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaFileMetadata = await client.beta.files.retrieveMetadata("file_id");
+
+console.log(betaFileMetadata.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const betaFileMetadata = await client.beta.files.retrieveMetadata("file_id");
+
+console.log(betaFileMetadata.id);
+```
+
+#### Example request (Microsoft Foundry)
+
+```ts
+import { AnthropicFoundry } from "@anthropic-ai/foundry-sdk";
+
+const client = new AnthropicFoundry();
 
 const betaFileMetadata = await client.beta.files.retrieveMetadata("file_id");
 
@@ -15574,6 +18417,42 @@ const betaDeletedFile = await client.beta.files.delete("file_id");
 console.log(betaDeletedFile.id);
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaDeletedFile = await client.beta.files.delete("file_id");
+
+console.log(betaDeletedFile.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const betaDeletedFile = await client.beta.files.delete("file_id");
+
+console.log(betaDeletedFile.id);
+```
+
+#### Example request (Microsoft Foundry)
+
+```ts
+import { AnthropicFoundry } from "@anthropic-ai/foundry-sdk";
+
+const client = new AnthropicFoundry();
+
+const betaDeletedFile = await client.beta.files.delete("file_id");
+
+console.log(betaDeletedFile.id);
+```
+
 #### Example response (200)
 
 ```json
@@ -15644,6 +18523,51 @@ import Anthropic from "@anthropic-ai/sdk";
 const client = new Anthropic({
   apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
 });
+
+const betaSkill = await client.beta.skills.create({
+  files: [fs.createReadStream("path/to/file")]
+});
+
+console.log(betaSkill.id);
+```
+
+#### Example request (Claude Platform on AWS)
+
+```ts
+import fs from "fs";
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaSkill = await client.beta.skills.create({
+  files: [fs.createReadStream("path/to/file")]
+});
+
+console.log(betaSkill.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import fs from "fs";
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const betaSkill = await client.beta.skills.create({
+  files: [fs.createReadStream("path/to/file")]
+});
+
+console.log(betaSkill.id);
+```
+
+#### Example request (Microsoft Foundry)
+
+```ts
+import fs from "fs";
+import { AnthropicFoundry } from "@anthropic-ai/foundry-sdk";
+
+const client = new AnthropicFoundry();
 
 const betaSkill = await client.beta.skills.create({
   files: [fs.createReadStream("path/to/file")]
@@ -15779,6 +18703,45 @@ for await (const betaSkill of client.beta.skills.list()) {
 }
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+// Automatically fetches more pages as needed.
+for await (const betaSkill of client.beta.skills.list()) {
+  console.log(betaSkill.id);
+}
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+// Automatically fetches more pages as needed.
+for await (const betaSkill of client.beta.skills.list()) {
+  console.log(betaSkill.id);
+}
+```
+
+#### Example request (Microsoft Foundry)
+
+```ts
+import { AnthropicFoundry } from "@anthropic-ai/foundry-sdk";
+
+const client = new AnthropicFoundry();
+
+// Automatically fetches more pages as needed.
+for await (const betaSkill of client.beta.skills.list()) {
+  console.log(betaSkill.id);
+}
+```
+
 #### Example response (200)
 
 ```json
@@ -15855,6 +18818,42 @@ const betaSkill = await client.beta.skills.retrieve("skill_id");
 console.log(betaSkill.id);
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaSkill = await client.beta.skills.retrieve("skill_id");
+
+console.log(betaSkill.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const betaSkill = await client.beta.skills.retrieve("skill_id");
+
+console.log(betaSkill.id);
+```
+
+#### Example request (Microsoft Foundry)
+
+```ts
+import { AnthropicFoundry } from "@anthropic-ai/foundry-sdk";
+
+const client = new AnthropicFoundry();
+
+const betaSkill = await client.beta.skills.retrieve("skill_id");
+
+console.log(betaSkill.id);
+```
+
 #### Example response (200)
 
 ```json
@@ -15910,6 +18909,42 @@ import Anthropic from "@anthropic-ai/sdk";
 const client = new Anthropic({
   apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
 });
+
+const betaDeletedSkill = await client.beta.skills.delete("skill_id");
+
+console.log(betaDeletedSkill.id);
+```
+
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaDeletedSkill = await client.beta.skills.delete("skill_id");
+
+console.log(betaDeletedSkill.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const betaDeletedSkill = await client.beta.skills.delete("skill_id");
+
+console.log(betaDeletedSkill.id);
+```
+
+#### Example request (Microsoft Foundry)
+
+```ts
+import { AnthropicFoundry } from "@anthropic-ai/foundry-sdk";
+
+const client = new AnthropicFoundry();
 
 const betaDeletedSkill = await client.beta.skills.delete("skill_id");
 
@@ -15984,6 +19019,51 @@ import Anthropic from "@anthropic-ai/sdk";
 const client = new Anthropic({
   apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
 });
+
+const betaSkillVersion = await client.beta.skills.versions.create("skill_id", {
+  files: [fs.createReadStream("path/to/file")]
+});
+
+console.log(betaSkillVersion.id);
+```
+
+#### Example request (Claude Platform on AWS)
+
+```ts
+import fs from "fs";
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaSkillVersion = await client.beta.skills.versions.create("skill_id", {
+  files: [fs.createReadStream("path/to/file")]
+});
+
+console.log(betaSkillVersion.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import fs from "fs";
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const betaSkillVersion = await client.beta.skills.versions.create("skill_id", {
+  files: [fs.createReadStream("path/to/file")]
+});
+
+console.log(betaSkillVersion.id);
+```
+
+#### Example request (Microsoft Foundry)
+
+```ts
+import fs from "fs";
+import { AnthropicFoundry } from "@anthropic-ai/foundry-sdk";
+
+const client = new AnthropicFoundry();
 
 const betaSkillVersion = await client.beta.skills.versions.create("skill_id", {
   files: [fs.createReadStream("path/to/file")]
@@ -16088,6 +19168,45 @@ for await (const betaSkillVersion of client.beta.skills.versions.list("skill_id"
 }
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+// Automatically fetches more pages as needed.
+for await (const betaSkillVersion of client.beta.skills.versions.list("skill_id")) {
+  console.log(betaSkillVersion.id);
+}
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+// Automatically fetches more pages as needed.
+for await (const betaSkillVersion of client.beta.skills.versions.list("skill_id")) {
+  console.log(betaSkillVersion.id);
+}
+```
+
+#### Example request (Microsoft Foundry)
+
+```ts
+import { AnthropicFoundry } from "@anthropic-ai/foundry-sdk";
+
+const client = new AnthropicFoundry();
+
+// Automatically fetches more pages as needed.
+for await (const betaSkillVersion of client.beta.skills.versions.list("skill_id")) {
+  console.log(betaSkillVersion.id);
+}
+```
+
 #### Example response (200)
 
 ```json
@@ -16162,6 +19281,57 @@ const content = await response.blob();
 console.log(content);
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const response = await client.beta.skills.versions.download("version", {
+  skill_id: "skill_id"
+});
+
+console.log(response);
+
+const content = await response.blob();
+console.log(content);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const response = await client.beta.skills.versions.download("version", {
+  skill_id: "skill_id"
+});
+
+console.log(response);
+
+const content = await response.blob();
+console.log(content);
+```
+
+#### Example request (Microsoft Foundry)
+
+```ts
+import { AnthropicFoundry } from "@anthropic-ai/foundry-sdk";
+
+const client = new AnthropicFoundry();
+
+const response = await client.beta.skills.versions.download("version", {
+  skill_id: "skill_id"
+});
+
+console.log(response);
+
+const content = await response.blob();
+console.log(content);
+```
+
 #### Parameters
 
 ```ts
@@ -16191,6 +19361,48 @@ import Anthropic from "@anthropic-ai/sdk";
 const client = new Anthropic({
   apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
 });
+
+const betaSkillVersion = await client.beta.skills.versions.retrieve("version", {
+  skill_id: "skill_id"
+});
+
+console.log(betaSkillVersion.id);
+```
+
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaSkillVersion = await client.beta.skills.versions.retrieve("version", {
+  skill_id: "skill_id"
+});
+
+console.log(betaSkillVersion.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const betaSkillVersion = await client.beta.skills.versions.retrieve("version", {
+  skill_id: "skill_id"
+});
+
+console.log(betaSkillVersion.id);
+```
+
+#### Example request (Microsoft Foundry)
+
+```ts
+import { AnthropicFoundry } from "@anthropic-ai/foundry-sdk";
+
+const client = new AnthropicFoundry();
 
 const betaSkillVersion = await client.beta.skills.versions.retrieve("version", {
   skill_id: "skill_id"
@@ -16253,6 +19465,48 @@ import Anthropic from "@anthropic-ai/sdk";
 const client = new Anthropic({
   apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
 });
+
+const betaDeletedSkillVersion = await client.beta.skills.versions.delete("version", {
+  skill_id: "skill_id"
+});
+
+console.log(betaDeletedSkillVersion.id);
+```
+
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaDeletedSkillVersion = await client.beta.skills.versions.delete("version", {
+  skill_id: "skill_id"
+});
+
+console.log(betaDeletedSkillVersion.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const betaDeletedSkillVersion = await client.beta.skills.versions.delete("version", {
+  skill_id: "skill_id"
+});
+
+console.log(betaDeletedSkillVersion.id);
+```
+
+#### Example request (Microsoft Foundry)
+
+```ts
+import { AnthropicFoundry } from "@anthropic-ai/foundry-sdk";
+
+const client = new AnthropicFoundry();
 
 const betaDeletedSkillVersion = await client.beta.skills.versions.delete("version", {
   skill_id: "skill_id"
@@ -17112,6 +20366,30 @@ const betaUserProfile = await client.beta.userProfiles.create({});
 console.log(betaUserProfile.id);
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaUserProfile = await client.beta.userProfiles.create({});
+
+console.log(betaUserProfile.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const betaUserProfile = await client.beta.userProfiles.create({});
+
+console.log(betaUserProfile.id);
+```
+
 #### Example response (200)
 
 ```json
@@ -17396,6 +20674,32 @@ for await (const betaUserProfile of client.beta.userProfiles.list()) {
 }
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+// Automatically fetches more pages as needed.
+for await (const betaUserProfile of client.beta.userProfiles.list()) {
+  console.log(betaUserProfile.id);
+}
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+// Automatically fetches more pages as needed.
+for await (const betaUserProfile of client.beta.userProfiles.list()) {
+  console.log(betaUserProfile.id);
+}
+```
+
 #### Example response (200)
 
 ```json
@@ -17489,6 +20793,34 @@ const betaUserProfile = await client.beta.userProfiles.retrieve(
 console.log(betaUserProfile.id);
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaUserProfile = await client.beta.userProfiles.retrieve(
+  "uprof_011CZkZCu8hGbp5mYRQgUmz9"
+);
+
+console.log(betaUserProfile.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const betaUserProfile = await client.beta.userProfiles.retrieve(
+  "uprof_011CZkZCu8hGbp5mYRQgUmz9"
+);
+
+console.log(betaUserProfile.id);
+```
+
 #### Example response (200)
 
 ```json
@@ -17564,6 +20896,36 @@ import Anthropic from "@anthropic-ai/sdk";
 const client = new Anthropic({
   apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
 });
+
+const betaUserProfile = await client.beta.userProfiles.update(
+  "uprof_011CZkZCu8hGbp5mYRQgUmz9",
+  {}
+);
+
+console.log(betaUserProfile.id);
+```
+
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaUserProfile = await client.beta.userProfiles.update(
+  "uprof_011CZkZCu8hGbp5mYRQgUmz9",
+  {}
+);
+
+console.log(betaUserProfile.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
 
 const betaUserProfile = await client.beta.userProfiles.update(
   "uprof_011CZkZCu8hGbp5mYRQgUmz9",
@@ -17670,6 +21032,34 @@ const betaDeletedUserProfile = await client.beta.userProfiles.delete(
 console.log(betaDeletedUserProfile.id);
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaDeletedUserProfile = await client.beta.userProfiles.delete(
+  "uprof_011CZkZCu8hGbp5mYRQgUmz9"
+);
+
+console.log(betaDeletedUserProfile.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const betaDeletedUserProfile = await client.beta.userProfiles.delete(
+  "uprof_011CZkZCu8hGbp5mYRQgUmz9"
+);
+
+console.log(betaDeletedUserProfile.id);
+```
+
 #### Example response (200)
 
 ```json
@@ -17735,6 +21125,34 @@ const betaUserProfileEnrollmentURL = await client.beta.userProfiles.createEnroll
 console.log(betaUserProfileEnrollmentURL.expires_at);
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaUserProfileEnrollmentURL = await client.beta.userProfiles.createEnrollmentURL(
+  "uprof_011CZkZCu8hGbp5mYRQgUmz9"
+);
+
+console.log(betaUserProfileEnrollmentURL.expires_at);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const betaUserProfileEnrollmentURL = await client.beta.userProfiles.createEnrollmentURL(
+  "uprof_011CZkZCu8hGbp5mYRQgUmz9"
+);
+
+console.log(betaUserProfileEnrollmentURL.expires_at);
+```
+
 #### Example response (200)
 
 ```json
@@ -17792,6 +21210,21 @@ import Anthropic from "@anthropic-ai/sdk";
 const client = new Anthropic({
   apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
 });
+
+const betaUserProfileActionURL = await client.beta.userProfiles.actionURLs.create(
+  "uprof_011CZkZCu8hGbp5mYRQgUmz9",
+  { action: { type: "enroll_end_user" } }
+);
+
+console.log(betaUserProfileActionURL.expires_at);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
 
 const betaUserProfileActionURL = await client.beta.userProfiles.actionURLs.create(
   "uprof_011CZkZCu8hGbp5mYRQgUmz9",
@@ -17867,6 +21300,36 @@ import Anthropic from "@anthropic-ai/sdk";
 const client = new Anthropic({
   apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
 });
+
+// Automatically fetches more pages as needed.
+for await (const betaEligibilityList of client.beta.userProfiles.eligibilityLists.list({
+  policy: "policy"
+})) {
+  console.log(betaEligibilityList.id);
+}
+```
+
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+// Automatically fetches more pages as needed.
+for await (const betaEligibilityList of client.beta.userProfiles.eligibilityLists.list({
+  policy: "policy"
+})) {
+  console.log(betaEligibilityList.id);
+}
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
 
 // Automatically fetches more pages as needed.
 for await (const betaEligibilityList of client.beta.userProfiles.eligibilityLists.list({
@@ -17974,6 +21437,34 @@ const betaEligibilityList = await client.beta.userProfiles.eligibilityLists.retr
 console.log(betaEligibilityList.id);
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaEligibilityList = await client.beta.userProfiles.eligibilityLists.retrieve(
+  "elst_011CZkZEw1jJdr7oATSiWoB2"
+);
+
+console.log(betaEligibilityList.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const betaEligibilityList = await client.beta.userProfiles.eligibilityLists.retrieve(
+  "elst_011CZkZEw1jJdr7oATSiWoB2"
+);
+
+console.log(betaEligibilityList.id);
+```
+
 #### Example response (200)
 
 ```json
@@ -18031,6 +21522,40 @@ import Anthropic from "@anthropic-ai/sdk";
 const client = new Anthropic({
   apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
 });
+
+const response = await client.beta.userProfiles.eligibilityLists.download(
+  "elst_011CZkZEw1jJdr7oATSiWoB2"
+);
+
+console.log(response);
+
+const content = await response.blob();
+console.log(content);
+```
+
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const response = await client.beta.userProfiles.eligibilityLists.download(
+  "elst_011CZkZEw1jJdr7oATSiWoB2"
+);
+
+console.log(response);
+
+const content = await response.blob();
+console.log(content);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
 
 const response = await client.beta.userProfiles.eligibilityLists.download(
   "elst_011CZkZEw1jJdr7oATSiWoB2"
@@ -18475,6 +22000,36 @@ const betaDream = await client.beta.dreams.create({
 console.log(betaDream.id);
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaDream = await client.beta.dreams.create({
+  inputs: [{ memory_store_id: "x", type: "memory_store" }],
+  model: "string"
+});
+
+console.log(betaDream.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const betaDream = await client.beta.dreams.create({
+  inputs: [{ memory_store_id: "x", type: "memory_store" }],
+  model: "string"
+});
+
+console.log(betaDream.id);
+```
+
 #### Example response (200)
 
 ```json
@@ -18685,6 +22240,32 @@ for await (const betaDream of client.beta.dreams.list()) {
 }
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+// Automatically fetches more pages as needed.
+for await (const betaDream of client.beta.dreams.list()) {
+  console.log(betaDream.id);
+}
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+// Automatically fetches more pages as needed.
+for await (const betaDream of client.beta.dreams.list()) {
+  console.log(betaDream.id);
+}
+```
+
 #### Example response (200)
 
 ```json
@@ -18783,6 +22364,30 @@ const betaDream = await client.beta.dreams.retrieve("dream_id");
 console.log(betaDream.id);
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaDream = await client.beta.dreams.retrieve("dream_id");
+
+console.log(betaDream.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const betaDream = await client.beta.dreams.retrieve("dream_id");
+
+console.log(betaDream.id);
+```
+
 #### Example response (200)
 
 ```json
@@ -18867,6 +22472,30 @@ const betaDream = await client.beta.dreams.cancel("dream_id");
 console.log(betaDream.id);
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaDream = await client.beta.dreams.cancel("dream_id");
+
+console.log(betaDream.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const betaDream = await client.beta.dreams.cancel("dream_id");
+
+console.log(betaDream.id);
+```
+
 #### Example response (200)
 
 ```json
@@ -18945,6 +22574,30 @@ import Anthropic from "@anthropic-ai/sdk";
 const client = new Anthropic({
   apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
 });
+
+const betaDream = await client.beta.dreams.archive("dream_id");
+
+console.log(betaDream.id);
+```
+
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaDream = await client.beta.dreams.archive("dream_id");
+
+console.log(betaDream.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
 
 const betaDream = await client.beta.dreams.archive("dream_id");
 
@@ -19640,6 +23293,32 @@ for await (const betaComplianceReviewCase of client.beta.compliance.review.cases
 }
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+// Automatically fetches more pages as needed.
+for await (const betaComplianceReviewCase of client.beta.compliance.review.cases.list()) {
+  console.log(betaComplianceReviewCase.id);
+}
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+// Automatically fetches more pages as needed.
+for await (const betaComplianceReviewCase of client.beta.compliance.review.cases.list()) {
+  console.log(betaComplianceReviewCase.id);
+}
+```
+
 #### Example response (200)
 
 ```json
@@ -19817,6 +23496,30 @@ const betaComplianceReviewCase = await client.beta.compliance.review.cases.retri
 console.log(betaComplianceReviewCase.id);
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaComplianceReviewCase = await client.beta.compliance.review.cases.retrieve("case_id");
+
+console.log(betaComplianceReviewCase.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const betaComplianceReviewCase = await client.beta.compliance.review.cases.retrieve("case_id");
+
+console.log(betaComplianceReviewCase.id);
+```
+
 #### Example response (200)
 
 ```json
@@ -19878,6 +23581,34 @@ import Anthropic from "@anthropic-ai/sdk";
 const client = new Anthropic({
   apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
 });
+
+const betaComplianceReviewCase = await client.beta.compliance.review.cases.respond("case_id", {
+  determination: "no_violation"
+});
+
+console.log(betaComplianceReviewCase.id);
+```
+
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaComplianceReviewCase = await client.beta.compliance.review.cases.respond("case_id", {
+  determination: "no_violation"
+});
+
+console.log(betaComplianceReviewCase.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
 
 const betaComplianceReviewCase = await client.beta.compliance.review.cases.respond("case_id", {
   determination: "no_violation"
@@ -19974,6 +23705,32 @@ import Anthropic from "@anthropic-ai/sdk";
 const client = new Anthropic({
   apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
 });
+
+// Automatically fetches more pages as needed.
+for await (const betaComplianceReviewNotice of client.beta.compliance.review.notices.list()) {
+  console.log(betaComplianceReviewNotice.id);
+}
+```
+
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+// Automatically fetches more pages as needed.
+for await (const betaComplianceReviewNotice of client.beta.compliance.review.notices.list()) {
+  console.log(betaComplianceReviewNotice.id);
+}
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
 
 // Automatically fetches more pages as needed.
 for await (const betaComplianceReviewNotice of client.beta.compliance.review.notices.list()) {
@@ -20088,6 +23845,30 @@ import Anthropic from "@anthropic-ai/sdk";
 const client = new Anthropic({
   apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
 });
+
+const betaComplianceReviewItem = await client.beta.compliance.review.items.retrieve("item_id");
+
+console.log(betaComplianceReviewItem.id);
+```
+
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaComplianceReviewItem = await client.beta.compliance.review.items.retrieve("item_id");
+
+console.log(betaComplianceReviewItem.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
 
 const betaComplianceReviewItem = await client.beta.compliance.review.items.retrieve("item_id");
 
@@ -20675,6 +24456,40 @@ const betaExternalKey = await client.beta.organization.externalKeys.create({
 console.log(betaExternalKey.id);
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaExternalKey = await client.beta.organization.externalKeys.create({
+  provider_config: {
+    kms_arn: "arn:aws:kms:us-east-1:111122223333:key/abcd1234-5678-90ab-cdef-000011112222",
+    type: "aws"
+  }
+});
+
+console.log(betaExternalKey.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const betaExternalKey = await client.beta.organization.externalKeys.create({
+  provider_config: {
+    kms_arn: "arn:aws:kms:us-east-1:111122223333:key/abcd1234-5678-90ab-cdef-000011112222",
+    type: "aws"
+  }
+});
+
+console.log(betaExternalKey.id);
+```
+
 #### Example response (200)
 
 ```json
@@ -20829,6 +24644,32 @@ for await (const betaExternalKey of client.beta.organization.externalKeys.list()
 }
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+// Automatically fetches more pages as needed.
+for await (const betaExternalKey of client.beta.organization.externalKeys.list()) {
+  console.log(betaExternalKey.id);
+}
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+// Automatically fetches more pages as needed.
+for await (const betaExternalKey of client.beta.organization.externalKeys.list()) {
+  console.log(betaExternalKey.id);
+}
+```
+
 #### Example response (200)
 
 ```json
@@ -20891,6 +24732,34 @@ const betaExternalKey = await client.beta.organization.externalKeys.retrieve(
 console.log(betaExternalKey.id);
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaExternalKey = await client.beta.organization.externalKeys.retrieve(
+  "external_key_id"
+);
+
+console.log(betaExternalKey.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const betaExternalKey = await client.beta.organization.externalKeys.retrieve(
+  "external_key_id"
+);
+
+console.log(betaExternalKey.id);
+```
+
 #### Example response (200)
 
 ```json
@@ -20940,6 +24809,36 @@ import Anthropic from "@anthropic-ai/sdk";
 const client = new Anthropic({
   apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
 });
+
+const betaExternalKey = await client.beta.organization.externalKeys.update(
+  "external_key_id",
+  {}
+);
+
+console.log(betaExternalKey.id);
+```
+
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaExternalKey = await client.beta.organization.externalKeys.update(
+  "external_key_id",
+  {}
+);
+
+console.log(betaExternalKey.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
 
 const betaExternalKey = await client.beta.organization.externalKeys.update(
   "external_key_id",
@@ -21023,6 +24922,30 @@ const externalKey = await client.beta.organization.externalKeys.delete("external
 console.log(externalKey.id);
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const externalKey = await client.beta.organization.externalKeys.delete("external_key_id");
+
+console.log(externalKey.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const externalKey = await client.beta.organization.externalKeys.delete("external_key_id");
+
+console.log(externalKey.id);
+```
+
 #### Example response (200)
 
 ```json
@@ -21087,6 +25010,18 @@ import Anthropic from "@anthropic-ai/sdk";
 const client = new Anthropic({
   apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
 });
+
+const response = await client.beta.organization.externalKeys.validate("external_key_id");
+
+console.log(response.error);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
 
 const response = await client.beta.organization.externalKeys.validate("external_key_id");
 
@@ -23384,6 +27319,25 @@ const betaExternalStorage = await client.beta.organization.externalStorage.creat
 console.log(betaExternalStorage.id);
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaExternalStorage = await client.beta.organization.externalStorage.create({
+  provider_config: {
+    account_id: "111122223333",
+    bucket_name: "acme-safety-retention",
+    region: "us-east-1",
+    type: "aws"
+  }
+});
+
+console.log(betaExternalStorage.id);
+```
+
 #### Example response (200)
 
 ```json
@@ -23583,6 +27537,19 @@ for await (const betaExternalStorage of client.beta.organization.externalStorage
 }
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+// Automatically fetches more pages as needed.
+for await (const betaExternalStorage of client.beta.organization.externalStorage.list()) {
+  console.log(betaExternalStorage.id);
+}
+```
+
 #### Example response (200)
 
 ```json
@@ -23650,6 +27617,20 @@ const betaExternalStorage = await client.beta.organization.externalStorage.retri
 console.log(betaExternalStorage.id);
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaExternalStorage = await client.beta.organization.externalStorage.retrieve(
+  "external_storage_id"
+);
+
+console.log(betaExternalStorage.id);
+```
+
 #### Example response (200)
 
 ```json
@@ -23709,6 +27690,21 @@ import Anthropic from "@anthropic-ai/sdk";
 const client = new Anthropic({
   apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
 });
+
+const betaExternalStorage = await client.beta.organization.externalStorage.update(
+  "external_storage_id",
+  { display_name: "x" }
+);
+
+console.log(betaExternalStorage.id);
+```
+
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
 
 const betaExternalStorage = await client.beta.organization.externalStorage.update(
   "external_storage_id",
@@ -23795,6 +27791,20 @@ const betaDeletedExternalStorage = await client.beta.organization.externalStorag
 console.log(betaDeletedExternalStorage.id);
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaDeletedExternalStorage = await client.beta.organization.externalStorage.delete(
+  "external_storage_id"
+);
+
+console.log(betaDeletedExternalStorage.id);
+```
+
 #### Example response (200)
 
 ```json
@@ -23870,6 +27880,20 @@ import Anthropic from "@anthropic-ai/sdk";
 const client = new Anthropic({
   apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
 });
+
+const betaExternalStorage = await client.beta.organization.externalStorage.activate(
+  "external_storage_id"
+);
+
+console.log(betaExternalStorage.id);
+```
+
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
 
 const betaExternalStorage = await client.beta.organization.externalStorage.activate(
   "external_storage_id"
@@ -24754,6 +28778,32 @@ for await (const betaWorkspace of client.beta.organization.workspaces.list()) {
 }
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+// Automatically fetches more pages as needed.
+for await (const betaWorkspace of client.beta.organization.workspaces.list()) {
+  console.log(betaWorkspace.id);
+}
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+// Automatically fetches more pages as needed.
+for await (const betaWorkspace of client.beta.organization.workspaces.list()) {
+  console.log(betaWorkspace.id);
+}
+```
+
 #### Example response (200)
 
 ```json
@@ -24846,7 +28896,7 @@ interface BetaWorkspace {
   tags: Record<string, string>;
   /** ID of the user profile attached to the Workspace, or null if it has none. Every inference request through a Workspace that has a user profile must name that profile. */
   user_profile_id: string | null;
-  /** Where the Workspace's retained inference data and transcript copies go, and whether Anthropic's human review applies. Returned only to requests that send the `efs-2026-10-01` `anthropic-beta` value, and each member only to organizations enabled for it. */
+  /** Where the Workspace's retained inference data and transcript copies go, and whether Anthropic's human review applies. The API returns this object only if you send `efs-2026-10-01` in the `anthropic-beta` header. The object includes `safeguards_storage` even if your organization doesn't have External Storage enabled. Each of the object's other fields appears only if the corresponding feature is enabled. */
   inference_data_privacy?: BetaInferenceDataPrivacy; // beta header: efs-2026-10-01
 }
 ```
@@ -24866,7 +28916,7 @@ interface BetaDataResidency {
 interface BetaInferenceDataPrivacy {
   /** The Workspace's human review setting. Human review is off only while this is `disabled` and Anthropic's approval stands. */
   human_review?: BetaAnthropicHumanReview;
-  /** Where the data Anthropic's safeguards systems retain for the Workspace goes. `external` sends it to the External Storage that `external_storage_id` names. `internal` means no External Storage: it goes to Anthropic's storage or, on a cloud provider's platform, to that provider's storage. `none` means that the organization's zero data retention applies. A recent change may not have taken effect yet. */
+  /** Where the data Anthropic's safeguards systems retain for the Workspace goes. `external` sends it to the External Storage that `external_storage_id` names. `internal` means no External Storage: it goes to Anthropic's storage or, on a cloud provider's platform, to that provider's storage. `none` means that the organization's zero data retention applies, even if External Storage is still attached. A recent change may not have taken effect yet. */
   safeguards_storage?: BetaStorageMember;
   /** Where copies of the Workspace's transcripts and its cases (Anthropic's safety findings about those transcripts) go. `external` sends them to the External Storage that `external_storage_id` names. `internal` means no External Storage, so no copies are made. A recent change may not have taken effect yet. */
   transcripts_storage?: BetaStorageMember;
@@ -24911,6 +28961,34 @@ import Anthropic from "@anthropic-ai/sdk";
 const client = new Anthropic({
   apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
 });
+
+const betaWorkspace = await client.beta.organization.workspaces.create({
+  name: "Workspace Name"
+});
+
+console.log(betaWorkspace.id);
+```
+
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaWorkspace = await client.beta.organization.workspaces.create({
+  name: "Workspace Name"
+});
+
+console.log(betaWorkspace.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
 
 const betaWorkspace = await client.beta.organization.workspaces.create({
   name: "Workspace Name"
@@ -24967,7 +29045,7 @@ interface WorkspaceCreateParams {
   display_color?: string | null; // maxLength: 7, pattern: ^#[0-9A-Fa-f]{6}$
   /** ID of the customer-managed encryption key (CMEK) configuration to use for this Workspace. Setting this field requires CMEK to be enabled for your organization. When set, data stored for this Workspace is encrypted with the referenced key. Create key configurations with the External Keys API. On Claude Platform on AWS the value for an AWS KMS key is the key's ARN, and your organization's own key must be a single-Region key in the same Region as the Workspace. If that key is outside the Workspace's AWS account, it can be attached only by updating an active Workspace. On that platform the key is validated against this Workspace when it is attached, so a key-policy problem is reported as an error on this request. This field is write-once: once a key is attached to a Workspace it cannot be detached or replaced. To rotate key material, rotate the underlying key on your cloud KMS; the `external_key_id` stays the same. */
   external_key_id?: string | null;
-  /** Where the Workspace's retained inference data and transcript copies go, and whether Anthropic's human review applies. Requires `efs-2026-10-01` in the `anthropic-beta` header. The field can't be null. If you omit it, `human_review` defaults to `enabled`, and both `safeguards_storage` and `transcripts_storage` default to `internal`. With zero data retention, `safeguards_storage` defaults to `none` instead. An Admin API key can't set this field, because it doesn't belong to a user or a service account. Use an API key that belongs to one, or an OAuth token. */
+  /** Where the Workspace's retained inference data and transcript copies go, and whether Anthropic's human review applies. Requires `efs-2026-10-01` in the `anthropic-beta` header. The field can't be null. If you omit it, `human_review` defaults to `enabled`, and both `safeguards_storage` and `transcripts_storage` default to `internal`. With zero data retention, `safeguards_storage` defaults to `none` instead. To set this field, use an OAuth token or an API key that belongs to a user or a service account. An Admin API key can only set `safeguards_storage` to `none`, and only if the organization is on zero data retention and the change doesn't detach storage. */
   inference_data_privacy?: BetaInferenceDataPrivacyCreateParam | null; // beta header: efs-2026-10-01
   /** User-defined tags as string key-value pairs. Keys may not begin with `anthropic`. */
   tags?: Record<string, string> | null;
@@ -25134,6 +29212,30 @@ const betaWorkspace = await client.beta.organization.workspaces.retrieve("worksp
 console.log(betaWorkspace.id);
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaWorkspace = await client.beta.organization.workspaces.retrieve("workspace_id");
+
+console.log(betaWorkspace.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const betaWorkspace = await client.beta.organization.workspaces.retrieve("workspace_id");
+
+console.log(betaWorkspace.id);
+```
+
 #### Example response (200)
 
 ```json
@@ -25201,6 +29303,30 @@ const betaWorkspace = await client.beta.organization.workspaces.update("workspac
 console.log(betaWorkspace.id);
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaWorkspace = await client.beta.organization.workspaces.update("workspace_id", {});
+
+console.log(betaWorkspace.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const betaWorkspace = await client.beta.organization.workspaces.update("workspace_id", {});
+
+console.log(betaWorkspace.id);
+```
+
 #### Example response (200)
 
 ```json
@@ -25249,7 +29375,7 @@ interface WorkspaceUpdateParams {
   display_color?: string; // maxLength: 7, pattern: ^#[0-9A-Fa-f]{6}$
   /** ID of the customer-managed encryption key (CMEK) configuration to use for this Workspace. Setting this field requires CMEK to be enabled for your organization. When set, data stored for this Workspace is encrypted with the referenced key. Create key configurations with the External Keys API. On Claude Platform on AWS the value for an AWS KMS key is the key's ARN, and your organization's own key must be a single-Region key in the same Region as the Workspace. If that key is outside the Workspace's AWS account, it can be attached only by updating an active Workspace. On that platform the key is validated against this Workspace when it is attached, so a key-policy problem is reported as an error on this request. This field is write-once: once a key is attached to a Workspace it cannot be detached or replaced. To rotate key material, rotate the underlying key on your cloud KMS; the `external_key_id` stays the same. */
   external_key_id?: string;
-  /** Changes to where the Workspace's retained inference data and transcript copies go, and to whether Anthropic's human review applies. Requires the `efs-2026-10-01` `anthropic-beta` value. An omitted member is unchanged. Cannot be null. An Admin API key can't set this field, because it doesn't belong to a user or a service account. Use an API key that belongs to one, or an OAuth token. */
+  /** Changes to where the Workspace's retained inference data and transcript copies go, and to whether Anthropic's human review applies. Requires the `efs-2026-10-01` `anthropic-beta` value. An omitted member is unchanged. Cannot be null. To set this field, use an OAuth token or an API key that belongs to a user or a service account. An Admin API key can only set `safeguards_storage` to `none`, and only if the organization is on zero data retention and the change doesn't detach storage. */
   inference_data_privacy?: BetaInferenceDataPrivacyUpdateParam | null; // beta header: efs-2026-10-01
   /** Name of the Workspace. */
   name?: string; // minLength: 1, maxLength: 255
@@ -25413,6 +29539,30 @@ const betaWorkspace = await client.beta.organization.workspaces.archive("workspa
 console.log(betaWorkspace.id);
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaWorkspace = await client.beta.organization.workspaces.archive("workspace_id");
+
+console.log(betaWorkspace.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const betaWorkspace = await client.beta.organization.workspaces.archive("workspace_id");
+
+console.log(betaWorkspace.id);
+```
+
 #### Example response (200)
 
 ```json
@@ -25499,6 +29649,36 @@ import Anthropic from "@anthropic-ai/sdk";
 const client = new Anthropic({
   apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
 });
+
+// Automatically fetches more pages as needed.
+for await (const betaWorkspaceRateLimit of client.beta.organization.workspaces.rateLimits.list(
+  "workspace_id"
+)) {
+  console.log(betaWorkspaceRateLimit.rate_limit_id);
+}
+```
+
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+// Automatically fetches more pages as needed.
+for await (const betaWorkspaceRateLimit of client.beta.organization.workspaces.rateLimits.list(
+  "workspace_id"
+)) {
+  console.log(betaWorkspaceRateLimit.rate_limit_id);
+}
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
 
 // Automatically fetches more pages as needed.
 for await (const betaWorkspaceRateLimit of client.beta.organization.workspaces.rateLimits.list(
@@ -25672,6 +29852,21 @@ import Anthropic from "@anthropic-ai/sdk";
 const client = new Anthropic({
   apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
 });
+
+const betaWorkspaceRateLimit = await client.beta.organization.workspaces.rateLimits.update(
+  "rate_limit_id",
+  { workspace_id: "workspace_id", limits: [{ type: "fast_itpmca", value: 0 }] }
+);
+
+console.log(betaWorkspaceRateLimit.rate_limit_id);
+```
+
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
 
 const betaWorkspaceRateLimit = await client.beta.organization.workspaces.rateLimits.update(
   "rate_limit_id",
@@ -26425,6 +30620,32 @@ for await (const betaOrganizationRateLimit of client.beta.organization.rateLimit
 }
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+// Automatically fetches more pages as needed.
+for await (const betaOrganizationRateLimit of client.beta.organization.rateLimits.list()) {
+  console.log(betaOrganizationRateLimit.id);
+}
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+// Automatically fetches more pages as needed.
+for await (const betaOrganizationRateLimit of client.beta.organization.rateLimits.list()) {
+  console.log(betaOrganizationRateLimit.id);
+}
+```
+
 #### Example response (200)
 
 ```json
@@ -26524,6 +30745,18 @@ const betaComplianceSettings = await client.beta.organization.complianceSettings
 console.log(betaComplianceSettings.state);
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaComplianceSettings = await client.beta.organization.complianceSettings.retrieve();
+
+console.log(betaComplianceSettings.state);
+```
+
 #### Example response (200)
 
 ```json
@@ -26607,6 +30840,20 @@ import Anthropic from "@anthropic-ai/sdk";
 const client = new Anthropic({
   apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
 });
+
+const betaComplianceSettings = await client.beta.organization.complianceSettings.update({
+  state: { type: "enabled" }
+});
+
+console.log(betaComplianceSettings.state);
+```
+
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
 
 const betaComplianceSettings = await client.beta.organization.complianceSettings.update({
   state: { type: "enabled" }
@@ -28600,6 +32847,36 @@ for await (const betaAnalyticsUsageItem of client.beta.organization.analytics.us
 }
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+// Automatically fetches more pages as needed.
+for await (const betaAnalyticsUsageItem of client.beta.organization.analytics.usage.list({
+  starting_at: "2026-09-01T00:00:00Z"
+})) {
+  console.log(betaAnalyticsUsageItem.ending_at);
+}
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+// Automatically fetches more pages as needed.
+for await (const betaAnalyticsUsageItem of client.beta.organization.analytics.usage.list({
+  starting_at: "2026-09-01T00:00:00Z"
+})) {
+  console.log(betaAnalyticsUsageItem.ending_at);
+}
+```
+
 #### Example response (200)
 
 ```json
@@ -28688,7 +32965,7 @@ interface UsageListParams {
   context_windows?: Array<BetaAnalyticsContextWindow> | null; // query parameter, maxItems: 100
   /** Filter to usage incurred by Claude Managed Agents sessions that specific deployments started. Use `group_by[]=deployment_id` to break out per-deployment values. */
   deployment_ids?: Array<string> | null; // query parameter, maxItems: 100, beta header: analytics-usage-cost-2026-08-24
-  /** End of range, exclusive. Required when `time_bucket_width` is set. Without `time_bucket_width`, defaults to the earlier of now and `starting_at` + 31 days. The range may span at most 31 days. With `claude_project_id` or a tag in `group_by[]`, the limit can be lower and `ending_at` can be required: see the `claude_project_id` row field and `group_by[]`. */
+  /** End of range, exclusive. Required when `time_bucket_width` is set. Without `time_bucket_width`, defaults to the earlier of now and `starting_at` + 31 days. The range may span at most 31 days. With `claude_project_id` or a tag in `group_by[]`, the limit can be lower and `ending_at` can be required: see the `claude_project_id` row field and `group_by[]`. A `starting_at` or `ending_at` in the last second of a minute, such as 23:59:59, counts as the start of the next minute. */
   ending_at?: string | null; // query parameter, format: date-time
   /** Filter to usage incurred by Claude Managed Agents sessions that ran in specific environments. Use `group_by[]=environment_id` to break out per-environment values. */
   environment_ids?: Array<string> | null; // query parameter, maxItems: 100, beta header: analytics-usage-cost-2026-08-24
@@ -28856,11 +33133,11 @@ type BetaAnalyticsUsageCostInferenceGeo = "global" | "us";
 interface BetaAnalyticsReportUserActor {
   /** Actor type. Always `"user_actor"`. */
   type: "user_actor";
-  /** True when the account has been deleted, or when the user is no longer a member of the organization or its associated organizations (for example, their membership was removed or they were deprovisioned via your identity provider). `email_address` stays populated for removed users and is null when the account has been deleted. `name` follows the rules described on that field. The `user_id` is still populated for reconciliation. */
+  /** True when the account has been deleted, or when the user is no longer a member of the organization or its associated organizations (for example, their membership was removed or they were deprovisioned via your identity provider). `email_address` and `name` follow the rules described on those fields. The `user_id` is still populated for reconciliation. */
   deleted: boolean;
-  /** The user's current email address, including for users who are no longer members of the organization. Null when the account has been deleted and for system-minted service accounts. */
+  /** The user's current email address, including for most users who are no longer members of the organization. Null when the account has been deleted and for system-minted service accounts. Can also be withheld (null) for a user who is no longer a member. */
   email_address: string | null;
-  /** The user's current full name. Null when the user has not set one. `"Deleted User"` when the account has been deleted, or when the user is no longer a member and the organization hides removed users' names. */
+  /** The user's current full name. `"Deleted User"` when the account has been deleted, or when the user is no longer a member and the organization hides removed users' names. Otherwise null when the user has not set one, or when `email_address` is withheld. */
   name: string | null;
   /** Tagged user ID. */
   user_id: string;
@@ -28956,6 +33233,36 @@ for await (const betaAnalyticsCostItem of client.beta.organization.analytics.cos
 }
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+// Automatically fetches more pages as needed.
+for await (const betaAnalyticsCostItem of client.beta.organization.analytics.cost.list({
+  starting_at: "2026-09-01T00:00:00Z"
+})) {
+  console.log(betaAnalyticsCostItem.cost);
+}
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+// Automatically fetches more pages as needed.
+for await (const betaAnalyticsCostItem of client.beta.organization.analytics.cost.list({
+  starting_at: "2026-09-01T00:00:00Z"
+})) {
+  console.log(betaAnalyticsCostItem.cost);
+}
+```
+
 #### Example response (200)
 
 ```json
@@ -29038,7 +33345,7 @@ interface CostListParams {
   context_windows?: Array<BetaAnalyticsContextWindow> | null; // query parameter, maxItems: 100
   /** Filter to usage incurred by Claude Managed Agents sessions that specific deployments started. Use `group_by[]=deployment_id` to break out per-deployment values. */
   deployment_ids?: Array<string> | null; // query parameter, maxItems: 100, beta header: analytics-usage-cost-2026-08-24
-  /** End of range, exclusive. Required when `time_bucket_width` is set. Without `time_bucket_width`, defaults to the earlier of now and `starting_at` + 31 days. The range may span at most 31 days. With `claude_project_id` or a tag in `group_by[]`, the limit can be lower and `ending_at` can be required: see the `claude_project_id` row field and `group_by[]`. */
+  /** End of range, exclusive. Required when `time_bucket_width` is set. Without `time_bucket_width`, defaults to the earlier of now and `starting_at` + 31 days. The range may span at most 31 days. With `claude_project_id` or a tag in `group_by[]`, the limit can be lower and `ending_at` can be required: see the `claude_project_id` row field and `group_by[]`. A `starting_at` or `ending_at` in the last second of a minute, such as 23:59:59, counts as the start of the next minute. */
   ending_at?: string | null; // query parameter, format: date-time
   /** Filter to usage incurred by Claude Managed Agents sessions that ran in specific environments. Use `group_by[]=environment_id` to break out per-environment values. */
   environment_ids?: Array<string> | null; // query parameter, maxItems: 100, beta header: analytics-usage-cost-2026-08-24
@@ -29264,7 +33571,7 @@ interface UsageReportListParams {
   claude_tag_user_ids?: Array<string> | null; // query parameter, maxItems: 100
   /** Filter to specific context-window pricing tiers. Use `group_by[]=context_window` to break out per-tier values. */
   context_windows?: Array<BetaAnalyticsContextWindow> | null; // query parameter, maxItems: 100
-  /** End of range, exclusive. When omitted, defaults to the earlier of now and `starting_at` + 31 days. The range may span at most 31 days. */
+  /** End of range, exclusive. When omitted, defaults to the earlier of now and `starting_at` + 31 days. The range may span at most 31 days. A `starting_at` or `ending_at` in the last second of a minute, such as 23:59:59, counts as the start of the next minute. */
   ending_at?: string | null; // query parameter, format: date-time
   /** Dimensions to break each time bucket out by. Defaults to no grouping (one total per bucket). Each bucket reports at most its top 100 groups; a group beyond that cap has no row in that bucket (there is no remainder row), so grouped buckets are not exhaustive when a dimension has more than 100 distinct values. */
   group_by?: Array<"claude_tag_category" | "claude_tag_user_id" | "context_window" | "inference_geo" | "model" | "product" | "rbac_group_id" | "slack_channel_id" | "speed"> | null; // query parameter, maxItems: 100
@@ -29422,7 +33729,7 @@ for await (const betaAnalyticsUsageUsersItem of client.beta.organization.analyti
 interface UserUsageReportListParams {
   /** Start of range, inclusive. RFC 3339 tz-aware. Must be no earlier than 2026-01-01T00:00:00Z and, on the first page, on a UTC day no more than 456 days before the current UTC day. */
   starting_at: string; // query parameter, format: date-time
-  /** Time-bucket granularity. When set, each row's `starting_at` and `ending_at` are populated and one actor may span several rows (one per time bucket with usage). The time bucket counts toward `limit`, so one page can return multiple rows for the same actor. `ending_at` is required when `bucket_width` is set, and with `bucket_width="1m"` the range may span at most 24 hours. When omitted, each row aggregates the full `[starting_at, ending_at)` range. */
+  /** Time-bucket granularity. When set, each row's `starting_at` and `ending_at` are populated and one actor may span several rows (one per time bucket with usage). The time bucket counts toward `limit`, so one page can return multiple rows for the same actor. `ending_at` is required when `bucket_width` is set, and with `bucket_width="1m"` the range may span at most 24 hours. When omitted, each row aggregates the requested range with `starting_at` and `ending_at` each rounded down to the hour. */
   bucket_width?: "1d" | "1h" | "1m" | null; // query parameter
   /** Filter to Claude Tag (Claude in Slack) usage in specific spend categories. Usage with no category never matches. Use `group_by[]=claude_tag_category` to break out per-category values. */
   claude_tag_categories?: Array<BetaAnalyticsClaudeTagCategory> | null; // query parameter, maxItems: 100
@@ -29430,7 +33737,7 @@ interface UserUsageReportListParams {
   claude_tag_user_ids?: Array<string> | null; // query parameter, maxItems: 100
   /** Filter to specific context-window pricing tiers. Use `group_by[]=context_window` to break out per-tier values. */
   context_windows?: Array<BetaAnalyticsContextWindow> | null; // query parameter, maxItems: 100
-  /** End of range, exclusive. When omitted, defaults to the earlier of now and `starting_at` + 31 days. The range may span at most 31 days. */
+  /** End of range, exclusive. When omitted, defaults to the earlier of now and `starting_at` + 31 days. The range may span at most 31 days. A `starting_at` or `ending_at` in the last second of a minute, such as 23:59:59, counts as the start of the next minute. */
   ending_at?: string | null; // query parameter, format: date-time
   /** If true, omit rows for users who are deleted (`deleted: true`). A page may contain fewer than `limit` rows; use `has_more` and `next_page` to paginate as usual. */
   exclude_deleted_users?: boolean; // query parameter
@@ -29497,7 +33804,7 @@ interface BetaAnalyticsUsageUsersItem {
   slack_channel_id: string | null;
   /** Inference speed mode of the usage or cost: `fast` or `standard`. Null unless `speed` is in `group_by[]`. */
   speed: "fast" | "standard" | null;
-  /** Start of the row's UTC time bucket (inclusive), as an RFC 3339 timestamp. Null unless `bucket_width` is set; without `bucket_width`, each row aggregates the full requested range. */
+  /** Start of the row's UTC time bucket (inclusive), as an RFC 3339 timestamp. Null unless `bucket_width` is set; without `bucket_width`, each row aggregates the requested range with `starting_at` and `ending_at` each rounded down to the hour. */
   starting_at: string | null; // format: date-time
   /** Total token count across all token types. This is the value the default `order_by` (`total_tokens`) sorts on. */
   total_tokens: number;
@@ -29512,11 +33819,11 @@ interface BetaAnalyticsUsageUsersItem {
 interface BetaAnalyticsUserActor {
   /** Actor type. Always `"user_actor"`. */
   type: "user_actor";
-  /** True when the account has been deleted, or when the user is no longer a member of the organization or its associated organizations (for example, their membership was removed or they were deprovisioned via your identity provider). `email_address` stays populated for removed users and is null when the account has been deleted. `name` follows the rules described on that field. The `user_id` is still populated for reconciliation. */
+  /** True when the account has been deleted, or when the user is no longer a member of the organization or its associated organizations (for example, their membership was removed or they were deprovisioned via your identity provider). `email_address` and `name` follow the rules described on those fields. The `user_id` is still populated for reconciliation. */
   deleted: boolean;
-  /** The user's email address, including for users who are no longer members of the organization or its associated organizations. Null when the account has been deleted (check `deleted`) and for system-minted service accounts, which have no person's mailbox behind them (check `name`). */
+  /** The user's email address, including for most users who are no longer members of the organization or its associated organizations. Null when the account has been deleted and for system-minted service accounts, which have no person's mailbox behind them (check `name`). Can also be withheld (null) for a user who is no longer a member. */
   email_address: string | null;
-  /** The user's full name. Null when the user has not set a name. Returns `"Deleted User"` when the account itself has been deleted, or when the user is no longer a member of the organization or its associated organizations and the organization has chosen to hide the names of removed users. Otherwise, the name stays populated for removed users. Rows for system-minted service accounts render the service name (for example, `"Claude Security"`) or null. */
+  /** The user's full name. Null when the user has not set a name. Returns `"Deleted User"` when the account itself has been deleted, or when the user is no longer a member of the organization or its associated organizations and the organization has chosen to hide the names of removed users. Otherwise, the name stays populated for removed users, unless `email_address` is withheld. The name is then null too. Rows for system-minted service accounts render the service name (for example, `"Claude Security"`) or null. */
   name: string | null;
   /** Tagged user ID. */
   user_id: string;
@@ -29603,7 +33910,7 @@ interface CostReportListParams {
   claude_tag_user_ids?: Array<string> | null; // query parameter, maxItems: 100
   /** Filter to specific context-window pricing tiers. Use `group_by[]=context_window` to break out per-tier values. */
   context_windows?: Array<BetaAnalyticsContextWindow> | null; // query parameter, maxItems: 100
-  /** End of range, exclusive. When omitted, defaults to the earlier of now and `starting_at` + 31 days. The range may span at most 31 days. */
+  /** End of range, exclusive. When omitted, defaults to the earlier of now and `starting_at` + 31 days. The range may span at most 31 days. A `starting_at` or `ending_at` in the last second of a minute, such as 23:59:59, counts as the start of the next minute. */
   ending_at?: string | null; // query parameter, format: date-time
   /** Dimensions to break each time bucket out by. Defaults to no grouping (one total per bucket). Each bucket reports at most its top 100 groups; a group beyond that cap has no row in that bucket (there is no remainder row), so grouped buckets are not exhaustive when a dimension has more than 100 distinct values. */
   group_by?: Array<"claude_tag_category" | "claude_tag_user_id" | "context_window" | "cost_type" | "inference_geo" | "model" | "product" | "rbac_group_id" | "slack_channel_id" | "speed" | "token_type"> | null; // query parameter, maxItems: 100
@@ -29755,7 +34062,7 @@ for await (const betaAnalyticsCostUsersItem of client.beta.organization.analytic
 interface UserCostReportListParams {
   /** Start of range, inclusive. RFC 3339 tz-aware. Must be no earlier than 2026-01-01T00:00:00Z and, on the first page, on a UTC day no more than 456 days before the current UTC day. */
   starting_at: string; // query parameter, format: date-time
-  /** Time-bucket granularity. When set, each row's `starting_at` and `ending_at` are populated and one actor may span several rows (one per time bucket with usage). The time bucket counts toward `limit`, so one page can return multiple rows for the same actor. `ending_at` is required when `bucket_width` is set, and with `bucket_width="1m"` the range may span at most 24 hours. When omitted, each row aggregates the full `[starting_at, ending_at)` range. */
+  /** Time-bucket granularity. When set, each row's `starting_at` and `ending_at` are populated and one actor may span several rows (one per time bucket with usage). The time bucket counts toward `limit`, so one page can return multiple rows for the same actor. `ending_at` is required when `bucket_width` is set, and with `bucket_width="1m"` the range may span at most 24 hours. When omitted, each row aggregates the requested range with `starting_at` and `ending_at` each rounded down to the hour. */
   bucket_width?: "1d" | "1h" | "1m" | null; // query parameter
   /** Filter to Claude Tag (Claude in Slack) usage in specific spend categories. Usage with no category never matches. Use `group_by[]=claude_tag_category` to break out per-category values. */
   claude_tag_categories?: Array<BetaAnalyticsClaudeTagCategory> | null; // query parameter, maxItems: 100
@@ -29763,7 +34070,7 @@ interface UserCostReportListParams {
   claude_tag_user_ids?: Array<string> | null; // query parameter, maxItems: 100
   /** Filter to specific context-window pricing tiers. Use `group_by[]=context_window` to break out per-tier values. */
   context_windows?: Array<BetaAnalyticsContextWindow> | null; // query parameter, maxItems: 100
-  /** End of range, exclusive. When omitted, defaults to the earlier of now and `starting_at` + 31 days. The range may span at most 31 days. */
+  /** End of range, exclusive. When omitted, defaults to the earlier of now and `starting_at` + 31 days. The range may span at most 31 days. A `starting_at` or `ending_at` in the last second of a minute, such as 23:59:59, counts as the start of the next minute. */
   ending_at?: string | null; // query parameter, format: date-time
   /** If true, omit rows for users who are deleted (`deleted: true`). A page may contain fewer than `limit` rows; use `has_more` and `next_page` to paginate as usual. */
   exclude_deleted_users?: boolean; // query parameter
@@ -29830,7 +34137,7 @@ interface BetaAnalyticsCostUsersItem {
   slack_channel_id: string | null;
   /** Inference speed mode of the usage or cost: `fast` or `standard`. Null unless `speed` is in `group_by[]`. */
   speed: "fast" | "standard" | null;
-  /** Start of the row's UTC time bucket (inclusive), as an RFC 3339 timestamp. Null unless `bucket_width` is set; without `bucket_width`, each row aggregates the full requested range. */
+  /** Start of the row's UTC time bucket (inclusive), as an RFC 3339 timestamp. Null unless `bucket_width` is set; without `bucket_width`, each row aggregates the requested range with `starting_at` and `ending_at` each rounded down to the hour. */
   starting_at: string | null; // format: date-time
   /** Token type when `cost_type` is `tokens`; null otherwise. */
   token_type: BetaAnalyticsTokenType | null;
@@ -35195,6 +39502,36 @@ const betaTelemetryDestination = await client.beta.organization.telemetryDestina
 console.log(betaTelemetryDestination.id);
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaTelemetryDestination = await client.beta.organization.telemetryDestinations.create({
+  endpoint_url: "https://gateway.example.com",
+  workspaces: { type: "all" }
+});
+
+console.log(betaTelemetryDestination.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const betaTelemetryDestination = await client.beta.organization.telemetryDestinations.create({
+  endpoint_url: "https://gateway.example.com",
+  workspaces: { type: "all" }
+});
+
+console.log(betaTelemetryDestination.id);
+```
+
 #### Example response (200)
 
 ```json
@@ -35422,6 +39759,32 @@ for await (const betaTelemetryDestination of client.beta.organization.telemetryD
 }
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+// Automatically fetches more pages as needed.
+for await (const betaTelemetryDestination of client.beta.organization.telemetryDestinations.list()) {
+  console.log(betaTelemetryDestination.id);
+}
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+// Automatically fetches more pages as needed.
+for await (const betaTelemetryDestination of client.beta.organization.telemetryDestinations.list()) {
+  console.log(betaTelemetryDestination.id);
+}
+```
+
 #### Example response (200)
 
 ```json
@@ -35502,6 +39865,34 @@ const betaTelemetryDestination = await client.beta.organization.telemetryDestina
 console.log(betaTelemetryDestination.id);
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaTelemetryDestination = await client.beta.organization.telemetryDestinations.retrieve(
+  "destination_id"
+);
+
+console.log(betaTelemetryDestination.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const betaTelemetryDestination = await client.beta.organization.telemetryDestinations.retrieve(
+  "destination_id"
+);
+
+console.log(betaTelemetryDestination.id);
+```
+
 #### Example response (200)
 
 ```json
@@ -35570,6 +39961,36 @@ import Anthropic from "@anthropic-ai/sdk";
 const client = new Anthropic({
   apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
 });
+
+const betaTelemetryDestination = await client.beta.organization.telemetryDestinations.update(
+  "destination_id",
+  {}
+);
+
+console.log(betaTelemetryDestination.id);
+```
+
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaTelemetryDestination = await client.beta.organization.telemetryDestinations.update(
+  "destination_id",
+  {}
+);
+
+console.log(betaTelemetryDestination.id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
 
 const betaTelemetryDestination = await client.beta.organization.telemetryDestinations.update(
   "destination_id",
@@ -35680,6 +40101,32 @@ const betaDeletedTelemetryDestination =
 console.log(betaDeletedTelemetryDestination.telemetry_destination_id);
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaDeletedTelemetryDestination =
+  await client.beta.organization.telemetryDestinations.delete("destination_id");
+
+console.log(betaDeletedTelemetryDestination.telemetry_destination_id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const betaDeletedTelemetryDestination =
+  await client.beta.organization.telemetryDestinations.delete("destination_id");
+
+console.log(betaDeletedTelemetryDestination.telemetry_destination_id);
+```
+
 #### Example response (200)
 
 ```json
@@ -35727,6 +40174,32 @@ import Anthropic from "@anthropic-ai/sdk";
 const client = new Anthropic({
   apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
 });
+
+const betaTelemetryDestinationTestResponse =
+  await client.beta.organization.telemetryDestinations.test("destination_id");
+
+console.log(betaTelemetryDestinationTestResponse.result);
+```
+
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaTelemetryDestinationTestResponse =
+  await client.beta.organization.telemetryDestinations.test("destination_id");
+
+console.log(betaTelemetryDestinationTestResponse.result);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
 
 const betaTelemetryDestinationTestResponse =
   await client.beta.organization.telemetryDestinations.test("destination_id");
@@ -35816,6 +40289,36 @@ for await (const betaTelemetryDestinationWorkspace of client.beta.organization.t
 }
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+// Automatically fetches more pages as needed.
+for await (const betaTelemetryDestinationWorkspace of client.beta.organization.telemetryDestinations.workspaces.list(
+  "destination_id"
+)) {
+  console.log(betaTelemetryDestinationWorkspace.telemetry_destination_id);
+}
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+// Automatically fetches more pages as needed.
+for await (const betaTelemetryDestinationWorkspace of client.beta.organization.telemetryDestinations.workspaces.list(
+  "destination_id"
+)) {
+  console.log(betaTelemetryDestinationWorkspace.telemetry_destination_id);
+}
+```
+
 #### Example response (200)
 
 ```json
@@ -35893,6 +40396,36 @@ const betaTelemetryDestinationWorkspace =
 console.log(betaTelemetryDestinationWorkspace.telemetry_destination_id);
 ```
 
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaTelemetryDestinationWorkspace =
+  await client.beta.organization.telemetryDestinations.workspaces.add("workspace_id", {
+    destination_id: "destination_id"
+  });
+
+console.log(betaTelemetryDestinationWorkspace.telemetry_destination_id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const betaTelemetryDestinationWorkspace =
+  await client.beta.organization.telemetryDestinations.workspaces.add("workspace_id", {
+    destination_id: "destination_id"
+  });
+
+console.log(betaTelemetryDestinationWorkspace.telemetry_destination_id);
+```
+
 #### Example response (200)
 
 ```json
@@ -35939,6 +40472,36 @@ import Anthropic from "@anthropic-ai/sdk";
 const client = new Anthropic({
   apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
 });
+
+const betaDeletedTelemetryDestinationWorkspace =
+  await client.beta.organization.telemetryDestinations.workspaces.remove("workspace_id", {
+    destination_id: "destination_id"
+  });
+
+console.log(betaDeletedTelemetryDestinationWorkspace.telemetry_destination_id);
+```
+
+#### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaDeletedTelemetryDestinationWorkspace =
+  await client.beta.organization.telemetryDestinations.workspaces.remove("workspace_id", {
+    destination_id: "destination_id"
+  });
+
+console.log(betaDeletedTelemetryDestinationWorkspace.telemetry_destination_id);
+```
+
+#### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
 
 const betaDeletedTelemetryDestinationWorkspace =
   await client.beta.organization.telemetryDestinations.workspaces.remove("workspace_id", {
@@ -38896,16 +43459,16 @@ interface BundleListParams {
 #### Returns
 
 ```ts
-/** A named set of access that Claude can use in a Slack channel or a Slack workspace: connectors, Plugins, repositories and credentials. Created and edited in claude.ai; this API also changes its instructions, Plugins and repositories. */
+/** A named set of access that Claude can use in a Slack channel or a Slack workspace: connectors, Plugins, repositories, credentials, and domains. You can create and edit a Bundle in claude.ai or through this API. You can change its connectors or delete the Bundle only in claude.ai. */
 interface BetaClaudeTagBundle {
   type: "bundle";
   /** The Bundle's identifier. Starts with `capp_`. */
   id: string;
   /** Time the Bundle was created. */
   created_at: string; // format: date-time
-  /** What the Bundle is for. Null when it has none. Read-only. */
+  /** What the Bundle is for. Null when it has none. */
   description: string | null;
-  /** The Bundle's name. Always set. Read-only. */
+  /** The Bundle's name. Always set. */
   display_name: string;
   /** Instructions for Claude, added to the instructions of every session that can use the Bundle. Null when it has none. */
   instructions: string | null;
@@ -38934,13 +43497,102 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
   The credential is not a scoped API key that is bound at the organization level.
 
+### Create Bundle
+
+- Signature: `client.beta.organization.claudeTag.bundles.create(params: BundleCreateParams, options?: RequestOptions): BetaClaudeTagBundle`
+- Endpoint: `POST /v1/organizations/claude_tag/bundles`
+- Beta header: `anthropic-beta: experimental-claude-tag-2026-10-21`
+
+Create a Bundle. The new Bundle grants nothing and is not attached to anything. Two Bundles can have the same `display_name`, so sending the request again creates a second Bundle. After a timeout or a 5xx error, wait briefly, then list the Bundles before you send the request again. The request returns 400 if the organization already has 400 or more Bundles.
+
+#### Example request
+
+```ts
+import Anthropic from "@anthropic-ai/sdk";
+
+const client = new Anthropic({
+  apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
+});
+
+const betaClaudeTagBundle = await client.beta.organization.claudeTag.bundles.create({
+  display_name: "display_name"
+});
+
+console.log(betaClaudeTagBundle.id);
+```
+
+#### Example response (200)
+
+```json
+{
+  "id": "id",
+  "created_at": "2019-12-27T18:11:19.117Z",
+  "description": "description",
+  "display_name": "display_name",
+  "instructions": "instructions",
+  "type": "bundle",
+  "updated_at": "2019-12-27T18:11:19.117Z"
+}
+```
+
+#### Parameters
+
+```ts
+interface BundleCreateParams {
+  /** The Bundle's name: a single line of up to 200 bytes (UTF-8) that is not blank. Another Bundle can have the same name. */
+  display_name: string;
+  /** What the Bundle is for, up to 2,000 bytes (UTF-8). Leading and trailing white space is removed. If null or blank, the Bundle has no description. */
+  description?: string | null;
+  /** Instructions for Claude, up to 10,000 bytes (UTF-8), added to the instructions of every session that can use the Bundle. If null or empty, the Bundle has no instructions. */
+  instructions?: string | null;
+  /** This endpoint is in beta: requests must send `experimental-claude-tag-2026-10-21` in this header. */
+  betas?: Array<AnthropicBeta>; // header parameter
+}
+```
+
+#### Errors
+
+Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=typescript).
+
+- `BetaBundleLimitExceededError` (HTTP status 400, error code `bundle_limit_exceeded`)
+
+  The organization has reached the limit on Bundles.
+
+- `BetaCMEKNotRuledOutError` (HTTP status 400, error code `cmek_not_ruled_out`)
+
+  The request is not supported for an organization that may use customer-managed encryption keys.
+
+- `BetaCMEKOperationUnsupportedError` (HTTP status 400, error code `cmek_operation_unsupported`)
+
+  The request is not supported for an organization that uses customer-managed encryption keys.
+
+- `BetaAPIKeyScopeMissingError` (HTTP status 403, error code `api_key_scope_missing`)
+
+  The API key lacks the scope the request needs: `read:claude_tag` for a read, `write:claude_tag` for a change.
+
+- `BetaClaudeTagWritesNotEnabledError` (HTTP status 403, error code `claude_tag_writes_not_enabled`)
+
+  Changes through the Claude Tag API are not enabled for the organization.
+
+- `BetaComplianceConfigurationRestrictedError` (HTTP status 403, error code `compliance_configuration_restricted`)
+
+  The organization's compliance configuration does not let Claude Tag store anything new.
+
+- `BetaOrganizationLevelScopedAPIKeyRequiredError` (HTTP status 403, error code `organization_level_scoped_api_key_required`)
+
+  The credential is not a scoped API key that is bound at the organization level.
+
+- `BetaRemoteSessionsNotEnabledError` (HTTP status 403, error code `remote_sessions_not_enabled`)
+
+  Remote sessions are not enabled for the organization.
+
 ### Get Bundle
 
 - Signature: `client.beta.organization.claudeTag.bundles.retrieve(bundleID: string, params?: BundleRetrieveParams, options?: RequestOptions): BetaClaudeTagBundle`
 - Endpoint: `GET /v1/organizations/claude_tag/bundles/{bundle_id}`
 - Beta header: `anthropic-beta: experimental-claude-tag-2026-10-21`
 
-Get one Bundle. What the Bundle grants is not returned. Get Bundle Plugins and Get Bundle Repositories return its Plugins and repositories.
+Get one Bundle. What the Bundle grants is not returned. Get Bundle Plugins, Get Bundle Repositories, List Bundle Credentials, and List Bundle Domains return its Plugins, repositories, credentials (without any secret), and domains.
 
 #### Example request
 
@@ -39010,7 +43662,7 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 - Endpoint: `POST /v1/organizations/claude_tag/bundles/{bundle_id}`
 - Beta header: `anthropic-beta: experimental-claude-tag-2026-10-21`
 
-Change a Bundle's instructions. The update is partial: a field left out is unchanged, and `instructions` sent as null or as an empty string clears them. The later of two updates wins. Sessions that start after the change use the new instructions; sessions already running keep the ones they started with. Some Bundles are managed in claude.ai, and an update of one returns 400.
+Change a Bundle's name, description, or instructions. The update is partial: a field left out is unchanged. To clear `description` or `instructions`, send null or an empty string. The later of two updates wins. Sessions that start after the change use the new instructions; sessions already running keep the ones they started with. Some Bundles are managed in claude.ai, and an update of one returns 400.
 
 #### Example request
 
@@ -39050,6 +43702,10 @@ console.log(betaClaudeTagBundle.id);
 bundleID: string; // path parameter
 
 interface BundleUpdateParams {
+  /** What the Bundle is for, up to 2,000 bytes (UTF-8). Leading and trailing white space is removed. Null or blank clears it. */
+  description?: string | null; // beta header: experimental-claude-tag-2026-10-21
+  /** The Bundle's name: a single line of up to 200 bytes (UTF-8) that is not blank. Another Bundle can have the same name. */
+  display_name?: string; // beta header: experimental-claude-tag-2026-10-21
   /** Instructions for Claude, up to 10,000 bytes (UTF-8), added to the instructions of every session that can use the Bundle. Null or an empty string clears them. */
   instructions?: string | null;
   /** This endpoint is in beta: requests must send `experimental-claude-tag-2026-10-21` in this header. */
@@ -39069,6 +43725,14 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
   This Bundle is managed in claude.ai and can't be changed through the API.
 
+- `BetaCMEKNotRuledOutError` (HTTP status 400, error code `cmek_not_ruled_out`)
+
+  The request is not supported for an organization that may use customer-managed encryption keys.
+
+- `BetaCMEKOperationUnsupportedError` (HTTP status 400, error code `cmek_operation_unsupported`)
+
+  The request is not supported for an organization that uses customer-managed encryption keys.
+
 - `BetaAPIKeyScopeMissingError` (HTTP status 403, error code `api_key_scope_missing`)
 
   The API key lacks the scope the request needs: `read:claude_tag` for a read, `write:claude_tag` for a change.
@@ -39084,6 +43748,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 - `BetaOrganizationLevelScopedAPIKeyRequiredError` (HTTP status 403, error code `organization_level_scoped_api_key_required`)
 
   The credential is not a scoped API key that is bound at the organization level.
+
+- `BetaRemoteSessionsNotEnabledError` (HTTP status 403, error code `remote_sessions_not_enabled`)
+
+  Remote sessions are not enabled for the organization.
 
 - `BetaSlackChannelSetUpSettingsConflictError` (HTTP status 409, error code `slack_channel_set_up_settings_conflict`)
 
@@ -39484,6 +44152,1439 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 - `BetaRemoteSessionsNotEnabledError` (HTTP status 403, error code `remote_sessions_not_enabled`)
 
   Remote sessions are not enabled for the organization.
+
+- `BetaSlackChannelSetUpSettingsConflictError` (HTTP status 409, error code `slack_channel_set_up_settings_conflict`)
+
+  The request set the channel up, and something else then changed the channel or removed it. Nothing of `settings` was stored.
+
+## Beta › Organization › Claude Tag › Bundles › Credentials
+
+### List Bundle Credentials
+
+- Signature: `client.beta.organization.claudeTag.bundles.credentials.list(bundleID: string, params?: CredentialListParams, options?: RequestOptions): PageCursor<BetaClaudeTagBundleCredential>`
+- Endpoint: `GET /v1/organizations/claude_tag/bundles/{bundle_id}/credentials`
+- Beta header: `anthropic-beta: experimental-claude-tag-2026-10-21`
+
+List the credentials a Bundle holds, newest first by `created_at`. No secret is returned.
+
+#### Example request
+
+```ts
+import Anthropic from "@anthropic-ai/sdk";
+
+const client = new Anthropic({
+  apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
+});
+
+// Automatically fetches more pages as needed.
+for await (const betaClaudeTagBundleCredential of client.beta.organization.claudeTag.bundles.credentials.list(
+  "capp_011CZkZjLP1cWxj5EtMmdgbq"
+)) {
+  console.log(betaClaudeTagBundleCredential.id);
+}
+```
+
+#### Example response (200)
+
+```json
+{
+  "data": [
+    {
+      "id": "apc_01SvpyRQK3nN6eH9uhRA7n1q",
+      "allowed_hosts": [
+        "api.example.com"
+      ],
+      "auth": {
+        "headers": [
+          {
+            "name": "Authorization"
+          }
+        ],
+        "type": "bearer"
+      },
+      "bundle_id": "capp_011CZkZjLP1cWxj5EtMmdgbq",
+      "created_at": "2026-12-09T18:00:00Z",
+      "display_name": "Internal billing API",
+      "last_used_at": null,
+      "path_prefixes": [
+        "/api/v1/"
+      ],
+      "read_only": false,
+      "type": "bundle_credential",
+      "updated_at": "2026-12-09T18:00:00Z"
+    }
+  ],
+  "next_page": "next_page"
+}
+```
+
+#### Parameters
+
+```ts
+/** The Bundle's identifier, starting with `capp_`. */
+bundleID: string; // path parameter
+
+interface CredentialListParams {
+  /** Number of items to return per page, between 1 and 100. Defaults to 20. */
+  limit?: number; // query parameter, format: int32
+  /** Opaque cursor from a previous response's `next_page`. */
+  page?: string; // query parameter
+  /** This endpoint is in beta: requests must send `experimental-claude-tag-2026-10-21` in this header. */
+  betas?: Array<AnthropicBeta>; // header parameter
+}
+```
+
+#### Returns
+
+```ts
+/** A secret a Bundle holds for an outside service. Claude Tag adds it to the requests that a session sends to that service, and does not give it to the session. */
+interface BetaClaudeTagBundleCredential {
+  type: "bundle_credential";
+  /** The credential's identifier. Starts with `apc_`. */
+  id: string;
+  /** The hosts the credential is sent to. An entry is a hostname, or `*.` followed by a domain, which covers the hosts under that domain and not the domain itself. Never empty. */
+  allowed_hosts: Array<string>;
+  /** How the credential authenticates. */
+  auth: BetaClaudeTagBundleCredentialAuth;
+  /** The Bundle's identifier. Starts with `capp_`. */
+  bundle_id: string;
+  /** Time the credential was created. */
+  created_at: string; // format: date-time
+  /** The credential's name. Always set. */
+  display_name: string;
+  /** Time the credential was last sent. Null when it never was. It can trail the last use. */
+  last_used_at: string | null; // format: date-time
+  /** The starts of the paths the credential is sent to. Empty when every path is allowed. Null when `read_only` is true. */
+  path_prefixes: Array<string> | null;
+  /** True when this API cannot update or delete the credential. A person changes it in claude.ai. */
+  read_only: boolean;
+  /** Time of the last change to the credential. */
+  updated_at: string; // format: date-time
+}
+```
+
+#### Errors
+
+Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=typescript).
+
+- `BetaAPIKeyScopeMissingError` (HTTP status 403, error code `api_key_scope_missing`)
+
+  The API key lacks the scope the request needs: `read:claude_tag` for a read, `write:claude_tag` for a change.
+
+- `BetaClaudeTagWritesNotEnabledError` (HTTP status 403, error code `claude_tag_writes_not_enabled`)
+
+  Changes through the Claude Tag API are not enabled for the organization.
+
+- `BetaComplianceConfigurationRestrictedError` (HTTP status 403, error code `compliance_configuration_restricted`)
+
+  The organization's compliance configuration does not let Claude Tag store anything new.
+
+- `BetaOrganizationLevelScopedAPIKeyRequiredError` (HTTP status 403, error code `organization_level_scoped_api_key_required`)
+
+  The credential is not a scoped API key that is bound at the organization level.
+
+#### Types
+
+```ts
+type BetaClaudeTagBundleCredentialAuth = BetaClaudeTagBundleCredentialBearerAuth | BetaClaudeTagBundleCredentialBasicAuth | BetaClaudeTagBundleCredentialAnthropicOIDCAuth | BetaClaudeTagBundleCredentialAWSSigV4Auth | BetaClaudeTagBundleCredentialBodyParamAuth | BetaClaudeTagBundleCredentialGCPServiceAccountKeyAuth | BetaClaudeTagBundleCredentialMCPOAuthAuth | BetaClaudeTagBundleCredentialOAuth2AuthorizationCodeAuth | BetaClaudeTagBundleCredentialOAuth2ClientCredentialsAuth | BetaClaudeTagBundleCredentialOAuth2JWTBearerAuth | BetaClaudeTagBundleCredentialGCPIAPAuth;
+
+/** The credential sends fixed headers. */
+interface BetaClaudeTagBundleCredentialBearerAuth {
+  type: "bearer";
+  /** The headers it sends. Their values are never returned. */
+  headers: Array<BetaClaudeTagBundleCredentialHeader>;
+}
+
+/** The credential sends a username and password by HTTP Basic authentication. Neither is returned. */
+interface BetaClaudeTagBundleCredentialBasicAuth {
+  type: "basic";
+}
+
+/** A credential of the type `anthropic_oidc`, which is managed in claude.ai. */
+interface BetaClaudeTagBundleCredentialAnthropicOIDCAuth {
+  type: "anthropic_oidc";
+}
+
+/** A credential of the type `aws_sigv4`, which is managed in claude.ai. */
+interface BetaClaudeTagBundleCredentialAWSSigV4Auth {
+  type: "aws_sigv4";
+}
+
+/** A credential of the type `body_param`, which is managed in claude.ai. */
+interface BetaClaudeTagBundleCredentialBodyParamAuth {
+  type: "body_param";
+}
+
+/** An access token that Claude Tag gets with a Google Cloud service-account key. */
+interface BetaClaudeTagBundleCredentialGCPServiceAccountKeyAuth {
+  type: "gcp_service_account_key";
+  /** The scope of its access tokens. */
+  scope: string; // beta header: experimental-claude-tag-2026-10-21
+  /** The email address of the Google Workspace user it acts as. Null when it acts as the service account. */
+  subject: string | null; // beta header: experimental-claude-tag-2026-10-21
+}
+
+/** A credential of the type `mcp_oauth`, which is managed in claude.ai. */
+interface BetaClaudeTagBundleCredentialMCPOAuthAuth {
+  type: "mcp_oauth";
+}
+
+/** A credential of the type `oauth2_authorization_code`, which is managed in claude.ai. */
+interface BetaClaudeTagBundleCredentialOAuth2AuthorizationCodeAuth {
+  type: "oauth2_authorization_code";
+}
+
+/** A credential of the type `oauth2_client_credentials`, which is managed in claude.ai. */
+interface BetaClaudeTagBundleCredentialOAuth2ClientCredentialsAuth {
+  type: "oauth2_client_credentials";
+}
+
+/** An access token that Claude Tag gets with a signed JWT (RFC 7523). */
+interface BetaClaudeTagBundleCredentialOAuth2JWTBearerAuth {
+  type: "oauth2_jwt_bearer";
+  /** The JWT's `aud` claim. */
+  audience: string; // beta header: experimental-claude-tag-2026-10-21
+  /** The JWT's `iss` claim. */
+  issuer: string; // beta header: experimental-claude-tag-2026-10-21
+  /** How many seconds each JWT is valid. */
+  jwt_lifetime_seconds: number; // format: int32, beta header: experimental-claude-tag-2026-10-21
+  /** The JWT's `scope` claim. Null when it has none. */
+  scope: string | null; // beta header: experimental-claude-tag-2026-10-21
+  /** The JWT's `sub` claim. Null when it has none. */
+  subject: string | null; // beta header: experimental-claude-tag-2026-10-21
+  /** The URL that exchanges the JWT for an access token. */
+  token_endpoint: string; // beta header: experimental-claude-tag-2026-10-21
+}
+
+/** A credential of the type `gcp_iap`, which is managed in claude.ai. */
+interface BetaClaudeTagBundleCredentialGCPIAPAuth {
+  type: "gcp_iap";
+}
+
+interface BetaClaudeTagBundleCredentialHeader {
+  /** The header's name. */
+  name: string;
+}
+```
+
+### Create Bundle Credential
+
+- Signature: `client.beta.organization.claudeTag.bundles.credentials.create(bundleID: string, params: CredentialCreateParams, options?: RequestOptions): BetaClaudeTagBundleCredential`
+- Endpoint: `POST /v1/organizations/claude_tag/bundles/{bundle_id}/credentials`
+- Beta header: `anthropic-beta: experimental-claude-tag-2026-10-21`
+
+Add a credential to a Bundle. Sessions that use the Bundle can then reach the credential's hosts and paths with any HTTP method. Claude Tag adds the credential to those requests. In an Anthropic-hosted environment, this does not apply to Claude's fetch tool or to API requests and Git operations on GitHub. The secret is not tried against the service, and no response returns it. The request can be sent again after a timeout or a 5xx: it returns 409 if the credential was stored.
+
+#### Example request
+
+```ts
+import Anthropic from "@anthropic-ai/sdk";
+
+const client = new Anthropic({
+  apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
+});
+
+const betaClaudeTagBundleCredential =
+  await client.beta.organization.claudeTag.bundles.credentials.create(
+    "capp_011CZkZjLP1cWxj5EtMmdgbq",
+    {
+      allowed_hosts: ["api.example.com"],
+      auth: {
+        type: "bearer",
+        headers: [{ name: "Authorization", value: "Bearer YOUR_TOKEN" }]
+      },
+      display_name: "Internal billing API"
+    }
+  );
+
+console.log(betaClaudeTagBundleCredential.id);
+```
+
+#### Example response (200)
+
+```json
+{
+  "id": "apc_01SvpyRQK3nN6eH9uhRA7n1q",
+  "allowed_hosts": [
+    "api.example.com"
+  ],
+  "auth": {
+    "headers": [
+      {
+        "name": "Authorization"
+      }
+    ],
+    "type": "bearer"
+  },
+  "bundle_id": "capp_011CZkZjLP1cWxj5EtMmdgbq",
+  "created_at": "2026-12-09T18:00:00Z",
+  "display_name": "Internal billing API",
+  "last_used_at": null,
+  "path_prefixes": [
+    "/api/v1/"
+  ],
+  "read_only": false,
+  "type": "bundle_credential",
+  "updated_at": "2026-12-09T18:00:00Z"
+}
+```
+
+#### Parameters
+
+```ts
+/** The Bundle's identifier, starting with `capp_`. */
+bundleID: string; // path parameter
+
+interface CredentialCreateParams {
+  /** The hosts to send the credential to. 1 to 100 entries. An entry is a hostname, or `*.` followed by a domain. */
+  allowed_hosts: Array<string>;
+  /** How the credential authenticates. */
+  auth: BetaClaudeTagBundleCredentialAuthParam;
+  /** A single-line name, up to 255 characters. */
+  display_name: string;
+  /** The starts of the paths to send the credential to. Up to 8 entries of up to 128 bytes, each starting with `/`. Null or an empty list allows every path. */
+  path_prefixes?: Array<string> | null;
+  /** This endpoint is in beta: requests must send `experimental-claude-tag-2026-10-21` in this header. */
+  betas?: Array<AnthropicBeta>; // header parameter
+}
+```
+
+#### Errors
+
+Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=typescript).
+
+- `BetaBundleAttachmentNotSupportedError` (HTTP status 400, error code `bundle_attachment_not_supported`)
+
+  The Bundle has an attachment this API does not support editing, so the Bundle can be changed only in claude.ai.
+
+- `BetaBundleOnCallError` (HTTP status 400, error code `bundle_on_call`)
+
+  This Bundle is managed in claude.ai and can't be changed through the API.
+
+- `BetaCMEKNotRuledOutError` (HTTP status 400, error code `cmek_not_ruled_out`)
+
+  The request is not supported for an organization that may use customer-managed encryption keys.
+
+- `BetaCMEKOperationUnsupportedError` (HTTP status 400, error code `cmek_operation_unsupported`)
+
+  The request is not supported for an organization that uses customer-managed encryption keys.
+
+- `BetaCredentialAuthRequiredError` (HTTP status 400, error code `credential_auth_required`)
+
+  The update lets the credential match a request that it did not match before, or changes a setting in `auth`, and leaves the secret out.
+
+- `BetaCredentialHostNotAllowedError` (HTTP status 400, error code `credential_host_not_allowed`)
+
+  The request includes a host that no credential may reach.
+
+- `BetaCredentialHostRestrictedError` (HTTP status 400, error code `credential_host_restricted`)
+
+  The organization has a network rule that blocks requests to a host in the request or requires approval for them.
+
+- `BetaCredentialLimitExceededError` (HTTP status 400, error code `credential_limit_exceeded`)
+
+  The Bundle holds as many credentials as it can. Only a create returns this.
+
+- `BetaAPIKeyScopeMissingError` (HTTP status 403, error code `api_key_scope_missing`)
+
+  The API key lacks the scope the request needs: `read:claude_tag` for a read, `write:claude_tag` for a change.
+
+- `BetaClaudeTagWritesNotEnabledError` (HTTP status 403, error code `claude_tag_writes_not_enabled`)
+
+  Changes through the Claude Tag API are not enabled for the organization.
+
+- `BetaComplianceConfigurationRestrictedError` (HTTP status 403, error code `compliance_configuration_restricted`)
+
+  The organization's compliance configuration does not let Claude Tag store anything new.
+
+- `BetaOrganizationLevelScopedAPIKeyRequiredError` (HTTP status 403, error code `organization_level_scoped_api_key_required`)
+
+  The credential is not a scoped API key that is bound at the organization level.
+
+- `BetaRemoteSessionsNotEnabledError` (HTTP status 403, error code `remote_sessions_not_enabled`)
+
+  Remote sessions are not enabled for the organization.
+
+- `BetaCredentialAlreadyExistsError` (HTTP status 409, error code `credential_already_exists`)
+
+  Another credential of the Bundle has the same `allowed_hosts` and `path_prefixes`.
+
+- `BetaCredentialHostInUseError` (HTTP status 409, error code `credential_host_in_use`)
+
+  `allowed_hosts` covers a host that a read-only credential of the Bundle also covers.
+
+#### Types
+
+```ts
+type BetaClaudeTagBundleCredentialAuthParam = BetaClaudeTagBundleCredentialBearerAuthParam | BetaClaudeTagBundleCredentialBasicAuthParam | BetaClaudeTagBundleCredentialGCPServiceAccountKeyAuthParam | BetaClaudeTagBundleCredentialOAuth2JWTBearerAuthParam;
+
+/** Send fixed headers. Each replaces a header of the same name that the session sent. */
+interface BetaClaudeTagBundleCredentialBearerAuthParam {
+  type: "bearer";
+  /** The headers to send, 1 to 16. */
+  headers: Array<BetaClaudeTagBundleCredentialHeaderParam>;
+}
+
+/** Send a username and password by HTTP Basic authentication. */
+interface BetaClaudeTagBundleCredentialBasicAuthParam {
+  type: "basic";
+  /** The password, up to 8,192 bytes. It can be empty. Never returned. */
+  password: string;
+  /** The username, 1 to 512 bytes. Never returned. */
+  username: string;
+}
+
+/** Send an access token that Claude Tag gets with a Google Cloud service-account key. */
+interface BetaClaudeTagBundleCredentialGCPServiceAccountKeyAuthParam {
+  type: "gcp_service_account_key";
+  /** The JSON key file of a Google Cloud service account. Never returned. */
+  key: string;
+  /** One or more OAuth scopes, separated by spaces. */
+  scope: string;
+  /** The email address of the Google Workspace user to act as. Null acts as the service account. */
+  subject?: string | null;
+}
+
+/** Send an access token that Claude Tag gets with a signed JWT (RFC 7523). */
+interface BetaClaudeTagBundleCredentialOAuth2JWTBearerAuthParam {
+  type: "oauth2_jwt_bearer";
+  /** The JWT's `aud` claim. */
+  audience: string;
+  /** The JWT's `iss` claim. */
+  issuer: string;
+  /** An unencrypted RSA private key in PEM format. Never returned. */
+  private_key: string;
+  /** The HTTPS URL that exchanges the JWT for an access token. */
+  token_endpoint: string;
+  /** How many seconds each JWT is valid, 1 to 3,600. Defaults to 300. */
+  jwt_lifetime_seconds?: number | null; // format: int32
+  /** The JWT's `scope` claim. Null sends none. */
+  scope?: string | null;
+  /** The JWT's `sub` claim. Null sends none. */
+  subject?: string | null;
+}
+
+interface BetaClaudeTagBundleCredentialHeaderParam {
+  /** An HTTP header name, up to 128 bytes. */
+  name: string;
+  /** The header's whole value, with any scheme, as in `Bearer sk_...`. Up to 8,192 bytes. Never returned. */
+  value: string;
+}
+```
+
+### Get Bundle Credential
+
+- Signature: `client.beta.organization.claudeTag.bundles.credentials.retrieve(credentialID: string, params: CredentialRetrieveParams, options?: RequestOptions): BetaClaudeTagBundleCredential`
+- Endpoint: `GET /v1/organizations/claude_tag/bundles/{bundle_id}/credentials/{credential_id}`
+- Beta header: `anthropic-beta: experimental-claude-tag-2026-10-21`
+
+Get one credential of a Bundle. No secret is returned.
+
+#### Example request
+
+```ts
+import Anthropic from "@anthropic-ai/sdk";
+
+const client = new Anthropic({
+  apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
+});
+
+const betaClaudeTagBundleCredential =
+  await client.beta.organization.claudeTag.bundles.credentials.retrieve(
+    "apc_01SvpyRQK3nN6eH9uhRA7n1q",
+    { bundle_id: "capp_011CZkZjLP1cWxj5EtMmdgbq" }
+  );
+
+console.log(betaClaudeTagBundleCredential.id);
+```
+
+#### Example response (200)
+
+```json
+{
+  "id": "apc_01SvpyRQK3nN6eH9uhRA7n1q",
+  "allowed_hosts": [
+    "api.example.com"
+  ],
+  "auth": {
+    "headers": [
+      {
+        "name": "Authorization"
+      }
+    ],
+    "type": "bearer"
+  },
+  "bundle_id": "capp_011CZkZjLP1cWxj5EtMmdgbq",
+  "created_at": "2026-12-09T18:00:00Z",
+  "display_name": "Internal billing API",
+  "last_used_at": null,
+  "path_prefixes": [
+    "/api/v1/"
+  ],
+  "read_only": false,
+  "type": "bundle_credential",
+  "updated_at": "2026-12-09T18:00:00Z"
+}
+```
+
+#### Parameters
+
+```ts
+/** The credential's identifier, starting with `apc_`. */
+credentialID: string; // path parameter
+
+interface CredentialRetrieveParams {
+  /** The Bundle's identifier, starting with `capp_`. */
+  bundle_id: string; // path parameter
+  /** This endpoint is in beta: requests must send `experimental-claude-tag-2026-10-21` in this header. */
+  betas?: Array<AnthropicBeta>; // header parameter
+}
+```
+
+#### Errors
+
+Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=typescript).
+
+- `BetaAPIKeyScopeMissingError` (HTTP status 403, error code `api_key_scope_missing`)
+
+  The API key lacks the scope the request needs: `read:claude_tag` for a read, `write:claude_tag` for a change.
+
+- `BetaClaudeTagWritesNotEnabledError` (HTTP status 403, error code `claude_tag_writes_not_enabled`)
+
+  Changes through the Claude Tag API are not enabled for the organization.
+
+- `BetaComplianceConfigurationRestrictedError` (HTTP status 403, error code `compliance_configuration_restricted`)
+
+  The organization's compliance configuration does not let Claude Tag store anything new.
+
+- `BetaOrganizationLevelScopedAPIKeyRequiredError` (HTTP status 403, error code `organization_level_scoped_api_key_required`)
+
+  The credential is not a scoped API key that is bound at the organization level.
+
+### Update Bundle Credential
+
+- Signature: `client.beta.organization.claudeTag.bundles.credentials.update(credentialID: string, params: CredentialUpdateParams, options?: RequestOptions): BetaClaudeTagBundleCredential`
+- Endpoint: `POST /v1/organizations/claude_tag/bundles/{bundle_id}/credentials/{credential_id}`
+- Beta header: `anthropic-beta: experimental-claude-tag-2026-10-21`
+
+Change a credential of a Bundle. It keeps its identifier. If any field is refused, no field is stored. A field left out is unchanged. You must include the secret if the update lets the credential match requests that it did not match before or changes a setting in `auth`. A credential whose `read_only` is true is changed in claude.ai.
+
+#### Example request
+
+```ts
+import Anthropic from "@anthropic-ai/sdk";
+
+const client = new Anthropic({
+  apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
+});
+
+const betaClaudeTagBundleCredential =
+  await client.beta.organization.claudeTag.bundles.credentials.update(
+    "apc_01SvpyRQK3nN6eH9uhRA7n1q",
+    { bundle_id: "capp_011CZkZjLP1cWxj5EtMmdgbq", display_name: "Internal billing API" }
+  );
+
+console.log(betaClaudeTagBundleCredential.id);
+```
+
+#### Example response (200)
+
+```json
+{
+  "id": "apc_01SvpyRQK3nN6eH9uhRA7n1q",
+  "allowed_hosts": [
+    "api.example.com"
+  ],
+  "auth": {
+    "headers": [
+      {
+        "name": "Authorization"
+      }
+    ],
+    "type": "bearer"
+  },
+  "bundle_id": "capp_011CZkZjLP1cWxj5EtMmdgbq",
+  "created_at": "2026-12-09T18:00:00Z",
+  "display_name": "Internal billing API",
+  "last_used_at": null,
+  "path_prefixes": [
+    "/api/v1/"
+  ],
+  "read_only": false,
+  "type": "bundle_credential",
+  "updated_at": "2026-12-09T18:00:00Z"
+}
+```
+
+#### Parameters
+
+```ts
+/** The credential's identifier, starting with `apc_`. */
+credentialID: string; // path parameter
+
+interface CredentialUpdateParams {
+  /** The Bundle's identifier, starting with `capp_`. */
+  bundle_id: string; // path parameter
+  /** The hosts to send the credential to, as the whole list. 1 to 100 entries. An entry is a hostname, or `*.` followed by a domain. */
+  allowed_hosts?: Array<string>;
+  /** How the credential authenticates. Its `type` must match the credential's. For `bearer` and `basic`, it replaces the whole object. For `gcp_service_account_key` and `oauth2_jwt_bearer`, a field left out is unchanged. */
+  auth?: BetaClaudeTagBundleCredentialAuthUpdate;
+  /** A single-line name, up to 255 characters. */
+  display_name?: string;
+  /** The starts of the paths to send the credential to, as the whole list. Up to 8 entries of up to 128 bytes, each starting with `/`. Null or an empty list allows every path. */
+  path_prefixes?: Array<string> | null;
+  /** This endpoint is in beta: requests must send `experimental-claude-tag-2026-10-21` in this header. */
+  betas?: Array<AnthropicBeta>; // header parameter
+}
+```
+
+#### Errors
+
+Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=typescript).
+
+- `BetaBundleAttachmentNotSupportedError` (HTTP status 400, error code `bundle_attachment_not_supported`)
+
+  The Bundle has an attachment this API does not support editing, so the Bundle can be changed only in claude.ai.
+
+- `BetaBundleOnCallError` (HTTP status 400, error code `bundle_on_call`)
+
+  This Bundle is managed in claude.ai and can't be changed through the API.
+
+- `BetaCMEKNotRuledOutError` (HTTP status 400, error code `cmek_not_ruled_out`)
+
+  The request is not supported for an organization that may use customer-managed encryption keys.
+
+- `BetaCMEKOperationUnsupportedError` (HTTP status 400, error code `cmek_operation_unsupported`)
+
+  The request is not supported for an organization that uses customer-managed encryption keys.
+
+- `BetaCredentialAuthRequiredError` (HTTP status 400, error code `credential_auth_required`)
+
+  The update lets the credential match a request that it did not match before, or changes a setting in `auth`, and leaves the secret out.
+
+- `BetaCredentialHostNotAllowedError` (HTTP status 400, error code `credential_host_not_allowed`)
+
+  The request includes a host that no credential may reach.
+
+- `BetaCredentialHostRestrictedError` (HTTP status 400, error code `credential_host_restricted`)
+
+  The organization has a network rule that blocks requests to a host in the request or requires approval for them.
+
+- `BetaCredentialLimitExceededError` (HTTP status 400, error code `credential_limit_exceeded`)
+
+  The Bundle holds as many credentials as it can. Only a create returns this.
+
+- `BetaCredentialReadOnlyError` (HTTP status 400, error code `credential_read_only`)
+
+  The credential is read-only: it is changed in claude.ai.
+
+- `BetaAPIKeyScopeMissingError` (HTTP status 403, error code `api_key_scope_missing`)
+
+  The API key lacks the scope the request needs: `read:claude_tag` for a read, `write:claude_tag` for a change.
+
+- `BetaClaudeTagWritesNotEnabledError` (HTTP status 403, error code `claude_tag_writes_not_enabled`)
+
+  Changes through the Claude Tag API are not enabled for the organization.
+
+- `BetaComplianceConfigurationRestrictedError` (HTTP status 403, error code `compliance_configuration_restricted`)
+
+  The organization's compliance configuration does not let Claude Tag store anything new.
+
+- `BetaOrganizationLevelScopedAPIKeyRequiredError` (HTTP status 403, error code `organization_level_scoped_api_key_required`)
+
+  The credential is not a scoped API key that is bound at the organization level.
+
+- `BetaRemoteSessionsNotEnabledError` (HTTP status 403, error code `remote_sessions_not_enabled`)
+
+  Remote sessions are not enabled for the organization.
+
+- `BetaCredentialAlreadyExistsError` (HTTP status 409, error code `credential_already_exists`)
+
+  Another credential of the Bundle has the same `allowed_hosts` and `path_prefixes`.
+
+- `BetaCredentialHostInUseError` (HTTP status 409, error code `credential_host_in_use`)
+
+  `allowed_hosts` covers a host that a read-only credential of the Bundle also covers.
+
+- `BetaSlackChannelSetUpSettingsConflictError` (HTTP status 409, error code `slack_channel_set_up_settings_conflict`)
+
+  The request set the channel up, and something else then changed the channel or removed it. Nothing of `settings` was stored.
+
+#### Types
+
+```ts
+type BetaClaudeTagBundleCredentialAuthUpdate = BetaClaudeTagBundleCredentialBearerAuthParam | BetaClaudeTagBundleCredentialBasicAuthParam | BetaClaudeTagBundleCredentialGCPServiceAccountKeyAuthUpdate | BetaClaudeTagBundleCredentialOAuth2JWTBearerAuthUpdate;
+
+/** Send an access token that Claude Tag gets with a Google Cloud service-account key. A field left out is unchanged. */
+interface BetaClaudeTagBundleCredentialGCPServiceAccountKeyAuthUpdate {
+  type: "gcp_service_account_key";
+  /** The JSON key file of a Google Cloud service account. Required when the update changes another field of `auth` or lets the credential match requests that it did not match before. Never returned. */
+  key?: string;
+  /** One or more OAuth scopes, separated by spaces. */
+  scope?: string;
+  /** The email address of the Google Workspace user to act as. Null acts as the service account. */
+  subject?: string | null;
+}
+
+/** Send an access token that Claude Tag gets with a signed JWT (RFC 7523). A field left out is unchanged. */
+interface BetaClaudeTagBundleCredentialOAuth2JWTBearerAuthUpdate {
+  type: "oauth2_jwt_bearer";
+  /** The JWT's `aud` claim. */
+  audience?: string;
+  /** The JWT's `iss` claim. */
+  issuer?: string;
+  /** How many seconds each JWT is valid, 1 to 3,600. Null resets it to 300. */
+  jwt_lifetime_seconds?: number | null; // format: int32
+  /** An unencrypted RSA private key in PEM format. Required when the update changes another field of `auth` or lets the credential match requests that it did not match before. A new key sent alone keeps the current `token_endpoint`, so check that URL first. Never returned. */
+  private_key?: string;
+  /** The JWT's `scope` claim. Null sends none. */
+  scope?: string | null;
+  /** The JWT's `sub` claim. Null sends none. */
+  subject?: string | null;
+  /** The HTTPS URL that exchanges the JWT for an access token. */
+  token_endpoint?: string;
+}
+```
+
+### Delete Bundle Credential
+
+- Signature: `client.beta.organization.claudeTag.bundles.credentials.delete(credentialID: string, params: CredentialDeleteParams, options?: RequestOptions): BetaClaudeTagDeletedBundleCredential`
+- Endpoint: `DELETE /v1/organizations/claude_tag/bundles/{bundle_id}/credentials/{credential_id}`
+- Beta header: `anthropic-beta: experimental-claude-tag-2026-10-21`
+
+Delete a credential and the access to hosts that it gave. Claude Tag stops sending it within about a minute. This does not revoke the secret at the service. You cannot undo a deletion.
+
+#### Example request
+
+```ts
+import Anthropic from "@anthropic-ai/sdk";
+
+const client = new Anthropic({
+  apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
+});
+
+const betaClaudeTagDeletedBundleCredential =
+  await client.beta.organization.claudeTag.bundles.credentials.delete(
+    "apc_01SvpyRQK3nN6eH9uhRA7n1q",
+    { bundle_id: "capp_011CZkZjLP1cWxj5EtMmdgbq" }
+  );
+
+console.log(betaClaudeTagDeletedBundleCredential.bundle_credential_id);
+```
+
+#### Example response (200)
+
+```json
+{
+  "bundle_credential_id": "bundle_credential_id",
+  "type": "bundle_credential_deleted"
+}
+```
+
+#### Parameters
+
+```ts
+/** The credential's identifier, starting with `apc_`. */
+credentialID: string; // path parameter
+
+interface CredentialDeleteParams {
+  /** The Bundle's identifier, starting with `capp_`. */
+  bundle_id: string; // path parameter
+  /** This endpoint is in beta: requests must send `experimental-claude-tag-2026-10-21` in this header. */
+  betas?: Array<AnthropicBeta>; // header parameter
+}
+```
+
+#### Returns
+
+```ts
+/** Confirms that a credential was deleted. */
+interface BetaClaudeTagDeletedBundleCredential {
+  type: "bundle_credential_deleted";
+  /** The identifier the credential had. */
+  bundle_credential_id: string;
+}
+```
+
+#### Errors
+
+Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=typescript).
+
+- `BetaBundleAttachmentNotSupportedError` (HTTP status 400, error code `bundle_attachment_not_supported`)
+
+  The Bundle has an attachment this API does not support editing, so the Bundle can be changed only in claude.ai.
+
+- `BetaBundleOnCallError` (HTTP status 400, error code `bundle_on_call`)
+
+  This Bundle is managed in claude.ai and can't be changed through the API.
+
+- `BetaCredentialReadOnlyError` (HTTP status 400, error code `credential_read_only`)
+
+  The credential is read-only: it is changed in claude.ai.
+
+- `BetaAPIKeyScopeMissingError` (HTTP status 403, error code `api_key_scope_missing`)
+
+  The API key lacks the scope the request needs: `read:claude_tag` for a read, `write:claude_tag` for a change.
+
+- `BetaClaudeTagCredentialsNotEnabledError` (HTTP status 403, error code `claude_tag_credentials_not_enabled`)
+
+  Bundle Credentials are not enabled for the organization. An organization owner can delete the credential in claude.ai.
+
+- `BetaClaudeTagWritesNotEnabledError` (HTTP status 403, error code `claude_tag_writes_not_enabled`)
+
+  Changes through the Claude Tag API are not enabled for the organization.
+
+- `BetaComplianceConfigurationRestrictedError` (HTTP status 403, error code `compliance_configuration_restricted`)
+
+  The organization's compliance configuration does not let Claude Tag store anything new.
+
+- `BetaOrganizationLevelScopedAPIKeyRequiredError` (HTTP status 403, error code `organization_level_scoped_api_key_required`)
+
+  The credential is not a scoped API key that is bound at the organization level.
+
+- `BetaSlackChannelSetUpSettingsConflictError` (HTTP status 409, error code `slack_channel_set_up_settings_conflict`)
+
+  The request set the channel up, and something else then changed the channel or removed it. Nothing of `settings` was stored.
+
+## Beta › Organization › Claude Tag › Bundles › Domains
+
+### List Bundle Domains
+
+- Signature: `client.beta.organization.claudeTag.bundles.domains.list(bundleID: string, params?: DomainListParams, options?: RequestOptions): PageCursor<BetaClaudeTagBundleDomain>`
+- Endpoint: `GET /v1/organizations/claude_tag/bundles/{bundle_id}/domains`
+- Beta header: `anthropic-beta: experimental-claude-tag-2026-10-21`
+
+List the hosts that a Bundle allows or blocks, newest first by `created_at`.
+
+#### Example request
+
+```ts
+import Anthropic from "@anthropic-ai/sdk";
+
+const client = new Anthropic({
+  apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
+});
+
+// Automatically fetches more pages as needed.
+for await (const betaClaudeTagBundleDomain of client.beta.organization.claudeTag.bundles.domains.list(
+  "capp_011CZkZjLP1cWxj5EtMmdgbq"
+)) {
+  console.log(betaClaudeTagBundleDomain.id);
+}
+```
+
+#### Example response (200)
+
+```json
+{
+  "data": [
+    {
+      "id": "apr_01SvpyRQK3nN6eH9uhRA7n1q",
+      "action": {
+        "type": "allow"
+      },
+      "bundle_id": "capp_011CZkZjLP1cWxj5EtMmdgbq",
+      "created_at": "2026-12-01T17:00:00Z",
+      "match": {
+        "condition": null,
+        "hosts": [
+          "example.com"
+        ],
+        "methods": [
+          "GET",
+          "HEAD",
+          "OPTIONS"
+        ],
+        "path_patterns": [
+          "^/docs(/|$)"
+        ],
+        "ports": [
+          443
+        ]
+      },
+      "read_only": false,
+      "type": "bundle_domain",
+      "updated_at": "2026-12-01T17:00:00Z"
+    }
+  ],
+  "next_page": "next_page"
+}
+```
+
+#### Parameters
+
+```ts
+/** The Bundle's identifier, starting with `capp_`. */
+bundleID: string; // path parameter
+
+interface DomainListParams {
+  /** Number of items to return per page, between 1 and 100. Defaults to 20. */
+  limit?: number; // query parameter, format: int32
+  /** Opaque cursor from a previous response's `next_page`. */
+  page?: string; // query parameter
+  /** This endpoint is in beta: requests must send `experimental-claude-tag-2026-10-21` in this header. */
+  betas?: Array<AnthropicBeta>; // header parameter
+}
+```
+
+#### Returns
+
+```ts
+/** A network rule of a Bundle. It allows or blocks requests in the sessions that can use the Bundle. */
+interface BetaClaudeTagBundleDomain {
+  type: "bundle_domain";
+  /** The Bundle Domain's identifier. Starts with `apr_`. */
+  id: string;
+  /** What happens to those requests. */
+  action: BetaClaudeTagBundleDomainAction;
+  /** The Bundle's identifier. Starts with `capp_`. */
+  bundle_id: string;
+  /** Time the Bundle Domain was created. */
+  created_at: string; // format: date-time
+  /** The requests it covers. */
+  match: BetaClaudeTagBundleDomainMatch;
+  /** True when this API cannot update or delete the Bundle Domain. */
+  read_only: boolean;
+  /** Time of the last change to the Bundle Domain. */
+  updated_at: string; // format: date-time
+}
+```
+
+#### Errors
+
+Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=typescript).
+
+- `BetaAPIKeyScopeMissingError` (HTTP status 403, error code `api_key_scope_missing`)
+
+  The API key lacks the scope the request needs: `read:claude_tag` for a read, `write:claude_tag` for a change.
+
+- `BetaClaudeTagWritesNotEnabledError` (HTTP status 403, error code `claude_tag_writes_not_enabled`)
+
+  Changes through the Claude Tag API are not enabled for the organization.
+
+- `BetaComplianceConfigurationRestrictedError` (HTTP status 403, error code `compliance_configuration_restricted`)
+
+  The organization's compliance configuration does not let Claude Tag store anything new.
+
+- `BetaOrganizationLevelScopedAPIKeyRequiredError` (HTTP status 403, error code `organization_level_scoped_api_key_required`)
+
+  The credential is not a scoped API key that is bound at the organization level.
+
+#### Types
+
+```ts
+type BetaClaudeTagBundleDomainAction = BetaClaudeTagBundleDomainAllow | BetaClaudeTagBundleDomainBlock;
+
+interface BetaClaudeTagBundleDomainMatch {
+  /** A CEL expression that the requests also fit. Null when there is none. This API cannot set it. */
+  condition: string | null;
+  /** The hosts. An entry is a hostname, or `*.` followed by a domain, which covers the hosts under that domain and not the domain itself. `["*"]` covers every host. Never empty. */
+  hosts: Array<string>;
+  /** The HTTP methods. Null for every method. */
+  methods: Array<BetaClaudeTagBundleDomainMethod> | null;
+  /** RE2 regular expressions for the paths. Null for every path. */
+  path_patterns: Array<string> | null;
+  /** The ports. Null for every port. */
+  ports: Array<number> | null;
+}
+
+/** Let the requests through. */
+interface BetaClaudeTagBundleDomainAllow {
+  type: "allow";
+}
+
+/** Refuse the requests. */
+interface BetaClaudeTagBundleDomainBlock {
+  type: "block";
+}
+
+type BetaClaudeTagBundleDomainMethod = "GET" | "HEAD" | "POST" | "PUT" | "PATCH" | "DELETE" | "OPTIONS";
+```
+
+### Create Bundle Domain
+
+- Signature: `client.beta.organization.claudeTag.bundles.domains.create(bundleID: string, params: DomainCreateParams, options?: RequestOptions): BetaClaudeTagBundleDomain`
+- Endpoint: `POST /v1/organizations/claude_tag/bundles/{bundle_id}/domains`
+- Beta header: `anthropic-beta: experimental-claude-tag-2026-10-21`
+
+Allow or block requests in the sessions that can use a Bundle. In an Anthropic-hosted environment, this does not apply to Claude's fetch tool or to API requests and Git operations on GitHub. A Bundle attached closer to the channel can override a block. Allowing a named host covers only `GET`, `HEAD`, and `OPTIONS` by default and stops other methods that only the environment allowed. The request can be sent again after a timeout or a 5xx: it returns 409 if the Bundle Domain was stored.
+
+#### Example request
+
+```ts
+import Anthropic from "@anthropic-ai/sdk";
+
+const client = new Anthropic({
+  apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
+});
+
+const betaClaudeTagBundleDomain =
+  await client.beta.organization.claudeTag.bundles.domains.create(
+    "capp_011CZkZjLP1cWxj5EtMmdgbq",
+    {
+      action: { type: "allow" },
+      match: { hosts: ["example.com"] }
+    }
+  );
+
+console.log(betaClaudeTagBundleDomain.id);
+```
+
+#### Example response (200)
+
+```json
+{
+  "id": "apr_01SvpyRQK3nN6eH9uhRA7n1q",
+  "action": {
+    "type": "allow"
+  },
+  "bundle_id": "capp_011CZkZjLP1cWxj5EtMmdgbq",
+  "created_at": "2026-12-01T17:00:00Z",
+  "match": {
+    "condition": null,
+    "hosts": [
+      "example.com"
+    ],
+    "methods": [
+      "GET",
+      "HEAD",
+      "OPTIONS"
+    ],
+    "path_patterns": [
+      "^/docs(/|$)"
+    ],
+    "ports": [
+      443
+    ]
+  },
+  "read_only": false,
+  "type": "bundle_domain",
+  "updated_at": "2026-12-01T17:00:00Z"
+}
+```
+
+#### Parameters
+
+```ts
+/** The Bundle's identifier, starting with `capp_`. */
+bundleID: string; // path parameter
+
+interface DomainCreateParams {
+  /** What happens to those requests. */
+  action: BetaClaudeTagBundleDomainAction;
+  /** The requests to cover. */
+  match: BetaClaudeTagBundleDomainMatchParam;
+  /** This endpoint is in beta: requests must send `experimental-claude-tag-2026-10-21` in this header. */
+  betas?: Array<AnthropicBeta>; // header parameter
+}
+```
+
+#### Errors
+
+Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=typescript).
+
+- `BetaBundleAttachmentNotSupportedError` (HTTP status 400, error code `bundle_attachment_not_supported`)
+
+  The Bundle has an attachment this API does not support editing, so the Bundle can be changed only in claude.ai.
+
+- `BetaBundleOnCallError` (HTTP status 400, error code `bundle_on_call`)
+
+  This Bundle is managed in claude.ai and can't be changed through the API.
+
+- `BetaCMEKNotRuledOutError` (HTTP status 400, error code `cmek_not_ruled_out`)
+
+  The request is not supported for an organization that may use customer-managed encryption keys.
+
+- `BetaCMEKOperationUnsupportedError` (HTTP status 400, error code `cmek_operation_unsupported`)
+
+  The request is not supported for an organization that uses customer-managed encryption keys.
+
+- `BetaCredentialHostRestrictedError` (HTTP status 400, error code `credential_host_restricted`)
+
+  The organization has a network rule that blocks requests to a host in the request or requires approval for them.
+
+- `BetaDomainLimitExceededError` (HTTP status 400, error code `domain_limit_exceeded`)
+
+  The Bundle holds as many Bundle Domains as it can. Only a create returns this.
+
+- `BetaAPIKeyScopeMissingError` (HTTP status 403, error code `api_key_scope_missing`)
+
+  The API key lacks the scope the request needs: `read:claude_tag` for a read, `write:claude_tag` for a change.
+
+- `BetaClaudeTagWritesNotEnabledError` (HTTP status 403, error code `claude_tag_writes_not_enabled`)
+
+  Changes through the Claude Tag API are not enabled for the organization.
+
+- `BetaComplianceConfigurationRestrictedError` (HTTP status 403, error code `compliance_configuration_restricted`)
+
+  The organization's compliance configuration does not let Claude Tag store anything new.
+
+- `BetaOrganizationLevelScopedAPIKeyRequiredError` (HTTP status 403, error code `organization_level_scoped_api_key_required`)
+
+  The credential is not a scoped API key that is bound at the organization level.
+
+- `BetaRemoteSessionsNotEnabledError` (HTTP status 403, error code `remote_sessions_not_enabled`)
+
+  Remote sessions are not enabled for the organization.
+
+- `BetaDomainAlreadyExistsError` (HTTP status 409, error code `domain_already_exists`)
+
+  Another Bundle Domain of the Bundle has the same `match` and `action`.
+
+#### Types
+
+```ts
+interface BetaClaudeTagBundleDomainMatchParam {
+  /** The hosts. An entry is a hostname, or `*.` followed by a domain. `*.example.com` does not cover `example.com` itself. To allow every host, send `["*"]`. You cannot use `*` in a block or with other hosts. */
+  hosts: Array<string>;
+  /** The HTTP methods. Null covers every method, including `POST` and `DELETE`. Defaults to `GET`, `HEAD`, and `OPTIONS` for an allow and to every method for a block. */
+  methods?: Array<BetaClaudeTagBundleDomainMethod> | null;
+  /** RE2 regular expressions for the paths. A pattern can match anywhere in the path. Null, the default, covers every path. */
+  path_patterns?: Array<string> | null;
+  /** The port numbers. Defaults to `[443]` for an allow, and to null, which covers every port, for a block. It cannot be null for an allow. */
+  ports?: Array<number> | null;
+}
+```
+
+### Get Bundle Domain
+
+- Signature: `client.beta.organization.claudeTag.bundles.domains.retrieve(domainID: string, params: DomainRetrieveParams, options?: RequestOptions): BetaClaudeTagBundleDomain`
+- Endpoint: `GET /v1/organizations/claude_tag/bundles/{bundle_id}/domains/{domain_id}`
+- Beta header: `anthropic-beta: experimental-claude-tag-2026-10-21`
+
+Get one Bundle Domain.
+
+#### Example request
+
+```ts
+import Anthropic from "@anthropic-ai/sdk";
+
+const client = new Anthropic({
+  apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
+});
+
+const betaClaudeTagBundleDomain =
+  await client.beta.organization.claudeTag.bundles.domains.retrieve(
+    "apr_01SvpyRQK3nN6eH9uhRA7n1q",
+    { bundle_id: "capp_011CZkZjLP1cWxj5EtMmdgbq" }
+  );
+
+console.log(betaClaudeTagBundleDomain.id);
+```
+
+#### Example response (200)
+
+```json
+{
+  "id": "apr_01SvpyRQK3nN6eH9uhRA7n1q",
+  "action": {
+    "type": "allow"
+  },
+  "bundle_id": "capp_011CZkZjLP1cWxj5EtMmdgbq",
+  "created_at": "2026-12-01T17:00:00Z",
+  "match": {
+    "condition": null,
+    "hosts": [
+      "example.com"
+    ],
+    "methods": [
+      "GET",
+      "HEAD",
+      "OPTIONS"
+    ],
+    "path_patterns": [
+      "^/docs(/|$)"
+    ],
+    "ports": [
+      443
+    ]
+  },
+  "read_only": false,
+  "type": "bundle_domain",
+  "updated_at": "2026-12-01T17:00:00Z"
+}
+```
+
+#### Parameters
+
+```ts
+/** The Bundle Domain's identifier, starting with `apr_`. */
+domainID: string; // path parameter
+
+interface DomainRetrieveParams {
+  /** The Bundle's identifier, starting with `capp_`. */
+  bundle_id: string; // path parameter
+  /** This endpoint is in beta: requests must send `experimental-claude-tag-2026-10-21` in this header. */
+  betas?: Array<AnthropicBeta>; // header parameter
+}
+```
+
+#### Errors
+
+Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=typescript).
+
+- `BetaAPIKeyScopeMissingError` (HTTP status 403, error code `api_key_scope_missing`)
+
+  The API key lacks the scope the request needs: `read:claude_tag` for a read, `write:claude_tag` for a change.
+
+- `BetaClaudeTagWritesNotEnabledError` (HTTP status 403, error code `claude_tag_writes_not_enabled`)
+
+  Changes through the Claude Tag API are not enabled for the organization.
+
+- `BetaComplianceConfigurationRestrictedError` (HTTP status 403, error code `compliance_configuration_restricted`)
+
+  The organization's compliance configuration does not let Claude Tag store anything new.
+
+- `BetaOrganizationLevelScopedAPIKeyRequiredError` (HTTP status 403, error code `organization_level_scoped_api_key_required`)
+
+  The credential is not a scoped API key that is bound at the organization level.
+
+### Update Bundle Domain
+
+- Signature: `client.beta.organization.claudeTag.bundles.domains.update(domainID: string, params: DomainUpdateParams, options?: RequestOptions): BetaClaudeTagBundleDomain`
+- Endpoint: `POST /v1/organizations/claude_tag/bundles/{bundle_id}/domains/{domain_id}`
+- Beta header: `anthropic-beta: experimental-claude-tag-2026-10-21`
+
+Change a Bundle Domain. It keeps its identifier. A field left out is unchanged, also inside `match`. A change of `action` must also send `ports`, `methods`, and `path_patterns`.
+
+#### Example request
+
+```ts
+import Anthropic from "@anthropic-ai/sdk";
+
+const client = new Anthropic({
+  apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
+});
+
+const betaClaudeTagBundleDomain =
+  await client.beta.organization.claudeTag.bundles.domains.update(
+    "apr_01SvpyRQK3nN6eH9uhRA7n1q",
+    {
+      bundle_id: "capp_011CZkZjLP1cWxj5EtMmdgbq",
+      match: { hosts: ["example.com", "*.example.com"] }
+    }
+  );
+
+console.log(betaClaudeTagBundleDomain.id);
+```
+
+#### Example response (200)
+
+```json
+{
+  "id": "apr_01SvpyRQK3nN6eH9uhRA7n1q",
+  "action": {
+    "type": "allow"
+  },
+  "bundle_id": "capp_011CZkZjLP1cWxj5EtMmdgbq",
+  "created_at": "2026-12-01T17:00:00Z",
+  "match": {
+    "condition": null,
+    "hosts": [
+      "example.com"
+    ],
+    "methods": [
+      "GET",
+      "HEAD",
+      "OPTIONS"
+    ],
+    "path_patterns": [
+      "^/docs(/|$)"
+    ],
+    "ports": [
+      443
+    ]
+  },
+  "read_only": false,
+  "type": "bundle_domain",
+  "updated_at": "2026-12-01T17:00:00Z"
+}
+```
+
+#### Parameters
+
+```ts
+/** The Bundle Domain's identifier, starting with `apr_`. */
+domainID: string; // path parameter
+
+interface DomainUpdateParams {
+  /** The Bundle's identifier, starting with `capp_`. */
+  bundle_id: string; // path parameter
+  /** What happens to those requests. */
+  action?: BetaClaudeTagBundleDomainAction;
+  /** The requests to cover. */
+  match?: BetaClaudeTagBundleDomainMatchUpdate;
+  /** This endpoint is in beta: requests must send `experimental-claude-tag-2026-10-21` in this header. */
+  betas?: Array<AnthropicBeta>; // header parameter
+}
+```
+
+#### Errors
+
+Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=typescript).
+
+- `BetaBundleAttachmentNotSupportedError` (HTTP status 400, error code `bundle_attachment_not_supported`)
+
+  The Bundle has an attachment this API does not support editing, so the Bundle can be changed only in claude.ai.
+
+- `BetaBundleOnCallError` (HTTP status 400, error code `bundle_on_call`)
+
+  This Bundle is managed in claude.ai and can't be changed through the API.
+
+- `BetaCMEKNotRuledOutError` (HTTP status 400, error code `cmek_not_ruled_out`)
+
+  The request is not supported for an organization that may use customer-managed encryption keys.
+
+- `BetaCMEKOperationUnsupportedError` (HTTP status 400, error code `cmek_operation_unsupported`)
+
+  The request is not supported for an organization that uses customer-managed encryption keys.
+
+- `BetaCredentialHostRestrictedError` (HTTP status 400, error code `credential_host_restricted`)
+
+  The organization has a network rule that blocks requests to a host in the request or requires approval for them.
+
+- `BetaDomainLimitExceededError` (HTTP status 400, error code `domain_limit_exceeded`)
+
+  The Bundle holds as many Bundle Domains as it can. Only a create returns this.
+
+- `BetaDomainReadOnlyError` (HTTP status 400, error code `domain_read_only`)
+
+  The Bundle Domain is read-only.
+
+- `BetaAPIKeyScopeMissingError` (HTTP status 403, error code `api_key_scope_missing`)
+
+  The API key lacks the scope the request needs: `read:claude_tag` for a read, `write:claude_tag` for a change.
+
+- `BetaClaudeTagWritesNotEnabledError` (HTTP status 403, error code `claude_tag_writes_not_enabled`)
+
+  Changes through the Claude Tag API are not enabled for the organization.
+
+- `BetaComplianceConfigurationRestrictedError` (HTTP status 403, error code `compliance_configuration_restricted`)
+
+  The organization's compliance configuration does not let Claude Tag store anything new.
+
+- `BetaOrganizationLevelScopedAPIKeyRequiredError` (HTTP status 403, error code `organization_level_scoped_api_key_required`)
+
+  The credential is not a scoped API key that is bound at the organization level.
+
+- `BetaRemoteSessionsNotEnabledError` (HTTP status 403, error code `remote_sessions_not_enabled`)
+
+  Remote sessions are not enabled for the organization.
+
+- `BetaDomainAlreadyExistsError` (HTTP status 409, error code `domain_already_exists`)
+
+  Another Bundle Domain of the Bundle has the same `match` and `action`.
+
+- `BetaSlackChannelSetUpSettingsConflictError` (HTTP status 409, error code `slack_channel_set_up_settings_conflict`)
+
+  The request set the channel up, and something else then changed the channel or removed it. Nothing of `settings` was stored.
+
+#### Types
+
+```ts
+interface BetaClaudeTagBundleDomainMatchUpdate {
+  /** The hosts, as the whole list. An entry is a hostname, or `*.` followed by a domain. `*.example.com` does not cover `example.com` itself. To allow every host, send `["*"]`. You cannot use `*` in a block or with other hosts. */
+  hosts?: Array<string>;
+  /** The HTTP methods, as the whole list. Null covers every method, including `POST` and `DELETE`. */
+  methods?: Array<BetaClaudeTagBundleDomainMethod> | null;
+  /** RE2 regular expressions for the paths, as the whole list. A pattern can match anywhere in the path. Null covers every path. */
+  path_patterns?: Array<string> | null;
+  /** The port numbers, as the whole list. Null covers every port. It cannot be null for an allow. */
+  ports?: Array<number> | null;
+}
+```
+
+### Delete Bundle Domain
+
+- Signature: `client.beta.organization.claudeTag.bundles.domains.delete(domainID: string, params: DomainDeleteParams, options?: RequestOptions): BetaClaudeTagDeletedBundleDomain`
+- Endpoint: `DELETE /v1/organizations/claude_tag/bundles/{bundle_id}/domains/{domain_id}`
+- Beta header: `anthropic-beta: experimental-claude-tag-2026-10-21`
+
+Delete a Bundle Domain. Requests that it allowed or blocked are then decided by what else covers them.
+
+#### Example request
+
+```ts
+import Anthropic from "@anthropic-ai/sdk";
+
+const client = new Anthropic({
+  apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
+});
+
+const betaClaudeTagDeletedBundleDomain =
+  await client.beta.organization.claudeTag.bundles.domains.delete(
+    "apr_01SvpyRQK3nN6eH9uhRA7n1q",
+    { bundle_id: "capp_011CZkZjLP1cWxj5EtMmdgbq" }
+  );
+
+console.log(betaClaudeTagDeletedBundleDomain.bundle_domain_id);
+```
+
+#### Example response (200)
+
+```json
+{
+  "bundle_domain_id": "bundle_domain_id",
+  "type": "bundle_domain_deleted"
+}
+```
+
+#### Parameters
+
+```ts
+/** The Bundle Domain's identifier, starting with `apr_`. */
+domainID: string; // path parameter
+
+interface DomainDeleteParams {
+  /** The Bundle's identifier, starting with `capp_`. */
+  bundle_id: string; // path parameter
+  /** This endpoint is in beta: requests must send `experimental-claude-tag-2026-10-21` in this header. */
+  betas?: Array<AnthropicBeta>; // header parameter
+}
+```
+
+#### Returns
+
+```ts
+/** Confirms that a Bundle Domain was deleted. */
+interface BetaClaudeTagDeletedBundleDomain {
+  type: "bundle_domain_deleted";
+  /** The identifier the Bundle Domain had. */
+  bundle_domain_id: string;
+}
+```
+
+#### Errors
+
+Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=typescript).
+
+- `BetaBundleAttachmentNotSupportedError` (HTTP status 400, error code `bundle_attachment_not_supported`)
+
+  The Bundle has an attachment this API does not support editing, so the Bundle can be changed only in claude.ai.
+
+- `BetaBundleOnCallError` (HTTP status 400, error code `bundle_on_call`)
+
+  This Bundle is managed in claude.ai and can't be changed through the API.
+
+- `BetaDomainReadOnlyError` (HTTP status 400, error code `domain_read_only`)
+
+  The Bundle Domain is read-only.
+
+- `BetaAPIKeyScopeMissingError` (HTTP status 403, error code `api_key_scope_missing`)
+
+  The API key lacks the scope the request needs: `read:claude_tag` for a read, `write:claude_tag` for a change.
+
+- `BetaClaudeTagWritesNotEnabledError` (HTTP status 403, error code `claude_tag_writes_not_enabled`)
+
+  Changes through the Claude Tag API are not enabled for the organization.
+
+- `BetaComplianceConfigurationRestrictedError` (HTTP status 403, error code `compliance_configuration_restricted`)
+
+  The organization's compliance configuration does not let Claude Tag store anything new.
+
+- `BetaOrganizationLevelScopedAPIKeyRequiredError` (HTTP status 403, error code `organization_level_scoped_api_key_required`)
+
+  The credential is not a scoped API key that is bound at the organization level.
 
 - `BetaSlackChannelSetUpSettingsConflictError` (HTTP status 409, error code `slack_channel_set_up_settings_conflict`)
 
@@ -43746,6 +49847,45 @@ interface BetaCMEKNotRuledOutErrorDetails {
 /** The request is not supported for an organization that uses customer-managed encryption keys. */
 interface BetaCMEKOperationUnsupportedErrorDetails {
   error_code: "cmek_operation_unsupported";
+}
+
+/** Another credential of the Bundle has the same `allowed_hosts` and `path_prefixes`. */
+interface BetaCredentialAlreadyExistsErrorDetails {
+  /** That credential's identifier, starting with `apc_`. */
+  credential_id: string;
+  error_code: "credential_already_exists";
+}
+
+/** The update lets the credential match a request that it did not match before, or changes a setting in `auth`, and leaves the secret out. */
+interface BetaCredentialAuthRequiredErrorDetails {
+  error_code: "credential_auth_required";
+}
+
+/** `allowed_hosts` covers a host that a read-only credential of the Bundle also covers. */
+interface BetaCredentialHostInUseErrorDetails {
+  /** That credential's identifier, starting with `apc_`. */
+  credential_id: string;
+  error_code: "credential_host_in_use";
+}
+
+/** The request includes a host that no credential may reach. */
+interface BetaCredentialHostNotAllowedErrorDetails {
+  error_code: "credential_host_not_allowed";
+}
+
+/** The organization has a network rule that blocks requests to a host in the request or requires approval for them. */
+interface BetaCredentialHostRestrictedErrorDetails {
+  error_code: "credential_host_restricted";
+}
+
+/** The Bundle holds as many credentials as it can. Only a create returns this. */
+interface BetaCredentialLimitExceededErrorDetails {
+  error_code: "credential_limit_exceeded";
+}
+
+/** The credential is read-only: it is changed in claude.ai. */
+interface BetaCredentialReadOnlyErrorDetails {
+  error_code: "credential_read_only";
 }
 
 /** The organization has no active External Key with this ID. The message names the field. */

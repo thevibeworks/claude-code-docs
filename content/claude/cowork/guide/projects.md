@@ -69,6 +69,10 @@ When you drag files or folders into a project, individual files are copied into 
 
 Cowork asks for your permission each time you open a Microsoft Office or OpenDocument file that can contain macros, such as a `.docm`, `.xls`, or `.odt` file. For other files, Cowork asks at most once per task, the first time you open the file in another app.
 
+## Pause a project
+
+If your organization deploys Claude Desktop with its own model provider and has turned on the project coordinator, you can pause a project. Open the project's settings, choose **Advanced**, and then choose **Pause project**. Claude stops its work in the project, and its scheduled tasks wait. When you choose **Resume**, a one-time task whose time passed more than a day ago is turned off instead of running late. A message that you sent from the project's page goes to Claude when you choose **Resume**. The project tells you about any other message that Claude didn't get, so that you can send it again.
+
 ## Cowork projects and claude.ai projects
 
 A Cowork project is not the same thing as a project on claude.ai. They're stored separately and have different capabilities.

@@ -145,6 +145,8 @@ Retrieve a single tunnel in the caller's organization by ID.
 
   - `"user-profiles-billing-2026-10-01"`
 
+  - `"resumption-2026-10-08"`
+
 ## Returns
 
 - `BetaOrganizationTunnel object`

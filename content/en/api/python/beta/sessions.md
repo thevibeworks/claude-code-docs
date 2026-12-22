@@ -2654,6 +2654,54 @@ print(beta_managed_agents_session.id)
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```python
+from anthropic import AnthropicAWS
+
+client = AnthropicAWS()
+beta_managed_agents_session = client.beta.sessions.create(
+    agent="agent_011CZkYpogX7uDKUyvBTophP",
+    environment_id="env_011CZkZ9X2dpNyB7HsEFoRfW",
+    initial_events=[
+        {
+            "type": "user.message",
+            "content": [
+                {
+                    "type": "text",
+                    "text": "Where is my order #1234?",
+                }
+            ],
+        }
+    ],
+)
+print(beta_managed_agents_session.id)
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```python
+from anthropic import AnthropicGoogleCloud
+
+client = AnthropicGoogleCloud()
+beta_managed_agents_session = client.beta.sessions.create(
+    agent="agent_011CZkYpogX7uDKUyvBTophP",
+    environment_id="env_011CZkZ9X2dpNyB7HsEFoRfW",
+    initial_events=[
+        {
+            "type": "user.message",
+            "content": [
+                {
+                    "type": "text",
+                    "text": "Where is my order #1234?",
+                }
+            ],
+        }
+    ],
+)
+print(beta_managed_agents_session.id)
+```
+
 ## List Sessions
 
 `beta.sessions.list(**kwargs) -> SyncBidirectionalPageCursor[BetaManagedAgentsSession]`
@@ -4208,6 +4256,28 @@ print(page.id)
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```python
+from anthropic import AnthropicAWS
+
+client = AnthropicAWS()
+page = client.beta.sessions.list()
+page = page.data[0]
+print(page.id)
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```python
+from anthropic import AnthropicGoogleCloud
+
+client = AnthropicGoogleCloud()
+page = client.beta.sessions.list()
+page = page.data[0]
+print(page.id)
+```
+
 ## Get Session
 
 `beta.sessions.retrieve(session_id, **kwargs) -> BetaManagedAgentsSession`
@@ -5673,6 +5743,30 @@ print(beta_managed_agents_session.id)
   ],
   "deployment_id": "deployment_id"
 }
+```
+
+### Example (Claude Platform on AWS)
+
+```python
+from anthropic import AnthropicAWS
+
+client = AnthropicAWS()
+beta_managed_agents_session = client.beta.sessions.retrieve(
+    session_id="sesn_011CZkZAtmR3yMPDzynEDxu7",
+)
+print(beta_managed_agents_session.id)
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```python
+from anthropic import AnthropicGoogleCloud
+
+client = AnthropicGoogleCloud()
+beta_managed_agents_session = client.beta.sessions.retrieve(
+    session_id="sesn_011CZkZAtmR3yMPDzynEDxu7",
+)
+print(beta_managed_agents_session.id)
 ```
 
 ## Update Session
@@ -7748,6 +7842,30 @@ print(beta_managed_agents_session.id)
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```python
+from anthropic import AnthropicAWS
+
+client = AnthropicAWS()
+beta_managed_agents_session = client.beta.sessions.update(
+    session_id="sesn_011CZkZAtmR3yMPDzynEDxu7",
+)
+print(beta_managed_agents_session.id)
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```python
+from anthropic import AnthropicGoogleCloud
+
+client = AnthropicGoogleCloud()
+beta_managed_agents_session = client.beta.sessions.update(
+    session_id="sesn_011CZkZAtmR3yMPDzynEDxu7",
+)
+print(beta_managed_agents_session.id)
+```
+
 ## Delete Session
 
 `beta.sessions.delete(session_id, **kwargs) -> BetaManagedAgentsDeletedSession`
@@ -7918,6 +8036,30 @@ print(beta_managed_agents_deleted_session.id)
   "id": "sesn_011CZkZAtmR3yMPDzynEDxu7",
   "type": "session_deleted"
 }
+```
+
+### Example (Claude Platform on AWS)
+
+```python
+from anthropic import AnthropicAWS
+
+client = AnthropicAWS()
+beta_managed_agents_deleted_session = client.beta.sessions.delete(
+    session_id="sesn_011CZkZAtmR3yMPDzynEDxu7",
+)
+print(beta_managed_agents_deleted_session.id)
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```python
+from anthropic import AnthropicGoogleCloud
+
+client = AnthropicGoogleCloud()
+beta_managed_agents_deleted_session = client.beta.sessions.delete(
+    session_id="sesn_011CZkZAtmR3yMPDzynEDxu7",
+)
+print(beta_managed_agents_deleted_session.id)
 ```
 
 ## Archive Session
@@ -9385,6 +9527,30 @@ print(beta_managed_agents_session.id)
   ],
   "deployment_id": "deployment_id"
 }
+```
+
+### Example (Claude Platform on AWS)
+
+```python
+from anthropic import AnthropicAWS
+
+client = AnthropicAWS()
+beta_managed_agents_session = client.beta.sessions.archive(
+    session_id="sesn_011CZkZAtmR3yMPDzynEDxu7",
+)
+print(beta_managed_agents_session.id)
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```python
+from anthropic import AnthropicGoogleCloud
+
+client = AnthropicGoogleCloud()
+beta_managed_agents_session = client.beta.sessions.archive(
+    session_id="sesn_011CZkZAtmR3yMPDzynEDxu7",
+)
+print(beta_managed_agents_session.id)
 ```
 
 ## Domain types
@@ -23443,6 +23609,32 @@ print(page)
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```python
+from anthropic import AnthropicAWS
+
+client = AnthropicAWS()
+page = client.beta.sessions.events.list(
+    session_id="sesn_011CZkZAtmR3yMPDzynEDxu7",
+)
+page = page.data[0]
+print(page)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```python
+from anthropic import AnthropicGoogleCloud
+
+client = AnthropicGoogleCloud()
+page = client.beta.sessions.events.list(
+    session_id="sesn_011CZkZAtmR3yMPDzynEDxu7",
+)
+page = page.data[0]
+print(page)
+```
+
 ### Send Events
 
 `beta.sessions.events.send(session_id, **kwargs) -> BetaManagedAgentsSendSessionEvents`
@@ -24433,6 +24625,52 @@ print(beta_managed_agents_send_session_events.data)
     }
   ]
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```python
+from anthropic import AnthropicAWS
+
+client = AnthropicAWS()
+beta_managed_agents_send_session_events = client.beta.sessions.events.send(
+    session_id="sesn_011CZkZAtmR3yMPDzynEDxu7",
+    events=[
+        {
+            "content": [
+                {
+                    "text": "Where is my order #1234?",
+                    "type": "text",
+                }
+            ],
+            "type": "user.message",
+        }
+    ],
+)
+print(beta_managed_agents_send_session_events.data)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```python
+from anthropic import AnthropicGoogleCloud
+
+client = AnthropicGoogleCloud()
+beta_managed_agents_send_session_events = client.beta.sessions.events.send(
+    session_id="sesn_011CZkZAtmR3yMPDzynEDxu7",
+    events=[
+        {
+            "content": [
+                {
+                    "text": "Where is my order #1234?",
+                    "type": "text",
+                }
+            ],
+            "type": "user.message",
+        }
+    ],
+)
+print(beta_managed_agents_send_session_events.data)
 ```
 
 ### Stream Events
@@ -27854,6 +28092,30 @@ for event in client.beta.sessions.events.stream(
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```python
+from anthropic import AnthropicAWS
+
+client = AnthropicAWS()
+for event in client.beta.sessions.events.stream(
+    session_id="sesn_011CZkZAtmR3yMPDzynEDxu7",
+):
+    print(event)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```python
+from anthropic import AnthropicGoogleCloud
+
+client = AnthropicGoogleCloud()
+for event in client.beta.sessions.events.stream(
+    session_id="sesn_011CZkZAtmR3yMPDzynEDxu7",
+):
+    print(event)
+```
+
 ## Sessions › Resources
 
 ### Add Session Resource
@@ -28060,6 +28322,34 @@ print(beta_managed_agents_file_resource.id)
   "type": "file",
   "updated_at": "2026-03-15T10:00:00Z"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```python
+from anthropic import AnthropicAWS
+
+client = AnthropicAWS()
+beta_managed_agents_file_resource = client.beta.sessions.resources.add(
+    session_id="sesn_011CZkZAtmR3yMPDzynEDxu7",
+    file_id="file_011CNha8iCJcU1wXNR6q4V8w",
+    type="file",
+)
+print(beta_managed_agents_file_resource.id)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```python
+from anthropic import AnthropicGoogleCloud
+
+client = AnthropicGoogleCloud()
+beta_managed_agents_file_resource = client.beta.sessions.resources.add(
+    session_id="sesn_011CZkZAtmR3yMPDzynEDxu7",
+    file_id="file_011CNha8iCJcU1wXNR6q4V8w",
+    type="file",
+)
+print(beta_managed_agents_file_resource.id)
 ```
 
 ### List Session Resources
@@ -28364,6 +28654,32 @@ print(page)
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```python
+from anthropic import AnthropicAWS
+
+client = AnthropicAWS()
+page = client.beta.sessions.resources.list(
+    session_id="sesn_011CZkZAtmR3yMPDzynEDxu7",
+)
+page = page.data[0]
+print(page)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```python
+from anthropic import AnthropicGoogleCloud
+
+client = AnthropicGoogleCloud()
+page = client.beta.sessions.resources.list(
+    session_id="sesn_011CZkZAtmR3yMPDzynEDxu7",
+)
+page = page.data[0]
+print(page)
+```
+
 ### Get Session Resource
 
 `beta.sessions.resources.retrieve(resource_id, **kwargs) -> ResourceRetrieveResponse`
@@ -28645,6 +28961,32 @@ print(resource)
     "type": "branch"
   }
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```python
+from anthropic import AnthropicAWS
+
+client = AnthropicAWS()
+resource = client.beta.sessions.resources.retrieve(
+    resource_id="sesrsc_011CZkZBJq5dWxk9fVLNcPht",
+    session_id="sesn_011CZkZAtmR3yMPDzynEDxu7",
+)
+print(resource)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```python
+from anthropic import AnthropicGoogleCloud
+
+client = AnthropicGoogleCloud()
+resource = client.beta.sessions.resources.retrieve(
+    resource_id="sesrsc_011CZkZBJq5dWxk9fVLNcPht",
+    session_id="sesn_011CZkZAtmR3yMPDzynEDxu7",
+)
+print(resource)
 ```
 
 ### Update Session Resource
@@ -28937,6 +29279,34 @@ print(resource)
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```python
+from anthropic import AnthropicAWS
+
+client = AnthropicAWS()
+resource = client.beta.sessions.resources.update(
+    resource_id="sesrsc_011CZkZBJq5dWxk9fVLNcPht",
+    session_id="sesn_011CZkZAtmR3yMPDzynEDxu7",
+    authorization_token="ghp_exampletoken",
+)
+print(resource)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```python
+from anthropic import AnthropicGoogleCloud
+
+client = AnthropicGoogleCloud()
+resource = client.beta.sessions.resources.update(
+    resource_id="sesrsc_011CZkZBJq5dWxk9fVLNcPht",
+    session_id="sesn_011CZkZAtmR3yMPDzynEDxu7",
+    authorization_token="ghp_exampletoken",
+)
+print(resource)
+```
+
 ### Delete Session Resource
 
 `beta.sessions.resources.delete(resource_id, **kwargs) -> BetaManagedAgentsDeleteSessionResource`
@@ -29117,6 +29487,32 @@ print(beta_managed_agents_delete_session_resource.id)
   "session_resource_id": "sesrsc_011CZkZBJq5dWxk9fVLNcPht",
   "type": "session_resource_deleted"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```python
+from anthropic import AnthropicAWS
+
+client = AnthropicAWS()
+beta_managed_agents_delete_session_resource = client.beta.sessions.resources.delete(
+    resource_id="sesrsc_011CZkZBJq5dWxk9fVLNcPht",
+    session_id="sesn_011CZkZAtmR3yMPDzynEDxu7",
+)
+print(beta_managed_agents_delete_session_resource.id)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```python
+from anthropic import AnthropicGoogleCloud
+
+client = AnthropicGoogleCloud()
+beta_managed_agents_delete_session_resource = client.beta.sessions.resources.delete(
+    resource_id="sesrsc_011CZkZBJq5dWxk9fVLNcPht",
+    session_id="sesn_011CZkZAtmR3yMPDzynEDxu7",
+)
+print(beta_managed_agents_delete_session_resource.id)
 ```
 
 ## Sessions › Threads
@@ -30238,6 +30634,32 @@ print(page.id)
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```python
+from anthropic import AnthropicAWS
+
+client = AnthropicAWS()
+page = client.beta.sessions.threads.list(
+    session_id="sesn_011CZkZAtmR3yMPDzynEDxu7",
+)
+page = page.data[0]
+print(page.id)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```python
+from anthropic import AnthropicGoogleCloud
+
+client = AnthropicGoogleCloud()
+page = client.beta.sessions.threads.list(
+    session_id="sesn_011CZkZAtmR3yMPDzynEDxu7",
+)
+page = page.data[0]
+print(page.id)
+```
+
 ### Get Session Thread
 
 `beta.sessions.threads.retrieve(thread_id, **kwargs) -> BetaManagedAgentsSessionThread`
@@ -31328,6 +31750,32 @@ print(beta_managed_agents_session_thread.id)
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```python
+from anthropic import AnthropicAWS
+
+client = AnthropicAWS()
+beta_managed_agents_session_thread = client.beta.sessions.threads.retrieve(
+    thread_id="sthr_011CZkZVWa6oJjw1rgXZpnBt",
+    session_id="sesn_011CZkZAtmR3yMPDzynEDxu7",
+)
+print(beta_managed_agents_session_thread.id)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```python
+from anthropic import AnthropicGoogleCloud
+
+client = AnthropicGoogleCloud()
+beta_managed_agents_session_thread = client.beta.sessions.threads.retrieve(
+    thread_id="sthr_011CZkZVWa6oJjw1rgXZpnBt",
+    session_id="sesn_011CZkZAtmR3yMPDzynEDxu7",
+)
+print(beta_managed_agents_session_thread.id)
+```
+
 ### Archive Session Thread
 
 `beta.sessions.threads.archive(thread_id, **kwargs) -> BetaManagedAgentsSessionThread`
@@ -32416,6 +32864,32 @@ print(beta_managed_agents_session_thread.id)
   },
   "workflow_run_id": null
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```python
+from anthropic import AnthropicAWS
+
+client = AnthropicAWS()
+beta_managed_agents_session_thread = client.beta.sessions.threads.archive(
+    thread_id="sthr_011CZkZVWa6oJjw1rgXZpnBt",
+    session_id="sesn_011CZkZAtmR3yMPDzynEDxu7",
+)
+print(beta_managed_agents_session_thread.id)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```python
+from anthropic import AnthropicGoogleCloud
+
+client = AnthropicGoogleCloud()
+beta_managed_agents_session_thread = client.beta.sessions.threads.archive(
+    thread_id="sthr_011CZkZVWa6oJjw1rgXZpnBt",
+    session_id="sesn_011CZkZAtmR3yMPDzynEDxu7",
+)
+print(beta_managed_agents_session_thread.id)
 ```
 
 ## Sessions › Threads › Events
@@ -35805,6 +36279,34 @@ print(page)
   ],
   "next_page": "page_MjAyNS0wNS0xNFQwMDowMDowMFo="
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```python
+from anthropic import AnthropicAWS
+
+client = AnthropicAWS()
+page = client.beta.sessions.threads.events.list(
+    thread_id="sthr_011CZkZVWa6oJjw1rgXZpnBt",
+    session_id="sesn_011CZkZAtmR3yMPDzynEDxu7",
+)
+page = page.data[0]
+print(page)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```python
+from anthropic import AnthropicGoogleCloud
+
+client = AnthropicGoogleCloud()
+page = client.beta.sessions.threads.events.list(
+    thread_id="sthr_011CZkZVWa6oJjw1rgXZpnBt",
+    session_id="sesn_011CZkZAtmR3yMPDzynEDxu7",
+)
+page = page.data[0]
+print(page)
 ```
 
 ### Stream Session Thread Events
@@ -39227,4 +39729,30 @@ for event in client.beta.sessions.threads.events.stream(
   "type": "user.message",
   "processed_at": "2026-03-15T10:00:00Z"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```python
+from anthropic import AnthropicAWS
+
+client = AnthropicAWS()
+for event in client.beta.sessions.threads.events.stream(
+    thread_id="sthr_011CZkZVWa6oJjw1rgXZpnBt",
+    session_id="sesn_011CZkZAtmR3yMPDzynEDxu7",
+):
+    print(event)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```python
+from anthropic import AnthropicGoogleCloud
+
+client = AnthropicGoogleCloud()
+for event in client.beta.sessions.threads.events.stream(
+    thread_id="sthr_011CZkZVWa6oJjw1rgXZpnBt",
+    session_id="sesn_011CZkZAtmR3yMPDzynEDxu7",
+):
+    print(event)
 ```

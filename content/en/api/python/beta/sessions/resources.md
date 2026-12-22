@@ -211,6 +211,34 @@ print(beta_managed_agents_file_resource.id)
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```python
+from anthropic import AnthropicAWS
+
+client = AnthropicAWS()
+beta_managed_agents_file_resource = client.beta.sessions.resources.add(
+    session_id="sesn_011CZkZAtmR3yMPDzynEDxu7",
+    file_id="file_011CNha8iCJcU1wXNR6q4V8w",
+    type="file",
+)
+print(beta_managed_agents_file_resource.id)
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```python
+from anthropic import AnthropicGoogleCloud
+
+client = AnthropicGoogleCloud()
+beta_managed_agents_file_resource = client.beta.sessions.resources.add(
+    session_id="sesn_011CZkZAtmR3yMPDzynEDxu7",
+    file_id="file_011CNha8iCJcU1wXNR6q4V8w",
+    type="file",
+)
+print(beta_managed_agents_file_resource.id)
+```
+
 ## List Session Resources
 
 `beta.sessions.resources.list(session_id, **kwargs) -> SyncPageCursor[BetaManagedAgentsSessionResource]`
@@ -513,6 +541,32 @@ print(page)
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```python
+from anthropic import AnthropicAWS
+
+client = AnthropicAWS()
+page = client.beta.sessions.resources.list(
+    session_id="sesn_011CZkZAtmR3yMPDzynEDxu7",
+)
+page = page.data[0]
+print(page)
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```python
+from anthropic import AnthropicGoogleCloud
+
+client = AnthropicGoogleCloud()
+page = client.beta.sessions.resources.list(
+    session_id="sesn_011CZkZAtmR3yMPDzynEDxu7",
+)
+page = page.data[0]
+print(page)
+```
+
 ## Get Session Resource
 
 `beta.sessions.resources.retrieve(resource_id, **kwargs) -> ResourceRetrieveResponse`
@@ -794,6 +848,32 @@ print(resource)
     "type": "branch"
   }
 }
+```
+
+### Example (Claude Platform on AWS)
+
+```python
+from anthropic import AnthropicAWS
+
+client = AnthropicAWS()
+resource = client.beta.sessions.resources.retrieve(
+    resource_id="sesrsc_011CZkZBJq5dWxk9fVLNcPht",
+    session_id="sesn_011CZkZAtmR3yMPDzynEDxu7",
+)
+print(resource)
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```python
+from anthropic import AnthropicGoogleCloud
+
+client = AnthropicGoogleCloud()
+resource = client.beta.sessions.resources.retrieve(
+    resource_id="sesrsc_011CZkZBJq5dWxk9fVLNcPht",
+    session_id="sesn_011CZkZAtmR3yMPDzynEDxu7",
+)
+print(resource)
 ```
 
 ## Update Session Resource
@@ -1086,6 +1166,34 @@ print(resource)
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```python
+from anthropic import AnthropicAWS
+
+client = AnthropicAWS()
+resource = client.beta.sessions.resources.update(
+    resource_id="sesrsc_011CZkZBJq5dWxk9fVLNcPht",
+    session_id="sesn_011CZkZAtmR3yMPDzynEDxu7",
+    authorization_token="ghp_exampletoken",
+)
+print(resource)
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```python
+from anthropic import AnthropicGoogleCloud
+
+client = AnthropicGoogleCloud()
+resource = client.beta.sessions.resources.update(
+    resource_id="sesrsc_011CZkZBJq5dWxk9fVLNcPht",
+    session_id="sesn_011CZkZAtmR3yMPDzynEDxu7",
+    authorization_token="ghp_exampletoken",
+)
+print(resource)
+```
+
 ## Delete Session Resource
 
 `beta.sessions.resources.delete(resource_id, **kwargs) -> BetaManagedAgentsDeleteSessionResource`
@@ -1266,6 +1374,32 @@ print(beta_managed_agents_delete_session_resource.id)
   "session_resource_id": "sesrsc_011CZkZBJq5dWxk9fVLNcPht",
   "type": "session_resource_deleted"
 }
+```
+
+### Example (Claude Platform on AWS)
+
+```python
+from anthropic import AnthropicAWS
+
+client = AnthropicAWS()
+beta_managed_agents_delete_session_resource = client.beta.sessions.resources.delete(
+    resource_id="sesrsc_011CZkZBJq5dWxk9fVLNcPht",
+    session_id="sesn_011CZkZAtmR3yMPDzynEDxu7",
+)
+print(beta_managed_agents_delete_session_resource.id)
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```python
+from anthropic import AnthropicGoogleCloud
+
+client = AnthropicGoogleCloud()
+beta_managed_agents_delete_session_resource = client.beta.sessions.resources.delete(
+    resource_id="sesrsc_011CZkZBJq5dWxk9fVLNcPht",
+    session_id="sesn_011CZkZAtmR3yMPDzynEDxu7",
+)
+print(beta_managed_agents_delete_session_resource.id)
 ```
 
 ## Domain types

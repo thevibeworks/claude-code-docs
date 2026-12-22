@@ -89,6 +89,8 @@ Almost any request you can make to the Messages API can be included in a batch. 
 * Extended thinking
 * Most beta features
 
+Resumable Messages, which are in beta, aren’t available in batch requests. See [Message Batches](https://platform.claude.com/docs/en/build-with-claude/resumption-special-cases#message-batches) in Resumable Messages with other features.
+
 Because each request in the batch is processed independently, you can mix different types of requests within a single batch.
 
 A small number of Messages API parameters are **not** supported in batch requests. Including any of these returns a validation error:
@@ -100,6 +102,7 @@ A small number of Messages API parameters are **not** supported in batch request
 | `fallbacks` ([Server-side fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback)) | Server-side fallback doesn’t apply to batches. To retry refused requests, see [Retrying refused batch requests](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/examples/retrying-refused-batch-requests). |
 | `max_tokens: 0` | See [Batch limitations](https://platform.claude.com/docs/en/build-with-claude/batch-processing#batch-limitations). |
 | `status` on a `tool_result` block and the `wait_20261101` tool ([Async tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools)) | Async tools aren’t available in batch requests. |
+| `server_timeout_minutes` ([Server timeout](https://platform.claude.com/docs/en/build-with-claude/resumption-requests#server-timeout), beta) | A batch request can’t set its own server timeout. |
 
 Because batches can take longer than 5 minutes to process, consider using the [1-hour cache duration](https://platform.claude.com/docs/en/build-with-claude/prompt-caching#1-hour-cache-duration) with prompt caching for better cache hit rates when processing batches with shared context.
 
@@ -2006,7 +2009,7 @@ Note that the failure of one request in a batch does not affect the processing o
   </Accordion>
 
   <Accordion title="Can I use the Message Batches API with other API features?">
-    Yes, the Message Batches API supports nearly all features available in the Messages API, including most beta features. A small number of parameters (`stream`, `speed`, `fallbacks`, and `max_tokens: 0`) are not supported. [Async tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools) aren’t available either. See [What can be batched](https://platform.claude.com/docs/en/build-with-claude/batch-processing#what-can-be-batched) for the full list.
+    Yes, the Message Batches API supports nearly all features available in the Messages API, including most beta features. A small number of parameters (`stream`, `speed`, `fallbacks`, `server_timeout_minutes`, and `max_tokens: 0`) are not supported. [Async tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools) aren’t available either. See [What can be batched](https://platform.claude.com/docs/en/build-with-claude/batch-processing#what-can-be-batched) for the full list.
   </Accordion>
 
   <Accordion title="How does the Message Batches API affect pricing?">

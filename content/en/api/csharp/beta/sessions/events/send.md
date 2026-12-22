@@ -497,6 +497,8 @@ Send Events
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
 
+    - `Resumption2026_10_08("resumption-2026-10-08")`
+
   - `string workspaceID` (header parameter)
 
     Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`).
@@ -989,4 +991,56 @@ Console.WriteLine(betaManagedAgentsSendSessionEvents);
     }
   ]
 }
+```
+
+## Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Sessions.Events;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+EventSendParams parameters = new()
+{
+    SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7",
+    Events =
+    [
+        new BetaManagedAgentsUserMessageEventParams(
+            [new BetaManagedAgentsTextBlock("Where is my order #1234?")]
+        ),
+    ],
+};
+
+var betaManagedAgentsSendSessionEvents = await client.Beta.Sessions.Events.Send(parameters);
+
+Console.WriteLine(betaManagedAgentsSendSessionEvents);
+```
+
+## Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Sessions.Events;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+EventSendParams parameters = new()
+{
+    SessionID = "sesn_011CZkZAtmR3yMPDzynEDxu7",
+    Events =
+    [
+        new BetaManagedAgentsUserMessageEventParams(
+            [new BetaManagedAgentsTextBlock("Where is my order #1234?")]
+        ),
+    ],
+};
+
+var betaManagedAgentsSendSessionEvents = await client.Beta.Sessions.Events.Send(parameters);
+
+Console.WriteLine(betaManagedAgentsSendSessionEvents);
 ```

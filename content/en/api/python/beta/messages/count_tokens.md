@@ -3702,6 +3702,26 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
 
       minimum: 0
 
+- `resumption: Optional[BetaResumptionParam]`
+
+  Accepted here so that you can count the request that continues a paused turn. The request must match the paused request in the fields that this endpoint accepts. The block that the token stands for is counted. Counting does not use the token up.
+
+  - `class BetaResumptionEnabledParam`
+
+    Pause the turn at a limit.
+
+    - `type: Literal["enabled"]`
+
+    - `token: Optional[str]`
+
+      The token in `stop_details.resumption` of the response that this request continues.
+
+  - `class BetaResumptionDisabledParam`
+
+    End the response at a limit.
+
+    - `type: Literal["disabled"]`
+
 - `speed: Optional[Literal["standard", "fast"]]`
 
   The inference speed mode for this request. `"fast"` enables high output-tokens-per-second inference.
@@ -4140,6 +4160,8 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
 
   - `"user-profiles-billing-2026-10-01"`
 
+  - `"resumption-2026-10-08"`
+
 - `user_profile_id: Optional[str]` (header parameter)
 
   The user profile ID to attribute this request to. Use when acting on behalf of a party other than your organization.
@@ -4310,6 +4332,78 @@ beta_message_tokens_count = client.beta.messages.count_tokens(
         }
     ],
     model="anthropic.claude-opus-5-5",
+)
+print(beta_message_tokens_count.context_management)
+```
+
+## Example (Claude Platform on AWS)
+
+```python
+from anthropic import AnthropicAWS
+
+client = AnthropicAWS()
+beta_message_tokens_count = client.beta.messages.count_tokens(
+    messages=[
+        {
+            "content": "Hello, world",
+            "role": "user",
+        }
+    ],
+    model="claude-opus-5-5",
+)
+print(beta_message_tokens_count.context_management)
+```
+
+## Example (Google Cloud, Anthropic managed)
+
+```python
+from anthropic import AnthropicGoogleCloud
+
+client = AnthropicGoogleCloud()
+beta_message_tokens_count = client.beta.messages.count_tokens(
+    messages=[
+        {
+            "content": "Hello, world",
+            "role": "user",
+        }
+    ],
+    model="claude-opus-5-5",
+)
+print(beta_message_tokens_count.context_management)
+```
+
+## Example (Microsoft Foundry)
+
+```python
+from anthropic import AnthropicFoundry
+
+client = AnthropicFoundry()
+beta_message_tokens_count = client.beta.messages.count_tokens(
+    messages=[
+        {
+            "content": "Hello, world",
+            "role": "user",
+        }
+    ],
+    model="claude-opus-5-5",
+)
+print(beta_message_tokens_count.context_management)
+```
+
+## Example (Google Cloud, Google managed)
+
+```python
+from anthropic import AnthropicVertex
+
+client = AnthropicVertex(region="global")
+beta_message_tokens_count = client.beta.messages.count_tokens(
+    messages=[
+        {
+            "content": "Hello, world",
+            "role": "user",
+        }
+    ],
+    model="claude-opus-5-5",
 )
 print(beta_message_tokens_count.context_management)
 ```

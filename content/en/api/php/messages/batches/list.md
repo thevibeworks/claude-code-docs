@@ -153,3 +153,45 @@ var_dump($page);
   "last_id": "last_id"
 }
 ```
+
+## Example (Claude Platform on AWS)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Aws;
+
+$client = new Aws\Client();
+
+$page = $client->messages->batches->list(
+  afterID: 'after_id',
+  beforeID: 'before_id',
+  limit: 1,
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($page);
+```
+
+## Example (Google Cloud, Anthropic managed)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\GoogleCloud;
+
+$client = new GoogleCloud\Client();
+
+$page = $client->messages->batches->list(
+  afterID: 'after_id',
+  beforeID: 'before_id',
+  limit: 1,
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($page);
+```

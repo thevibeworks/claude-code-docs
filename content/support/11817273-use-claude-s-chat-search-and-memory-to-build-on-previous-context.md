@@ -172,7 +172,7 @@ Once the setting is on:
 
   - If you’re using Claude for iOS or Android, this notice will only appear if you’re on the latest version of the mobile app. If you’re using an older version of the mobile app, you will not see this notice, and Claude won't save the sensitive topic to its memory.
 
-If you decline the notice, or turn the setting off later, Claude removes any sensitive items already saved to memory.
+If you turn the setting off, choose "Reset sensitive topics" to delete what's already saved, or "Pause sensitive topics" to keep it and stop saving new ones.
 
 **Important:** Some information is never saved to memory, even if you ask. This includes government ID numbers, criminal history, financial account numbers, and immigration status. Claude will let you know when it can't save something for this reason.
 

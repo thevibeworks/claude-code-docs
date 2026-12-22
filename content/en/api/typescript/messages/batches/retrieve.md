@@ -26,6 +26,30 @@ const messageBatch = await client.messages.batches.retrieve("message_batch_id");
 console.log(messageBatch.id);
 ```
 
+## Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const messageBatch = await client.messages.batches.retrieve("message_batch_id");
+
+console.log(messageBatch.id);
+```
+
+## Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const messageBatch = await client.messages.batches.retrieve("message_batch_id");
+
+console.log(messageBatch.id);
+```
+
 ## Example response (200)
 
 ```json

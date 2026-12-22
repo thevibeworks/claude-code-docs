@@ -37,7 +37,7 @@ If you cancel or close a response while it is still being written, that message 
 
 ## Usage limit warnings
 
-In Claude Desktop 19.56994.0 or later, you'll see a warning soon after you've used 75% of your 5-hour or 7-day (weekly) limit. It appears above the message box in Chat, Cowork, and Code. In Chat and Cowork, you'll see another warning at 90% of your 5-hour limit. If you reach either limit, the app tells you which one and when it resets.
+In Claude Desktop 19.56994.0 or later, you'll see a warning soon after you've used 90% of your 5-hour limit or 75% of your 7-day (weekly) limit. The 5-hour warning can appear as early as 75%. Warnings appear above the message box in Chat, Cowork, and Code. If you reach either limit, the app tells you which one and when it resets.
 
 During a large task, you might reach a limit before you see a warning. These warnings are only for your personal limits. They don't cover your organization's [credit balance or spend cap](#when-a-limit-fills-up).
 

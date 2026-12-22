@@ -216,6 +216,40 @@ Console.WriteLine(betaManagedAgentsVault);
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Vaults;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+VaultCreateParams parameters = new() { DisplayName = "Example vault" };
+
+var betaManagedAgentsVault = await client.Beta.Vaults.Create(parameters);
+
+Console.WriteLine(betaManagedAgentsVault);
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Vaults;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+VaultCreateParams parameters = new() { DisplayName = "Example vault" };
+
+var betaManagedAgentsVault = await client.Beta.Vaults.Create(parameters);
+
+Console.WriteLine(betaManagedAgentsVault);
+```
+
 ## List Vaults
 
 `VaultListPage Beta.Vaults.List(parameters, cancellationToken = default)`
@@ -438,6 +472,44 @@ await foreach (var item in page.Paginate())
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Vaults;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+VaultListParams parameters = new();
+
+var page = await client.Beta.Vaults.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Vaults;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+VaultListParams parameters = new();
+
+var page = await client.Beta.Vaults.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
 ## Retrieve a Vault
 
 `BetaManagedAgentsVault Beta.Vaults.Retrieve(parameters, cancellationToken = default)`
@@ -641,6 +713,40 @@ Console.WriteLine(betaManagedAgentsVault);
   "type": "vault",
   "updated_at": "2026-03-15T10:00:00Z"
 }
+```
+
+### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Vaults;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+VaultRetrieveParams parameters = new() { VaultID = "vlt_011CZkZDLs7fYzm1hXNPeRjv" };
+
+var betaManagedAgentsVault = await client.Beta.Vaults.Retrieve(parameters);
+
+Console.WriteLine(betaManagedAgentsVault);
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Vaults;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+VaultRetrieveParams parameters = new() { VaultID = "vlt_011CZkZDLs7fYzm1hXNPeRjv" };
+
+var betaManagedAgentsVault = await client.Beta.Vaults.Retrieve(parameters);
+
+Console.WriteLine(betaManagedAgentsVault);
 ```
 
 ## Update a Vault
@@ -858,6 +964,40 @@ Console.WriteLine(betaManagedAgentsVault);
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Vaults;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+VaultUpdateParams parameters = new() { VaultID = "vlt_011CZkZDLs7fYzm1hXNPeRjv" };
+
+var betaManagedAgentsVault = await client.Beta.Vaults.Update(parameters);
+
+Console.WriteLine(betaManagedAgentsVault);
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Vaults;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+VaultUpdateParams parameters = new() { VaultID = "vlt_011CZkZDLs7fYzm1hXNPeRjv" };
+
+var betaManagedAgentsVault = await client.Beta.Vaults.Update(parameters);
+
+Console.WriteLine(betaManagedAgentsVault);
+```
+
 ## Delete a Vault
 
 `BetaManagedAgentsDeletedVault Beta.Vaults.Delete(parameters, cancellationToken = default)`
@@ -1035,6 +1175,40 @@ Console.WriteLine(betaManagedAgentsDeletedVault);
   "type": "vault_deleted",
   "vault_id": "vlt_011CZkZDLs7fYzm1hXNPeRjv"
 }
+```
+
+### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Vaults;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+VaultDeleteParams parameters = new() { VaultID = "vlt_011CZkZDLs7fYzm1hXNPeRjv" };
+
+var betaManagedAgentsDeletedVault = await client.Beta.Vaults.Delete(parameters);
+
+Console.WriteLine(betaManagedAgentsDeletedVault);
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Vaults;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+VaultDeleteParams parameters = new() { VaultID = "vlt_011CZkZDLs7fYzm1hXNPeRjv" };
+
+var betaManagedAgentsDeletedVault = await client.Beta.Vaults.Delete(parameters);
+
+Console.WriteLine(betaManagedAgentsDeletedVault);
 ```
 
 ## Archive a Vault
@@ -1240,6 +1414,40 @@ Console.WriteLine(betaManagedAgentsVault);
   "type": "vault",
   "updated_at": "2026-03-15T10:00:00Z"
 }
+```
+
+### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Vaults;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+VaultArchiveParams parameters = new() { VaultID = "vlt_011CZkZDLs7fYzm1hXNPeRjv" };
+
+var betaManagedAgentsVault = await client.Beta.Vaults.Archive(parameters);
+
+Console.WriteLine(betaManagedAgentsVault);
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Vaults;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+VaultArchiveParams parameters = new() { VaultID = "vlt_011CZkZDLs7fYzm1hXNPeRjv" };
+
+var betaManagedAgentsVault = await client.Beta.Vaults.Archive(parameters);
+
+Console.WriteLine(betaManagedAgentsVault);
 ```
 
 ## Domain types
@@ -1814,6 +2022,56 @@ Console.WriteLine(betaManagedAgentsCredential);
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Vaults.Credentials;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+CredentialCreateParams parameters = new()
+{
+    VaultID = "vlt_011CZkZDLs7fYzm1hXNPeRjv",
+    Auth = new BetaManagedAgentsStaticBearerCreateParams()
+    {
+        Token = "bearer_exampletoken",
+        McpServerUrl = "https://example-server.modelcontextprotocol.io/sse",
+    },
+};
+
+var betaManagedAgentsCredential = await client.Beta.Vaults.Credentials.Create(parameters);
+
+Console.WriteLine(betaManagedAgentsCredential);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Vaults.Credentials;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+CredentialCreateParams parameters = new()
+{
+    VaultID = "vlt_011CZkZDLs7fYzm1hXNPeRjv",
+    Auth = new BetaManagedAgentsStaticBearerCreateParams()
+    {
+        Token = "bearer_exampletoken",
+        McpServerUrl = "https://example-server.modelcontextprotocol.io/sse",
+    },
+};
+
+var betaManagedAgentsCredential = await client.Beta.Vaults.Credentials.Create(parameters);
+
+Console.WriteLine(betaManagedAgentsCredential);
+```
+
 ### List Credentials
 
 `CredentialListPage Beta.Vaults.Credentials.List(parameters, cancellationToken = default)`
@@ -2163,6 +2421,44 @@ await foreach (var item in page.Paginate())
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Vaults.Credentials;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+CredentialListParams parameters = new() { VaultID = "vlt_011CZkZDLs7fYzm1hXNPeRjv" };
+
+var page = await client.Beta.Vaults.Credentials.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Vaults.Credentials;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+CredentialListParams parameters = new() { VaultID = "vlt_011CZkZDLs7fYzm1hXNPeRjv" };
+
+var page = await client.Beta.Vaults.Credentials.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
 ### Retrieve a Credential
 
 `BetaManagedAgentsCredential Beta.Vaults.Credentials.Retrieve(parameters, cancellationToken = default)`
@@ -2497,6 +2793,48 @@ Console.WriteLine(betaManagedAgentsCredential);
   "vault_id": "vlt_011CZkZDLs7fYzm1hXNPeRjv",
   "display_name": "Example credential"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Vaults.Credentials;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+CredentialRetrieveParams parameters = new()
+{
+    VaultID = "vlt_011CZkZDLs7fYzm1hXNPeRjv",
+    CredentialID = "vcrd_011CZkZEMt8gZan2iYPQfSkw",
+};
+
+var betaManagedAgentsCredential = await client.Beta.Vaults.Credentials.Retrieve(parameters);
+
+Console.WriteLine(betaManagedAgentsCredential);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Vaults.Credentials;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+CredentialRetrieveParams parameters = new()
+{
+    VaultID = "vlt_011CZkZDLs7fYzm1hXNPeRjv",
+    CredentialID = "vcrd_011CZkZEMt8gZan2iYPQfSkw",
+};
+
+var betaManagedAgentsCredential = await client.Beta.Vaults.Credentials.Retrieve(parameters);
+
+Console.WriteLine(betaManagedAgentsCredential);
 ```
 
 ### Update a Credential
@@ -2975,6 +3313,48 @@ Console.WriteLine(betaManagedAgentsCredential);
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Vaults.Credentials;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+CredentialUpdateParams parameters = new()
+{
+    VaultID = "vlt_011CZkZDLs7fYzm1hXNPeRjv",
+    CredentialID = "vcrd_011CZkZEMt8gZan2iYPQfSkw",
+};
+
+var betaManagedAgentsCredential = await client.Beta.Vaults.Credentials.Update(parameters);
+
+Console.WriteLine(betaManagedAgentsCredential);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Vaults.Credentials;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+CredentialUpdateParams parameters = new()
+{
+    VaultID = "vlt_011CZkZDLs7fYzm1hXNPeRjv",
+    CredentialID = "vcrd_011CZkZEMt8gZan2iYPQfSkw",
+};
+
+var betaManagedAgentsCredential = await client.Beta.Vaults.Credentials.Update(parameters);
+
+Console.WriteLine(betaManagedAgentsCredential);
+```
+
 ### Delete a Credential
 
 `BetaManagedAgentsDeletedCredential Beta.Vaults.Credentials.Delete(parameters, cancellationToken = default)`
@@ -3160,6 +3540,48 @@ Console.WriteLine(betaManagedAgentsDeletedCredential);
   "type": "vault_credential_deleted",
   "vault_credential_id": "vcrd_011CZkZEMt8gZan2iYPQfSkw"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Vaults.Credentials;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+CredentialDeleteParams parameters = new()
+{
+    VaultID = "vlt_011CZkZDLs7fYzm1hXNPeRjv",
+    CredentialID = "vcrd_011CZkZEMt8gZan2iYPQfSkw",
+};
+
+var betaManagedAgentsDeletedCredential = await client.Beta.Vaults.Credentials.Delete(parameters);
+
+Console.WriteLine(betaManagedAgentsDeletedCredential);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Vaults.Credentials;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+CredentialDeleteParams parameters = new()
+{
+    VaultID = "vlt_011CZkZDLs7fYzm1hXNPeRjv",
+    CredentialID = "vcrd_011CZkZEMt8gZan2iYPQfSkw",
+};
+
+var betaManagedAgentsDeletedCredential = await client.Beta.Vaults.Credentials.Delete(parameters);
+
+Console.WriteLine(betaManagedAgentsDeletedCredential);
 ```
 
 ### Archive a Credential
@@ -3498,6 +3920,48 @@ Console.WriteLine(betaManagedAgentsCredential);
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Vaults.Credentials;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+CredentialArchiveParams parameters = new()
+{
+    VaultID = "vlt_011CZkZDLs7fYzm1hXNPeRjv",
+    CredentialID = "vcrd_011CZkZEMt8gZan2iYPQfSkw",
+};
+
+var betaManagedAgentsCredential = await client.Beta.Vaults.Credentials.Archive(parameters);
+
+Console.WriteLine(betaManagedAgentsCredential);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Vaults.Credentials;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+CredentialArchiveParams parameters = new()
+{
+    VaultID = "vlt_011CZkZDLs7fYzm1hXNPeRjv",
+    CredentialID = "vcrd_011CZkZEMt8gZan2iYPQfSkw",
+};
+
+var betaManagedAgentsCredential = await client.Beta.Vaults.Credentials.Archive(parameters);
+
+Console.WriteLine(betaManagedAgentsCredential);
+```
+
 ### Validate an MCP OAuth Credential
 
 `BetaManagedAgentsCredentialValidation Beta.Vaults.Credentials.McpOAuthValidate(parameters, cancellationToken = default)`
@@ -3772,4 +4236,50 @@ Console.WriteLine(betaManagedAgentsCredentialValidation);
   "validated_at": "2026-03-15T10:00:00Z",
   "vault_id": "vlt_011CZkZDLs7fYzm1hXNPeRjv"
 }
+```
+
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Vaults.Credentials;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+CredentialMcpOAuthValidateParams parameters = new()
+{
+    VaultID = "vlt_011CZkZDLs7fYzm1hXNPeRjv",
+    CredentialID = "vcrd_011CZkZEMt8gZan2iYPQfSkw",
+};
+
+var betaManagedAgentsCredentialValidation = await client.Beta.Vaults.Credentials.McpOAuthValidate(
+    parameters
+);
+
+Console.WriteLine(betaManagedAgentsCredentialValidation);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Vaults.Credentials;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+CredentialMcpOAuthValidateParams parameters = new()
+{
+    VaultID = "vlt_011CZkZDLs7fYzm1hXNPeRjv",
+    CredentialID = "vcrd_011CZkZEMt8gZan2iYPQfSkw",
+};
+
+var betaManagedAgentsCredentialValidation = await client.Beta.Vaults.Credentials.McpOAuthValidate(
+    parameters
+);
+
+Console.WriteLine(betaManagedAgentsCredentialValidation);
 ```

@@ -1900,6 +1900,60 @@ Console.WriteLine(betaManagedAgentsAgent);
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Agents;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+AgentCreateParams parameters = new()
+{
+    Model = new BetaManagedAgentsModelConfigParams()
+    {
+        ID = BetaManagedAgentsModel.ClaudeOpus5_5,
+        Effort = BetaManagedAgentsEffortLevel.High,
+        InferenceGeo = "inference_geo",
+        Speed = BetaManagedAgentsModelConfigParamsSpeed.Standard,
+    },
+    Name = "My First Agent",
+};
+
+var betaManagedAgentsAgent = await client.Beta.Agents.Create(parameters);
+
+Console.WriteLine(betaManagedAgentsAgent);
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Agents;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+AgentCreateParams parameters = new()
+{
+    Model = new BetaManagedAgentsModelConfigParams()
+    {
+        ID = BetaManagedAgentsModel.ClaudeOpus5_5,
+        Effort = BetaManagedAgentsEffortLevel.High,
+        InferenceGeo = "inference_geo",
+        Speed = BetaManagedAgentsModelConfigParamsSpeed.Standard,
+    },
+    Name = "My First Agent",
+};
+
+var betaManagedAgentsAgent = await client.Beta.Agents.Create(parameters);
+
+Console.WriteLine(betaManagedAgentsAgent);
+```
+
 ## List Agents
 
 `AgentListPage Beta.Agents.List(parameters, cancellationToken = default)`
@@ -2950,6 +3004,44 @@ await foreach (var item in page.Paginate())
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Agents;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+AgentListParams parameters = new();
+
+var page = await client.Beta.Agents.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Agents;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+AgentListParams parameters = new();
+
+var page = await client.Beta.Agents.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
 ## Get Agent
 
 `BetaManagedAgentsAgent Beta.Agents.Retrieve(parameters, cancellationToken = default)`
@@ -3975,6 +4067,40 @@ Console.WriteLine(betaManagedAgentsAgent);
   "updated_at": "2026-03-15T10:00:00Z",
   "version": 1
 }
+```
+
+### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Agents;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+AgentRetrieveParams parameters = new() { AgentID = "agent_011CZkYpogX7uDKUyvBTophP" };
+
+var betaManagedAgentsAgent = await client.Beta.Agents.Retrieve(parameters);
+
+Console.WriteLine(betaManagedAgentsAgent);
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Agents;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+AgentRetrieveParams parameters = new() { AgentID = "agent_011CZkYpogX7uDKUyvBTophP" };
+
+var betaManagedAgentsAgent = await client.Beta.Agents.Retrieve(parameters);
+
+Console.WriteLine(betaManagedAgentsAgent);
 ```
 
 ## Update Agent
@@ -5870,6 +5996,40 @@ Console.WriteLine(betaManagedAgentsAgent);
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Agents;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+AgentUpdateParams parameters = new() { AgentID = "agent_011CZkYpogX7uDKUyvBTophP" };
+
+var betaManagedAgentsAgent = await client.Beta.Agents.Update(parameters);
+
+Console.WriteLine(betaManagedAgentsAgent);
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Agents;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+AgentUpdateParams parameters = new() { AgentID = "agent_011CZkYpogX7uDKUyvBTophP" };
+
+var betaManagedAgentsAgent = await client.Beta.Agents.Update(parameters);
+
+Console.WriteLine(betaManagedAgentsAgent);
+```
+
 ## Archive Agent
 
 `BetaManagedAgentsAgent Beta.Agents.Archive(parameters, cancellationToken = default)`
@@ -6889,6 +7049,40 @@ Console.WriteLine(betaManagedAgentsAgent);
   "updated_at": "2026-03-15T10:00:00Z",
   "version": 1
 }
+```
+
+### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Agents;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+AgentArchiveParams parameters = new() { AgentID = "agent_011CZkYpogX7uDKUyvBTophP" };
+
+var betaManagedAgentsAgent = await client.Beta.Agents.Archive(parameters);
+
+Console.WriteLine(betaManagedAgentsAgent);
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Agents;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+AgentArchiveParams parameters = new() { AgentID = "agent_011CZkYpogX7uDKUyvBTophP" };
+
+var betaManagedAgentsAgent = await client.Beta.Agents.Archive(parameters);
+
+Console.WriteLine(betaManagedAgentsAgent);
 ```
 
 ## Domain types
@@ -14338,5 +14532,43 @@ await foreach (var item in page.Paginate())
     }
   ],
   "next_page": "next_page"
+}
+```
+
+#### Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Agents.Versions;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+VersionListParams parameters = new() { AgentID = "agent_011CZkYpogX7uDKUyvBTophP" };
+
+var page = await client.Beta.Agents.Versions.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Agents.Versions;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+VersionListParams parameters = new() { AgentID = "agent_011CZkYpogX7uDKUyvBTophP" };
+
+var page = await client.Beta.Agents.Versions.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
 }
 ```

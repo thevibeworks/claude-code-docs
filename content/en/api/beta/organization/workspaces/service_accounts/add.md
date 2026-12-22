@@ -152,6 +152,8 @@ accounts cannot be added and are rejected.
 
   - `"user-profiles-billing-2026-10-01"`
 
+  - `"resumption-2026-10-08"`
+
 ## Body parameters
 
 - `service_account_id: string`

@@ -143,6 +143,8 @@ Anthropic account team.
 
   - `"user-profiles-billing-2026-10-01"`
 
+  - `"resumption-2026-10-08"`
+
 ## Body parameters
 
 - `amount: string or null`

@@ -1163,6 +1163,28 @@ ant beta:deployments create \
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:deployments create \
+  --agent '{id: agent_011CZkYpogX7uDKUyvBTophP, type: agent}' \
+  --environment-id env_011CZkZ9X2dpNyB7HsEFoRfW \
+  --initial-event '{content: [{text: Compile yesterday'\''s orders into report.md., type: text}], type: user.message}' \
+  --name 'Daily order report'
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:deployments create \
+  --agent '{id: agent_011CZkYpogX7uDKUyvBTophP, type: agent}' \
+  --environment-id env_011CZkZ9X2dpNyB7HsEFoRfW \
+  --initial-event '{content: [{text: Compile yesterday'\''s orders into report.md., type: text}], type: user.message}' \
+  --name 'Daily order report'
+```
+
 ## List Deployments
 
 `$ ant beta:deployments list`
@@ -1952,6 +1974,20 @@ ant beta:deployments list
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:deployments list
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:deployments list
+```
+
 ## Get Deployment
 
 `$ ant beta:deployments retrieve`
@@ -2689,6 +2725,22 @@ ant beta:deployments retrieve \
     "type": "limit"
   }
 }
+```
+
+### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:deployments retrieve \
+  --deployment-id depl_011CZkZcDH3vPqd7xnEfwTai
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:deployments retrieve \
+  --deployment-id depl_011CZkZcDH3vPqd7xnEfwTai
 ```
 
 ## Update Deployment
@@ -3850,6 +3902,22 @@ ant beta:deployments update \
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:deployments update \
+  --deployment-id depl_011CZkZcDH3vPqd7xnEfwTai
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:deployments update \
+  --deployment-id depl_011CZkZcDH3vPqd7xnEfwTai
+```
+
 ## Archive Deployment
 
 `$ ant beta:deployments archive`
@@ -4589,6 +4657,22 @@ ant beta:deployments archive \
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:deployments archive \
+  --deployment-id depl_011CZkZcDH3vPqd7xnEfwTai
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:deployments archive \
+  --deployment-id depl_011CZkZcDH3vPqd7xnEfwTai
+```
+
 ## Run Deployment Now
 
 `$ ant beta:deployments run`
@@ -4979,6 +5063,22 @@ ant beta:deployments run \
   },
   "type": "deployment_run"
 }
+```
+
+### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:deployments run \
+  --deployment-id depl_011CZkZcDH3vPqd7xnEfwTai
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:deployments run \
+  --deployment-id depl_011CZkZcDH3vPqd7xnEfwTai
 ```
 
 ## Pause Deployment
@@ -5720,6 +5820,22 @@ ant beta:deployments pause \
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:deployments pause \
+  --deployment-id depl_011CZkZcDH3vPqd7xnEfwTai
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:deployments pause \
+  --deployment-id depl_011CZkZcDH3vPqd7xnEfwTai
+```
+
 ## Unpause Deployment
 
 `$ ant beta:deployments unpause`
@@ -6457,6 +6573,22 @@ ant beta:deployments unpause \
     "type": "limit"
   }
 }
+```
+
+### Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:deployments unpause \
+  --deployment-id depl_011CZkZcDH3vPqd7xnEfwTai
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:deployments unpause \
+  --deployment-id depl_011CZkZcDH3vPqd7xnEfwTai
 ```
 
 ## Domain types

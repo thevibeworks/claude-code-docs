@@ -71,6 +71,8 @@ For Zero Data Retention eligibility and the `allowed_callers` workaround, see [S
   * Using the [`max_uses`](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-fetch-tool#max-uses) parameter to limit the number of fetches in a turn
   * Using the `allowed_domains` parameter to restrict to known safe domains
   * Using the `url_sources` parameter to stop client-side tool results from counting as a source (see [URL sources](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-fetch-tool#url-sources))
+
+  With [Resumable Messages](https://platform.claude.com/docs/en/build-with-claude/resumption), which are in beta, a turn that you resume with a resumption token can exceed [`max_uses`](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-fetch-tool#max-uses).
 </Warning>
 
 For model support, see the [Tool reference](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-reference).
@@ -514,6 +516,8 @@ Later tool versions add two more optional parameters: `use_cache` requires `web_
 The `max_uses` parameter limits the number of web fetches in a single turn. Failed fetches count against the limit. If Claude calls web fetch directly more times than allowed, the `web_fetch_tool_result` is an error with the `max_uses_exceeded` error code. If Claude calls web fetch from code execution more times than allowed, the code execution run ends with an error. There is no default limit.
 
 A turn can span several requests. A request continues a turn when it resumes after [`pause_turn`](https://platform.claude.com/docs/en/agents-and-tools/tool-use/server-tools#the-server-side-loop-and-pause-turn) or when its last message contains only `tool_result` blocks. Fetches from earlier requests in that turn count against the limit, unless Claude ran them from code execution through [dynamic filtering](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-fetch-tool#dynamic-filtering).
+
+If you resume a turn with a resumption token, `max_uses` applies to each request, not to the whole turn. The turn can then make more than `max_uses` calls. For Resumable Messages, which are in beta, see [Controlling spend](https://platform.claude.com/docs/en/build-with-claude/resumption-pricing#controlling-spend) in Resumable Messages pricing.
 
 ### Domain filtering
 

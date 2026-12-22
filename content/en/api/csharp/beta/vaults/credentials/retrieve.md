@@ -139,6 +139,8 @@ Retrieve a Credential
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
 
+    - `Resumption2026_10_08("resumption-2026-10-08")`
+
   - `string workspaceID` (header parameter)
 
     Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`).
@@ -337,4 +339,46 @@ Console.WriteLine(betaManagedAgentsCredential);
   "vault_id": "vlt_011CZkZDLs7fYzm1hXNPeRjv",
   "display_name": "Example credential"
 }
+```
+
+## Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Vaults.Credentials;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+CredentialRetrieveParams parameters = new()
+{
+    VaultID = "vlt_011CZkZDLs7fYzm1hXNPeRjv",
+    CredentialID = "vcrd_011CZkZEMt8gZan2iYPQfSkw",
+};
+
+var betaManagedAgentsCredential = await client.Beta.Vaults.Credentials.Retrieve(parameters);
+
+Console.WriteLine(betaManagedAgentsCredential);
+```
+
+## Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Vaults.Credentials;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+CredentialRetrieveParams parameters = new()
+{
+    VaultID = "vlt_011CZkZDLs7fYzm1hXNPeRjv",
+    CredentialID = "vcrd_011CZkZEMt8gZan2iYPQfSkw",
+};
+
+var betaManagedAgentsCredential = await client.Beta.Vaults.Credentials.Retrieve(parameters);
+
+Console.WriteLine(betaManagedAgentsCredential);
 ```

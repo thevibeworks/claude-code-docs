@@ -281,6 +281,90 @@ public final class Main {
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```java
+package com.anthropic.example;
+
+import com.anthropic.aws.backends.AwsBackend;
+import com.anthropic.client.AnthropicClient;
+import com.anthropic.client.okhttp.AnthropicOkHttpClient;
+import com.anthropic.models.beta.files.BetaFileMetadata;
+import com.anthropic.models.beta.files.FileUploadParams;
+import java.io.ByteArrayInputStream;
+
+public final class Main {
+    private Main() {}
+
+    public static void main(String[] args) {
+        AnthropicClient client = AnthropicOkHttpClient.builder()
+            .backend(AwsBackend.fromEnv())
+            .build();
+
+        FileUploadParams params = FileUploadParams.builder()
+            .file(new ByteArrayInputStream("Example data".getBytes()))
+            .build();
+        BetaFileMetadata betaFileMetadata = client.beta().files().upload(params);
+    }
+}
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```java
+package com.anthropic.example;
+
+import com.anthropic.client.AnthropicClient;
+import com.anthropic.client.okhttp.AnthropicOkHttpClient;
+import com.anthropic.googlecloud.backends.GoogleCloudBackend;
+import com.anthropic.models.beta.files.BetaFileMetadata;
+import com.anthropic.models.beta.files.FileUploadParams;
+import java.io.ByteArrayInputStream;
+
+public final class Main {
+    private Main() {}
+
+    public static void main(String[] args) {
+        AnthropicClient client = AnthropicOkHttpClient.builder()
+            .backend(GoogleCloudBackend.fromEnv())
+            .build();
+
+        FileUploadParams params = FileUploadParams.builder()
+            .file(new ByteArrayInputStream("Example data".getBytes()))
+            .build();
+        BetaFileMetadata betaFileMetadata = client.beta().files().upload(params);
+    }
+}
+```
+
+### Example (Microsoft Foundry)
+
+```java
+package com.anthropic.example;
+
+import com.anthropic.client.AnthropicClient;
+import com.anthropic.client.okhttp.AnthropicOkHttpClient;
+import com.anthropic.foundry.backends.FoundryBackend;
+import com.anthropic.models.beta.files.BetaFileMetadata;
+import com.anthropic.models.beta.files.FileUploadParams;
+import java.io.ByteArrayInputStream;
+
+public final class Main {
+    private Main() {}
+
+    public static void main(String[] args) {
+        AnthropicClient client = AnthropicOkHttpClient.builder()
+            .backend(FoundryBackend.fromEnv())
+            .build();
+
+        FileUploadParams params = FileUploadParams.builder()
+            .file(new ByteArrayInputStream("Example data".getBytes()))
+            .build();
+        BetaFileMetadata betaFileMetadata = client.beta().files().upload(params);
+    }
+}
+```
+
 ## List Files
 
 `FileListPage beta().files().list(params = FileListParams.none(), requestOptions = RequestOptions.none())`
@@ -562,6 +646,78 @@ public final class Main {
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```java
+package com.anthropic.example;
+
+import com.anthropic.aws.backends.AwsBackend;
+import com.anthropic.client.AnthropicClient;
+import com.anthropic.client.okhttp.AnthropicOkHttpClient;
+import com.anthropic.models.beta.files.FileListPage;
+import com.anthropic.models.beta.files.FileListParams;
+
+public final class Main {
+    private Main() {}
+
+    public static void main(String[] args) {
+        AnthropicClient client = AnthropicOkHttpClient.builder()
+            .backend(AwsBackend.fromEnv())
+            .build();
+
+        FileListPage page = client.beta().files().list();
+    }
+}
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```java
+package com.anthropic.example;
+
+import com.anthropic.client.AnthropicClient;
+import com.anthropic.client.okhttp.AnthropicOkHttpClient;
+import com.anthropic.googlecloud.backends.GoogleCloudBackend;
+import com.anthropic.models.beta.files.FileListPage;
+import com.anthropic.models.beta.files.FileListParams;
+
+public final class Main {
+    private Main() {}
+
+    public static void main(String[] args) {
+        AnthropicClient client = AnthropicOkHttpClient.builder()
+            .backend(GoogleCloudBackend.fromEnv())
+            .build();
+
+        FileListPage page = client.beta().files().list();
+    }
+}
+```
+
+### Example (Microsoft Foundry)
+
+```java
+package com.anthropic.example;
+
+import com.anthropic.client.AnthropicClient;
+import com.anthropic.client.okhttp.AnthropicOkHttpClient;
+import com.anthropic.foundry.backends.FoundryBackend;
+import com.anthropic.models.beta.files.FileListPage;
+import com.anthropic.models.beta.files.FileListParams;
+
+public final class Main {
+    private Main() {}
+
+    public static void main(String[] args) {
+        AnthropicClient client = AnthropicOkHttpClient.builder()
+            .backend(FoundryBackend.fromEnv())
+            .build();
+
+        FileListPage page = client.beta().files().list();
+    }
+}
+```
+
 ## Download File
 
 `HttpResponse beta().files().download(params = FileDownloadParams.none(), requestOptions = RequestOptions.none())`
@@ -743,6 +899,78 @@ public final class Main {
 
     public static void main(String[] args) {
         AnthropicClient client = AnthropicOkHttpClient.fromEnv();
+
+        HttpResponse response = client.beta().files().download("file_id");
+    }
+}
+```
+
+### Example (Claude Platform on AWS)
+
+```java
+package com.anthropic.example;
+
+import com.anthropic.aws.backends.AwsBackend;
+import com.anthropic.client.AnthropicClient;
+import com.anthropic.client.okhttp.AnthropicOkHttpClient;
+import com.anthropic.core.http.HttpResponse;
+import com.anthropic.models.beta.files.FileDownloadParams;
+
+public final class Main {
+    private Main() {}
+
+    public static void main(String[] args) {
+        AnthropicClient client = AnthropicOkHttpClient.builder()
+            .backend(AwsBackend.fromEnv())
+            .build();
+
+        HttpResponse response = client.beta().files().download("file_id");
+    }
+}
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```java
+package com.anthropic.example;
+
+import com.anthropic.client.AnthropicClient;
+import com.anthropic.client.okhttp.AnthropicOkHttpClient;
+import com.anthropic.core.http.HttpResponse;
+import com.anthropic.googlecloud.backends.GoogleCloudBackend;
+import com.anthropic.models.beta.files.FileDownloadParams;
+
+public final class Main {
+    private Main() {}
+
+    public static void main(String[] args) {
+        AnthropicClient client = AnthropicOkHttpClient.builder()
+            .backend(GoogleCloudBackend.fromEnv())
+            .build();
+
+        HttpResponse response = client.beta().files().download("file_id");
+    }
+}
+```
+
+### Example (Microsoft Foundry)
+
+```java
+package com.anthropic.example;
+
+import com.anthropic.client.AnthropicClient;
+import com.anthropic.client.okhttp.AnthropicOkHttpClient;
+import com.anthropic.core.http.HttpResponse;
+import com.anthropic.foundry.backends.FoundryBackend;
+import com.anthropic.models.beta.files.FileDownloadParams;
+
+public final class Main {
+    private Main() {}
+
+    public static void main(String[] args) {
+        AnthropicClient client = AnthropicOkHttpClient.builder()
+            .backend(FoundryBackend.fromEnv())
+            .build();
 
         HttpResponse response = client.beta().files().download("file_id");
     }
@@ -1009,6 +1237,78 @@ public final class Main {
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```java
+package com.anthropic.example;
+
+import com.anthropic.aws.backends.AwsBackend;
+import com.anthropic.client.AnthropicClient;
+import com.anthropic.client.okhttp.AnthropicOkHttpClient;
+import com.anthropic.models.beta.files.BetaFileMetadata;
+import com.anthropic.models.beta.files.FileRetrieveMetadataParams;
+
+public final class Main {
+    private Main() {}
+
+    public static void main(String[] args) {
+        AnthropicClient client = AnthropicOkHttpClient.builder()
+            .backend(AwsBackend.fromEnv())
+            .build();
+
+        BetaFileMetadata betaFileMetadata = client.beta().files().retrieveMetadata("file_id");
+    }
+}
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```java
+package com.anthropic.example;
+
+import com.anthropic.client.AnthropicClient;
+import com.anthropic.client.okhttp.AnthropicOkHttpClient;
+import com.anthropic.googlecloud.backends.GoogleCloudBackend;
+import com.anthropic.models.beta.files.BetaFileMetadata;
+import com.anthropic.models.beta.files.FileRetrieveMetadataParams;
+
+public final class Main {
+    private Main() {}
+
+    public static void main(String[] args) {
+        AnthropicClient client = AnthropicOkHttpClient.builder()
+            .backend(GoogleCloudBackend.fromEnv())
+            .build();
+
+        BetaFileMetadata betaFileMetadata = client.beta().files().retrieveMetadata("file_id");
+    }
+}
+```
+
+### Example (Microsoft Foundry)
+
+```java
+package com.anthropic.example;
+
+import com.anthropic.client.AnthropicClient;
+import com.anthropic.client.okhttp.AnthropicOkHttpClient;
+import com.anthropic.foundry.backends.FoundryBackend;
+import com.anthropic.models.beta.files.BetaFileMetadata;
+import com.anthropic.models.beta.files.FileRetrieveMetadataParams;
+
+public final class Main {
+    private Main() {}
+
+    public static void main(String[] args) {
+        AnthropicClient client = AnthropicOkHttpClient.builder()
+            .backend(FoundryBackend.fromEnv())
+            .build();
+
+        BetaFileMetadata betaFileMetadata = client.beta().files().retrieveMetadata("file_id");
+    }
+}
+```
+
 ## Delete File
 
 `BetaDeletedFile beta().files().delete(params = FileDeleteParams.none(), requestOptions = RequestOptions.none())`
@@ -1208,6 +1508,78 @@ public final class Main {
 {
   "id": "file_011CNha8iCJcU1wXNR6q4V8w",
   "type": "file_deleted"
+}
+```
+
+### Example (Claude Platform on AWS)
+
+```java
+package com.anthropic.example;
+
+import com.anthropic.aws.backends.AwsBackend;
+import com.anthropic.client.AnthropicClient;
+import com.anthropic.client.okhttp.AnthropicOkHttpClient;
+import com.anthropic.models.beta.files.BetaDeletedFile;
+import com.anthropic.models.beta.files.FileDeleteParams;
+
+public final class Main {
+    private Main() {}
+
+    public static void main(String[] args) {
+        AnthropicClient client = AnthropicOkHttpClient.builder()
+            .backend(AwsBackend.fromEnv())
+            .build();
+
+        BetaDeletedFile betaDeletedFile = client.beta().files().delete("file_id");
+    }
+}
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```java
+package com.anthropic.example;
+
+import com.anthropic.client.AnthropicClient;
+import com.anthropic.client.okhttp.AnthropicOkHttpClient;
+import com.anthropic.googlecloud.backends.GoogleCloudBackend;
+import com.anthropic.models.beta.files.BetaDeletedFile;
+import com.anthropic.models.beta.files.FileDeleteParams;
+
+public final class Main {
+    private Main() {}
+
+    public static void main(String[] args) {
+        AnthropicClient client = AnthropicOkHttpClient.builder()
+            .backend(GoogleCloudBackend.fromEnv())
+            .build();
+
+        BetaDeletedFile betaDeletedFile = client.beta().files().delete("file_id");
+    }
+}
+```
+
+### Example (Microsoft Foundry)
+
+```java
+package com.anthropic.example;
+
+import com.anthropic.client.AnthropicClient;
+import com.anthropic.client.okhttp.AnthropicOkHttpClient;
+import com.anthropic.foundry.backends.FoundryBackend;
+import com.anthropic.models.beta.files.BetaDeletedFile;
+import com.anthropic.models.beta.files.FileDeleteParams;
+
+public final class Main {
+    private Main() {}
+
+    public static void main(String[] args) {
+        AnthropicClient client = AnthropicOkHttpClient.builder()
+            .backend(FoundryBackend.fromEnv())
+            .build();
+
+        BetaDeletedFile betaDeletedFile = client.beta().files().delete("file_id");
+    }
 }
 ```
 

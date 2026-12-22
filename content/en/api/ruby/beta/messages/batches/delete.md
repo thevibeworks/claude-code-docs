@@ -139,6 +139,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
   - `:"user-profiles-billing-2026-10-01"`
 
+  - `:"resumption-2026-10-08"`
+
 - `workspace_id: optional String` (header parameter)
 
   Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`).
@@ -197,4 +199,28 @@ puts(beta_deleted_message_batch)
   "message_batch_id": "msgbatch_013Zva2CMHLNnXjNJJKqJ2EF",
   "type": "message_batch_deleted"
 }
+```
+
+## Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_deleted_message_batch = anthropic.beta.messages.batches.delete("message_batch_id")
+
+puts(beta_deleted_message_batch)
+```
+
+## Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_deleted_message_batch = anthropic.beta.messages.batches.delete("message_batch_id")
+
+puts(beta_deleted_message_batch)
 ```

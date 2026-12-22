@@ -169,6 +169,8 @@ List Memories
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
 
+    - `Resumption2026_10_08("resumption-2026-10-08")`
+
   - `string workspaceID` (header parameter)
 
     Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`).
@@ -289,5 +291,43 @@ await foreach (var item in page.Paginate())
     }
   ],
   "next_page": "page_MjAyNS0wNS0xNFQwMDowMDowMFo="
+}
+```
+
+## Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.MemoryStores.Memories;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+MemoryListParams parameters = new() { MemoryStoreID = "memory_store_id" };
+
+var page = await client.Beta.MemoryStores.Memories.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
+## Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.MemoryStores.Memories;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+MemoryListParams parameters = new() { MemoryStoreID = "memory_store_id" };
+
+var page = await client.Beta.MemoryStores.Memories.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
 }
 ```

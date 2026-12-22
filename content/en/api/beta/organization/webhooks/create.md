@@ -143,6 +143,8 @@ Every request must include the beta header `anthropic-beta: webhooks-2026-10-07`
 
   - `"user-profiles-billing-2026-10-01"`
 
+  - `"resumption-2026-10-08"`
+
 ## Body parameters
 
 - `enabled_events: array of "external_key.failed" or "external_key.recovered" or "external_storage.failed" or 4 more`

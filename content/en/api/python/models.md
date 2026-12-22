@@ -386,6 +386,28 @@ print(page.id)
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```python
+from anthropic import AnthropicAWS
+
+client = AnthropicAWS()
+page = client.models.list()
+page = page.data[0]
+print(page.id)
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```python
+from anthropic import AnthropicGoogleCloud
+
+client = AnthropicGoogleCloud()
+page = client.models.list()
+page = page.data[0]
+print(page.id)
+```
+
 ## Get a Model
 
 `models.retrieve(model_id, **kwargs) -> ModelInfo`
@@ -735,6 +757,30 @@ print(model_info.id)
   "retires_at": "2019-12-27T18:11:19.117Z",
   "type": "model"
 }
+```
+
+### Example (Claude Platform on AWS)
+
+```python
+from anthropic import AnthropicAWS
+
+client = AnthropicAWS()
+model_info = client.models.retrieve(
+    model_id="model_id",
+)
+print(model_info.id)
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```python
+from anthropic import AnthropicGoogleCloud
+
+client = AnthropicGoogleCloud()
+model_info = client.models.retrieve(
+    model_id="model_id",
+)
+print(model_info.id)
 ```
 
 ## Domain types

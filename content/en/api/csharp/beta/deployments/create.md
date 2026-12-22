@@ -509,6 +509,8 @@ Create Deployment
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
 
+    - `Resumption2026_10_08("resumption-2026-10-08")`
+
   - `string workspaceID` (header parameter)
 
     Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`).
@@ -1139,4 +1141,72 @@ Console.WriteLine(betaManagedAgentsDeployment);
     "type": "limit"
   }
 }
+```
+
+## Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Deployments;
+using Anthropic.Models.Beta.Sessions;
+using Anthropic.Models.Beta.Sessions.Events;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+DeploymentCreateParams parameters = new()
+{
+    Agent = new BetaManagedAgentsAgentParams()
+    {
+        ID = "agent_011CZkYpogX7uDKUyvBTophP",
+        Version = 0,
+    },
+    EnvironmentID = "env_011CZkZ9X2dpNyB7HsEFoRfW",
+    InitialEvents =
+    [
+        new BetaManagedAgentsUserMessageEventParams(
+            [new BetaManagedAgentsTextBlock("Compile yesterday's orders into report.md.")]
+        ),
+    ],
+    Name = "Daily order report",
+};
+
+var betaManagedAgentsDeployment = await client.Beta.Deployments.Create(parameters);
+
+Console.WriteLine(betaManagedAgentsDeployment);
+```
+
+## Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Deployments;
+using Anthropic.Models.Beta.Sessions;
+using Anthropic.Models.Beta.Sessions.Events;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+DeploymentCreateParams parameters = new()
+{
+    Agent = new BetaManagedAgentsAgentParams()
+    {
+        ID = "agent_011CZkYpogX7uDKUyvBTophP",
+        Version = 0,
+    },
+    EnvironmentID = "env_011CZkZ9X2dpNyB7HsEFoRfW",
+    InitialEvents =
+    [
+        new BetaManagedAgentsUserMessageEventParams(
+            [new BetaManagedAgentsTextBlock("Compile yesterday's orders into report.md.")]
+        ),
+    ],
+    Name = "Daily order report",
+};
+
+var betaManagedAgentsDeployment = await client.Beta.Deployments.Create(parameters);
+
+Console.WriteLine(betaManagedAgentsDeployment);
 ```

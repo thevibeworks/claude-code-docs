@@ -57,8 +57,8 @@ The [client SDK](https://platform.claude.com/docs/en/cli-sdks-libraries/overview
     <Tabs>
       <Tab title="Gradle">
         ```kotlin
-        implementation("com.anthropic:anthropic-java:3.26.0")
-        implementation("com.anthropic:anthropic-java-vertex:3.26.0")
+        implementation("com.anthropic:anthropic-java:3.27.0")
+        implementation("com.anthropic:anthropic-java-vertex:3.27.0")
         ```
       </Tab>
 
@@ -67,12 +67,12 @@ The [client SDK](https://platform.claude.com/docs/en/cli-sdks-libraries/overview
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java</artifactId>
-            <version>3.26.0</version>
+            <version>3.27.0</version>
         </dependency>
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java-vertex</artifactId>
-            <version>3.26.0</version>
+            <version>3.27.0</version>
         </dependency>
         ```
       </Tab>
@@ -523,6 +523,8 @@ Features supported on Claude Models on Google Cloud (Google managed) include the
 * [Citations](https://platform.claude.com/docs/en/build-with-claude/citations)
 
 * [Structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs)
+
+* [Resumable Messages](https://platform.claude.com/docs/en/build-with-claude/resumption), in beta
 
 * [Fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode) on [supported models](https://platform.claude.com/docs/en/build-with-claude/fast-mode#feature-availability)
 

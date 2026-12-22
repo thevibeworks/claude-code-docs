@@ -147,6 +147,8 @@ List Agent Versions
 
   - `"user-profiles-billing-2026-10-01"`
 
+  - `"resumption-2026-10-08"`
+
 - `workspace_id: Optional[str]` (header parameter)
 
   Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`).
@@ -1046,4 +1048,30 @@ print(page.id)
   ],
   "next_page": "next_page"
 }
+```
+
+## Example (Claude Platform on AWS)
+
+```python
+from anthropic import AnthropicAWS
+
+client = AnthropicAWS()
+page = client.beta.agents.versions.list(
+    agent_id="agent_011CZkYpogX7uDKUyvBTophP",
+)
+page = page.data[0]
+print(page.id)
+```
+
+## Example (Google Cloud, Anthropic managed)
+
+```python
+from anthropic import AnthropicGoogleCloud
+
+client = AnthropicGoogleCloud()
+page = client.beta.agents.versions.list(
+    agent_id="agent_011CZkYpogX7uDKUyvBTophP",
+)
+page = page.data[0]
+print(page.id)
 ```

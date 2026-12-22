@@ -1188,6 +1188,62 @@ print(beta_managed_agents_deployment.id)
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```python
+from anthropic import AnthropicAWS
+
+client = AnthropicAWS()
+beta_managed_agents_deployment = client.beta.deployments.create(
+    agent={
+        "id": "agent_011CZkYpogX7uDKUyvBTophP",
+        "type": "agent",
+    },
+    environment_id="env_011CZkZ9X2dpNyB7HsEFoRfW",
+    initial_events=[
+        {
+            "content": [
+                {
+                    "text": "Compile yesterday's orders into report.md.",
+                    "type": "text",
+                }
+            ],
+            "type": "user.message",
+        }
+    ],
+    name="Daily order report",
+)
+print(beta_managed_agents_deployment.id)
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```python
+from anthropic import AnthropicGoogleCloud
+
+client = AnthropicGoogleCloud()
+beta_managed_agents_deployment = client.beta.deployments.create(
+    agent={
+        "id": "agent_011CZkYpogX7uDKUyvBTophP",
+        "type": "agent",
+    },
+    environment_id="env_011CZkZ9X2dpNyB7HsEFoRfW",
+    initial_events=[
+        {
+            "content": [
+                {
+                    "text": "Compile yesterday's orders into report.md.",
+                    "type": "text",
+                }
+            ],
+            "type": "user.message",
+        }
+    ],
+    name="Daily order report",
+)
+print(beta_managed_agents_deployment.id)
+```
+
 ## List Deployments
 
 `beta.deployments.list(**kwargs) -> SyncPageCursor[BetaManagedAgentsDeployment]`
@@ -1981,6 +2037,28 @@ print(page.id)
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```python
+from anthropic import AnthropicAWS
+
+client = AnthropicAWS()
+page = client.beta.deployments.list()
+page = page.data[0]
+print(page.id)
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```python
+from anthropic import AnthropicGoogleCloud
+
+client = AnthropicGoogleCloud()
+page = client.beta.deployments.list()
+page = page.data[0]
+print(page.id)
+```
+
 ## Get Deployment
 
 `beta.deployments.retrieve(deployment_id, **kwargs) -> BetaManagedAgentsDeployment`
@@ -2730,6 +2808,30 @@ print(beta_managed_agents_deployment.id)
     "type": "limit"
   }
 }
+```
+
+### Example (Claude Platform on AWS)
+
+```python
+from anthropic import AnthropicAWS
+
+client = AnthropicAWS()
+beta_managed_agents_deployment = client.beta.deployments.retrieve(
+    deployment_id="depl_011CZkZcDH3vPqd7xnEfwTai",
+)
+print(beta_managed_agents_deployment.id)
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```python
+from anthropic import AnthropicGoogleCloud
+
+client = AnthropicGoogleCloud()
+beta_managed_agents_deployment = client.beta.deployments.retrieve(
+    deployment_id="depl_011CZkZcDH3vPqd7xnEfwTai",
+)
+print(beta_managed_agents_deployment.id)
 ```
 
 ## Update Deployment
@@ -3903,6 +4005,30 @@ print(beta_managed_agents_deployment.id)
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```python
+from anthropic import AnthropicAWS
+
+client = AnthropicAWS()
+beta_managed_agents_deployment = client.beta.deployments.update(
+    deployment_id="depl_011CZkZcDH3vPqd7xnEfwTai",
+)
+print(beta_managed_agents_deployment.id)
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```python
+from anthropic import AnthropicGoogleCloud
+
+client = AnthropicGoogleCloud()
+beta_managed_agents_deployment = client.beta.deployments.update(
+    deployment_id="depl_011CZkZcDH3vPqd7xnEfwTai",
+)
+print(beta_managed_agents_deployment.id)
+```
+
 ## Archive Deployment
 
 `beta.deployments.archive(deployment_id, **kwargs) -> BetaManagedAgentsDeployment`
@@ -4654,6 +4780,30 @@ print(beta_managed_agents_deployment.id)
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```python
+from anthropic import AnthropicAWS
+
+client = AnthropicAWS()
+beta_managed_agents_deployment = client.beta.deployments.archive(
+    deployment_id="depl_011CZkZcDH3vPqd7xnEfwTai",
+)
+print(beta_managed_agents_deployment.id)
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```python
+from anthropic import AnthropicGoogleCloud
+
+client = AnthropicGoogleCloud()
+beta_managed_agents_deployment = client.beta.deployments.archive(
+    deployment_id="depl_011CZkZcDH3vPqd7xnEfwTai",
+)
+print(beta_managed_agents_deployment.id)
+```
+
 ## Run Deployment Now
 
 `beta.deployments.run(deployment_id, **kwargs) -> BetaManagedAgentsDeploymentRun`
@@ -5056,6 +5206,30 @@ print(beta_managed_agents_deployment_run.id)
   },
   "type": "deployment_run"
 }
+```
+
+### Example (Claude Platform on AWS)
+
+```python
+from anthropic import AnthropicAWS
+
+client = AnthropicAWS()
+beta_managed_agents_deployment_run = client.beta.deployments.run(
+    deployment_id="depl_011CZkZcDH3vPqd7xnEfwTai",
+)
+print(beta_managed_agents_deployment_run.id)
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```python
+from anthropic import AnthropicGoogleCloud
+
+client = AnthropicGoogleCloud()
+beta_managed_agents_deployment_run = client.beta.deployments.run(
+    deployment_id="depl_011CZkZcDH3vPqd7xnEfwTai",
+)
+print(beta_managed_agents_deployment_run.id)
 ```
 
 ## Pause Deployment
@@ -5809,6 +5983,30 @@ print(beta_managed_agents_deployment.id)
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```python
+from anthropic import AnthropicAWS
+
+client = AnthropicAWS()
+beta_managed_agents_deployment = client.beta.deployments.pause(
+    deployment_id="depl_011CZkZcDH3vPqd7xnEfwTai",
+)
+print(beta_managed_agents_deployment.id)
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```python
+from anthropic import AnthropicGoogleCloud
+
+client = AnthropicGoogleCloud()
+beta_managed_agents_deployment = client.beta.deployments.pause(
+    deployment_id="depl_011CZkZcDH3vPqd7xnEfwTai",
+)
+print(beta_managed_agents_deployment.id)
+```
+
 ## Unpause Deployment
 
 `beta.deployments.unpause(deployment_id, **kwargs) -> BetaManagedAgentsDeployment`
@@ -6558,6 +6756,30 @@ print(beta_managed_agents_deployment.id)
     "type": "limit"
   }
 }
+```
+
+### Example (Claude Platform on AWS)
+
+```python
+from anthropic import AnthropicAWS
+
+client = AnthropicAWS()
+beta_managed_agents_deployment = client.beta.deployments.unpause(
+    deployment_id="depl_011CZkZcDH3vPqd7xnEfwTai",
+)
+print(beta_managed_agents_deployment.id)
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```python
+from anthropic import AnthropicGoogleCloud
+
+client = AnthropicGoogleCloud()
+beta_managed_agents_deployment = client.beta.deployments.unpause(
+    deployment_id="depl_011CZkZcDH3vPqd7xnEfwTai",
+)
+print(beta_managed_agents_deployment.id)
 ```
 
 ## Domain types

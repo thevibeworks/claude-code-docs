@@ -38,9 +38,11 @@ Before creating anything, decide which features each team or group of members sh
 
 ### Base plus additive roles
 
-This is the recommended approach for most organizations. Create a "Standard Access" role for everyone with common features like web search, memory, and projects. Then create additive roles that grant specific capabilities — for example, a "Cowork Enabled" role that only adds Cowork. Assign all members to the base role through an "All Users" group, and add specific members to additional groups that layer on extra features.
+This is the recommended approach for most organizations. Create a "Standard Access" role for everyone with common features like web search, memory, and projects. Then create additive roles that grant specific capabilities—for example, a "Cowork Enabled" role that only adds Cowork. Assign all members to the base role through an "All Users" group, and add specific members to additional groups that layer on extra features.
 
-This pattern is flexible because permissions are additive — combining a base role with additive roles composes cleanly without conflicts.
+Before you save an additive role, turn off everything it doesn't need to add, because new roles start with everything on. For "Cowork Enabled," set "Capability access" to "Only selected" on the Capabilities tab, click "Clear all," then turn on Cowork. Set "All connectors" to "Blocked" on the Connectors tab, and turn off every model you can on the Models tab. Haiku models always stay on. Members keep the access their other roles give them.
+
+This pattern is flexible because permissions are additive—combining a base role with additive roles composes cleanly without conflicts.
 
 ### Tier-based roles
 
@@ -80,7 +82,7 @@ Create your custom roles before enabling any features or migrating members. This
 
 2. Click "Add  role."
 
-3. Name the role and enable the appropriate capabilities on the **Capabilities** tab, or choose "All capabilities" or "All generally available" to grant everything at once.
+3. Name the role. A new role starts with all capabilities, all connectors, and all available models. To leave out features in beta or research preview, choose "All generally available" on the **Capabilities** tab. If you turn on computer use (beta) later, clear this role in the list that opens. To narrow the role further, use the **Capabilities**, **Connectors**, and **Models** tabs. The line beside "Save" shows what the role includes.
 
 4. On the **Permissions** tab, set admin permissions for the role. See **Step 3**.
 
@@ -146,7 +148,7 @@ Set connector permissions on each role to control which connectors, and which to
 
 **Important:** When Anthropic enables connector permissions for your organization, every existing custom role is seeded with the “All connectors” grant at “Always allow.” Because “Always allow” is the most permissive grant, your organization-wide tool policy alone determines each member’s effective ceiling at enablement. Members neither gain nor lose access at enablement. Your first configuration pass narrows from that baseline.
 
-**Note:** A newly created role defaults to “Always ask” (previously “Needs approval”) on every connector. The create-role flow steps through the Connectors tab so you see this default before saving. Raise a connector to “Always allow” or lower it to “Blocked” as needed.
+**Note:** A newly created role defaults to "Always ask" (previously "Needs approval") on every connector. The line beside "Save" shows this default. Raise a connector to "Always allow" or lower it to "Blocked" as needed. Changing a single connector sets "All connectors" to "Custom," so connectors added later are "Blocked" for this role until you set them.
 
 ### Locate the Connectors tab
 
@@ -516,7 +518,7 @@ Each existing role is seeded with the “All connectors” grant at “Always al
 
 ### What’s the default connector permission on a new role?
 
-“Always ask” on every connector. The create-role flow steps through the Connectors tab so you see this before saving.
+"Always ask" on every connector. The line beside "Save" shows this default.
 
 ### What happens when I add a new connector after my roles exist?
 

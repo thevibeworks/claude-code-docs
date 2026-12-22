@@ -14,6 +14,74 @@ agent:
 
 > Release notes for Claude Desktop
 
+**v19.56994.1**
+
+2026-12-22
+
+Bundled Claude Code version: 2.1.355.
+
+For administrators of SSH hosts: SSH helper version b1ed95ffed62b0c8bc4407649cafdd5df48a5df8. SSH host launcher contracts: 1 (sessions), 2 (plugin commands).
+
+These notes also cover 19.56994.0, which some computers got first. It had Claude Code 2.1.354.
+
+**General**
+
+* Improved starting on Windows 10 computers that show a blue screen when Claude opens: after one, Claude starts in another way, which makes a repeat less likely. Started that way, the Code tab's terminal and `!` commands don't work.
+* Fixed a message getting lost when a task couldn't start, for example after an expired sign-in, and you sent another message instead of trying again. Claude now gets both.
+* Fixed a task's newest files being lost on Linux when the app crashes, or when you log out or shut down with the app open.
+* Fixed commands that Claude runs in the Claude tab on macOS sometimes losing the end of their output.
+* Fixed local MCP servers being restarted, and losing what they held in memory, after they printed a JSON log line.
+* Fixed local MCP servers not starting on Windows when an installer or a setup guide adds them to Claude's previous data folder. If one added before this update still doesn't start, add it in Settings > Developer. This fix doesn't apply to third-party deployments.
+* Fixed new network connections in the Claude tab's tasks sometimes hanging for up to a minute, and slow downloads there on Windows.
+* Fixed shortcuts such as ⌘V, ⌘A and ⌘Z doing nothing on the first press right after typing with macOS's Korean or Vietnamese keyboard.
+* Fixed sign-in and other Claude links doing nothing on Windows when other software adds a command-line option to the app.
+* Fixed tasks failing to start on Windows when the server of a mapped network drive doesn't respond, for example while a VPN is off. Claude's workspace now starts without that drive.
+* Fixed zip archives that the Claude tab's tasks make on macOS containing empty copies of files that iCloud Drive, Google Drive or OneDrive had not downloaded. Claude now gets an error for those files, and the archive leaves them out. To include them, download them first.
+
+**Code**
+
+* Changed how Claude starts long jobs in local Code sessions on Windows, so that automatic updates wait for them instead of ending them.
+* Changed what SSH hosts need: Claude Code 2.1.355. The SSH helper is the same as in 19.39161.1. If you install Claude Code on SSH hosts yourself, or serve it from your own mirror, add this version before computers update. Until you do, sessions on those hosts might not start.
+* Changed SSH sessions to load the same plugin skills as sessions on your computer. If a plugin's marketplace entry lists only some of its repository's skills, the others may no longer load on SSH hosts. To get one back, install a plugin that lists it.
+* Fixed charts and buttons not working in HTML pages opened from outside the session's folder, such as Downloads. They now run the scripts inside the page in the built-in browser, without web access. If a page needs the web, press "Load web content".
+* Fixed messages to SSH sessions sometimes being lost when the connection dropped, or when you quit the app or pressed Stop before Claude had read them.
+* Fixed SSH sessions sometimes staying disconnected after an overnight update, after the network came back on Windows, or while macOS or Windows wrongly reported the computer as offline.
+
+**3P**
+
+* Added `strictPluginOnlyCustomization`: `["mcp"]` keeps out MCP servers from users' and repositories' Claude Code files. A server in `managedMcpServers` does the same, but only until January 6, 2027, at the earliest. To keep them out after that, update all devices to 19.56994.1, then set this key.
+* Added crash recovery for local Code sessions: if the app crashes while Claude is working, Claude continues when you reopen the session. It may repeat the step that the crash cut off, and it uses your model provider without asking first.
+* Added each person's own limits at your model gateway to Settings > Usage, and a notice near one, where people sign in through your identity provider or a credential helper. Your gateway has to answer `GET /api/oauth/usage`.
+* Added search of your earlier chats: Claude reads one when you refer to it. "Search and reference chats" in Settings turns it off. Admins can add `mcp__session_info__list_sessions` and `mcp__session_info__read_transcript` to `disabledBuiltinTools`, which turns off projects' main chats too.
+* Changed Amazon Bedrock and Vertex AI with a base URL at Amazon's or Google's own host, such as a VPC endpoint: Claude Code's tool search and other experimental betas are now on, as without a base URL. On Bedrock, this also shortens long pauses. To turn them off, set `toolSearchEnabled` to `false`.
+* Changed file transfers with managed MCP servers, if you turned them on: Claude asks once per server before the first file it sends, and before the first it saves. Until a user approves, a scheduled task moves no files. Claude can now send files of up to 499 MB and save files of up to 500 MB.
+* Changed HTML files in the Code tab's Files pane: they now open as a preview, which runs their scripts. Users can turn this off in the pane's menu. Admins: `disableRemotePreviewScripts` keeps the scripts off for SSH and WSL files, and `disableNonessentialServices` turns off previews of local files.
+* Changed live artifacts: a page no longer asks before it first uses Claude. Its requests count toward your organization's usage, and the app still limits how many it sends. To stop artifacts from using Claude, set `artifactsClaudeEnabled` to `false`.
+* Changed local Code sessions to apply the hooks and restrictions saved in your Admin Console's Claude Code settings, unless a computer's own Claude Code managed settings keep them out. If the console sets `allowManagedHooksOnly`, hooks of plugins from Claude Desktop stop: add them to the console.
+* Changed slide decks and designs: in Manual mode, a task asks before it makes one and before it first saves it, and no longer at each later save. Scheduled tasks can now make and save them without asking.
+* Changed tasks: Claude Code can now start while a person types, as in the Code tab. So plugin hooks, an AWS profile's `credential_process`, and the `otlpHeadersHelper` script can run even if nothing is sent.
+* Changed the pictures of pages that Claude takes in the built-in browser, where `builtinBrowserEnabled` is on: they are larger, so Claude reads small text better. Pictures of wide pages use more tokens, which your model provider bills.
+* Changed the Setup window's macOS and Windows exports, and the policy templates: a setting with a newer name, such as `allowedEgressHosts` for `coworkEgressAllowedHosts`, now appears under both. Keep both values the same: versions before 19.28495.0 read only the old name.
+* Changed where Auto mode starts, if `autoModeEnabled` is `true`: new scheduled tasks, and projects with a main chat, now start in Auto mode. There, its safety check decides on most actions in place of a person. Projects and tasks keep a mode that a person picked.
+* Improved the Code tab: Claude briefly answers a message that you send while it works, which adds one model call for each. A session can also open in a window of its own, with its own sidebar and split view.
+* (breaking) Removed `chatAdvancedFileAnalysisEnabled`, which `desktopHome` replaced. Versions from 4.16336.0 on have ignored it since December 17, 2026.
+* Fixed a warning that your organization's policy may not be fully applied, which stayed even when a Claude Code policy helper returned every limit. It now names the limits that are missing.
+* Fixed Claude and artifacts failing to open email attachments through Google's Gmail connector. If your firewall allows only listed hosts, add `gmail.googleapis.com`. If the connector's `toolPolicy` allows only listed tools, add `download_gmail_attachment`.
+* Fixed every call to a remote MCP server in `managedMcpServers` failing after the server restarted, and one server that never finishes an answer keeping the others from Claude. Servers on version 0.17.0 or older of the Java MCP SDK now connect too.
+* Fixed many Code sessions and tasks failing to start after a Mac had been asleep, where people sign in through your organization's gateway or identity provider. Claude now renews that sign-in sooner, and waits up to 30 seconds for it.
+* Fixed models not loading, and messages failing, when a gateway takes 10 to 30 seconds to list its models.
+* Fixed the Setup window's firewall allowlist missing `release-assets.githubusercontent.com`. Python-based desktop extensions and local MCP servers download their Python runtime from there. If your firewall allows only listed hosts, add it.
+
+**v19.56994.0**
+
+2026-12-22
+
+Bundled Claude Code version: 2.1.354.
+
+For administrators of SSH hosts: SSH helper version b1ed95ffed62b0c8bc4407649cafdd5df48a5df8. SSH host launcher contracts: 1 (sessions), 2 (plugin commands).
+
+The notes of this release are under 19.56994.1.
+
 **v19.39161.7**
 
 2026-12-21
@@ -96,7 +164,7 @@ These notes also cover 19.39161.0, which some computers got first. It had Claude
 * Added "Find missing sessions" to the page that lists all your Code sessions: it brings back sessions on this computer that disappeared from the list.
 * Added to SSH and WSL sessions: moving a session that has no worktree to another folder, with Change folder… or `/cd`, and answering questions that MCP servers ask you. WSL sessions also get Add folder and `/add-dir`.
 * Changed what SSH hosts need: Claude Code 2.1.352 and the SSH helper version that begins with b1ed95ffed62. If you install these on SSH hosts yourself, or serve them from your own mirror, add both before computers update. Until you do, updated computers might not start or reach SSH sessions there.
-* Deprecated older SSH methods: from January 14, 2027, Claude may not connect to hosts that offer only `diffie-hellman-*` key exchanges or need a DSA key. From February 1, its built-in SSH client, used on some Windows computers, may drop `ecdh-sha2-nistp256` and `curve25519-sha256`. In this version, the app's warning names January 4 and ends that day.
+* Deprecated older SSH methods: from January 4, 2027, Claude may not connect to hosts that offer only `diffie-hellman-*` key exchanges or need a DSA key. From February 1, its built-in SSH client, used on some Windows computers, may drop `ecdh-sha2-nistp256` and `curve25519-sha256`.
 * Fixed some Code sessions staying stopped after the app quit or updated: the app no longer stops at four interrupted sessions, and scheduled runs and sessions started from another device now continue too.
 * Fixed a session's worktree being removed, or given to a new session, when you archived or deleted the session while Claude Code still ran there in a terminal. Archiving an SSH or WSL session also no longer deletes a repository in a Git-ignored folder of its worktree.
 
@@ -111,9 +179,9 @@ These notes also cover 19.39161.0, which some computers got first. It had Claude
 * Changed Auto in the Claude tab: its safety check, not an approval card, now decides on most write tools of built-in connectors, also in scheduled tasks. Microsoft 365 tools that send messages or change events still ask. To keep the card for another tool, set it to `ask` in `toolPolicy`.
 * Changed Manual mode in the Claude tab on Amazon Bedrock (except Sonnet 4.5, Opus 4.1, and older models), Vertex AI, Foundry, Claude Platform on AWS, and Claude Models on Google Cloud (Anthropic managed): your provider now checks shell commands, even with Auto mode off, and flagged ones don't run.
 * Changed Code sessions that a quit or update interrupted: they now continue at the next launch without anyone opening them, as tasks do too. So work can run on your model provider with nobody at the computer. To prevent that, people press Stop before they quit.
-* Changed how many subagents a session can run at once: 64, or 32 with 4 GB of memory or less. It was 20, so large jobs can cost more or hit rate limits. To set a limit, use `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` under `env` in Claude Code's managed settings. If it's your first managed setting, also set `parentSettingsBehavior` to `"merge"` to keep Desktop's policy and, on Windows, allow WSL sessions.
+* Changed how many subagents a session can run at once: 64, or 32 with 4 GB of memory or less. It was 20, so large jobs can cost more or hit rate limits. To set a limit, use `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` under `env` in Claude Code's managed settings. If it's your first managed setting, also set `parentSettingsBehavior` to `"merge"` to keep Desktop's policy. On Windows, if people use WSL sessions, also set `disableWslSessions` to `false` in machine policy.
 * Changed when Claude summarizes long conversations with Claude Sonnet 5.5 and Claude Haiku 5.5 in the Claude tab: now at about 467,000 tokens, which costs less.
-* Changed Code tab commands where a hook or plugin reads results: a command can move to the background after a minute, and `PostToolUse` hooks then miss its output. To stop all background work, set `CLAUDE_CODE_DISABLE_BACKGROUND_TASKS` to `1` under `env` in Claude Code's managed settings. If it's your first managed setting, also set `parentSettingsBehavior` to `"merge"` to keep Desktop's policy and, on Windows, allow WSL sessions.
+* Changed Code tab commands where a hook or plugin reads results: a command can move to the background after a minute, and `PostToolUse` hooks then miss its output. To stop all background work, set `CLAUDE_CODE_DISABLE_BACKGROUND_TASKS` to `1` under `env` in Claude Code's managed settings. If it's your first managed setting, also set `parentSettingsBehavior` to `"merge"` to keep Desktop's policy. On Windows, if people use WSL sessions, also set `disableWslSessions` to `false` in machine policy.
 * Changed Claude Code's OpenTelemetry data to count every billed reply, including stopped and retried ones, so totals can rise without more use. Each try now has its own `api_request` event, so add them up for a request's total.
 * Changed `blockReadsOutsideWorkingDirectories` where Claude uses Anthropic's API directly: in Auto mode, a shell command that may read outside the session's folders no longer asks, and Auto mode's safety check decides. Claude's file tools still refuse such reads.
 * Changed `sshHostProgramsPreinstalled`: if an SSH host lacks the exact versions that Claude needs, Claude now uses older ones from the folder that you fill: Claude Code up to ten versions older, but not older than 2.1.347, and the SSH helper from the December 15, 2026 release or later.
@@ -165,7 +233,7 @@ These notes also cover 19.28495.0, which some computers got first, with the same
 
 * Changed what SSH hosts need: Claude Code 2.1.347 and the SSH helper version that begins with 1934eedc486e. If you install these on SSH hosts yourself, or serve them from your own mirror, add both before computers update. Until you do, updated computers might not start or reach SSH sessions there.
 * Changed sandboxed commands: where Claude Code's own settings turn on the sandbox, they can no longer read saved SSH and cloud logins. To keep your current access, add each folder you need to `sandbox.filesystem.allowRead` in `~/.claude/settings.json` on the machine that runs the session.
-* Changed saved logins: if a policy blocks a user's `allowRead`, an administrator can set `sandbox.credentials.preset` to `"none"` in Claude Code's managed settings. Only if it's your first managed setting, also set `parentSettingsBehavior` to `"merge"` and, on Windows, allow WSL sessions.
+* Changed saved logins: if a policy blocks a user's `allowRead`, an administrator can set `sandbox.credentials.preset` to `"none"` in Claude Code's managed settings. Only if it's your first managed setting, also set `parentSettingsBehavior` to `"merge"` to keep Desktop's policy. On Windows, if people use WSL sessions, also set `disableWslSessions` to `false` in machine policy.
 * Fixed a conversation being deleted from claude.ai when Remote Control took over a minute to connect.
 * Fixed archiving or deleting an SSH or WSL session also deleting the files of a disk or network folder mounted in its worktree, or unsaved files in another worktree inside it.
 * Fixed Auto-fix pushing commits that you had made in the same folder and not pushed yet.

@@ -19,8 +19,8 @@ Claude can run code in three places:
 | | Anthropic's cloud (default) | Your own computer | Server, lab machine, or cluster |
 | - | - | - | - |
 | **Best for** | Quick analyses and small datasets | Keeping data loaded longer | Large or long-running jobs |
-| **What you need** | Nothing to set up | Mac, Linux computer, or Windows PC with an Intel or AMD processor. Intel Macs need desktop app version 19.9903 or later. | Linux machine, Apple silicon Mac, or [Windows PC with WSL](#connect-to-wsl-on-windows) |
-| **Files Claude can use** | Files you attach to the chat | Files you attach to the chat, and folders you add | Files you attach to the chat, and files in folders you name |
+| **What you need** | Nothing to set up | Mac, Linux computer, or Windows PC. Intel Macs need desktop app version 19.9903 or later, and Windows on Arm PCs need 19.17116 or later. | Linux machine, Apple silicon Mac, or [Windows PC with WSL](#connect-to-wsl-on-windows) |
+| **Files Claude can use** | Files you attach to the chat | Files you attach to the chat, and folders you add | Files in folders you name, and files you attach to the chat (except on a Mac connected with remote control) |
 | **GPUs** | No | NVIDIA and Apple silicon GPUs, [with extra setup](#on-your-own-computer) | NVIDIA GPUs, and Apple silicon GPUs [with extra setup](#use-the-gpu-on-a-mac) |
 
 **For cloud GPUs**: New [plugin](https://claude.ai/directory/modal) for Modal available in the Claude Directory. Usage is billed to your Modal workspace. On Team and Enterprise plans, an Owner adds the plugin first.
@@ -29,7 +29,7 @@ Claude can run code in three places:
 
 In the [Claude desktop app](https://claude.com/download), go to **Settings > Capabilities** and turn on **Let Claude Science run code on this computer**. If you don't see it, update the app. If it still isn't there, ask for an analysis in a Claude Science chat, then pick your computer from the menu at the top that shows **Cloud computer** or your computer's name.
 
-To help protect your Mac or Windows PC, code runs by default in a virtual machine, separate from your other software and from files you haven't added. Unless you raise its limits, it can use up to 4 processor cores and 4 GB of memory, or up to 8 GB if your computer has more than 16 GB.
+To help protect your Mac or Windows PC, code runs by default in a virtual machine, separate from your other software and from files you haven't added. Unless you raise its limits, it can use up to 4 processor cores and 4 GB of memory, or up to 8 GB if your computer has more than 16 GB. On Intel Macs and Windows on Arm PCs, the default is always 4 GB.
 
 To raise these limits, open a chat that uses your computer in the desktop app. Select the computer icon (**Compute**) at the top right, then select your computer under **Remote compute**. Choose a **Memory limit** and **Processor limit**, then restart the app. On Windows, with desktop app version 19.39161 or later, you can also choose a **Disk size** of up to 100 GB. You can't shrink the disk afterward. If you need more, connect [a server, lab machine, or cluster](#on-a-server-lab-machine-or-cluster), or tell us what you need at [claude-science-feedback@anthropic.com](mailto:claude-science-feedback@anthropic.com).
 
@@ -37,9 +37,9 @@ To raise these limits, open a chat that uses your computer in the desktop app. S
 >
 > Anthropic uses Claude to summarize the feedback you email to [claude-science-feedback@anthropic.com](mailto:claude-science-feedback@anthropic.com) and shares that feedback within Anthropic. Anthropic may use your feedback to improve its products and safety models. Don't send passwords, keys, patient data, or unpublished results.
 
-Select **+** in the message box, then **Add folder**, to let code in the virtual machine read a folder. This needs desktop app version 18.57950 or later.
+Select **+** in the message box, then **Add folder**, to let code in the virtual machine use a folder. It can read, save, and overwrite files there. Once you allow deleting in that folder, it can also delete files permanently. Saving needs desktop app version 19.9903.1 or later.
 
-You can run code directly on an Apple silicon Mac, in a sandbox. Code can use your installed software, but your files are less protected than in the virtual machine. In a chat that uses your Mac, select **Compute**, select your Mac, then turn on **Run directly on this Mac**. This applies to all your Claude Science chats on that Mac, and needs desktop app version 19.9903 or later. On Team and Enterprise plans, it needs version 19.28495 or later, and [an Owner must allow it](#team-and-enterprise-plans).
+You can run code directly on an Apple silicon Mac, in a sandbox. Code can use your installed software, but your files are less protected than in the virtual machine. In this mode, code can read folders you add, but can't change them. In a chat that uses your Mac, select **Compute**, select your Mac, then turn on **Run directly on this Mac**. This applies to all your Claude Science chats on that Mac, and needs desktop app version 19.9903 or later. On Team and Enterprise plans, it needs version 19.28495 or later, and [an Owner must allow it](#team-and-enterprise-plans).
 
 If your Apple silicon Mac can't run the virtual machine, such as on macOS 13, there's no **Run directly on this Mac** switch. With desktop app version 19.39161 or later, the chat offers to run code directly instead. To undo that choice, turn off **Let Claude Science run code on this computer**. If code doesn't run on macOS 13, update to macOS 14 or later to use the virtual machine.
 
@@ -83,13 +83,19 @@ When you chat in a project, Claude can copy files uploaded to that project to a 
 ### Connect with remote control
 
 1. Go to [claude.ai/science](https://claude.ai/science), select **Add compute** under **Remote compute**, and copy the command.
-2. Run the command in a terminal on the machine you're connecting. Sign in with the same Claude account and organization, and answer yes to the questions.
+2. Run the command in a terminal on the machine you're connecting. Sign in with the same Claude account and organization, and answer yes to the questions. Setup also asks where to save your results. Press Enter to use `~/claude-science-work`, or enter a new folder outside your data folders.
 3. Back in the **Add compute** window, pick the machine and select **Start new chat**.
-4. Name the folder with your data when you ask for an analysis: "Plot the counts in /data/liver-rnaseq." By default, Claude reads your data folders without changing them, and saves results in `~/claude-science-work` on that machine.
+4. Name the folder with your data when you ask for an analysis: "Plot the counts in /data/liver-rnaseq." By default, Claude reads your data folders without changing them, and saves results in the folder you chose. Reports and exports stay in `~/claude-science`, and on Linux, so do copies of finished files.
 
-On a Slurm cluster, ask Claude to submit a Slurm job for large jobs or GPUs. To use several nodes or your own Slurm scripts, allow Claude to submit the job as you, outside the [sandbox](#turn-off-the-sandbox).
+On a Slurm cluster, ask Claude to submit a Slurm job for large jobs or GPUs. To keep data loaded between steps, ask Claude to run the chat's code in one Slurm job. That job uses your allocation until it has been idle for half an hour or reaches its time limit, which is 8 hours unless you ask for a different one. To use several nodes or your own Slurm scripts, allow Claude to submit the job as you, outside the [sandbox](#turn-off-the-sandbox).
 
 To keep a Linux machine connected after you close the terminal, answer yes when setup asks to keep it running. If you connect a Mac or WSL, leave the terminal open to stay connected, and run the command again after a restart. If the machine sleeps or goes offline, it can reconnect to your chat by itself, even days later, until you disconnect it. If it restarts, you need to allow it again.
+
+To save results in a different folder later, run this command on the machine. If it's connected in an open terminal, press Ctrl+C there first. Use a new or empty folder outside your data folders. This works only with the sandbox on.
+
+```bash theme={null}
+~/.local/bin/claude update && ~/.local/bin/claude remote-control --only-plugins claude-science --config claude-science.work_folder=/path/to/folder
+```
 
 In a new chat, Claude asks to use the machine you used last. Select **Allow**, or connect a different one from **Add compute**. If the machine doesn't connect, see [Troubleshooting](https://claude.com/docs/claude-science-in-claude/troubleshooting.md#when-your-server-lab-machine-or-cluster-doesn%E2%80%99t-connect). To see your machines, or get the steps to disconnect one from all chats, go to [**Settings > Capabilities**](https://claude.ai/settings/capabilities).
 
@@ -101,7 +107,7 @@ You can connect to Linux machines and Apple silicon Macs over SSH.
 >
 > Over SSH, Claude can run shell commands as you, with no sandbox. It can do anything you can on that machine, including changing and deleting files. In **Auto** mode, Claude doesn't ask before each command, but an automated safety check reviews it first.
 
-1. In the [Claude desktop app](https://claude.com/download), go to **Science** in the sidebar, select **Add compute** under **Remote compute**, then select **Connect over SSH instead** if you see it. This needs version 18.57950 or later.
+1. In the [Claude desktop app](https://claude.com/download), go to [**Science**](https://claude.ai/desktop/science) in the sidebar, select **Add compute** under **Remote compute**, then select **Connect over SSH instead** if you see it. This needs version 18.57950 or later.
 2. Pick your machine, or select **Add SSH connection** to add it. On Windows, the app doesn't use SSH keys or config inside WSL, so copy your key to the `.ssh` folder in your Windows user folder.
 3. Select **Connect** (or **Start new chat**, then send the message). When Claude asks, select **Allow**. Claude can then use the machine in your other chats in the app too.
 4. If Claude can't run Claude Science code on the machine, update the app. If it still can't, also turn on [**Let Claude Science run code on this computer**](#on-your-own-computer). The code still runs on the machine you connected.
@@ -179,7 +185,7 @@ For a Mac you [connect over SSH](#connect-over-ssh), ask Claude how to turn the 
 
 ### Turn off the sandbox
 
-On a machine you connect with the **Add compute** command, code runs in a sandbox. This helps keep your machine and data safe by limiting which files and sites the code can reach. When code needs to reach more than the sandbox allows, you can turn the sandbox off. On Team and Enterprise plans, [an Owner can block this](#team-and-enterprise-plans). If the command says your admin doesn't allow it, keep the sandbox on or ask an Owner.
+On a machine you connect with the **Add compute** command, code runs in a sandbox. This helps keep your machine and data safe by limiting which files and sites the code can reach. When code needs to reach more than the sandbox allows, you can turn the sandbox off. These steps don't apply [over SSH](#connect-over-ssh). On Team and Enterprise plans, [an Owner can block this](#team-and-enterprise-plans). If the command says your admin doesn't allow it, keep the sandbox on or ask an Owner.
 
 > [!WARNING]
 >

@@ -139,6 +139,8 @@ Delete a Credential
 
   - `:"user-profiles-billing-2026-10-01"`
 
+  - `:"resumption-2026-10-08"`
+
 - `workspace_id: optional String` (header parameter)
 
   Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`).
@@ -186,4 +188,34 @@ puts(beta_managed_agents_deleted_credential)
   "type": "vault_credential_deleted",
   "vault_credential_id": "vcrd_011CZkZEMt8gZan2iYPQfSkw"
 }
+```
+
+## Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_managed_agents_deleted_credential = anthropic.beta.vaults.credentials.delete(
+  "vcrd_011CZkZEMt8gZan2iYPQfSkw",
+  vault_id: "vlt_011CZkZDLs7fYzm1hXNPeRjv"
+)
+
+puts(beta_managed_agents_deleted_credential)
+```
+
+## Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_managed_agents_deleted_credential = anthropic.beta.vaults.credentials.delete(
+  "vcrd_011CZkZEMt8gZan2iYPQfSkw",
+  vault_id: "vlt_011CZkZDLs7fYzm1hXNPeRjv"
+)
+
+puts(beta_managed_agents_deleted_credential)
 ```

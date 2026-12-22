@@ -29,6 +29,32 @@ for await (const messageBatchIndividualResponse of stream) {
 }
 ```
 
+## Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const stream = await client.messages.batches.results("message_batch_id");
+for await (const messageBatchIndividualResponse of stream) {
+  console.log(messageBatchIndividualResponse.custom_id);
+}
+```
+
+## Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const stream = await client.messages.batches.results("message_batch_id");
+for await (const messageBatchIndividualResponse of stream) {
+  console.log(messageBatchIndividualResponse.custom_id);
+}
+```
+
 ## Parameters
 
 ```ts

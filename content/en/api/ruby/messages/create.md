@@ -55,6 +55,70 @@ result = anthropic.messages.stream(
 puts(result)
 ```
 
+### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+result = anthropic.messages.stream(
+  max_tokens: 1024,
+  messages: [{content: "Hello, world", role: :user}],
+  model: Anthropic::Model::CLAUDE_OPUS_5_5
+)
+
+puts(result)
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+result = anthropic.messages.stream(
+  max_tokens: 1024,
+  messages: [{content: "Hello, world", role: :user}],
+  model: Anthropic::Model::CLAUDE_OPUS_5_5
+)
+
+puts(result)
+```
+
+### Example (Microsoft Foundry)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::FoundryClient.new
+
+result = anthropic.messages.stream(
+  max_tokens: 1024,
+  messages: [{content: "Hello, world", role: :user}],
+  model: Anthropic::Model::CLAUDE_OPUS_5_5
+)
+
+puts(result)
+```
+
+### Example (Google Cloud, Google managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::VertexClient.new(region: "global")
+
+result = anthropic.messages.stream(
+  max_tokens: 1024,
+  messages: [{content: "Hello, world", role: :user}],
+  model: Anthropic::Model::CLAUDE_OPUS_5_5
+)
+
+puts(result)
+```
+
 ## Parameters
 
 - `max_tokens: Integer`
@@ -4662,6 +4726,70 @@ message = anthropic.messages.create(
   max_tokens: 1024,
   messages: [{content: "Hello, world", role: :user}],
   model: :"anthropic.claude-opus-5-5"
+)
+
+puts(message)
+```
+
+## Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+message = anthropic.messages.create(
+  max_tokens: 1024,
+  messages: [{content: "Hello, world", role: :user}],
+  model: Anthropic::Model::CLAUDE_OPUS_5_5
+)
+
+puts(message)
+```
+
+## Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+message = anthropic.messages.create(
+  max_tokens: 1024,
+  messages: [{content: "Hello, world", role: :user}],
+  model: Anthropic::Model::CLAUDE_OPUS_5_5
+)
+
+puts(message)
+```
+
+## Example (Microsoft Foundry)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::FoundryClient.new
+
+message = anthropic.messages.create(
+  max_tokens: 1024,
+  messages: [{content: "Hello, world", role: :user}],
+  model: Anthropic::Model::CLAUDE_OPUS_5_5
+)
+
+puts(message)
+```
+
+## Example (Google Cloud, Google managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::VertexClient.new(region: "global")
+
+message = anthropic.messages.create(
+  max_tokens: 1024,
+  messages: [{content: "Hello, world", role: :user}],
+  model: Anthropic::Model::CLAUDE_OPUS_5_5
 )
 
 puts(message)

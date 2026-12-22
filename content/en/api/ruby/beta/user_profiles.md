@@ -587,6 +587,30 @@ puts(beta_user_profile)
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_user_profile = anthropic.beta.user_profiles.create
+
+puts(beta_user_profile)
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_user_profile = anthropic.beta.user_profiles.create
+
+puts(beta_user_profile)
+```
+
 ## List User Profiles
 
 `beta.user_profiles.list(**kwargs) -> PageCursor<BetaUserProfile>`
@@ -1106,6 +1130,30 @@ puts(page)
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+page = anthropic.beta.user_profiles.list
+
+puts(page)
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+page = anthropic.beta.user_profiles.list
+
+puts(page)
+```
+
 ## Get User Profile
 
 `beta.user_profiles.retrieve(user_profile_id, **kwargs) -> BetaUserProfile`
@@ -1584,6 +1632,30 @@ puts(beta_user_profile)
   "type": "user_profile",
   "updated_at": "2026-03-15T10:00:00Z"
 }
+```
+
+### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_user_profile = anthropic.beta.user_profiles.retrieve("uprof_011CZkZCu8hGbp5mYRQgUmz9")
+
+puts(beta_user_profile)
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_user_profile = anthropic.beta.user_profiles.retrieve("uprof_011CZkZCu8hGbp5mYRQgUmz9")
+
+puts(beta_user_profile)
 ```
 
 ## Update User Profile
@@ -2170,6 +2242,30 @@ puts(beta_user_profile)
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_user_profile = anthropic.beta.user_profiles.update("uprof_011CZkZCu8hGbp5mYRQgUmz9")
+
+puts(beta_user_profile)
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_user_profile = anthropic.beta.user_profiles.update("uprof_011CZkZCu8hGbp5mYRQgUmz9")
+
+puts(beta_user_profile)
+```
+
 ## Delete User Profile
 
 `beta.user_profiles.delete(user_profile_id, **kwargs) -> BetaDeletedUserProfile`
@@ -2348,6 +2444,30 @@ puts(beta_deleted_user_profile)
   "type": "user_profile_deleted",
   "user_profile_id": "uprof_011CZkZCu8hGbp5mYRQgUmz9"
 }
+```
+
+### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_deleted_user_profile = anthropic.beta.user_profiles.delete("uprof_011CZkZCu8hGbp5mYRQgUmz9")
+
+puts(beta_deleted_user_profile)
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_deleted_user_profile = anthropic.beta.user_profiles.delete("uprof_011CZkZCu8hGbp5mYRQgUmz9")
+
+puts(beta_deleted_user_profile)
 ```
 
 ## Create Enrollment URL
@@ -2532,6 +2652,34 @@ puts(beta_user_profile_enrollment_url)
   "type": "enrollment_url",
   "url": "https://platform.claude.com/user-profiles/enrollment/M3J0bGJxZ2ppMnptbnB1"
 }
+```
+
+### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_user_profile_enrollment_url = anthropic.beta.user_profiles.create_enrollment_url(
+  "uprof_011CZkZCu8hGbp5mYRQgUmz9"
+)
+
+puts(beta_user_profile_enrollment_url)
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_user_profile_enrollment_url = anthropic.beta.user_profiles.create_enrollment_url(
+  "uprof_011CZkZCu8hGbp5mYRQgUmz9"
+)
+
+puts(beta_user_profile_enrollment_url)
 ```
 
 ## Domain types
@@ -3661,6 +3809,21 @@ puts(beta_user_profile_action_url)
 }
 ```
 
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_user_profile_action_url = anthropic.beta.user_profiles.action_urls.create(
+  "uprof_011CZkZCu8hGbp5mYRQgUmz9",
+  action: {type: :enroll_end_user}
+)
+
+puts(beta_user_profile_action_url)
+```
+
 ## User Profiles › Eligibility Lists
 
 ### List Eligibility Lists
@@ -3891,6 +4054,30 @@ puts(page)
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+page = anthropic.beta.user_profiles.eligibility_lists.list(policy: "policy")
+
+puts(page)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+page = anthropic.beta.user_profiles.eligibility_lists.list(policy: "policy")
+
+puts(page)
+```
+
 ### Get Eligibility List
 
 `beta.user_profiles.eligibility_lists.retrieve(eligibility_list_id, **kwargs) -> BetaEligibilityList`
@@ -4108,6 +4295,34 @@ puts(beta_eligibility_list)
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_eligibility_list = anthropic.beta.user_profiles.eligibility_lists.retrieve(
+  "elst_011CZkZEw1jJdr7oATSiWoB2"
+)
+
+puts(beta_eligibility_list)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_eligibility_list = anthropic.beta.user_profiles.eligibility_lists.retrieve(
+  "elst_011CZkZEw1jJdr7oATSiWoB2"
+)
+
+puts(beta_eligibility_list)
+```
+
 ### Download Eligibility List
 
 `beta.user_profiles.eligibility_lists.download(eligibility_list_id, **kwargs) -> StringIO`
@@ -4272,6 +4487,30 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 require "anthropic"
 
 anthropic = Anthropic::Client.new(api_key: "my-anthropic-api-key")
+
+response = anthropic.beta.user_profiles.eligibility_lists.download("elst_011CZkZEw1jJdr7oATSiWoB2")
+
+puts(response)
+```
+
+#### Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+response = anthropic.beta.user_profiles.eligibility_lists.download("elst_011CZkZEw1jJdr7oATSiWoB2")
+
+puts(response)
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
 
 response = anthropic.beta.user_profiles.eligibility_lists.download("elst_011CZkZEw1jJdr7oATSiWoB2")
 

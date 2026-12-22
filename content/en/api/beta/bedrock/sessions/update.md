@@ -141,6 +141,8 @@ Update Session
 
   - `"user-profiles-billing-2026-10-01"`
 
+  - `"resumption-2026-10-08"`
+
 ## Body parameters
 
 - `agent: optional BetaManagedAgentsBedrockSessionAgentUpdate or null`

@@ -34,6 +34,10 @@ Look up the current ID: find the workspace in your list of workspaces, or [find 
 
 If listing your workspaces also fails, the ID might still be valid. Keep it and fix that error first.
 
+### A credential’s ID returns `404`
+
+[List the Bundle’s credentials](https://platform.claude.com/docs/en/manage-claude/claude-tag-api/credentials#read) and look for one with the same name and hosts. A credential gets another ID when a person replaces its secret in claude.ai, so a `404` doesn’t mean that it was deleted.
+
 ### Setting up a channel returns `404`
 
 Check these conditions in Slack. A setup request ([Set Up Slack Channel](https://platform.claude.com/docs/en/api/beta/organization/claude_tag/slack_channels/create)) confirms them first:
@@ -54,7 +58,7 @@ Find the response’s code in [Access errors](https://platform.claude.com/docs/e
 If the response has no code, check these causes:
 
 * **The request came from a Claude sandbox with restricted network access:** Send it from outside the sandbox.
-* **Your organization uses a [customer-managed encryption key](https://platform.claude.com/docs/en/manage-claude/cmek) (CMEK):** Any request for the repositories or plugins of a [Claude Tag Bundle](https://platform.claude.com/docs/en/manage-claude/claude-tag-api/bundles) can return `403`, even a read. Ask your Anthropic account team which [restrictions on Bundle changes](https://platform.claude.com/docs/en/manage-claude/claude-tag-api/bundle-rules-and-limits#restricted-organizations) apply.
+* **Your organization uses a [customer-managed encryption key](https://platform.claude.com/docs/en/manage-claude/cmek) (CMEK):** Any request for the repositories, plugins, credentials, or domain entries of a [Claude Tag Bundle](https://platform.claude.com/docs/en/manage-claude/claude-tag-api/bundles) can return `403`, even a read. Ask your Anthropic account team which [restrictions on Bundle changes](https://platform.claude.com/docs/en/manage-claude/claude-tag-api/bundle-rules-and-limits#restricted-organizations) apply.
 
 ## A request returns `400` with no error code
 
@@ -94,7 +98,8 @@ Resend the unchanged request with exponential backoff unless it [creates a Bundl
 The response doesn’t say whether a change was stored:
 
 * **On a setup request:** It has no error code, and the channel might already be set up.
-* **On a `DELETE` request:** If the resend returns `404`, the resource is already gone.
+* **On a request that adds a credential or domain entry:** If the first request was stored, the resend returns [`credential_already_exists`](https://platform.claude.com/docs/en/manage-claude/claude-tag-api/troubleshooting#credential-already-exists) or [`domain_already_exists`](https://platform.claude.com/docs/en/manage-claude/claude-tag-api/troubleshooting#domain-already-exists).
+* **On a `DELETE` request:** If the resend returns `404`, the resource is already gone. For a credential, first [check that its ID didn’t change](https://platform.claude.com/docs/en/manage-claude/claude-tag-api/troubleshooting#credential-id-404).
 
 Limit your retries. If they all fail, see [A `503` doesn’t clear](https://platform.claude.com/docs/en/manage-claude/claude-tag-api/troubleshooting#503-persists).
 
@@ -115,7 +120,7 @@ The cause depends on the list:
 
 Stop retrying and check these causes:
 
-* **The request adds or updates something in a Bundle:** Ask your Anthropic account team whether your organization stores data outside the US. Such an organization gets a `503` whenever it adds a repository or plugin.
+* **The request adds or updates something in a Bundle:** Ask your Anthropic account team whether your organization stores data outside the US. Such an organization gets a `503` whenever it adds a repository or plugin. The same goes for adding or updating a credential or domain entry.
 * **The request is for repositories:** Check that no GitHub organization in the Bundle blocks Claude’s GitHub App, for example with an IP allowlist.
 
 If neither applies, contact support.
@@ -154,6 +159,14 @@ changes through the Claude Tag API are not enabled for this organization
 
 Your organization can only read through this API. Ask your Anthropic account team what your organization can change.
 
+#### `claude_tag_credentials_not_enabled`
+
+```text wrap
+Bundle Credentials are not enabled for this organization; an organization owner can delete the credential in claude.ai
+```
+
+You tried to delete a credential, but your organization can’t use the credential endpoints. Ask an organization owner to delete it in claude.ai.
+
 #### `compliance_configuration_restricted`
 
 ```text wrap
@@ -172,10 +185,10 @@ Under a restricted compliance configuration, the API still accepts `DELETE` requ
 #### `remote_sessions_not_enabled`
 
 ```text wrap
-adding {repositories or Plugins} through the Claude Tag API is not enabled for this organization
+adding {repositories, Plugins, credentials, or domains} through the Claude Tag API is not enabled for this organization
 ```
 
-Your organization isn’t enabled to run Claude’s sessions in the cloud, so it can’t add repositories or plugins. Ask your Anthropic account team what your organization can change.
+Your organization isn’t enabled to run Claude’s sessions in the cloud, so it can’t add repositories or plugins. It also can’t add or update credentials or domain entries. Ask your Anthropic account team what your organization can change.
 
 ### Settings and channel errors
 
@@ -276,7 +289,7 @@ Another change overlapped your request, which returned status `409` and stored n
 
 ### Bundle errors
 
-Bundle errors have status `400`. They come from a request to change a Bundle’s instructions, repositories, or plugins. [Organizations with restricted changes](https://platform.claude.com/docs/en/manage-claude/claude-tag-api/bundle-rules-and-limits#restricted-organizations) shows which organizations get each CMEK code.
+Bundle errors have status `400`. They come from a request to change a Bundle’s instructions, repositories, plugins, credentials, or domain entries. [Organizations with restricted changes](https://platform.claude.com/docs/en/manage-claude/claude-tag-api/bundle-rules-and-limits#restricted-organizations) shows which organizations get each CMEK code.
 
 #### `bundle_on_call`
 
@@ -295,23 +308,35 @@ bundle_id: the bundle has an attachment this API doesn't support editing, such a
 ```
 
 ```text wrap
-bundle_id: the bundle has an attachment this API doesn't support editing; its plugins are edited in claude.ai
+bundle_id: the bundle has an attachment this API doesn't support editing; its {plugins or credentials} are edited in claude.ai
 ```
 
-The Bundle has an [unsupported attachment](https://platform.claude.com/docs/en/manage-claude/claude-tag-api/bundle-rules-and-limits#unsupported-attachments), so the API refuses even a request that would change nothing. Make the change in claude.ai.
+The Bundle has an [unsupported attachment](https://platform.claude.com/docs/en/manage-claude/claude-tag-api/bundle-rules-and-limits#unsupported-attachments), so the API refuses even a request that would change nothing. You can still delete its credentials with the API. Make other changes in claude.ai.
 
 #### `cmek_operation_unsupported`
+
+The message is one of these:
 
 ```text wrap
 {field}: entries cannot be added through this API for an organization that uses customer-managed encryption keys
 ```
 
-Your organization uses CMEK, so it can’t add repositories or plugins. Ask your Anthropic account team what your organization can change.
+```text wrap
+this API stores no {credential or domain} for an organization that uses customer-managed encryption keys
+```
+
+Your organization uses CMEK, so it can’t add repositories or plugins. It also can’t add or update credentials or domain entries. Ask your Anthropic account team what your organization can change.
 
 #### `cmek_not_ruled_out`
 
+The message is one of these:
+
 ```text wrap
 {field}: entries cannot be added through this API for an organization that may use customer-managed encryption keys
+```
+
+```text wrap
+this API stores no {credential or domain} for an organization that may use customer-managed encryption keys
 ```
 
 Your organization uses CMEK, is approved for it, or has a setup in which Anthropic can’t rule it out. The API refuses the same changes as for [`cmek_operation_unsupported`](https://platform.claude.com/docs/en/manage-claude/claude-tag-api/troubleshooting#cmek-operation-unsupported). Ask your Anthropic account team what your organization can change.
@@ -393,6 +418,137 @@ plugin_ids: must hold at most 200 distinct entries when it adds one
 ```
 
 The request adds a plugin and holds more than 200 distinct IDs. Send 200 or fewer.
+
+### Credential errors
+
+Credential errors come from a request to change a [Bundle’s credentials](https://platform.claude.com/docs/en/manage-claude/claude-tag-api/credentials). They have status `400`, with these exceptions:
+
+* **Status `409`:** `credential_already_exists` and `credential_host_in_use`
+* **Status `503`:** `create_outcome_unknown`
+
+#### `credential_already_exists`
+
+```text wrap
+another credential of the bundle has the same allowed_hosts and path_prefixes
+```
+
+The Bundle already has a credential with these hosts and path prefixes. Its ID is in `error.details.credential_id`.
+
+If you resent a request to add a credential, this is usually the one that your first request added, so you don’t need to do anything else. Otherwise, read it before you change it, because it might hold someone else’s secret, which you can’t restore.
+
+If yours should replace it, compare their types:
+
+* **Yours has the same type:** [Update the existing credential](https://platform.claude.com/docs/en/manage-claude/claude-tag-api/credentials#update) with your secret and settings, and `null` for each unused optional field. If you were updating another credential, you can delete that one.
+* **Yours has another type:** [Delete the existing credential](https://platform.claude.com/docs/en/manage-claude/claude-tag-api/credentials#delete), which you can’t undo, and resend your request. It can still fail with another error.
+
+After a refused update, your credential keeps its old hosts and paths.
+
+#### `credential_host_in_use`
+
+```text wrap
+allowed_hosts: covers a host that a read-only credential of the bundle also covers
+```
+
+A [read-only credential](https://platform.claude.com/docs/en/manage-claude/claude-tag-api/credential-rules#read-only) in the Bundle covers one of your hosts. Drop the host from your request, or remove it from that credential in claude.ai. Its ID is in `error.details.credential_id`.
+
+#### `credential_auth_required`
+
+```text wrap
+auth: must include the secret in an update that lets the credential match more requests or changes another field of auth
+```
+
+You sent a [credential update](https://platform.claude.com/docs/en/manage-claude/claude-tag-api/credential-rules#updates) that needs the secret. Send it again with the secret in `auth` (csharp, go: `Auth`).
+
+#### `credential_read_only`
+
+```text wrap
+the credential is read-only; it is changed in claude.ai
+```
+
+You tried to update or delete a [read-only credential](https://platform.claude.com/docs/en/manage-claude/claude-tag-api/credential-rules#read-only). Make the change in claude.ai.
+
+#### `credential_host_not_allowed`
+
+```text wrap
+{allowed_hosts or auth.token_endpoint}: includes a host that no credential may reach
+```
+
+The request covers a host that no credential can reach, such as one of Anthropic’s own. Drop the host.
+
+#### `credential_host_restricted`
+
+```text wrap
+{allowed_hosts or auth.token_endpoint}: a network rule of the organization blocks requests to a host, or holds them for approval
+```
+
+If the request was for a domain entry, see [`credential_host_restricted` on a domain entry](https://platform.claude.com/docs/en/manage-claude/claude-tag-api/troubleshooting#domain-host-restricted).
+
+A domain entry, which the message calls a network rule, blocks one of the credential’s hosts or its token endpoint. The entry can be in any Bundle, even one that’s attached somewhere else. It counts even if it blocks only some methods or paths.
+
+Drop the host if you don’t need it. Otherwise, find and change the entry:
+
+1. [List your Bundles](https://platform.claude.com/docs/en/manage-claude/claude-tag-api/bundles#list-bundles) and [read each Bundle’s domain entries](https://platform.claude.com/docs/en/manage-claude/claude-tag-api/domains#read).
+2. Look for a block entry that matches the host. Entries that require approval also appear as block entries.
+3. If it’s safe to lift the block wherever the entry’s Bundle applies, update the entry. List only the hosts that must stay blocked, replacing any wildcard that covers yours. If there are none, delete the entry. If the API refuses, make the change in claude.ai.
+
+If you don’t find the entry, look in claude.ai, because the API doesn’t list [Bundles that Claude Tag manages](https://platform.claude.com/docs/en/manage-claude/claude-tag-api/bundle-rules-and-limits#claude-tag-managed). If it isn’t there either, ask your Anthropic account team.
+
+#### `credential_limit_exceeded`
+
+```text wrap
+the bundle holds as many credentials as it can
+```
+
+The Bundle is at its [credential limit](https://platform.claude.com/docs/en/manage-claude/claude-tag-api/credential-rules#limits). Delete a credential first, or use another Bundle.
+
+#### `create_outcome_unknown`
+
+```text wrap
+the credential may or may not have been stored; send the request again, which adds no duplicate
+```
+
+The API couldn’t confirm that it added the credential. Resend the request, as [A request returns `503`](https://platform.claude.com/docs/en/manage-claude/claude-tag-api/troubleshooting#503) describes.
+
+### Domain errors
+
+Domain errors come from a request to change a [Bundle’s domain entries](https://platform.claude.com/docs/en/manage-claude/claude-tag-api/domains), which the messages call Bundle Domains. The errors have status `400`, except for `domain_already_exists`, which has status `409`.
+
+#### `domain_already_exists`
+
+```text wrap
+another Bundle Domain of the bundle has the same match and action
+```
+
+The Bundle already has a domain entry with the same `match` (csharp, go: `Match`; rust: `request_match`) and `action` (csharp, go: `Action`). The order of the lists in `match` (csharp, go: `Match`; rust: `request_match`) doesn’t matter. That entry’s ID is in `error.details.domain_id`. What to do depends on your request:
+
+* **You added an entry:** Use the existing one, which has the same effect.
+* **You updated an entry:** It still allows or blocks what it did before. If the existing one replaces it, delete the one that you tried to update.
+
+#### `domain_read_only`
+
+```text wrap
+the Bundle Domain is read-only
+```
+
+You tried to update or delete a [read-only entry](https://platform.claude.com/docs/en/manage-claude/claude-tag-api/domain-rules#read-only). Edit or remove the entry in claude.ai. If it isn’t listed there, ask your Anthropic account team.
+
+#### `domain_limit_exceeded`
+
+```text wrap
+the bundle holds as many Bundle Domains as it can
+```
+
+The Bundle is at its [domain limit](https://platform.claude.com/docs/en/manage-claude/claude-tag-api/domain-rules#limits). Delete an entry first, or add the host to an existing entry that has the action, ports, methods, and paths that you want.
+
+#### `credential_host_restricted` on a domain entry
+
+```text wrap
+match.hosts: a network rule of the organization that this API cannot change blocks requests to a host
+```
+
+You tried to [allow a host](https://platform.claude.com/docs/en/manage-claude/claude-tag-api/domains#allow) that your organization blocks with an entry that the API can’t change. Examples are a read-only entry and an entry in one of the [Bundles that the API can’t change](https://platform.claude.com/docs/en/manage-claude/claude-tag-api/bundle-rules-and-limits#claude-ai-only).
+
+Drop the host, or change the block entry in claude.ai. If it isn’t listed there, ask your Anthropic account team.
 
 ## Debugging tips
 

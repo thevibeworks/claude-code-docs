@@ -68,6 +68,8 @@ In a body or a response, Slack’s own IDs are always under `slack`. Slack’s A
 | This API’s workspace ID | `slws_` | `id` on a workspace, `slack_workspace_id` in bodies and responses |
 | Bundle | `capp_` | `id` on a Bundle, `{bundle_id}` in paths |
 | [Bundle target](https://platform.claude.com/docs/en/manage-claude/claude-tag-api/bundles#how) | `btgt_` | `id` on a Bundle target, `{target_id}` in paths |
+| [Bundle credential](https://platform.claude.com/docs/en/manage-claude/claude-tag-api/credentials) | `apc_` | `id` on a credential, `{credential_id}` in paths |
+| [Domain entry](https://platform.claude.com/docs/en/manage-claude/claude-tag-api/domains) | `apr_` | `id` on a domain entry, `{domain_id}` in paths |
 | Slack’s own workspace ID | `T`, or `E` for a Grid | `slack.workspace_id`, the `slack_workspace_id` query parameter |
 | Slack’s own channel ID | `C` or `G` | `slack.channel_id`, the `slack_channel_id` query parameter |
 
@@ -78,6 +80,7 @@ An `id` that isn’t a valid identifier of its kind returns `400`. A valid one r
 * **Channel or workspace:** It names none of your organization’s.
 * **Bundle:** It doesn’t exist or belongs to another organization. A well-formed request gets this `404` even if it has other errors.
 * **Bundle target:** It belongs to another Bundle, was detached, or names a channel or workspace that isn’t [set up in Claude Tag](https://platform.claude.com/docs/en/manage-claude/claude-tag-api/channel-rules#set-up-and-ownership) anymore.
+* **Credential or domain entry:** The Bundle in the path doesn’t hold it.
 
 Slack’s own ID in a query parameter or under `slack` in a request body returns `400` in these cases:
 
@@ -92,8 +95,9 @@ No endpoint takes an `Idempotency-Key`. Repeating a request to create a Bundle c
 Every other change is safe to repeat:
 
 * A repeated request leaves the resource as the first one left it. For example, attaching a Bundle again returns `200` with the existing Bundle target.
-* A request that alters nothing writes nothing.
-* A repeated `DELETE` returns `404` because the resource is already gone.
+* Adding the same credential or domain entry again adds no duplicate. It returns `409` with [`credential_already_exists`](https://platform.claude.com/docs/en/manage-claude/claude-tag-api/troubleshooting#credential-already-exists) or [`domain_already_exists`](https://platform.claude.com/docs/en/manage-claude/claude-tag-api/troubleshooting#domain-already-exists).
+* A request that alters nothing writes nothing, unless it sends a credential’s secret. That request always moves the credential’s `updated_at` (java, php: `updatedAt`; csharp, go: `UpdatedAt`).
+* A repeated `DELETE` returns `404` because the resource is already gone. A [credential’s ID also returns `404`](https://platform.claude.com/docs/en/manage-claude/claude-tag-api/troubleshooting#credential-id-404) after a person replaces its secret in claude.ai.
 
 When two callers change the same setting or the same [Bundle’s instructions](https://platform.claude.com/docs/en/manage-claude/claude-tag-api/bundles#instructions), the result depends on timing:
 
@@ -285,6 +289,7 @@ These fields might gain values at any time:
 
 * The `type` of a [guest policy](https://platform.claude.com/docs/en/manage-claude/claude-tag-api/setting-values#guest-policy) or a [reply mode](https://platform.claude.com/docs/en/manage-claude/claude-tag-api/setting-values#reply-mode)
 * The `type` of a [setting’s source](https://platform.claude.com/docs/en/manage-claude/claude-tag-api/setting-values#source-types) or a Bundle target
+* The `type` of a credential’s authentication or a domain entry’s action
 * An error’s `error.details.error_code`
 
 Write your code to accept an unrecognized value as a plain string instead of failing on it. For an unrecognized `error_code`, handle the response by its HTTP status.

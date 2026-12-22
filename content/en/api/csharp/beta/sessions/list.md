@@ -217,6 +217,8 @@ List Sessions
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
 
+    - `Resumption2026_10_08("resumption-2026-10-08")`
+
   - `string workspaceID` (header parameter)
 
     Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`).
@@ -1553,5 +1555,43 @@ await foreach (var item in page.Paginate())
   ],
   "next_page": "page_MjAyNS0wNS0xNFQwMDowMDowMFo=",
   "prev_page": "page_MjAyNS0wNS0xM1QwMDowMDowMFo="
+}
+```
+
+## Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Sessions;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+SessionListParams parameters = new();
+
+var page = await client.Beta.Sessions.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
+}
+```
+
+## Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Sessions;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+SessionListParams parameters = new();
+
+var page = await client.Beta.Sessions.List(parameters);
+await foreach (var item in page.Paginate())
+{
+    Console.WriteLine(item);
 }
 ```

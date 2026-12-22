@@ -135,6 +135,8 @@ Get File Metadata
 
   - `"user-profiles-billing-2026-10-01"`
 
+  - `"resumption-2026-10-08"`
+
 - `workspace_id: Optional[str]` (header parameter)
 
   Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`).
@@ -259,4 +261,40 @@ print(beta_file_metadata.id)
     "type": "session"
   }
 }
+```
+
+## Example (Claude Platform on AWS)
+
+```python
+from anthropic import AnthropicAWS
+
+client = AnthropicAWS()
+beta_file_metadata = client.beta.files.retrieve_metadata(
+    file_id="file_id",
+)
+print(beta_file_metadata.id)
+```
+
+## Example (Google Cloud, Anthropic managed)
+
+```python
+from anthropic import AnthropicGoogleCloud
+
+client = AnthropicGoogleCloud()
+beta_file_metadata = client.beta.files.retrieve_metadata(
+    file_id="file_id",
+)
+print(beta_file_metadata.id)
+```
+
+## Example (Microsoft Foundry)
+
+```python
+from anthropic import AnthropicFoundry
+
+client = AnthropicFoundry()
+beta_file_metadata = client.beta.files.retrieve_metadata(
+    file_id="file_id",
+)
+print(beta_file_metadata.id)
 ```

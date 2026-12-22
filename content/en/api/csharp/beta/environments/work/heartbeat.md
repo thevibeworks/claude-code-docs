@@ -145,6 +145,8 @@ Record a heartbeat for a work item to maintain the lease.
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
 
+    - `Resumption2026_10_08("resumption-2026-10-08")`
+
 ## Returns
 
 - `class BetaSelfHostedWorkHeartbeatResponse`
@@ -216,4 +218,46 @@ Console.WriteLine(betaSelfHostedWorkHeartbeatResponse);
   "ttl_seconds": 0,
   "type": "work_heartbeat"
 }
+```
+
+## Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Environments.Work;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+WorkHeartbeatParams parameters = new()
+{
+    EnvironmentID = "env_011CZkZ9X2dpNyB7HsEFoRfW",
+    WorkID = "work_id",
+};
+
+var betaSelfHostedWorkHeartbeatResponse = await client.Beta.Environments.Work.Heartbeat(parameters);
+
+Console.WriteLine(betaSelfHostedWorkHeartbeatResponse);
+```
+
+## Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Environments.Work;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+WorkHeartbeatParams parameters = new()
+{
+    EnvironmentID = "env_011CZkZ9X2dpNyB7HsEFoRfW",
+    WorkID = "work_id",
+};
+
+var betaSelfHostedWorkHeartbeatResponse = await client.Beta.Environments.Work.Heartbeat(parameters);
+
+Console.WriteLine(betaSelfHostedWorkHeartbeatResponse);
 ```

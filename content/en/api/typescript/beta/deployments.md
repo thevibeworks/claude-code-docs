@@ -35,6 +35,50 @@ const betaManagedAgentsDeployment = await client.beta.deployments.create({
 console.log(betaManagedAgentsDeployment.id);
 ```
 
+### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaManagedAgentsDeployment = await client.beta.deployments.create({
+  agent: { id: "agent_011CZkYpogX7uDKUyvBTophP", type: "agent" },
+  environment_id: "env_011CZkZ9X2dpNyB7HsEFoRfW",
+  initial_events: [
+    {
+      content: [{ text: "Compile yesterday's orders into report.md.", type: "text" }],
+      type: "user.message"
+    }
+  ],
+  name: "Daily order report"
+});
+
+console.log(betaManagedAgentsDeployment.id);
+```
+
+### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const betaManagedAgentsDeployment = await client.beta.deployments.create({
+  agent: { id: "agent_011CZkYpogX7uDKUyvBTophP", type: "agent" },
+  environment_id: "env_011CZkZ9X2dpNyB7HsEFoRfW",
+  initial_events: [
+    {
+      content: [{ text: "Compile yesterday's orders into report.md.", type: "text" }],
+      type: "user.message"
+    }
+  ],
+  name: "Daily order report"
+});
+
+console.log(betaManagedAgentsDeployment.id);
+```
+
 ### Example response (200)
 
 ```json
@@ -623,6 +667,32 @@ for await (const betaManagedAgentsDeployment of client.beta.deployments.list()) 
 }
 ```
 
+### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+// Automatically fetches more pages as needed.
+for await (const betaManagedAgentsDeployment of client.beta.deployments.list()) {
+  console.log(betaManagedAgentsDeployment.id);
+}
+```
+
+### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+// Automatically fetches more pages as needed.
+for await (const betaManagedAgentsDeployment of client.beta.deployments.list()) {
+  console.log(betaManagedAgentsDeployment.id);
+}
+```
+
 ### Example response (200)
 
 ```json
@@ -733,6 +803,34 @@ const betaManagedAgentsDeployment = await client.beta.deployments.retrieve(
 console.log(betaManagedAgentsDeployment.id);
 ```
 
+### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaManagedAgentsDeployment = await client.beta.deployments.retrieve(
+  "depl_011CZkZcDH3vPqd7xnEfwTai"
+);
+
+console.log(betaManagedAgentsDeployment.id);
+```
+
+### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const betaManagedAgentsDeployment = await client.beta.deployments.retrieve(
+  "depl_011CZkZcDH3vPqd7xnEfwTai"
+);
+
+console.log(betaManagedAgentsDeployment.id);
+```
+
 ### Example response (200)
 
 ```json
@@ -819,6 +917,36 @@ import Anthropic from "@anthropic-ai/sdk";
 const client = new Anthropic({
   apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
 });
+
+const betaManagedAgentsDeployment = await client.beta.deployments.update(
+  "depl_011CZkZcDH3vPqd7xnEfwTai",
+  {}
+);
+
+console.log(betaManagedAgentsDeployment.id);
+```
+
+### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaManagedAgentsDeployment = await client.beta.deployments.update(
+  "depl_011CZkZcDH3vPqd7xnEfwTai",
+  {}
+);
+
+console.log(betaManagedAgentsDeployment.id);
+```
+
+### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
 
 const betaManagedAgentsDeployment = await client.beta.deployments.update(
   "depl_011CZkZcDH3vPqd7xnEfwTai",
@@ -944,6 +1072,34 @@ const betaManagedAgentsDeployment = await client.beta.deployments.archive(
 console.log(betaManagedAgentsDeployment.id);
 ```
 
+### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaManagedAgentsDeployment = await client.beta.deployments.archive(
+  "depl_011CZkZcDH3vPqd7xnEfwTai"
+);
+
+console.log(betaManagedAgentsDeployment.id);
+```
+
+### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const betaManagedAgentsDeployment = await client.beta.deployments.archive(
+  "depl_011CZkZcDH3vPqd7xnEfwTai"
+);
+
+console.log(betaManagedAgentsDeployment.id);
+```
+
 ### Example response (200)
 
 ```json
@@ -1030,6 +1186,34 @@ import Anthropic from "@anthropic-ai/sdk";
 const client = new Anthropic({
   apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
 });
+
+const betaManagedAgentsDeploymentRun = await client.beta.deployments.run(
+  "depl_011CZkZcDH3vPqd7xnEfwTai"
+);
+
+console.log(betaManagedAgentsDeploymentRun.id);
+```
+
+### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaManagedAgentsDeploymentRun = await client.beta.deployments.run(
+  "depl_011CZkZcDH3vPqd7xnEfwTai"
+);
+
+console.log(betaManagedAgentsDeploymentRun.id);
+```
+
+### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
 
 const betaManagedAgentsDeploymentRun = await client.beta.deployments.run(
   "depl_011CZkZcDH3vPqd7xnEfwTai"
@@ -1252,6 +1436,34 @@ const betaManagedAgentsDeployment = await client.beta.deployments.pause(
 console.log(betaManagedAgentsDeployment.id);
 ```
 
+### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaManagedAgentsDeployment = await client.beta.deployments.pause(
+  "depl_011CZkZcDH3vPqd7xnEfwTai"
+);
+
+console.log(betaManagedAgentsDeployment.id);
+```
+
+### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const betaManagedAgentsDeployment = await client.beta.deployments.pause(
+  "depl_011CZkZcDH3vPqd7xnEfwTai"
+);
+
+console.log(betaManagedAgentsDeployment.id);
+```
+
 ### Example response (200)
 
 ```json
@@ -1338,6 +1550,34 @@ import Anthropic from "@anthropic-ai/sdk";
 const client = new Anthropic({
   apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
 });
+
+const betaManagedAgentsDeployment = await client.beta.deployments.unpause(
+  "depl_011CZkZcDH3vPqd7xnEfwTai"
+);
+
+console.log(betaManagedAgentsDeployment.id);
+```
+
+### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaManagedAgentsDeployment = await client.beta.deployments.unpause(
+  "depl_011CZkZcDH3vPqd7xnEfwTai"
+);
+
+console.log(betaManagedAgentsDeployment.id);
+```
+
+### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
 
 const betaManagedAgentsDeployment = await client.beta.deployments.unpause(
   "depl_011CZkZcDH3vPqd7xnEfwTai"

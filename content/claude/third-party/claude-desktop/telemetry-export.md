@@ -29,7 +29,7 @@ Run a receiver that implements the OpenTelemetry protocol (OTLP) over HTTP in bo
 
 **2. Allow the collector's host**
 
-Allow the collector's host on your [perimeter firewall](https://claude.com/docs/third-party/claude-desktop/firewall.md). The export isn't checked against the agent egress allowlist, so `otlpEndpoint` doesn't need an entry in `coworkEgressAllowedHosts`.
+Allow the collector's host on your [perimeter firewall](https://claude.com/docs/third-party/claude-desktop/firewall.md). The export isn't checked against the agent egress allowlist, so `otlpEndpoint` doesn't need an entry in `allowedEgressHosts`.
 
 **3. Set the endpoint**
 

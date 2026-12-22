@@ -159,6 +159,8 @@ Console session.
 
   - `"user-profiles-billing-2026-10-01"`
 
+  - `"resumption-2026-10-08"`
+
 ## Body parameters
 
 - `applies_to_all_workspaces: optional boolean or null`

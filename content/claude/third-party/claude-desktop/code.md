@@ -29,7 +29,7 @@ Code is on by default. To keep it off some devices, [turn off Code](#turn-off-co
 Choose the limits that you need:
 
 * **Folders**: list the folders that Claude works in with [`allowedWorkspaceFolders`](https://claude.com/docs/third-party/claude-desktop/code-sandbox#allowed-workspace-folders), and limit reads with [`blockReadsOutsideWorkingDirectories`](https://claude.com/docs/third-party/claude-desktop/code-sandbox#reads-outside-the-working-directories)
-* **Network**: list the hosts that shell commands can reach with [`coworkEgressAllowedHosts`](https://claude.com/docs/third-party/claude-desktop/code-sandbox#allowed-network-hosts). The list doesn't block Web Fetch to other hosts. Before you skip the key, see [what an unset key does](https://claude.com/docs/third-party/claude-desktop/web-tools.md#unset-allowlist-in-code-sessions).
+* **Network**: list the hosts that shell commands can reach with [`allowedEgressHosts`](https://claude.com/docs/third-party/claude-desktop/code-sandbox#allowed-network-hosts). On a [Claude apps gateway](https://code.claude.com/docs/en/claude-apps-gateway), and before Claude Desktop 19.28495.0, use the key's [earlier name](https://claude.com/docs/third-party/claude-desktop/configuration.md#earlier-names-of-six-keys), `coworkEgressAllowedHosts`. The list doesn't block Web Fetch to other hosts. Before you skip the key, see [what an unset key does](https://claude.com/docs/third-party/claude-desktop/web-tools.md#unset-allowlist-in-code-sessions).
 * **Tools**: remove tools with [`disabledBuiltinTools`](https://claude.com/docs/third-party/claude-desktop/configuration#disabledbuiltintools), or require approval with [`builtinToolPolicy`](https://claude.com/docs/third-party/claude-desktop/configuration#builtintoolpolicy)
 * **Hooks, local MCP servers, and mods**: these run outside the sandbox, so [limit which of them run](https://claude.com/docs/third-party/claude-desktop/code-sandbox.md#what-runs-outside-the-sandbox)
 * **Permission modes**: [configure Auto mode](https://claude.com/docs/third-party/claude-desktop/auto-mode.md), and remove bypass permissions mode with [`disableBypassPermissionsMode`](https://claude.com/docs/third-party/claude-desktop/configuration#disablebypasspermissionsmode)
@@ -125,7 +125,7 @@ Set [`iosSimulatorEnabled`](https://claude.com/docs/third-party/claude-desktop/c
 
 > [!WARNING]
 >
-> Claude's simulator tools run outside [the sandbox that Claude Desktop turns on](https://claude.com/docs/third-party/claude-desktop/code-sandbox.md), so `coworkEgressAllowedHosts`, `allowedWorkspaceFolders`, and `blockReadsOutsideWorkingDirectories` don't limit them. A build runs the project's own scripts, and the simulator uses the Mac's network and can open files in the user's home folder.
+> Claude's simulator tools run outside [the sandbox that Claude Desktop turns on](https://claude.com/docs/third-party/claude-desktop/code-sandbox.md), so `allowedEgressHosts`, `allowedWorkspaceFolders`, and `blockReadsOutsideWorkingDirectories` don't limit them. A build runs the project's own scripts, and the simulator uses the Mac's network and can open files in the user's home folder.
 
 ### Mods
 
@@ -139,7 +139,7 @@ Users can turn it on where Claude Desktop connects directly to Amazon Bedrock, A
 
 To keep Code Mode off, add `REPL` to [`disabledBuiltinTools`](https://claude.com/docs/third-party/claude-desktop/configuration#disabledbuiltintools). On a device that gets its configuration from a bootstrap server or from a [managed source](https://claude.com/docs/third-party/claude-desktop/configuration-format.md#where-claude-desktop-reads-configuration-on-a-device) such as an MDM profile, Code Mode also stays off while any of these is true:
 
-* [`coworkEgressAllowedHosts`](https://claude.com/docs/third-party/claude-desktop/configuration#coworkegressallowedhosts) doesn't contain `*`, unless you [allow Code Mode where you require the sandbox](#allow-code-mode-where-you-require-the-sandbox)
+* [`allowedEgressHosts`](https://claude.com/docs/third-party/claude-desktop/configuration#allowedegresshosts) doesn't contain `*`, unless you [allow Code Mode where you require the sandbox](#allow-code-mode-where-you-require-the-sandbox)
 * [`allowedWorkspaceFolders`](https://claude.com/docs/third-party/claude-desktop/configuration#allowedworkspacefolders) is set
 * `disabledBuiltinTools` removes a tool from Code sessions
 * [`builtinToolPolicy`](https://claude.com/docs/third-party/claude-desktop/configuration#builtintoolpolicy) sets a tool or a rule to `"ask"`
@@ -152,7 +152,7 @@ In Claude Desktop 19.39161.0 or later, you can let users turn on Code Mode in se
 
 > [!WARNING]
 >
-> Claude's scripts run outside the sandbox. If a web page or a file misleads Claude, a script can act with the user's full access and reach hosts outside `coworkEgressAllowedHosts`.
+> Claude's scripts run outside the sandbox. If a web page or a file misleads Claude, a script can act with the user's full access and reach hosts outside `allowedEgressHosts`.
 
 1. In Claude Desktop's configuration, set [`codeModeWithSandboxEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#codemodewithsandboxenabled) to `true`.
 2. If [Claude Code managed settings](https://code.claude.com/docs/en/managed-settings) on the device or on an SSH host also require the sandbox, set `sandbox.allowCodeMode` to `true` in each file or profile that requires it.

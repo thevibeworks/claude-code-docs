@@ -3971,6 +3971,32 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
         Configuration options for the model's output, such as the output format.
 
+      - `BetaResumptionParam? Resumption`
+
+        With `{"type": "enabled"}`, a response that stops at `max_tokens`, the server timeout, `pause_turn` or a refusal leaves any incomplete block out of `content`, and `stop_details.resumption` says whether a token continues the turn. After a refusal, the token is for another model. `{"type": "disabled"}`, the default, returns no token.
+
+        - `class BetaResumptionEnabled`
+
+          Pause the turn at a limit.
+
+          - `JsonElement Type = "enabled"`
+
+          - `string? Token`
+
+            The token in `stop_details.resumption` of the response that this request continues.
+
+        - `class BetaResumptionDisabled`
+
+          End the response at a limit.
+
+          - `JsonElement Type = "disabled"`
+
+      - `long? ServerTimeoutMinutes`
+
+        How many minutes the server works on the request: an integer from 15 to 60. The default is 60. The value is an upper bound and is not precise. A request that is still running at the timeout ends in a `timeout_error`. With `resumption` enabled, it ends with `stop_reason: "server_timeout"` instead, unless it has no new output or the server cannot stop it cleanly. A client that enables `resumption` can set its own timeout to the same value.
+
+        minimum: 15, maximum: 60
+
       - `ServiceTier ServiceTier`
 
         Determines whether to use priority capacity (if available) or standard capacity for this request.
@@ -4399,6 +4425,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
 
+    - `Resumption2026_10_08("resumption-2026-10-08")`
+
   - `string userProfileID` (header parameter)
 
     The user profile ID to attribute the requests in this batch to. Use when acting on behalf of a party other than your organization. Applies to every request in the batch; an individual request whose `user_profile_id` body field conflicts with this header is errored.
@@ -4736,4 +4764,372 @@ Console.WriteLine(betaMessageBatch);
   "results_url": "https://api.anthropic.com/v1/messages/batches/msgbatch_013Zva2CMHLNnXjNJJKqJ2EF/results",
   "type": "message_batch"
 }
+```
+
+## Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using System.Collections.Generic;
+using System.Text.Json;
+using Anthropic.Models.Beta.Messages.Batches;
+using Messages = Anthropic.Models.Beta.Messages;
+using ModelsMessages = Anthropic.Models.Messages;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+BatchCreateParams parameters = new()
+{
+    Requests =
+    [
+        new()
+        {
+            CustomID = "my-custom-id-1",
+            Params = new()
+            {
+                MaxTokens = 1024,
+                Messages = [new Messages::BetaUserMessageParam("Hello, world")],
+                Model = ModelsMessages::Model.ClaudeOpus5_5,
+                BillingPolicy = new() { BillTo = Messages::BetaBillTo.Self },
+                CacheControl = new() { Ttl = Messages::Ttl.Ttl5m },
+                Compaction = new() { Instructions = "instructions" },
+                Container = new Messages::BetaContainerParams()
+                {
+                    ID = "id",
+                    Skills =
+                    [
+                        new()
+                        {
+                            SkillID = "pdf",
+                            Type = Messages::BetaSkillParamsType.Anthropic,
+                            Version = "latest",
+                        },
+                    ],
+                },
+                ContextManagement = new()
+                {
+                    Edits =
+                    [
+                        new Messages::BetaClearToolUses20250919Edit()
+                        {
+                            ClearAtLeast = new(0),
+                            ClearToolInputs = true,
+                            ExcludeTools = ["string"],
+                            Keep = new(0),
+                            Trigger = new Messages::BetaInputTokensTrigger(1),
+                        },
+                    ],
+                },
+                Diagnostics = new() { PreviousMessageID = "previous_message_id" },
+                FallbackCreditToken = "x",
+                Fallbacks = new Messages::Default(),
+                InferenceGeo = "inference_geo",
+                McpServers =
+                [
+                    new()
+                    {
+                        Name = "name",
+                        Url = "url",
+                        AuthorizationToken = "authorization_token",
+                        ToolConfiguration = new() { AllowedTools = ["string"], Enabled = true },
+                    },
+                ],
+                Metadata = new() { UserID = "13803d75-b4b5-4c3e-b2a2-6f21399b021b" },
+                OutputConfig = new()
+                {
+                    Effort = Messages::Effort.Low,
+                    Format = new()
+                    {
+                        Schema = new Dictionary<string, JsonElement>()
+                        {
+                            { "foo", JsonSerializer.SerializeToElement("bar") },
+                        },
+                    },
+                    TaskBudget = new() { Total = 1024, Remaining = 0 },
+                },
+                OutputFormat = new()
+                {
+                    Schema = new Dictionary<string, JsonElement>()
+                    {
+                        { "foo", JsonSerializer.SerializeToElement("bar") },
+                    },
+                },
+                ServiceTier = ServiceTier.Auto,
+                Speed = Speed.Standard,
+                StopSequences = ["string"],
+                Stream = false,
+                System = new(
+                    [
+                        new Messages::BetaTextBlockParam()
+                        {
+                            Text = "Today's date is 2024-06-01.",
+                            CacheControl = new() { Ttl = Messages::Ttl.Ttl5m },
+                            Citations =
+                            [
+                                new Messages::BetaCitationCharLocationParam()
+                                {
+                                    CitedText = "The grass is green. The sky is blue.",
+                                    DocumentIndex = 0,
+                                    DocumentTitle = "x",
+                                    EndCharIndex = 0,
+                                    StartCharIndex = 0,
+                                },
+                            ],
+                        },
+                    ]
+                ),
+                Thinking = new Messages::BetaThinkingConfigAdaptive()
+                {
+                    BlockBinding = new()
+                    {
+                        PrefixMismatchBehavior = Messages::BetaThinkingPrefixMismatchBehavior.Error,
+                    },
+                    Display = Messages::Display.Summarized,
+                },
+                Thread = new Messages::BetaThreadCreateParams(),
+                ToolChoice = new Messages::BetaToolChoiceAuto() { DisableParallelToolUse = true },
+                Tools =
+                [
+                    new Messages::BetaTool()
+                    {
+                        InputSchema = new()
+                        {
+                            Properties = new Dictionary<string, JsonElement>()
+                            {
+                                {
+                                    "location",
+                                    JsonSerializer.Deserialize<JsonElement>(
+                                        """
+                                        {
+                                          "description": "The city and state, e.g. San Francisco, CA",
+                                          "type": "string"
+                                        }
+                                        """
+                                    )
+                                },
+                                {
+                                    "unit",
+                                    JsonSerializer.Deserialize<JsonElement>(
+                                        """
+                                        {
+                                          "description": "Unit for the output - one of (celsius, fahrenheit)",
+                                          "type": "string"
+                                        }
+                                        """
+                                    )
+                                },
+                            },
+                            Required = ["location"],
+                        },
+                        Name = "name",
+                        AllowedCallers = [Messages::BetaToolAllowedCaller.Direct],
+                        CacheControl = new() { Ttl = Messages::Ttl.Ttl5m },
+                        DeferLoading = true,
+                        Description = "Get the current weather in a given location",
+                        EagerInputStreaming = true,
+                        InputExamples =
+                        [
+                            new Dictionary<string, JsonElement>()
+                            {
+                                { "foo", JsonSerializer.SerializeToElement("bar") },
+                            },
+                        ],
+                        Strict = true,
+                        Type = Messages::BetaToolType.Custom,
+                    },
+                ],
+            },
+        },
+    ],
+};
+
+var betaMessageBatch = await client.Beta.Messages.Batches.Create(parameters);
+
+Console.WriteLine(betaMessageBatch);
+```
+
+## Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using System.Collections.Generic;
+using System.Text.Json;
+using Anthropic.Models.Beta.Messages.Batches;
+using Messages = Anthropic.Models.Beta.Messages;
+using ModelsMessages = Anthropic.Models.Messages;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+BatchCreateParams parameters = new()
+{
+    Requests =
+    [
+        new()
+        {
+            CustomID = "my-custom-id-1",
+            Params = new()
+            {
+                MaxTokens = 1024,
+                Messages = [new Messages::BetaUserMessageParam("Hello, world")],
+                Model = ModelsMessages::Model.ClaudeOpus5_5,
+                BillingPolicy = new() { BillTo = Messages::BetaBillTo.Self },
+                CacheControl = new() { Ttl = Messages::Ttl.Ttl5m },
+                Compaction = new() { Instructions = "instructions" },
+                Container = new Messages::BetaContainerParams()
+                {
+                    ID = "id",
+                    Skills =
+                    [
+                        new()
+                        {
+                            SkillID = "pdf",
+                            Type = Messages::BetaSkillParamsType.Anthropic,
+                            Version = "latest",
+                        },
+                    ],
+                },
+                ContextManagement = new()
+                {
+                    Edits =
+                    [
+                        new Messages::BetaClearToolUses20250919Edit()
+                        {
+                            ClearAtLeast = new(0),
+                            ClearToolInputs = true,
+                            ExcludeTools = ["string"],
+                            Keep = new(0),
+                            Trigger = new Messages::BetaInputTokensTrigger(1),
+                        },
+                    ],
+                },
+                Diagnostics = new() { PreviousMessageID = "previous_message_id" },
+                FallbackCreditToken = "x",
+                Fallbacks = new Messages::Default(),
+                InferenceGeo = "inference_geo",
+                McpServers =
+                [
+                    new()
+                    {
+                        Name = "name",
+                        Url = "url",
+                        AuthorizationToken = "authorization_token",
+                        ToolConfiguration = new() { AllowedTools = ["string"], Enabled = true },
+                    },
+                ],
+                Metadata = new() { UserID = "13803d75-b4b5-4c3e-b2a2-6f21399b021b" },
+                OutputConfig = new()
+                {
+                    Effort = Messages::Effort.Low,
+                    Format = new()
+                    {
+                        Schema = new Dictionary<string, JsonElement>()
+                        {
+                            { "foo", JsonSerializer.SerializeToElement("bar") },
+                        },
+                    },
+                    TaskBudget = new() { Total = 1024, Remaining = 0 },
+                },
+                OutputFormat = new()
+                {
+                    Schema = new Dictionary<string, JsonElement>()
+                    {
+                        { "foo", JsonSerializer.SerializeToElement("bar") },
+                    },
+                },
+                ServiceTier = ServiceTier.Auto,
+                Speed = Speed.Standard,
+                StopSequences = ["string"],
+                Stream = false,
+                System = new(
+                    [
+                        new Messages::BetaTextBlockParam()
+                        {
+                            Text = "Today's date is 2024-06-01.",
+                            CacheControl = new() { Ttl = Messages::Ttl.Ttl5m },
+                            Citations =
+                            [
+                                new Messages::BetaCitationCharLocationParam()
+                                {
+                                    CitedText = "The grass is green. The sky is blue.",
+                                    DocumentIndex = 0,
+                                    DocumentTitle = "x",
+                                    EndCharIndex = 0,
+                                    StartCharIndex = 0,
+                                },
+                            ],
+                        },
+                    ]
+                ),
+                Thinking = new Messages::BetaThinkingConfigAdaptive()
+                {
+                    BlockBinding = new()
+                    {
+                        PrefixMismatchBehavior = Messages::BetaThinkingPrefixMismatchBehavior.Error,
+                    },
+                    Display = Messages::Display.Summarized,
+                },
+                Thread = new Messages::BetaThreadCreateParams(),
+                ToolChoice = new Messages::BetaToolChoiceAuto() { DisableParallelToolUse = true },
+                Tools =
+                [
+                    new Messages::BetaTool()
+                    {
+                        InputSchema = new()
+                        {
+                            Properties = new Dictionary<string, JsonElement>()
+                            {
+                                {
+                                    "location",
+                                    JsonSerializer.Deserialize<JsonElement>(
+                                        """
+                                        {
+                                          "description": "The city and state, e.g. San Francisco, CA",
+                                          "type": "string"
+                                        }
+                                        """
+                                    )
+                                },
+                                {
+                                    "unit",
+                                    JsonSerializer.Deserialize<JsonElement>(
+                                        """
+                                        {
+                                          "description": "Unit for the output - one of (celsius, fahrenheit)",
+                                          "type": "string"
+                                        }
+                                        """
+                                    )
+                                },
+                            },
+                            Required = ["location"],
+                        },
+                        Name = "name",
+                        AllowedCallers = [Messages::BetaToolAllowedCaller.Direct],
+                        CacheControl = new() { Ttl = Messages::Ttl.Ttl5m },
+                        DeferLoading = true,
+                        Description = "Get the current weather in a given location",
+                        EagerInputStreaming = true,
+                        InputExamples =
+                        [
+                            new Dictionary<string, JsonElement>()
+                            {
+                                { "foo", JsonSerializer.SerializeToElement("bar") },
+                            },
+                        ],
+                        Strict = true,
+                        Type = Messages::BetaToolType.Custom,
+                    },
+                ],
+            },
+        },
+    ],
+};
+
+var betaMessageBatch = await client.Beta.Messages.Batches.Create(parameters);
+
+Console.WriteLine(betaMessageBatch);
 ```

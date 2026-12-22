@@ -147,6 +147,8 @@ Retrieve a Memory Version
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
 
+    - `Resumption2026_10_08("resumption-2026-10-08")`
+
   - `string workspaceID` (header parameter)
 
     Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`).
@@ -334,4 +336,50 @@ Console.WriteLine(betaManagedAgentsMemoryVersion);
     "type": "session_actor"
   }
 }
+```
+
+## Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.MemoryStores.MemoryVersions;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+MemoryVersionRetrieveParams parameters = new()
+{
+    MemoryStoreID = "memory_store_id",
+    MemoryVersionID = "memory_version_id",
+};
+
+var betaManagedAgentsMemoryVersion = await client.Beta.MemoryStores.MemoryVersions.Retrieve(
+    parameters
+);
+
+Console.WriteLine(betaManagedAgentsMemoryVersion);
+```
+
+## Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.MemoryStores.MemoryVersions;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+MemoryVersionRetrieveParams parameters = new()
+{
+    MemoryStoreID = "memory_store_id",
+    MemoryVersionID = "memory_version_id",
+};
+
+var betaManagedAgentsMemoryVersion = await client.Beta.MemoryStores.MemoryVersions.Retrieve(
+    parameters
+);
+
+Console.WriteLine(betaManagedAgentsMemoryVersion);
 ```

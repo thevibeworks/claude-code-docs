@@ -79,6 +79,8 @@ Lower effort and compare `usage.output_tokens_details.thinking_tokens` before an
 
 Raise `max_tokens` if the request needed the reasoning, or lower effort if it didn’t. A `stop_reason` of `max_tokens` means that thinking and text together reached the limit. A limit that fits an answer alone is often too small once Claude thinks about a hard request.
 
+When thinking uses all of `max_tokens`, [Resumable Messages](https://platform.claude.com/docs/en/build-with-claude/resumption) lets Claude continue the same reasoning in another request.
+
 ## The SDK refuses a large `max_tokens` value
 
 Stream the request and collect the final message with the SDK’s helper. The SDK can refuse a request that could run longer than 10 minutes without streaming. [Long requests](https://platform.claude.com/docs/en/build-with-claude/thinking/reference/configuration#long-requests) has the threshold for each SDK.

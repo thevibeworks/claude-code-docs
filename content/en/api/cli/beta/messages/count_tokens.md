@@ -3692,6 +3692,26 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
 
   A schema to specify Claude's output format in responses. `output_config.format` replaces this parameter. See [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs?sdk_languages=cli)
 
+- `--resumption: optional BetaResumptionParam`
+
+  Accepted here so that you can count the request that continues a paused turn. The request must match the paused request in the fields that this endpoint accepts. The block that the token stands for is counted. Counting does not use the token up.
+
+  - `beta_resumption_enabled: object`
+
+    Pause the turn at a limit.
+
+    - `type: "enabled"`
+
+    - `token: optional string`
+
+      The token in `stop_details.resumption` of the response that this request continues.
+
+  - `beta_resumption_disabled: object`
+
+    End the response at a limit.
+
+    - `type: "disabled"`
+
 - `--speed: optional "standard" or "fast"`
 
   The inference speed mode for this request. `"fast"` enables high output-tokens-per-second inference.
@@ -4128,6 +4148,8 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
 
   - `"user-profiles-billing-2026-10-01"`
 
+  - `"resumption-2026-10-08"`
+
 - `--user-profile-id: optional string` (header parameter)
 
   The user profile ID to attribute this request to. Use when acting on behalf of a party other than your organization.
@@ -4272,5 +4294,36 @@ ant beta:messages count-tokens \
 ```
 
 ## Example (Amazon Bedrock)
+
+There's no CLI example for this platform. This method's HTTP page has a cURL one.
+
+## Example (Claude Platform on AWS)
+
+```bash
+# Uses your AWS credentials, AWS_REGION and ANTHROPIC_AWS_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:messages count-tokens \
+  --message '{content: [{text: x, type: text}], role: user}' \
+  --model claude-opus-5-5
+```
+
+## Example (Google Cloud, Anthropic managed)
+
+```bash
+# Uses your Google Cloud credentials, ANTHROPIC_GOOGLE_CLOUD_PROJECT and ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:messages count-tokens \
+  --message '{content: [{text: x, type: text}], role: user}' \
+  --model claude-opus-5-5
+```
+
+## Example (Microsoft Foundry)
+
+```bash
+# Uses ANTHROPIC_FOUNDRY_RESOURCE and ANTHROPIC_FOUNDRY_API_KEY. Unset ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN, which would take precedence.
+ant beta:messages count-tokens \
+  --message '{content: [{text: x, type: text}], role: user}' \
+  --model claude-opus-5-5
+```
+
+## Example (Google Cloud, Google managed)
 
 There's no CLI example for this platform. This method's HTTP page has a cURL one.

@@ -2984,3 +2984,119 @@ public final class Main {
     }
 }
 ```
+
+## Example (Claude Platform on AWS)
+
+```java
+package com.anthropic.example;
+
+import com.anthropic.aws.backends.AwsBackend;
+import com.anthropic.client.AnthropicClient;
+import com.anthropic.client.okhttp.AnthropicOkHttpClient;
+import com.anthropic.models.messages.MessageCountTokensParams;
+import com.anthropic.models.messages.MessageTokensCount;
+import com.anthropic.models.messages.Model;
+
+public final class Main {
+    private Main() {}
+
+    public static void main(String[] args) {
+        AnthropicClient client = AnthropicOkHttpClient.builder()
+            .backend(AwsBackend.fromEnv())
+            .build();
+
+        MessageCountTokensParams params = MessageCountTokensParams.builder()
+            .addUserMessage("Hello, world")
+            .model(Model.CLAUDE_OPUS_5_5)
+            .build();
+        MessageTokensCount messageTokensCount = client.messages().countTokens(params);
+    }
+}
+```
+
+## Example (Google Cloud, Anthropic managed)
+
+```java
+package com.anthropic.example;
+
+import com.anthropic.client.AnthropicClient;
+import com.anthropic.client.okhttp.AnthropicOkHttpClient;
+import com.anthropic.googlecloud.backends.GoogleCloudBackend;
+import com.anthropic.models.messages.MessageCountTokensParams;
+import com.anthropic.models.messages.MessageTokensCount;
+import com.anthropic.models.messages.Model;
+
+public final class Main {
+    private Main() {}
+
+    public static void main(String[] args) {
+        AnthropicClient client = AnthropicOkHttpClient.builder()
+            .backend(GoogleCloudBackend.fromEnv())
+            .build();
+
+        MessageCountTokensParams params = MessageCountTokensParams.builder()
+            .addUserMessage("Hello, world")
+            .model(Model.CLAUDE_OPUS_5_5)
+            .build();
+        MessageTokensCount messageTokensCount = client.messages().countTokens(params);
+    }
+}
+```
+
+## Example (Microsoft Foundry)
+
+```java
+package com.anthropic.example;
+
+import com.anthropic.client.AnthropicClient;
+import com.anthropic.client.okhttp.AnthropicOkHttpClient;
+import com.anthropic.foundry.backends.FoundryBackend;
+import com.anthropic.models.messages.MessageCountTokensParams;
+import com.anthropic.models.messages.MessageTokensCount;
+import com.anthropic.models.messages.Model;
+
+public final class Main {
+    private Main() {}
+
+    public static void main(String[] args) {
+        AnthropicClient client = AnthropicOkHttpClient.builder()
+            .backend(FoundryBackend.fromEnv())
+            .build();
+
+        MessageCountTokensParams params = MessageCountTokensParams.builder()
+            .addUserMessage("Hello, world")
+            .model(Model.CLAUDE_OPUS_5_5)
+            .build();
+        MessageTokensCount messageTokensCount = client.messages().countTokens(params);
+    }
+}
+```
+
+## Example (Google Cloud, Google managed)
+
+```java
+package com.anthropic.example;
+
+import com.anthropic.client.AnthropicClient;
+import com.anthropic.client.okhttp.AnthropicOkHttpClient;
+import com.anthropic.models.messages.MessageCountTokensParams;
+import com.anthropic.models.messages.MessageTokensCount;
+import com.anthropic.models.messages.Model;
+import com.anthropic.vertex.backends.VertexBackend;
+
+public final class Main {
+    private Main() {}
+
+    public static void main(String[] args) {
+        AnthropicClient client = AnthropicOkHttpClient.builder()
+            .backend(VertexBackend.fromEnv())
+            .build();
+
+        MessageCountTokensParams params = MessageCountTokensParams.builder()
+            .addUserMessage("Hello, world")
+            .model(Model.CLAUDE_OPUS_5_5)
+            .build();
+        MessageTokensCount messageTokensCount = client.messages().countTokens(params);
+    }
+}
+```

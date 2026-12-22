@@ -141,6 +141,8 @@ Sends events to the session. Unless it holds only `user.interrupt` events, the r
 
   - `"user-profiles-billing-2026-10-01"`
 
+  - `"resumption-2026-10-08"`
+
 ## Body parameters
 
 - `events: array of BetaManagedAgentsBedrockEventParams`

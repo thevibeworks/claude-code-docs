@@ -135,6 +135,8 @@ Delete a Vault
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
 
+    - `Resumption2026_10_08("resumption-2026-10-08")`
+
   - `string workspaceID` (header parameter)
 
     Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`).
@@ -180,4 +182,38 @@ Console.WriteLine(betaManagedAgentsDeletedVault);
   "type": "vault_deleted",
   "vault_id": "vlt_011CZkZDLs7fYzm1hXNPeRjv"
 }
+```
+
+## Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Vaults;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+VaultDeleteParams parameters = new() { VaultID = "vlt_011CZkZDLs7fYzm1hXNPeRjv" };
+
+var betaManagedAgentsDeletedVault = await client.Beta.Vaults.Delete(parameters);
+
+Console.WriteLine(betaManagedAgentsDeletedVault);
+```
+
+## Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using Anthropic.Models.Beta.Vaults;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+VaultDeleteParams parameters = new() { VaultID = "vlt_011CZkZDLs7fYzm1hXNPeRjv" };
+
+var betaManagedAgentsDeletedVault = await client.Beta.Vaults.Delete(parameters);
+
+Console.WriteLine(betaManagedAgentsDeletedVault);
 ```

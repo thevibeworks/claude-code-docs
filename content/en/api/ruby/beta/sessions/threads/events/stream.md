@@ -145,6 +145,8 @@ Stream Session Thread Events
 
   - `:"user-profiles-billing-2026-10-01"`
 
+  - `:"resumption-2026-10-08"`
+
 - `workspace_id: optional String` (header parameter)
 
   Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`).
@@ -3424,4 +3426,38 @@ end
   "type": "user.message",
   "processed_at": "2026-03-15T10:00:00Z"
 }
+```
+
+## Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+stream = anthropic.beta.sessions.threads.events.stream_events(
+  "sthr_011CZkZVWa6oJjw1rgXZpnBt",
+  session_id: "sesn_011CZkZAtmR3yMPDzynEDxu7"
+)
+
+stream.each do |event|
+  puts(event)
+end
+```
+
+## Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+stream = anthropic.beta.sessions.threads.events.stream_events(
+  "sthr_011CZkZVWa6oJjw1rgXZpnBt",
+  session_id: "sesn_011CZkZAtmR3yMPDzynEDxu7"
+)
+
+stream.each do |event|
+  puts(event)
+end
 ```

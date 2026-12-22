@@ -16,6 +16,8 @@ agent:
 
 When a Cowork task runs on your computer, Claude runs its shell commands in a virtual machine (VM). Your network settings decide which hosts those commands can reach. Some of those hosts are download-only in a task.
 
+Some computers can't run a VM. If your organization deploys Claude Desktop with its own model provider, Claude still runs tasks on such a computer, without shell commands.
+
 ## What a task can reach
 
 On individual plans, you'll find the settings in **Settings > Capabilities**. When **Use the internet while making files** is on, click **Manage** next to **Allowed websites** to set **Which sites to allow**. On the Free plan, **Use the internet while making files** appears without **Allowed websites**. On Team and Enterprise plans, your admin sets these settings for the whole organization in **Organization settings > Capabilities**, under the names in the table's second column.

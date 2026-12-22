@@ -137,6 +137,8 @@ Acknowledge receipt of a work item, transitioning it from 'queued' to 'starting'
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
+    - `RESUMPTION_2026_10_08("resumption-2026-10-08")`
+
 ## Returns
 
 - `class BetaSelfHostedWork`
@@ -264,5 +266,61 @@ public final class Main {
   "stop_requested_at": "stop_requested_at",
   "stopped_at": "stopped_at",
   "type": "work"
+}
+```
+
+## Example (Claude Platform on AWS)
+
+```java
+package com.anthropic.example;
+
+import com.anthropic.aws.backends.AwsBackend;
+import com.anthropic.client.AnthropicClient;
+import com.anthropic.client.okhttp.AnthropicOkHttpClient;
+import com.anthropic.models.beta.environments.work.BetaSelfHostedWork;
+import com.anthropic.models.beta.environments.work.WorkAckParams;
+
+public final class Main {
+    private Main() {}
+
+    public static void main(String[] args) {
+        AnthropicClient client = AnthropicOkHttpClient.builder()
+            .backend(AwsBackend.fromEnv())
+            .build();
+
+        WorkAckParams params = WorkAckParams.builder()
+            .environmentId("env_011CZkZ9X2dpNyB7HsEFoRfW")
+            .workId("work_id")
+            .build();
+        BetaSelfHostedWork betaSelfHostedWork = client.beta().environments().work().ack(params);
+    }
+}
+```
+
+## Example (Google Cloud, Anthropic managed)
+
+```java
+package com.anthropic.example;
+
+import com.anthropic.client.AnthropicClient;
+import com.anthropic.client.okhttp.AnthropicOkHttpClient;
+import com.anthropic.googlecloud.backends.GoogleCloudBackend;
+import com.anthropic.models.beta.environments.work.BetaSelfHostedWork;
+import com.anthropic.models.beta.environments.work.WorkAckParams;
+
+public final class Main {
+    private Main() {}
+
+    public static void main(String[] args) {
+        AnthropicClient client = AnthropicOkHttpClient.builder()
+            .backend(GoogleCloudBackend.fromEnv())
+            .build();
+
+        WorkAckParams params = WorkAckParams.builder()
+            .environmentId("env_011CZkZ9X2dpNyB7HsEFoRfW")
+            .workId("work_id")
+            .build();
+        BetaSelfHostedWork betaSelfHostedWork = client.beta().environments().work().ack(params);
+    }
 }
 ```

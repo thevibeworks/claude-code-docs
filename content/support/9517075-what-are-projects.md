@@ -22,6 +22,8 @@ We’ve started moving existing projects for some Pro, Max, and Ultra users to t
 
 On Team and Enterprise plans, existing projects stay on the current version unless their creator upgrades them.
 
+**Warning:** Keep the original project, even if you only plan to use the new one. If you delete the original, its chats are permanently deleted and disappear from the new project too.
+
 ### Usage
 
 Projects draw from your plan's usage like any other use of Claude, and running several threads at once uses it faster.

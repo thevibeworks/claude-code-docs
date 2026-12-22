@@ -3702,6 +3702,26 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
 
       minimum: 0
 
+- `resumption: optional BetaResumptionParam | nil`
+
+  Accepted here so that you can count the request that continues a paused turn. The request must match the paused request in the fields that this endpoint accepts. The block that the token stands for is counted. Counting does not use the token up.
+
+  - `class BetaResumptionEnabled`
+
+    Pause the turn at a limit.
+
+    - `type: :enabled`
+
+    - `token: optional String | nil`
+
+      The token in `stop_details.resumption` of the response that this request continues.
+
+  - `class BetaResumptionDisabled`
+
+    End the response at a limit.
+
+    - `type: :disabled`
+
 - `speed: optional :standard | :fast | nil`
 
   The inference speed mode for this request. `"fast"` enables high output-tokens-per-second inference.
@@ -4140,6 +4160,8 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
 
   - `:"user-profiles-billing-2026-10-01"`
 
+  - `:"resumption-2026-10-08"`
+
 - `user_profile_id: optional String` (header parameter)
 
   The user profile ID to attribute this request to. Use when acting on behalf of a party other than your organization.
@@ -4304,6 +4326,66 @@ anthropic = Anthropic::BedrockMantleClient.new
 beta_message_tokens_count = anthropic.beta.messages.count_tokens(
   messages: [{content: "Hello, world", role: :user}],
   model: :"anthropic.claude-opus-5-5"
+)
+
+puts(beta_message_tokens_count)
+```
+
+## Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+beta_message_tokens_count = anthropic.beta.messages.count_tokens(
+  messages: [{content: "Hello, world", role: :user}],
+  model: Anthropic::Model::CLAUDE_OPUS_5_5
+)
+
+puts(beta_message_tokens_count)
+```
+
+## Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+beta_message_tokens_count = anthropic.beta.messages.count_tokens(
+  messages: [{content: "Hello, world", role: :user}],
+  model: Anthropic::Model::CLAUDE_OPUS_5_5
+)
+
+puts(beta_message_tokens_count)
+```
+
+## Example (Microsoft Foundry)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::FoundryClient.new
+
+beta_message_tokens_count = anthropic.beta.messages.count_tokens(
+  messages: [{content: "Hello, world", role: :user}],
+  model: Anthropic::Model::CLAUDE_OPUS_5_5
+)
+
+puts(beta_message_tokens_count)
+```
+
+## Example (Google Cloud, Google managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::VertexClient.new(region: "global")
+
+beta_message_tokens_count = anthropic.beta.messages.count_tokens(
+  messages: [{content: "Hello, world", role: :user}],
+  model: Anthropic::Model::CLAUDE_OPUS_5_5
 )
 
 puts(beta_message_tokens_count)

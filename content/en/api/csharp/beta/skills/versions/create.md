@@ -143,6 +143,8 @@ Create Skill Version
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
 
+    - `Resumption2026_10_08("resumption-2026-10-08")`
+
   - `string workspaceID` (header parameter)
 
     Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`).
@@ -246,4 +248,73 @@ Console.WriteLine(betaSkillVersion);
   "skill_id": "skill_01JAbcdefghijklmnopqrstuvw",
   "type": "skill_version"
 }
+```
+
+## Example (Claude Platform on AWS)
+
+```csharp
+using System;
+using System.Text;
+using Anthropic.Models.Beta.Skills.Versions;
+
+using Anthropic.Aws;
+
+var client = new AnthropicAwsClient();
+
+VersionCreateParams parameters = new()
+{
+    SkillID = "skill_id",
+    Files = [Encoding.UTF8.GetBytes("Example data")],
+};
+
+var betaSkillVersion = await client.Beta.Skills.Versions.Create(parameters);
+
+Console.WriteLine(betaSkillVersion);
+```
+
+## Example (Google Cloud, Anthropic managed)
+
+```csharp
+using System;
+using System.Text;
+using Anthropic.Models.Beta.Skills.Versions;
+
+using Anthropic.GoogleCloud;
+
+var client = new AnthropicGoogleCloudClient();
+
+VersionCreateParams parameters = new()
+{
+    SkillID = "skill_id",
+    Files = [Encoding.UTF8.GetBytes("Example data")],
+};
+
+var betaSkillVersion = await client.Beta.Skills.Versions.Create(parameters);
+
+Console.WriteLine(betaSkillVersion);
+```
+
+## Example (Microsoft Foundry)
+
+```csharp
+using System;
+using System.Text;
+using Anthropic.Models.Beta.Skills.Versions;
+
+using Anthropic.Foundry;
+
+var client = new AnthropicFoundryClient(
+    DefaultAnthropicFoundryCredentials.FromEnv()
+        ?? throw new InvalidOperationException("Set ANTHROPIC_FOUNDRY_RESOURCE and ANTHROPIC_FOUNDRY_API_KEY.")
+);
+
+VersionCreateParams parameters = new()
+{
+    SkillID = "skill_id",
+    Files = [Encoding.UTF8.GetBytes("Example data")],
+};
+
+var betaSkillVersion = await client.Beta.Skills.Versions.Create(parameters);
+
+Console.WriteLine(betaSkillVersion);
 ```

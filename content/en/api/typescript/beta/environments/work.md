@@ -30,6 +30,34 @@ const betaSelfHostedWork = await client.beta.environments.work.retrieve("work_id
 console.log(betaSelfHostedWork.id);
 ```
 
+### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaSelfHostedWork = await client.beta.environments.work.retrieve("work_id", {
+  environment_id: "env_011CZkZ9X2dpNyB7HsEFoRfW"
+});
+
+console.log(betaSelfHostedWork.id);
+```
+
+### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const betaSelfHostedWork = await client.beta.environments.work.retrieve("work_id", {
+  environment_id: "env_011CZkZ9X2dpNyB7HsEFoRfW"
+});
+
+console.log(betaSelfHostedWork.id);
+```
+
 ### Example response (200)
 
 ```json
@@ -156,6 +184,34 @@ const betaSelfHostedWork = await client.beta.environments.work.poll(
 console.log(betaSelfHostedWork);
 ```
 
+### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaSelfHostedWork = await client.beta.environments.work.poll(
+  "env_011CZkZ9X2dpNyB7HsEFoRfW"
+);
+
+console.log(betaSelfHostedWork);
+```
+
+### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const betaSelfHostedWork = await client.beta.environments.work.poll(
+  "env_011CZkZ9X2dpNyB7HsEFoRfW"
+);
+
+console.log(betaSelfHostedWork);
+```
+
 ### Example response (200)
 
 ```json
@@ -223,6 +279,34 @@ const betaSelfHostedWork = await client.beta.environments.work.ack("work_id", {
 console.log(betaSelfHostedWork.id);
 ```
 
+### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaSelfHostedWork = await client.beta.environments.work.ack("work_id", {
+  environment_id: "env_011CZkZ9X2dpNyB7HsEFoRfW"
+});
+
+console.log(betaSelfHostedWork.id);
+```
+
+### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+const betaSelfHostedWork = await client.beta.environments.work.ack("work_id", {
+  environment_id: "env_011CZkZ9X2dpNyB7HsEFoRfW"
+});
+
+console.log(betaSelfHostedWork.id);
+```
+
 ### Example response (200)
 
 ```json
@@ -277,6 +361,36 @@ import Anthropic from "@anthropic-ai/sdk";
 const client = new Anthropic({
   apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
 });
+
+const betaSelfHostedWorkHeartbeatResponse = await client.beta.environments.work.heartbeat(
+  "work_id",
+  { environment_id: "env_011CZkZ9X2dpNyB7HsEFoRfW" }
+);
+
+console.log(betaSelfHostedWorkHeartbeatResponse.last_heartbeat);
+```
+
+### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaSelfHostedWorkHeartbeatResponse = await client.beta.environments.work.heartbeat(
+  "work_id",
+  { environment_id: "env_011CZkZ9X2dpNyB7HsEFoRfW" }
+);
+
+console.log(betaSelfHostedWorkHeartbeatResponse.last_heartbeat);
+```
+
+### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
 
 const betaSelfHostedWorkHeartbeatResponse = await client.beta.environments.work.heartbeat(
   "work_id",
@@ -355,6 +469,34 @@ import Anthropic from "@anthropic-ai/sdk";
 const client = new Anthropic({
   apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
 });
+
+const betaSelfHostedWork = await client.beta.environments.work.stop("work_id", {
+  environment_id: "env_011CZkZ9X2dpNyB7HsEFoRfW"
+});
+
+console.log(betaSelfHostedWork.id);
+```
+
+### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaSelfHostedWork = await client.beta.environments.work.stop("work_id", {
+  environment_id: "env_011CZkZ9X2dpNyB7HsEFoRfW"
+});
+
+console.log(betaSelfHostedWork.id);
+```
+
+### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
 
 const betaSelfHostedWork = await client.beta.environments.work.stop("work_id", {
   environment_id: "env_011CZkZ9X2dpNyB7HsEFoRfW"
@@ -442,6 +584,36 @@ for await (const betaSelfHostedWork of client.beta.environments.work.list(
 }
 ```
 
+### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+// Automatically fetches more pages as needed.
+for await (const betaSelfHostedWork of client.beta.environments.work.list(
+  "env_011CZkZ9X2dpNyB7HsEFoRfW"
+)) {
+  console.log(betaSelfHostedWork.id);
+}
+```
+
+### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
+
+// Automatically fetches more pages as needed.
+for await (const betaSelfHostedWork of client.beta.environments.work.list(
+  "env_011CZkZ9X2dpNyB7HsEFoRfW"
+)) {
+  console.log(betaSelfHostedWork.id);
+}
+```
+
 ### Example response (200)
 
 ```json
@@ -504,6 +676,36 @@ import Anthropic from "@anthropic-ai/sdk";
 const client = new Anthropic({
   apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
 });
+
+const betaSelfHostedWork = await client.beta.environments.work.update("work_id", {
+  environment_id: "env_011CZkZ9X2dpNyB7HsEFoRfW",
+  metadata: { foo: "string" }
+});
+
+console.log(betaSelfHostedWork.id);
+```
+
+### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaSelfHostedWork = await client.beta.environments.work.update("work_id", {
+  environment_id: "env_011CZkZ9X2dpNyB7HsEFoRfW",
+  metadata: { foo: "string" }
+});
+
+console.log(betaSelfHostedWork.id);
+```
+
+### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
 
 const betaSelfHostedWork = await client.beta.environments.work.update("work_id", {
   environment_id: "env_011CZkZ9X2dpNyB7HsEFoRfW",
@@ -585,6 +787,34 @@ import Anthropic from "@anthropic-ai/sdk";
 const client = new Anthropic({
   apiKey: process.env["ANTHROPIC_API_KEY"] // This is the default and can be omitted
 });
+
+const betaSelfHostedWorkQueueStats = await client.beta.environments.work.stats(
+  "env_011CZkZ9X2dpNyB7HsEFoRfW"
+);
+
+console.log(betaSelfHostedWorkQueueStats.depth);
+```
+
+### Example request (Claude Platform on AWS)
+
+```ts
+import { AnthropicAws } from "@anthropic-ai/aws-sdk";
+
+const client = new AnthropicAws();
+
+const betaSelfHostedWorkQueueStats = await client.beta.environments.work.stats(
+  "env_011CZkZ9X2dpNyB7HsEFoRfW"
+);
+
+console.log(betaSelfHostedWorkQueueStats.depth);
+```
+
+### Example request (Google Cloud, Anthropic managed)
+
+```ts
+import { AnthropicGoogleCloud } from "@anthropic-ai/google-cloud-sdk";
+
+const client = new AnthropicGoogleCloud();
 
 const betaSelfHostedWorkQueueStats = await client.beta.environments.work.stats(
   "env_011CZkZ9X2dpNyB7HsEFoRfW"

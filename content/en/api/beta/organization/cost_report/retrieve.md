@@ -176,6 +176,8 @@ This endpoint is part of the legacy Usage and Cost API. For new integrations, us
 
   - `"user-profiles-billing-2026-10-01"`
 
+  - `"resumption-2026-10-08"`
+
 ## Returns
 
 - `BetaCostReport object`

@@ -156,6 +156,10 @@ Your PostgreSQL database stays outside both. On another kind of cluster, the ste
   </Step>
 
   <Step title="Install the sandboxes">
+    <Warning>
+      With `egress.mode: publicInternet`, code in a sandbox can send any data that it can read to the public internet. If your agents handle sensitive data or untrusted content, [choose a narrower mode](https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes#what-sandboxes-can-reach) before you install.
+    </Warning>
+
     Save this as `cma-values.yaml`, with your registry and the addresses from the previous step:
 
     ```yaml
@@ -176,7 +180,7 @@ Your PostgreSQL database stays outside both. On another kind of cluster, the ste
 
     Copy the `release` line from `cma-server-values.yaml` into this file, because this chart also refuses `helm upgrade` without it.
 
-    `egress.cmaServer` opens the path to your servers. To compare `publicInternet` with the two other modes, see [What sandboxes can reach](https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes#what-sandboxes-can-reach).
+    `egress.cmaServer` opens the path to your servers.
 
     If your cluster uses one of these DNS setups, add a line to the file:
 
@@ -244,15 +248,59 @@ To check it from outside the cluster, run `curl -s https://<host>/cma-server/hea
 
 ## What sandboxes can reach
 
-In `cma-values.yaml`, `egress.mode: publicInternet` lets sandboxes reach the public internet.
-
-This table compares it with the two other modes:
+In `cma-values.yaml`, `egress.mode` sets what sandboxes can reach:
 
 | `egress.mode` | What sandboxes can reach |
 | ----- | ----- |
 | `closed`, the default | Your servers and the dispatcher, and no DNS server |
 | `publicInternet` | Your servers, the dispatcher, a DNS server, and the public internet |
 | `gateway` | Your servers, the dispatcher, and, through the egress gateway, the hosts that you list. See [Turn on the gateway on Kubernetes](https://platform.claude.com/docs/en/managed-agents/self-hosted/agent-identity#turn-on-the-gateway-on-kubernetes). |
+
+A prompt injection can make an agent send data to any address that its sandbox can reach. Use the narrowest mode in which your agents’ commands work:
+
+* **`closed`, if commands need no network:** Commands such as `pip install` and `curl` to a website fail in this mode. See [Block internet access](https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes#closed-mode).
+* **`gateway`, if commands need only certain hosts:** List only those hosts. Code in a sandbox can send data to any host on the list that accepts uploads, such as a Git host. Leave out `api.anthropic.com`. These sandboxes don’t need it, and code that brings a Developer API key of its own can send data out through it. If you haven’t installed the sandboxes yet, replace `upgrade` with `install` in the last `helm` command of the [gateway’s steps](https://platform.claude.com/docs/en/managed-agents/self-hosted/agent-identity#install-the-gateway).
+* **`publicInternet`, if commands need the whole internet:** Use it only for agents that handle neither sensitive data nor untrusted content.
+
+Choose a mode before you run real sessions. After a change to or from `closed` or `gateway`, existing sandboxes stop working, and replacing them deletes their `/workspace` files.
+
+The mode limits only the sandbox’s own traffic. Your server makes the model calls and connects to MCP servers, so they work in every mode. An agent can still send data through them.
+
+### Block internet access
+
+On AKS, first meet the [requirements for `closed` mode](https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes#other-clusters). On any cluster, a sandbox doesn’t start in this mode if it can reach a DNS server on its node, such as NodeLocal DNSCache. See [Startup checks](https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes#startup-checks).
+
+A `closed` sandbox has no DNS, so it needs your server’s IP address. Print the address after you install the server:
+
+```bash
+kubectl -n cma-server get svc cma-server -o jsonpath='{.spec.clusterIP}'
+```
+
+If your server values file has `earlierNames: true`, the Service is named `cma-onprem`. Use that name in this command and in the next block’s `name` value.
+
+In `cma-values.yaml`, replace the whole `egress` block with this one and set your server’s address:
+
+```yaml
+egress:
+  mode: closed
+  closed:
+    hosts:
+      - name: cma-server.cma-server.svc
+        address: 10.96.0.20   # your server's address
+  cmaServer:
+    pods:
+      namespace: cma-server
+      matchLabels:
+        anthropic.com/role: server
+    port: 8400
+```
+
+Then, apply the file:
+
+* **On a first install:** Install the sandboxes as in the last step of [Install the stack](https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes#install-the-stack).
+* **On an existing install:** This permanently deletes every session’s `/workspace` files, even if the session has finished. Let running sessions finish and [copy the files that you need](https://platform.claude.com/docs/en/managed-agents/self-hosted/restore-a-backup#copy-files) first. Follow the step “Remove the sandboxes of earlier sessions” in [Install the egress gateway](https://platform.claude.com/docs/en/managed-agents/self-hosted/agent-identity#install-the-gateway). Then, run `helm upgrade cma kubernetes/chart --namespace cma -f cma-values.yaml --wait`.
+
+Data can still leave a `closed` sandbox. For example, code that brings its own key or token for your server can store data there. Before agents do real work, [check that pings are blocked](https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes#check-pings) and [keep sandboxes off cluster DNS](https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes#cluster-dns). Then, review the mode’s other limits in the [documentation in your release’s archive](https://platform.claude.com/docs/en/managed-agents/self-hosted#where-to-start).
 
 ### Check that pings are blocked
 

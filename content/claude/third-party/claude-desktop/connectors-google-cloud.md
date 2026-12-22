@@ -77,6 +77,14 @@ Each user opens **Plugins > Your plugins > Show all** in Claude Desktop, clicks 
 
 Google's other remote MCP servers take the same **Client ID**, **Client secret**, and **Authorization server** values. For the [Google Workspace servers](https://developers.google.com/workspace/guides/configure-mcp-servers) (Gmail, Drive, Calendar, Docs, Sheets, Slides, and Chat), the linked Google guide lists each server's URL and prerequisites, including a Google Cloud project enrolled in Google's [Workspace Developer Preview Program](https://developers.google.com/workspace/preview). The guide also asks you to select **Use this client for an AI-powered agent** on the OAuth client.
 
+### Open Gmail attachments
+
+With a `managedMcpServers` entry for Google's Gmail server, Claude can open and save an email's attachments, up to 12 MB each. Claude Desktop adds a tool for this to the server, `download_gmail_attachment`. Requires Claude Desktop 19.56994.0 or later.
+
+* **Network**: allow devices outbound HTTPS access to `gmail.googleapis.com`, where Claude Desktop reads the attachment, as well as the server's own `gmailmcp.googleapis.com`.
+* **Google Cloud project**: enable the Gmail API, as Google's guide describes.
+* **Tool policy**: your [`toolPolicy`](https://claude.com/docs/third-party/claude-desktop/configuration#tool-permissions-for-managed-mcp-servers) rule for `get_message` applies to the download too. If `download_gmail_attachment` also has a rule, the stricter of the two rules applies to the download. If your policy sets `"*"` to `"blocked"` and allows tools by name, allow both `get_message` and `download_gmail_attachment`.
+
 ## Troubleshoot sign-in errors
 
 These messages appear in `main.log` in the [logs directory](https://claude.com/docs/third-party/claude-desktop/data-storage.md#where-data-lives) on the user's device.

@@ -29,7 +29,7 @@ agent:
 | [`inferenceCredentialHelperSilentRefreshEnabled`](#inferencecredentialhelpersilentrefreshenabled) | Re-run helper for silent refresh | Connection | Admin Console |
 | [`egressProxyUrl`](#egressproxyurl) | Proxy server URL | Connection | |
 | [`egressProxyPacUrl`](#egressproxypacurl) | Proxy auto-config (PAC) URL | Connection | |
-| [`coworkVmIpv6Enabled`](#coworkvmipv6enabled) | Enable IPv6 in the workspace VM | Connection | Admin Console |
+| [`workspaceVmIpv6Enabled`](#workspacevmipv6enabled) Before 19.28495.0: `coworkVmIpv6Enabled` | Enable IPv6 in the workspace VM | Connection | Admin Console |
 | [`inferenceGatewayBaseUrl`](#inferencegatewaybaseurl) | Gateway base URL | Connection | Admin Console |
 | [`inferenceGatewayApiKey`](#inferencegatewayapikey) | Gateway API key | Connection | |
 | [`inferenceGatewayAuthScheme`](#inferencegatewayauthscheme) | Gateway auth scheme | Connection | Admin Console |
@@ -99,10 +99,9 @@ agent:
 | [`sshHostProgramsPreinstalled`](#sshhostprogramspreinstalled) | Use preinstalled programs on SSH hosts | Capabilities | |
 | [`chatTabEnabled`](#chattabenabled) | Allow Chat | Capabilities | Admin Console |
 | [`desktopHome`](#desktophome) | Desktop home | Capabilities | Admin Console |
-| [`chatAdvancedFileAnalysisEnabled`](#chatadvancedfileanalysisenabled) | Advanced file analysis | Capabilities | Admin Console |
 | [`disableWslSessions`](#disablewslsessions) | Block WSL sessions | Capabilities | |
 | [`claudeCodeProcessWrapperEnabled`](#claudecodeprocesswrapperenabled) | Use Claude Code’s corporate launcher | Capabilities | Admin Console |
-| [`coworkEgressAllowedHosts`](#coworkegressallowedhosts) | Allowed egress hosts | Capabilities | Admin Console |
+| [`allowedEgressHosts`](#allowedegresshosts) Before 19.28495.0: `coworkEgressAllowedHosts` | Allowed egress hosts | Capabilities | Admin Console |
 | [`allowedWorkspaceFolders`](#allowedworkspacefolders) | Allowed workspace folders | Capabilities | Admin Console |
 | [`blockReadsOutsideWorkingDirectories`](#blockreadsoutsideworkingdirectories) | Block reads outside working directories | Capabilities | Admin Console |
 | [`autoModeEnabled`](#automodeenabled) | Allow Auto mode | Capabilities | Admin Console |
@@ -122,7 +121,7 @@ agent:
 | [`quickEntryDefaultShortcut`](#quickentrydefaultshortcut) | Default Quick Entry shortcut | Capabilities | Admin Console |
 | [`quickEntryScreenshotsEnabled`](#quickentryscreenshotsenabled) | Allow screenshots of the screen and other apps | Capabilities | Admin Console |
 | [`quickEntryFileSharingEnabled`](#quickentryfilesharingenabled) | Allow sharing files open in other apps | Capabilities | Admin Console |
-| [`coworkVmDiskSizeGB`](#coworkvmdisksizegb) | Workspace VM disk size | Capabilities | Admin Console |
+| [`workspaceVmDiskSizeGB`](#workspacevmdisksizegb) Before 19.28495.0: `coworkVmDiskSizeGB` | Workspace VM disk size | Capabilities | Admin Console |
 | [`skipWebFetchPreflight`](#skipwebfetchpreflight) | Skip WebFetch domain check | Capabilities | Admin Console |
 | [`builtinToolPolicy`](#builtintoolpolicy) | Built-in tool policy | Capabilities | Admin Console |
 | [`disabledBuiltinTools`](#disabledbuiltintools) | Disabled built-in tools | Capabilities | Admin Console |
@@ -158,6 +157,7 @@ agent:
 | [`mcpToolTimeoutSec`](#mcptooltimeoutsec) | MCP tool call timeout | Connectors | Admin Console |
 | [`microsoftAuthBroker`](#microsoftauthbroker) | Microsoft 365 native sign-in broker | Connectors | Admin Console |
 | [`microsoftAuthDefaultAccount`](#microsoftauthdefaultaccount) | Microsoft 365 sign-in with the Windows account | Connectors | Admin Console |
+| [`strictPluginOnlyCustomization`](#strictpluginonlycustomization) | Block MCP servers from users’ and repositories’ Claude Code files | Connectors | Admin Console |
 | [`isDesktopExtensionEnabled`](#isdesktopextensionenabled) | Allow desktop extensions | Connectors | Admin Console |
 | [`isDesktopExtensionSignatureRequired`](#isdesktopextensionsignaturerequired) | Require signed extensions | Connectors | Admin Console |
 | [`deploymentOrganizationUuid`](#deploymentorganizationuuid) | Organization UUID | Telemetry & updates | Admin Console |
@@ -186,7 +186,7 @@ agent:
 | [`configRecheckIntervalMinutes`](#configrecheckintervalminutes) | Configuration re-check interval | Telemetry & updates | Admin Console |
 | [`disableLocalConfigCache`](#disablelocalconfigcache) | Keep only your organization ID and restrictions on disk | Telemetry & updates | Admin Console |
 | [`chatSessionRetentionDays`](#chatsessionretentiondays) | Chat retention period | Limits | Admin Console |
-| [`coworkSessionRetentionDays`](#coworksessionretentiondays) | Task retention period | Limits | Admin Console |
+| [`taskSessionRetentionDays`](#tasksessionretentiondays) Before 19.28495.0: `coworkSessionRetentionDays` | Task retention period | Limits | Admin Console |
 | [`codeSessionRetentionDays`](#codesessionretentiondays) | Code retention period | Limits | Admin Console |
 | [`codeSessionRetentionIncludeSshAndWsl`](#codesessionretentionincludesshandwsl) | Delete idle SSH and WSL Code sessions | Limits | Admin Console |
 | [`inferenceMaxTokensPerWindow`](#inferencemaxtokensperwindow) | Max tokens per window | Limits | Admin Console |
@@ -413,9 +413,11 @@ Since 1.44121.1
 
 ***
 
-### `coworkVmIpv6Enabled`
+### `workspaceVmIpv6Enabled`
 
 booleanSince 1.52386.0
+
+Before Claude Desktop 19.28495.0, this key's name is `coworkVmIpv6Enabled`. Later versions read both names.
 
 **Enable IPv6 in the workspace VM.** Give the workspace VM an IPv6 address so Claude’s tools can reach IPv6-only hosts through the device. macOS and Windows only.
 
@@ -423,7 +425,7 @@ booleanSince 1.52386.0
 >
 > IPv6 works in the VM only where the device's own IPv6 works.
 >
-> This is not a network access control. `coworkEgressAllowedHosts` still decides which hosts tools can reach, by name, over either protocol. It does not accept IPv6 addresses. Make sure your network filters the allowed hosts over IPv6 the way you intend.
+> This is not a network access control. `allowedEgressHosts` still decides which hosts tools can reach, by name, over either protocol. It does not accept IPv6 addresses. Make sure your network filters the allowed hosts over IPv6 the way you intend.
 
 ***
 
@@ -759,19 +761,17 @@ integerRange: 300–1,800Since 1.44121.1
 
 booleanSince 4.16336.0
 
-**Server-side Auto mode checks.** Temporary setting: sends session details, such as folder paths and a user name, so your gateway’s provider checks risky actions.
+**Server-side Auto mode checks.** Sends session details so your provider checks risky actions. Deprecated for Auto mode: off will cover only shell commands outside it.
 
 [Guide for this setting](https://claude.com/docs/third-party/claude-desktop/gateway.md#auto-mode-checks)
 
 > [accordion] More detail
 >
-> While off, a built-in check reviews risky actions, but not the Claude tab's Manual shell commands. If Anthropic has ended it for you, Code asks users about risky actions or refuses them, and scheduled tasks can't run them.
+> While off, Manual shell commands in the Claude tab get no check. A built-in check reviews other risky actions until Anthropic ends it. Apps then ignore off for those. This setting is deprecated in favor of **Allow Auto mode**: turn that off to keep session details from your provider in Code.
 >
-> Once this setting is gone, only Code with **Allow Auto mode** off skips the provider's check.
+> While on, Auto and Claude tab Manual requests carry an `anthropic-beta` value and `safeguards`, session details such as rules, folder paths and a user name. Once that check ends, wherever Auto mode is allowed, other modes can send them too, for browser actions.
 >
-> While on, Auto and Claude tab Manual requests carry a `safeguards` field with session details such as rules, folder paths and a user name. They add one `anthropic-beta` value, which Code keeps after Auto.
->
-> Your gateway must pass both on, and `safeguard_results` and tool-use IDs back, unchanged. If it drops the result or answers 400, 403, 422, 500 or 502, Auto uses the built-in check. Other errors or an unreadable result can break every turn: turn this off and restart the app.
+> Your gateway must forward both, and return `safeguard_results` and tool-use IDs, unchanged. Without the built-in check, a dropped result can block safe actions. If messages fail, turn both settings off and have users restart.
 
 ***
 
@@ -1331,7 +1331,7 @@ object\[]Since 1.2581.0
 >
 > Each entry is a model ID or an object:
 >
-> ```json theme={null}
+> ```json theme={null} theme={null}
 > [
 >   {"name": "claude-sonnet-5",
 >    "supports1m": true},
@@ -1346,7 +1346,7 @@ object\[]Since 1.2581.0
 > * **Foundry:** the deployment name.
 > * **Gateway:** the ID its `/v1/models` endpoint returns.
 >
-> For Auto mode on a gateway, also list `claude-sonnet-5`, or an Opus or older Sonnet entry tagged with its tier (see `autoModeEnabled`).
+> Until its built-in check ends, Auto mode on a gateway needs `claude-sonnet-5` here, or an Opus or older Sonnet entry tagged by tier.
 
 > [accordion] Child attributes (8)
 >
@@ -1416,7 +1416,7 @@ One of: `low`, `medium`, `high`, `xhigh`, `max`
 
 booleanSince 2.110.0
 
-**Always start with the default model.** Each new conversation or task starts on the default model and effort, not the user’s last choice. Users can still change both for that one.
+**Always start with the default model.** Each new conversation or task starts on the default model and effort, not the user’s last choice. Users can then change both.
 
 ***
 
@@ -1562,9 +1562,9 @@ booleanSince 19.9903.0
 
 > [accordion] More detail
 >
-> `coworkEgressAllowedHosts`, `allowedWorkspaceFolders` and `blockReadsOutsideWorkingDirectories` do not limit these tools. Builds run the project's scripts. The simulator uses the Mac's network and can open home folder files.
+> `allowedEgressHosts`, `allowedWorkspaceFolders` and `blockReadsOutsideWorkingDirectories` do not limit these tools. Builds run the project's scripts. The simulator uses the Mac's network and can open home folder files.
 >
-> Builds and launches ask first. In Auto mode, the default unless `autoModeEnabled` is `false`, a safety check decides. Bypass never asks, nor do taps and typing on an allowed simulator. Screenshots go to your model provider.
+> Builds and launches ask. In Auto mode, the default unless `autoModeEnabled` is `false`, a safety check decides. Bypass never asks, nor do taps and typing once allowed. Screenshots and app debugging data go to your model provider.
 
 ***
 
@@ -1691,7 +1691,7 @@ One of: `warn`, `refuse`
 >
 > `refuse` stops new SSH sessions where the sandbox cannot start, and all on Windows hosts.
 >
-> In an administrator’s configuration, it applies unless `coworkEgressAllowedHosts` holds `*` and `allowedWorkspaceFolders` is unset. Unreadable values count as `refuse`.
+> In an administrator’s configuration, it applies unless `allowedEgressHosts` holds `*` and `allowedWorkspaceFolders` is unset. Unreadable values count as `refuse`.
 >
 > It has no effect where a host’s launcher locates Claude Code. Where a host’s managed settings replace yours, it applies only if settings there turn a sandbox on. For both, see the guide: host settings can require one, but also apply outside SSH sessions.
 >
@@ -1711,7 +1711,7 @@ booleanSince 19.39161.0
 
 > [accordion] More detail
 >
-> If a web page or file misleads Claude, a script could act with the user's full access and reach hosts outside `coworkEgressAllowedHosts`.
+> If a web page or file misleads Claude, a script could act with the user's full access and reach hosts outside `allowedEgressHosts`.
 >
 > Claude Code's managed settings, on the device or an SSH host, can require a sandbox too. In each file or profile that does, set `allowCodeMode` to `true` under `sandbox`.
 >
@@ -1740,7 +1740,7 @@ One of: `all`, `limited`, `none`
 > * Update all devices first: older versions can lose settings.
 > * If MDM sets your connection keys, set it beside them. On Windows and macOS, machine policy hides per-user policy.
 > * Alone or beside app-behavior keys, it wins over the console. Otherwise a server or console that omits it wins.
-> * Alone, this key marks the device as managed. WSL sessions need a machine-wide `disableWslSessions` of `false`. Shell commands can lose network until the user lists hosts in Setup. `coworkEgressAllowedHosts` here would replace the user's configuration.
+> * Alone, this key marks the device as managed. WSL sessions need a machine-wide `disableWslSessions` of `false`. Shell commands can lose network until the user lists hosts in Setup. `allowedEgressHosts` here would replace the user's configuration.
 
 ***
 
@@ -1792,33 +1792,11 @@ One of: `standard`, `off`
 
 > [accordion] More detail
 >
-> `standard` turns on Unified Claude. `off` turns it off, which leaves only Code, or nothing where Code is off. `isClaudeCodeForDesktopEnabled` still decides Code. Under `standard`, if you use `chatSessionRetentionDays`, set `coworkSessionRetentionDays` as well: it covers new conversations that are tasks.
+> `standard` turns on Unified Claude. `off` turns it off, which leaves only Code, or nothing where Code is off. `isClaudeCodeForDesktopEnabled` still decides Code. Under `standard`, if you use `chatSessionRetentionDays`, set the task retention period as well: it covers new conversations that are tasks.
 >
-> **Unset:** the three settings that this key replaces decide until November 10, 2026 (12:00 PM PT). Current versions started after that read an unset key as `standard`, so tasks are on even where `coworkTabEnabled` is `false`. Where those three leave chats and tasks off, the newest versions read `off` until December 17, 2026 (12:00 PM PT).
+> **Unset:** the app reads `standard`.
 >
 > A non-empty value that the app does not recognize, such as `Standard`, is read as `off`.
-
-***
-
-#### `chatAdvancedFileAnalysisEnabled`
-
-booleanSince 1.14271.0
-
-**Advanced file analysis.** Allow Claude to run code in a local sandbox to analyze attached files it can’t read natively — like Excel and PowerPoint.
-
-> [!WARNING]
->
-> **Deprecated**
->
-> * `chatAdvancedFileAnalysisEnabled` (accepted until December 17, 2026); use desktopHome. If it is still present after that, releases that follow 4.4212 and its hot fixes will ignore it, and earlier releases go on reading it. On the releases that ignore it, people who had only Code will get the Claude tab too, unless desktopHome is set to off, and a device profile that holds nothing but settings past their deprecation date will have no effect, as if it were not installed.
-
-> [accordion] More detail
->
-> Of the user's files, the sandbox can read only those attached to the conversation and folders added to the chat's project through the app (read-only).
->
-> Commands reach the hosts in `coworkEgressAllowedHosts`, and none if that list is unset or empty. Plugin CLIs can always reach the hosts that their plugin declares.
->
-> Commands run without asking, unless your provider's check refuses them. So they can upload what the sandbox can read to a listed host and run what they download. To be asked first, set `Bash` to `ask` in `builtinToolPolicy`, which also covers tasks and Code.
 
 ***
 
@@ -1863,9 +1841,11 @@ booleanSince 2.7032.0
 
 ***
 
-#### `coworkEgressAllowedHosts`
+#### `allowedEgressHosts`
 
 string\[]Since 1.2581.0
+
+Before Claude Desktop 19.28495.0, this key's name is `coworkEgressAllowedHosts`. Later versions read both names.
 
 **Allowed egress hosts.** Hosts for chats, tasks and Code’s sandbox. Empty: none. Unset: usually none. A plugin’s command-line tools can still reach hosts it lists.
 
@@ -1936,8 +1916,8 @@ booleanSince 1.46388.1
 > [accordion] More detail
 >
 > * **File tools** refuse most reads outside the session folder and any `allowedWorkspaceFolders`, in every mode.
-> * **Shell commands:** where Claude Code's sandbox runs (see `allowedWorkspaceFolders`), most reads in user folders are refused. Elsewhere, Claude Code asks when it spots such a read, except in Auto mode on Anthropic's API, where its check decides. It cannot see what a script or program reads.
-> * **Users** can re-open folders, even their home folder, in their Claude Code settings.
+> * **Shell commands:** where Claude Code's sandbox runs (see `allowedWorkspaceFolders`), most reads in user folders are refused. Elsewhere, Claude Code asks if it spots such a read, unless Auto mode's check runs on Anthropic's API and decides. Claude Code cannot see what a script or program reads.
+> * **Users** can re-open folders, even home, in their Claude Code settings.
 >
 > Git configuration stays readable and can hold credentials.
 >
@@ -1953,11 +1933,13 @@ booleanSince 1.10628.0
 
 > [accordion] More detail
 >
-> Unless it is `false`, new Code sessions normally start in Auto mode.
+> Unless `false`, new Code sessions normally start in Auto mode.
 >
-> On a gateway, Auto mode's built-in check calls `claude-sonnet-5` by default. **Server-side Auto mode checks** says when it runs. Your gateway must accept that ID and the `anthropic-beta` value `context-1m-2025-08-07`. If you set `inferenceModels`, list that ID, or an Opus or older Sonnet entry tagged with its tier, there and in any group's model list. If not, Auto mode can block actions it would normally allow.
+> To check risky actions, Auto mode sends session details, such as folder paths and a user name, to your provider. [A gateway must forward the check and its result](https://claude.com/docs/third-party/claude-desktop/gateway.md#auto-mode-checks).
 >
-> In tasks, Auto mode refuses a shell command it can't check. A model that can't run it gets Manual mode. Even if `false`, your provider gets session details and can block the Claude tab's Manual shell commands. Older Bedrock models and gateways with **Server-side Auto mode checks** off skip it.
+> Once the built-in check ends, where Auto mode is allowed, other modes can send those details too, for browser actions. In Auto mode, if a needed check then gets no result, Code asks the user or refuses the action. The Claude tab and scheduled tasks refuse. Even if `false`, your provider checks that tab's Manual shell commands, except on older Bedrock models and gateways with server-side checks off.
+>
+> Until then, the built-in check steps in. Your gateway must accept its model, by default `claude-sonnet-5`.
 
 ***
 
@@ -1965,13 +1947,13 @@ booleanSince 1.10628.0
 
 stringSince 5.11492.0
 
-**Auto mode classifier model.** The model that Claude Code’s built-in safety check uses to review actions. If unset, Claude Code chooses the model.
+**Auto mode classifier model.** The model that Claude Code’s built-in safety check uses until Anthropic ends that check. If unset, Claude Code chooses the model.
 
 > [accordion] More detail
 >
-> Actions your provider reviews itself don't use this model. `env.CLAUDE_CODE_AUTO_MODE_MODEL` in a computer's machine-wide Claude Code managed settings replaces it there.
+> Once the built-in safety check ends, up-to-date versions of the app don't use this model to review actions. Remove this setting then, once everyone has updated.
 >
-> Use your provider's ID for an Anthropic model. If you set `inferenceModels`, also list the ID there and in any group's model list. If your provider refuses the ID, the built-in safety check blocks every action it reviews.
+> Use your provider's ID for an Anthropic model. If you set `inferenceModels`, list it there and in any group's model list. If your provider refuses it, the check blocks every action it reviews.
 >
 > Don't use Claude Opus 5, Sonnet 5.5 or Opus 5.5: their IDs are ignored. Weaker models may allow what the default would block.
 
@@ -2139,6 +2121,8 @@ booleanSince 18.57950.1
 >
 > `projectsEnabled` must be on too.
 >
+> If `autoModeEnabled` is `true`, project chats and their threads normally run in Auto mode. A user can pick another mode on the chat's own page.
+>
 > When you turn this off, people keep their projects and tasks. They can still read their project chats, but cannot send messages in them. Scheduled tasks keep running. To stop them, turn off `scheduledTasksEnabled`.
 
 ***
@@ -2207,9 +2191,11 @@ booleanSince 3.6556.1
 
 ***
 
-#### `coworkVmDiskSizeGB`
+#### `workspaceVmDiskSizeGB`
 
 integerRange: 10–100Since 19.9903.0
+
+Before Claude Desktop 19.28495.0, this key's name is `coworkVmDiskSizeGB`. Later versions read both names.
 
 **Workspace VM disk size.** The size of each user’s disk for Claude’s working files, from 10 to 100 GB. Lowering it does not shrink a disk. Unset: 10.
 
@@ -2302,11 +2288,11 @@ booleanSince 1.21459.0
 
 > [accordion] More detail
 >
-> On a gateway, this is on unless you set it to `false`. It is off unless you set it to `true` on Foundry, and on Vertex AI, Bedrock, and Bedrock Mantle with a custom base URL. Requests there also carry Claude Code’s other experimental betas.
+> On a gateway it is on unless you set it to `false`. It is also on for Vertex AI, Bedrock, and Bedrock Mantle with a base URL at Amazon’s or Google’s own host. On Foundry, and with any other base URL on those three, it is off unless you set it to `true`. With a base URL, and on Foundry, it also switches Claude Code’s other experimental betas.
 >
-> Claude sends a beta value: `advanced-tool-use-2025-11-20` on Foundry, and `tool-search-tool-2025-10-19` elsewhere. It is in the `anthropic-beta` header, or in the request body on Bedrock. If your gateway or provider refuses it with HTTP 400 or 422, Claude tries again without tool search. Any other refusal fails the request.
+> Claude sends a beta: `advanced-tool-use-2025-11-20` on Foundry, and `tool-search-tool-2025-10-19` elsewhere. If your gateway or provider refuses it with HTTP 400 or 422, Claude retries without tool search.
 >
-> On the Claude API, Vertex AI, Bedrock, and Bedrock Mantle with no custom base URL, this key has no effect. Tool search is normally on there.
+> On the Claude API, and on those three with no base URL, this key has no effect. PrivateLink and Private Service Connect names count as Amazon’s or Google’s.
 
 ***
 
@@ -2430,9 +2416,9 @@ One of: `allow` (default), `block`
 
 > [accordion] More detail
 >
-> A `coworkEgressAllowedHosts` list other than `*` applies on top of either value: Claude cannot open sites outside it.
+> An allowed egress hosts list other than `*` applies on top of either value: Claude cannot open sites outside it.
 >
-> Pages, even ones that a user opened, cannot load frames, scripts or images from other sites that the policy does not allow. Under `block`, or with a `coworkEgressAllowedHosts` list, include the CDN and API hosts that your allowed sites depend on.
+> Pages, even ones that a user opened, cannot load frames, scripts or images from other sites that the policy does not allow. Under `block`, or with an allowed egress hosts list, include the CDN and API hosts that your allowed sites depend on.
 
 ***
 
@@ -2446,7 +2432,7 @@ string\[]Since 2.2553.0
 
 > [accordion] More detail
 >
-> Entries use the same format as `coworkEgressAllowedHosts`, except:
+> Entries use the same format as `allowedEgressHosts`, except:
 >
 > * `example.com` also covers `www.example.com`, but no other subdomain.
 > * `*` is ignored, and so is a wildcard on a public suffix, such as `*.co.uk`.
@@ -2465,7 +2451,7 @@ string\[]Since 2.2553.0
 
 > [accordion] More detail
 >
-> Entries use the same format as `coworkEgressAllowedHosts`. `*` blocks every external site under the `allow` policy, and does nothing under `block`. `example.com` also covers `www.example.com`, but no other subdomain. An entry outside that format matches nothing.
+> Entries use the same format as `allowedEgressHosts`. `*` blocks every external site under the `allow` policy, and does nothing under `block`. `example.com` also covers `www.example.com`, but no other subdomain. An entry outside that format matches nothing.
 >
 > A blocked site is refused before the site safety check, so its address is never sent to Anthropic.
 
@@ -2485,7 +2471,7 @@ Since 5.11492.0
 
 > [accordion] More detail
 >
-> Entries use the `coworkEgressAllowedHosts` format: `host`, `host:port`, or `*.example.com` for its subdomains only. An IPv6 address goes in brackets, such as `[2001:db8::5]`, and a single-label name such as `intranet` is matched exactly. A bare `*` admits every site. A listed site gets the first matching certificate without asking. If a TLS-inspecting proxy asks for a certificate in a site’s place, list that site, not the proxy. Unlisted sites get none from these panes, which also make no background requests to a host you declared unless an entry names it. Only machine-wide device management can set it: a value from per-user Windows policy or the local configuration file is shown but not applied. A change applies at the next start.
+> Entries use the `allowedEgressHosts` format: `host`, `host:port`, or `*.example.com` for its subdomains only. An IPv6 address goes in brackets, such as `[2001:db8::5]`, and a single-label name such as `intranet` is matched exactly. A bare `*` admits every site. A listed site gets the first matching certificate without asking. If a TLS-inspecting proxy asks for a certificate in a site’s place, list that site, not the proxy. Unlisted sites get none from these panes, which also make no background requests to a host you declared unless an entry names it. Only machine-wide device management can set it: a value from per-user Windows policy or the local configuration file is shown but not applied. A change applies at the next start.
 
 ***
 
@@ -3151,7 +3137,7 @@ object\[]Since 1.2581.0
 > > > [accordion] More detail
 > > >
 > > > * Also list `WebFetch` in `disabledBuiltinTools` for older versions, for Claude Code outside the app, and for groups without this server.
-> > > * The server decides what it reaches: `coworkEgressAllowedHosts` and the sandbox do not limit it.
+> > > * The server decides what it reaches: `allowedEgressHosts` and the sandbox do not limit it.
 > > > * Write rules and hooks on `WebFetch`. Beside a `domain:` deny or ask rule, the tool must return `destination_url` in its structured content.
 > > > * Web fetch stops for anyone given this server who has it turned off.
 > >
@@ -3283,7 +3269,7 @@ object\[]Since 1.2581.0
 > > > [accordion] More detail
 > > >
 > > > * Also list `WebFetch` in `disabledBuiltinTools` for older versions, for Claude Code outside the app, and for groups without this server.
-> > > * The server decides what it reaches: `coworkEgressAllowedHosts` and the sandbox do not limit it.
+> > > * The server decides what it reaches: `allowedEgressHosts` and the sandbox do not limit it.
 > > > * Write rules and hooks on `WebFetch`. Beside a `domain:` deny or ask rule, the tool must return `destination_url` in its structured content.
 > > > * Web fetch stops for anyone given this server who has it turned off.
 > >
@@ -3364,7 +3350,7 @@ booleanSince 19.28495.0
 
 > [accordion] More detail
 >
-> This covers the `http` entries of `managedMcpServers`. Files go only to the server's host, or to one that `coworkEgressAllowedHosts` names with no wildcard. Risk: The server can keep the files.
+> This covers the `http` entries of `managedMcpServers`. Files go only to the server's host, or to one that `allowedEgressHosts` names with no wildcard. Recent versions ask before they send the first file to each server. Then the tool's policy and the permission mode decide. Risk: The server can keep the files.
 
 ***
 
@@ -3372,11 +3358,11 @@ booleanSince 19.28495.0
 
 booleanSince 19.28495.0
 
-**Allow file downloads from managed MCP servers.** Saves the files that tools of managed MCP servers return, so that Claude and the user can open them. Users get no separate prompt.
+**Allow file downloads from managed MCP servers.** Saves the files that tools of managed MCP servers return, so that Claude and the user can open them.
 
 > [accordion] More detail
 >
-> This covers the `http` entries of `managedMcpServers`. Files come only from the server's host, or from one that sessions may reach (`coworkEgressAllowedHosts`). Risk: Claude reads files that the server chose, and a hostile server can hide instructions in them.
+> This covers the `http` entries of `managedMcpServers`. Files come only from the server's host, or from one that sessions may reach (`allowedEgressHosts`). Risk: Claude reads files that the server chose, and a hostile server can hide instructions in them. Recent versions ask before they save the first file from each server. Then the tool's policy and the permission mode decide. Older ones don't ask.
 
 ***
 
@@ -3448,14 +3434,14 @@ object\[]Since 2.16120.0
 
 integerRange: 60–3,600Since 1.37937.0
 
-**MCP tool call timeout.** Per-call timeout for MCP tool calls, in seconds. Unset: 180 in the Claude tab.
+**MCP tool call timeout.** Per-call timeout for MCP tool calls, in seconds. Unset: 180 in the Claude tab, 3600 for servers that exchange files.
 
 > [accordion] More detail
 >
-> * **Unset:** the Claude tab uses 180 seconds, and the app sets no timeout in Code. Claude's calls to user-added local servers also end after 30 minutes without an answer or progress.
+> * **Unset:** the Claude tab uses 180 seconds, or an hour for servers that exchange files. The app sets no timeout in Code. Claude's calls to user-added local servers also end after 30 minutes without progress.
 > * **Set:** the value applies in Code too.
-> * **One server:** `toolTimeoutSec` on its `managedMcpServers` entry replaces this value for that server.
-> * **Shell tool in the Claude tab:** a command can run for up to 600 seconds, or this value if it is set and lower.
+> * **One server:** `toolTimeoutSec` on its `managedMcpServers` entry replaces this value.
+> * **Shell tool in the Claude tab:** a command can run for up to 600 seconds, or this value if lower.
 
 ***
 
@@ -3497,6 +3483,26 @@ One of: `enabled`, `disabled` (default)
 > Users still get the account picker in some cases, such as a failed silent sign-in or a guest or personal account. They also get it once they have disconnected Microsoft 365 on the device.
 >
 > Turning this off signs nobody out.
+
+***
+
+### Workspace
+
+#### `strictPluginOnlyCustomization`
+
+enum\[]Since 19.56994.0
+
+**Block MCP servers from users’ and repositories’ Claude Code files.** Set to “mcp” to stop the MCP servers that users and repositories add to Claude Code. Plugins’ servers still run.
+
+Any of: `skills`, `agents`, `hooks`, `mcp`
+
+> [accordion] More detail
+>
+> Only `["mcp"]` has an effect: Claude Code connects no server from a repository's `.mcp.json` or sub-agent files, or from a user's Claude Code files. Servers that users add in this app still connect.
+>
+> A server in `managedMcpServers` does the same until January 6, 2027, at the earliest. Before then, update all devices to a version with this key, then set it.
+>
+> Claude Code managed settings usually win without `parentSettingsBehavior: merge`.
 
 ***
 
@@ -4004,9 +4010,11 @@ integerRange: 1–3,650Since 1.52386.0
 
 ***
 
-#### `coworkSessionRetentionDays`
+#### `taskSessionRetentionDays`
 
 integerRange: 1–3,650Since 1.52386.0
+
+Before Claude Desktop 19.28495.0, this key's name is `coworkSessionRetentionDays`. Later versions read both names.
 
 **Task retention period.** Delete tasks, with their uploads and outputs, after this many days without activity. Unset: no deletion. Projects and memory stay.
 
@@ -4150,7 +4158,7 @@ stringSince 1.24012.0
 
 stringSince 5.11492.0
 
-**Deployment logo.** A logo shown beside the Organization announcement. Paste a PNG image as a base64 data: URI. Unset: no logo.
+**Deployment logo.** A logo at the app’s bottom left, in place of the user’s initials, and in announcements. Paste a PNG as a base64 data: URI. Unset: no logo.
 
 [Admin Console](#the-works-with-column): Not available.
 
@@ -4184,7 +4192,7 @@ objectSince 5.1231.0
 > * **Shown again:** without an `id`, when `title` or `body` changes. With one, only when the `id` changes.
 > * **Links:** write `[words](address)`, with an `http` or `https` address.
 > * **Invalid or too long text:** nothing is shown, and the log says why.
-> * **MDM:** alone in a profile, or with app-behavior keys only, it keeps other settings and wins over the console's message. Update all devices first. A first profile blocks WSL (see `disableWslSessions`). Over a Setup configuration it also takes Code's shell offline on macOS and Linux until Setup sets `coworkEgressAllowedHosts`.
+> * **MDM:** alone in a profile, or with app-behavior keys only, it keeps other settings and wins over the console's message. Update all devices first. A first profile blocks WSL (see `disableWslSessions`). Over a Setup configuration it also takes Code's shell offline on macOS and Linux until Setup sets `allowedEgressHosts`.
 > * **Admin Console:** a group's message keeps the organization's `id` and `placement` unless it sets its own.
 
 > [accordion] Child attributes (4)
@@ -4697,22 +4705,22 @@ Unless a label in its entry says otherwise, a key can be set in an MDM profile o
 * [Skill scanning](https://claude.com/docs/third-party/claude-desktop/extensions.md#skill-scanning): what `skillScanningEnabled` turns on, which model runs a scan, and what users and your collector see.
 * [Status line](https://claude.com/docs/third-party/claude-desktop/status-line.md): where to install the program that `sessionStatusLine` runs, what the program receives, and what it can print.
 
-### Newer names for six keys
+### Earlier names of six keys
 
-Claude Desktop 19.28495.1 or later also reads six keys under a newer name. The earlier names keep working, with no end date. This reference, the exported templates, and the diagnostic report still show the earlier names.
+Before Claude Desktop 19.28495.0, use the earlier names of these six keys. Later versions read both names, and the earlier names have no end date. The diagnostic report shows the earlier names.
 
-| Key | Newer name |
+| Key | Earlier name |
 | - | - |
-| `coworkEgressAllowedHosts` | `allowedEgressHosts` |
-| `coworkSessionRetentionDays` | `taskSessionRetentionDays` |
-| `coworkVmDiskSizeGB` | `workspaceVmDiskSizeGB` |
-| `coworkVmIpv6Enabled` | `workspaceVmIpv6Enabled` |
-| `coworkEDRIntegration` | `workspaceVmEdrPackagePath` |
-| `coworkEDRIntegrationVendor` | `workspaceVmEdrVendorId` |
+| `allowedEgressHosts` | `coworkEgressAllowedHosts` |
+| `taskSessionRetentionDays` | `coworkSessionRetentionDays` |
+| `workspaceVmDiskSizeGB` | `coworkVmDiskSizeGB` |
+| `workspaceVmIpv6Enabled` | `coworkVmIpv6Enabled` |
+| `workspaceVmEdrPackagePath` | `coworkEDRIntegration` |
+| `workspaceVmEdrVendorId` | `coworkEDRIntegrationVendor` |
 
-* **Earlier versions**: update every device before you use a newer name. An earlier version leaves the setting unset, and [can turn off other settings too](https://claude.com/docs/third-party/claude-desktop/mdm.md#keys-that-an-earlier-version-does-not-recognize).
-* **Both names in one source**: Claude Desktop uses the newer name's value, unless that value is blank. Between sources, [the usual order](https://claude.com/docs/third-party/claude-desktop/configuration-format.md#which-configuration-source-applies-on-a-device) decides.
-* **Claude apps gateway**: if a [Claude apps gateway](https://code.claude.com/docs/en/claude-apps-gateway) serves your Claude Desktop settings, keep the earlier names there, because the gateway passes a newer name on without checking its value.
+* **Devices on an earlier version**: update every device before you change to a newer name. An earlier version leaves the setting unset, and [can turn off other settings too](https://claude.com/docs/third-party/claude-desktop/mdm.md#keys-that-an-earlier-version-does-not-recognize).
+* **Both names in one source**: Claude Desktop uses the newer name's value, unless that value is blank.
+* **Claude apps gateway**: if a [Claude apps gateway](https://code.claude.com/docs/en/claude-apps-gateway) serves your Claude Desktop settings, use the earlier names there, because the gateway passes a newer name on without checking its value.
 
 ### Recommended security profiles
 
@@ -4743,7 +4751,7 @@ These profiles are examples, not built-in presets. Adjust them for your environm
 > | [`isLocalDevMcpEnabled`](#islocaldevmcpenabled) | `false` |
 > | [`isDesktopExtensionEnabled`](#isdesktopextensionenabled) | `false` |
 > | [`allowedWorkspaceFolders`](#allowedworkspacefolders) | `[{"path":"~/Documents/Claude"}]` |
-> | [`coworkEgressAllowedHosts`](#coworkegressallowedhosts) | `["*.example.corp"]` |
+> | [`allowedEgressHosts`](#coworkegressallowedhosts) | `["*.example.corp"]` |
 > | [`otlpEndpoint`](#otlpendpoint) | `<your-collector>` |
 
 > [tab] Locked down
@@ -4772,7 +4780,7 @@ These profiles are examples, not built-in presets. Adjust them for your environm
 > | [`userPluginUploadsEnabled`](#userpluginuploadsenabled) | `false` |
 > | [`scheduledTasksEnabled`](#scheduledtasksenabled) | `false` |
 > | [`disabledBuiltinTools`](#disabledbuiltintools) | `["WebSearch","WebFetch"]` |
-> | [`coworkEgressAllowedHosts`](#coworkegressallowedhosts) | `[]` |
+> | [`allowedEgressHosts`](#coworkegressallowedhosts) | `[]` |
 > | [`allowedWorkspaceFolders`](#allowedworkspacefolders) | `[{"path":"~/Documents/Claude"}]` |
 > | [`otlpEndpoint`](#otlpendpoint) | `<your-collector>` |
 

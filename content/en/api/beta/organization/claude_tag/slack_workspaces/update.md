@@ -141,6 +141,8 @@ Change the settings a Slack workspace stores. The update is partial: a setting l
 
   - `"user-profiles-billing-2026-10-01"`
 
+  - `"resumption-2026-10-08"`
+
 ## Body parameters
 
 - `settings: BetaClaudeTagSettingsUpdate`

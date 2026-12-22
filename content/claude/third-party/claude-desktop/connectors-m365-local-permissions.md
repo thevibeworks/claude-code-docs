@@ -126,6 +126,37 @@ In Claude Desktop 18.57950.1 or later, these rules decide whether an `allow` for
 
 An `allow` that you set earlier takes effect when a device updates. To keep the approval on each call, set the tool to `ask` before devices update.
 
+### Let Auto mode decide on sends and calendar changes
+
+You can leave the eleven tools that otherwise ask at each call to Auto mode's safety classifier, by setting them to `allow`. What an `allow` does depends on where Claude calls the tool:
+
+* **A task in Auto mode**: the classifier checks each of Claude's calls. A call that passes runs without a prompt, so Claude can send an email that nobody has read. A call that doesn't pass is refused. After the classifier refuses several calls in a row, Claude asks the user.
+* **A task in Manual or Accept edits, and every [Chat](https://claude.com/docs/third-party/claude-desktop/chat.md) conversation**: Claude calls the tool with no prompt and no check by the classifier. This applies to every user who gets the entry.
+
+> [!WARNING]
+>
+> Tasks offer Auto mode only if [`autoModeEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#automodeenabled) is `true`. If it isn't, an `allow` removes the prompt and nothing checks the calls. An `allow` also lets a [mod's own calls](https://claude.com/docs/third-party/claude-desktop/code-mods.md#tool-calls-that-a-mod-makes) to the tool run with no prompt and no check, in Auto mode too.
+
+Allow the tools by name in the connector's entry. For the send tools, the `allow` counts only from [some configuration sources](#approvals-for-send-tools). List only the tools you want this for:
+
+```json theme={null}
+{
+  "toolPolicy": {
+    "outlook_send_mail": "allow",
+    "outlook_send_draft": "allow",
+    "outlook_forward_mail": "allow",
+    "outlook_create_event": "allow",
+    "outlook_update_event": "allow",
+    "outlook_delete_event": "allow",
+    "outlook_respond_to_event": "allow",
+    "outlook_set_vacation": "allow",
+    "teams_send_chat_message": "allow",
+    "teams_send_channel_message": "allow",
+    "teams_reply_channel_message": "allow"
+  }
+}
+```
+
 ### Sharing links and SharePoint lists
 
 A sharing link (`sharepoint_create_sharing_link`) works only for people in your organization, after they sign in. The link is view-only unless the user asks for an edit link. Microsoft 365 refuses a link that your tenant's or the site's sharing settings don't allow.

@@ -1105,6 +1105,8 @@ Create Agent
 
   - `"user-profiles-billing-2026-10-01"`
 
+  - `"resumption-2026-10-08"`
+
 - `workspace_id: Optional[str]` (header parameter)
 
   Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`).
@@ -2003,4 +2005,38 @@ print(beta_managed_agents_agent.id)
   "updated_at": "2026-03-15T10:00:00Z",
   "version": 1
 }
+```
+
+## Example (Claude Platform on AWS)
+
+```python
+from anthropic import AnthropicAWS
+
+client = AnthropicAWS()
+beta_managed_agents_agent = client.beta.agents.create(
+    model={
+        "id": "claude-opus-5-5",
+        "effort": "high",
+        "speed": "standard",
+    },
+    name="My First Agent",
+)
+print(beta_managed_agents_agent.id)
+```
+
+## Example (Google Cloud, Anthropic managed)
+
+```python
+from anthropic import AnthropicGoogleCloud
+
+client = AnthropicGoogleCloud()
+beta_managed_agents_agent = client.beta.agents.create(
+    model={
+        "id": "claude-opus-5-5",
+        "effort": "high",
+        "speed": "standard",
+    },
+    name="My First Agent",
+)
+print(beta_managed_agents_agent.id)
 ```

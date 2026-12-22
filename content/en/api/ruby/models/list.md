@@ -375,3 +375,27 @@ puts(page)
   "last_id": "last_id"
 }
 ```
+
+## Example (Claude Platform on AWS)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::AWSClient.new
+
+page = anthropic.models.list
+
+puts(page)
+```
+
+## Example (Google Cloud, Anthropic managed)
+
+```ruby
+require "anthropic"
+
+anthropic = Anthropic::GoogleCloudClient.new
+
+page = anthropic.models.list
+
+puts(page)
+```

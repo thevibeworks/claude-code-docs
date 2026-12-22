@@ -463,6 +463,28 @@ print(page.id)
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```python
+from anthropic import AnthropicAWS
+
+client = AnthropicAWS()
+page = client.beta.deployment_runs.list()
+page = page.data[0]
+print(page.id)
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```python
+from anthropic import AnthropicGoogleCloud
+
+client = AnthropicGoogleCloud()
+page = client.beta.deployment_runs.list()
+page = page.data[0]
+print(page.id)
+```
+
 ## Get Deployment Run
 
 `beta.deployment_runs.retrieve(deployment_run_id, **kwargs) -> BetaManagedAgentsDeploymentRun`
@@ -865,6 +887,30 @@ print(beta_managed_agents_deployment_run.id)
   },
   "type": "deployment_run"
 }
+```
+
+### Example (Claude Platform on AWS)
+
+```python
+from anthropic import AnthropicAWS
+
+client = AnthropicAWS()
+beta_managed_agents_deployment_run = client.beta.deployment_runs.retrieve(
+    deployment_run_id="deployment_run_id",
+)
+print(beta_managed_agents_deployment_run.id)
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```python
+from anthropic import AnthropicGoogleCloud
+
+client = AnthropicGoogleCloud()
+beta_managed_agents_deployment_run = client.beta.deployment_runs.retrieve(
+    deployment_run_id="deployment_run_id",
+)
+print(beta_managed_agents_deployment_run.id)
 ```
 
 ## Domain types

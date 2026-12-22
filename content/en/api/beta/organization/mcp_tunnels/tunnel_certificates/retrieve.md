@@ -149,6 +149,8 @@ Retrieve a single certificate registered on a tunnel by ID.
 
   - `"user-profiles-billing-2026-10-01"`
 
+  - `"resumption-2026-10-08"`
+
 ## Returns
 
 - `BetaOrganizationTunnelCertificate object`

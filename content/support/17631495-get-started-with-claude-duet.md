@@ -126,6 +126,28 @@ To choose what it can read and act on, go to **Change Claude's access**:
 
 ---
 
+## Edit a page by voice (beta)
+
+On a Claude Duet call, you can change the artifact you have open by saying the change, like "Make the title red." This works with web pages, decks, designs, docs, Whiteboards, and Motion films.
+
+Edit by voice is available on Pro, Max, Ultra, and Team plans. You can use it on the web, in Claude Desktop, and in the latest versions of Claude Duet for Mac, iPhone, iPad, and Android. It isn't available to HIPAA-enabled organizations, or to organizations with K-12 terms or customer-managed encryption keys (CMEK).
+
+Changes save automatically. If you've shared the artifact, people with access can see them right away.
+
+You can usually take a change back by saying "undo" or selecting "Undo" on the card, until you close the tab or leave the page. After that, ask Claude to restore the earlier version. Whiteboards and Motion films don't keep earlier versions, so you can't take back a change to one after you leave it.
+
+Keep these in mind:
+
+- Anyone near your microphone can ask for a change or confirm a delete.
+
+- To stop a change that's running, say "stop" or press "Stop." If you only mute, hang up, or close the page, it still saves.
+
+- When someone starts talking, the open page and what they say are sent to Claude. In a browser, a copy of what you ask is also kept in that tab for up to a day. What's said on a call, including by people nearby, can be saved in your Claude Duet chat, so let them know before you start.
+
+- Voice edits count toward your plan's usage limits.
+
+---
+
 ## Limitations
 
 Keep these limits in mind:

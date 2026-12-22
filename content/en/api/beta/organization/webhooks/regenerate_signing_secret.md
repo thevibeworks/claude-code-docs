@@ -146,6 +146,8 @@ Every request must include the beta header `anthropic-beta: webhooks-2026-10-07`
 
   - `"user-profiles-billing-2026-10-01"`
 
+  - `"resumption-2026-10-08"`
+
 ## Returns
 
 - `BetaOrganizationWebhookEndpointSigningSecret object`

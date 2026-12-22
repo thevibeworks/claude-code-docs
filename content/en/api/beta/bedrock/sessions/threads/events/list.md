@@ -157,6 +157,8 @@ Lists the thread's events. The result of a built-in tool call can be a `user.too
 
   - `"user-profiles-billing-2026-10-01"`
 
+  - `"resumption-2026-10-08"`
+
 ## Returns
 
 - `data: array of BetaManagedAgentsBedrockSessionEvent`

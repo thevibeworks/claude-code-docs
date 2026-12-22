@@ -124,3 +124,47 @@ var_dump($betaSelfHostedWork);
   "type": "work"
 }
 ```
+
+## Example (Claude Platform on AWS)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\Aws;
+
+$client = new Aws\Client();
+
+$betaSelfHostedWork = $client->beta->environments->work->ack(
+  'work_id',
+  environmentID: 'env_011CZkZ9X2dpNyB7HsEFoRfW',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+);
+
+var_dump($betaSelfHostedWork);
+```
+
+## Example (Google Cloud, Anthropic managed)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\GoogleCloud;
+
+$client = new GoogleCloud\Client();
+
+$betaSelfHostedWork = $client->beta->environments->work->ack(
+  'work_id',
+  environmentID: 'env_011CZkZ9X2dpNyB7HsEFoRfW',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+);
+
+var_dump($betaSelfHostedWork);
+```

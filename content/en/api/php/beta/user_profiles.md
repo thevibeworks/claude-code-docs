@@ -180,6 +180,78 @@ var_dump($betaUserProfile);
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\Aws;
+
+$client = new Aws\Client();
+
+$betaUserProfile = $client->beta->userProfiles->create(
+  accessType: 'application',
+  externalUserDetails: [
+    'accountStatus' => 'active',
+    'country' => 'US',
+    'emailHash' => 'x',
+    'entityType' => 'business',
+    'nameHash' => 'x',
+    'onboardedAt' => new \DateTimeImmutable('2024-11-02T08:15:00Z'),
+    'referenceID' => 'user_12345',
+  ],
+  metadata: [],
+  name: 'Example User',
+  policyAttestations: [
+    'foo' => ['eligibilityListID' => 'eligibility_list_id', 'type' => 'list'],
+  ],
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($betaUserProfile);
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\GoogleCloud;
+
+$client = new GoogleCloud\Client();
+
+$betaUserProfile = $client->beta->userProfiles->create(
+  accessType: 'application',
+  externalUserDetails: [
+    'accountStatus' => 'active',
+    'country' => 'US',
+    'emailHash' => 'x',
+    'entityType' => 'business',
+    'nameHash' => 'x',
+    'onboardedAt' => new \DateTimeImmutable('2024-11-02T08:15:00Z'),
+    'referenceID' => 'user_12345',
+  ],
+  metadata: [],
+  name: 'Example User',
+  policyAttestations: [
+    'foo' => ['eligibilityListID' => 'eligibility_list_id', 'type' => 'list'],
+  ],
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($betaUserProfile);
+```
+
 ## List User Profiles
 
 `$client->beta->userProfiles->list(?list<BetaUserProfileEnforcementStatus> enforcementStatus, ?int limit, ?Order order, ?OrderBy orderBy, ?string page, ?list<AnthropicBeta> betas, ?string workspaceID): PageCursor<BetaUserProfile>`
@@ -341,6 +413,60 @@ var_dump($page);
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Beta\UserProfiles\BetaUserProfileEnforcementStatus;
+
+use Anthropic\Aws;
+
+$client = new Aws\Client();
+
+$page = $client->beta->userProfiles->list(
+  enforcementStatus: [BetaUserProfileEnforcementStatus::UNRESTRICTED],
+  limit: 0,
+  order: 'asc',
+  orderBy: 'created_at',
+  page: 'page',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($page);
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+use Anthropic\Beta\UserProfiles\BetaUserProfileEnforcementStatus;
+
+use Anthropic\GoogleCloud;
+
+$client = new GoogleCloud\Client();
+
+$page = $client->beta->userProfiles->list(
+  enforcementStatus: [BetaUserProfileEnforcementStatus::UNRESTRICTED],
+  limit: 0,
+  order: 'asc',
+  orderBy: 'created_at',
+  page: 'page',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($page);
+```
+
 ## Get User Profile
 
 `$client->beta->userProfiles->retrieve(string userProfileID, ?list<AnthropicBeta> betas, ?string workspaceID): BetaUserProfile`
@@ -482,6 +608,50 @@ var_dump($betaUserProfile);
   "type": "user_profile",
   "updated_at": "2026-03-15T10:00:00Z"
 }
+```
+
+### Example (Claude Platform on AWS)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\Aws;
+
+$client = new Aws\Client();
+
+$betaUserProfile = $client->beta->userProfiles->retrieve(
+  'uprof_011CZkZCu8hGbp5mYRQgUmz9',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($betaUserProfile);
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\GoogleCloud;
+
+$client = new GoogleCloud\Client();
+
+$betaUserProfile = $client->beta->userProfiles->retrieve(
+  'uprof_011CZkZCu8hGbp5mYRQgUmz9',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($betaUserProfile);
 ```
 
 ## Update User Profile
@@ -662,6 +832,80 @@ var_dump($betaUserProfile);
 }
 ```
 
+### Example (Claude Platform on AWS)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\Aws;
+
+$client = new Aws\Client();
+
+$betaUserProfile = $client->beta->userProfiles->update(
+  'uprof_011CZkZCu8hGbp5mYRQgUmz9',
+  accessType: 'application',
+  externalUserDetails: [
+    'accountStatus' => 'suspended',
+    'country' => 'SE',
+    'emailHash' => 'x',
+    'entityType' => 'individual',
+    'nameHash' => 'x',
+    'onboardedAt' => new \DateTimeImmutable('2019-12-27T18:11:19.117Z'),
+    'referenceID' => 'x',
+  ],
+  metadata: ['foo' => 'string'],
+  name: 'x',
+  policyAttestations: [
+    'foo' => ['eligibilityListID' => 'eligibility_list_id', 'type' => 'list'],
+  ],
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($betaUserProfile);
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\GoogleCloud;
+
+$client = new GoogleCloud\Client();
+
+$betaUserProfile = $client->beta->userProfiles->update(
+  'uprof_011CZkZCu8hGbp5mYRQgUmz9',
+  accessType: 'application',
+  externalUserDetails: [
+    'accountStatus' => 'suspended',
+    'country' => 'SE',
+    'emailHash' => 'x',
+    'entityType' => 'individual',
+    'nameHash' => 'x',
+    'onboardedAt' => new \DateTimeImmutable('2019-12-27T18:11:19.117Z'),
+    'referenceID' => 'x',
+  ],
+  metadata: ['foo' => 'string'],
+  name: 'x',
+  policyAttestations: [
+    'foo' => ['eligibilityListID' => 'eligibility_list_id', 'type' => 'list'],
+  ],
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($betaUserProfile);
+```
+
 ## Delete User Profile
 
 `$client->beta->userProfiles->delete(string userProfileID, ?list<AnthropicBeta> betas, ?string workspaceID): BetaDeletedUserProfile`
@@ -735,6 +979,50 @@ var_dump($betaDeletedUserProfile);
   "type": "user_profile_deleted",
   "user_profile_id": "uprof_011CZkZCu8hGbp5mYRQgUmz9"
 }
+```
+
+### Example (Claude Platform on AWS)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\Aws;
+
+$client = new Aws\Client();
+
+$betaDeletedUserProfile = $client->beta->userProfiles->delete(
+  'uprof_011CZkZCu8hGbp5mYRQgUmz9',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($betaDeletedUserProfile);
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\GoogleCloud;
+
+$client = new GoogleCloud\Client();
+
+$betaDeletedUserProfile = $client->beta->userProfiles->delete(
+  'uprof_011CZkZCu8hGbp5mYRQgUmz9',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($betaDeletedUserProfile);
 ```
 
 ## Create Enrollment URL
@@ -812,6 +1100,58 @@ var_dump($betaUserProfileEnrollmentURL);
   "type": "enrollment_url",
   "url": "https://platform.claude.com/user-profiles/enrollment/M3J0bGJxZ2ppMnptbnB1"
 }
+```
+
+### Example (Claude Platform on AWS)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\Aws;
+
+$client = new Aws\Client();
+
+$betaUserProfileEnrollmentURL = $client
+  ->beta
+  ->userProfiles
+  ->createEnrollmentURL(
+    'uprof_011CZkZCu8hGbp5mYRQgUmz9',
+    betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+    workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+  )
+;
+
+var_dump($betaUserProfileEnrollmentURL);
+```
+
+### Example (Google Cloud, Anthropic managed)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\GoogleCloud;
+
+$client = new GoogleCloud\Client();
+
+$betaUserProfileEnrollmentURL = $client
+  ->beta
+  ->userProfiles
+  ->createEnrollmentURL(
+    'uprof_011CZkZCu8hGbp5mYRQgUmz9',
+    betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+    workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+  )
+;
+
+var_dump($betaUserProfileEnrollmentURL);
 ```
 
 ## Domain types
@@ -1324,6 +1664,29 @@ var_dump($betaUserProfileActionURL);
 }
 ```
 
+#### Example (Google Cloud, Anthropic managed)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\GoogleCloud;
+
+$client = new GoogleCloud\Client();
+
+$betaUserProfileActionURL = $client->beta->userProfiles->actionURLs->create(
+  'uprof_011CZkZCu8hGbp5mYRQgUmz9',
+  action: ['type' => 'enroll_end_user'],
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($betaUserProfileActionURL);
+```
+
 ## User Profiles › Eligibility Lists
 
 ### List Eligibility Lists
@@ -1435,6 +1798,54 @@ var_dump($page);
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\Aws;
+
+$client = new Aws\Client();
+
+$page = $client->beta->userProfiles->eligibilityLists->list(
+  policy: 'policy',
+  limit: 0,
+  page: 'page',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($page);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\GoogleCloud;
+
+$client = new GoogleCloud\Client();
+
+$page = $client->beta->userProfiles->eligibilityLists->list(
+  policy: 'policy',
+  limit: 0,
+  page: 'page',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($page);
+```
+
 ### Get Eligibility List
 
 `$client->beta->userProfiles->eligibilityLists->retrieve(string eligibilityListID, ?list<AnthropicBeta> betas, ?string workspaceID): EligibilityList`
@@ -1531,6 +1942,50 @@ var_dump($betaEligibilityList);
 }
 ```
 
+#### Example (Claude Platform on AWS)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\Aws;
+
+$client = new Aws\Client();
+
+$betaEligibilityList = $client->beta->userProfiles->eligibilityLists->retrieve(
+  'elst_011CZkZEw1jJdr7oATSiWoB2',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($betaEligibilityList);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\GoogleCloud;
+
+$client = new GoogleCloud\Client();
+
+$betaEligibilityList = $client->beta->userProfiles->eligibilityLists->retrieve(
+  'elst_011CZkZEw1jJdr7oATSiWoB2',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($betaEligibilityList);
+```
+
 ### Download Eligibility List
 
 `$client->beta->userProfiles->eligibilityLists->download(string eligibilityListID, ?list<AnthropicBeta> betas, ?string workspaceID): download`
@@ -1586,6 +2041,50 @@ use Anthropic\Beta\AnthropicBeta;
 use Anthropic\Client;
 
 $client = new Client(apiKey: 'my-anthropic-api-key');
+
+$response = $client->beta->userProfiles->eligibilityLists->download(
+  'elst_011CZkZEw1jJdr7oATSiWoB2',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($response);
+```
+
+#### Example (Claude Platform on AWS)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\Aws;
+
+$client = new Aws\Client();
+
+$response = $client->beta->userProfiles->eligibilityLists->download(
+  'elst_011CZkZEw1jJdr7oATSiWoB2',
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($response);
+```
+
+#### Example (Google Cloud, Anthropic managed)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\GoogleCloud;
+
+$client = new GoogleCloud\Client();
 
 $response = $client->beta->userProfiles->eligibilityLists->download(
   'elst_011CZkZEw1jJdr7oATSiWoB2',

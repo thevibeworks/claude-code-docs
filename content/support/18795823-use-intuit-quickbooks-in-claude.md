@@ -8,7 +8,7 @@ Intuit QuickBooks in Claude is available in the United States for all plans on w
 
 The plugin uses a new Intuit QuickBooks connector and adds skills for common bookkeeping tasks. It also lets Claude read and update your general ledger, the main record of your business's transactions.
 
-If you already use the older QuickBooks connector, add the plugin and sign in with your Intuit account. If you use QuickBooks Labs, you'll need to sign in again.
+The older QuickBooks connector stops working in January 2027. If you already use the older QuickBooks connector, add the plugin and sign in with your Intuit account. If you use QuickBooks Labs, you'll need to sign in again.
 
 ## Set up Intuit QuickBooks in Claude
 

@@ -645,6 +645,7 @@ Stream as usual and read the model from the final message. The middleware adds t
 * **Fast mode:** A retry keeps `speed: "fast"` and can fail on a model that lacks it. [Fallback with fast mode](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/fast-mode#client-side-fallback) shows how to remove it.
 * **Conflicts:** A request that sets `fallbacks` raises an error, so send it from a client with no middleware.
 * **Message threads:** A retry fails on a request that continues a thread, which the [tool runner](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-runner) uses by default. [Message threads](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/client-side-fallback/reference#message-threads) in Client-side fallback reference has the fix.
+* **Resumable Messages:** The middleware can’t be combined with `resumption` turned on or with the automatic resume that [SDK helpers](https://platform.claude.com/docs/en/build-with-claude/resumption-special-cases#sdk-helpers) describes.
 
 ## More on client-side fallback
 

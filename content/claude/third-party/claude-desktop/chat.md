@@ -27,10 +27,11 @@ Chat conversations run against your configured inference provider, and their his
 | Capability | Scope |
 | - | - |
 | Web search | Same options as tasks and Code sessions, and the same approval rules as tasks; depends on your provider or a configured search server. See [Web search](https://claude.com/docs/third-party/claude-desktop/web-tools.md#web-search). |
-| Web fetch | Runs in the app on the device, never inside a sandbox. Every fetch is checked against `coworkEgressAllowedHosts`; with no allowlist configured, fetch is disabled. If you [route Web Fetch through your own MCP server](https://claude.com/docs/third-party/claude-desktop/web-tools.md#route-web-fetch-through-your-own-mcp-server), that server fetches instead and the allowlist doesn't apply. See [Web fetch](https://claude.com/docs/third-party/claude-desktop/web-tools.md#web-fetch). |
+| Web fetch | Runs in the app on the device, never inside a sandbox. Every fetch is checked against `allowedEgressHosts`; with no allowlist configured, fetch is disabled. If you [route Web Fetch through your own MCP server](https://claude.com/docs/third-party/claude-desktop/web-tools.md#route-web-fetch-through-your-own-mcp-server), that server fetches instead and the allowlist doesn't apply. See [Web fetch](https://claude.com/docs/third-party/claude-desktop/web-tools.md#web-fetch). |
 | Attached files | Read-only access to files the user attaches to the conversation. |
 | Project memory | For a conversation inside a project, that project's [memory](https://claude.com/docs/third-party/claude-desktop/data-storage.md#memory): Claude can read, add to, and update the notes that chats and tasks in that project share. Not used if memory was paused when the conversation started, or, in Claude Desktop 19.9903.0 and later, from the next message after a pause. Not used for conversations outside a project. |
 | Project folders | For a conversation inside a project, read-only access to folders added to the project in Claude Desktop. Claude can list and read files in them. See [Project folders in Chat](#project-folders-in-chat). |
+| Earlier chats and tasks | In Claude Desktop 19.56994.0 or later, Claude can search and read the user's other chats and tasks on the device without asking first. See [Access between chats and tasks](https://claude.com/docs/third-party/claude-desktop/data-storage.md#access-between-tasks), which also says how to turn this off. |
 | Scratch directory | A per-conversation working directory where Claude can create and edit files (documents, data files, HTML artifacts) and offer them to the user for download or preview. |
 | Managed MCP servers | The servers you provision via [`managedMcpServers`](https://claude.com/docs/third-party/claude-desktop/configuration#managedmcpservers) are available in Chat with the same [tool permissions and approvals](https://claude.com/docs/third-party/claude-desktop/configuration.md#tool-permissions-for-managed-mcp-servers) as tasks. A plugin's [mod](https://claude.com/docs/third-party/claude-desktop/code-mods.md#what-a-mod-can-do-without-approval) can skip the prompt when it calls a tool that has no policy. The [built-in web search](https://claude.com/docs/third-party/claude-desktop/web-tools.md#built-in-web-search) runs without a prompt. |
 | Remote MCP servers in plugins | In a conversation that loads the plugin, Claude can use a remote MCP server that a marketplace plugin or a user-added plugin bundles. If the server requires OAuth sign-in, the user signs in first. See [Remote MCP servers in plugins](https://claude.com/docs/third-party/claude-desktop/plugin-mcp-servers.md). |
@@ -50,14 +51,14 @@ For a conversation inside a project, Claude can list and read files in folders a
 
 ## What a Chat conversation cannot do
 
-Apart from reading [the folders added to a project](#project-folders-in-chat), in a Chat conversation Claude cannot:
+Apart from reading [the folders added to a project](#project-folders-in-chat) and, in Claude Desktop 19.56994.0 or later, [the user's earlier chats and tasks](https://claude.com/docs/third-party/claude-desktop/data-storage.md#access-between-tasks), in a Chat conversation Claude cannot:
 
 * **Read or write the filesystem** beyond the conversation's own uploads and scratch directories, its own transcript and saved tool results (read-only), and, inside a project, the project's memory. The tool for requesting folder access is removed, and the app refuses folder grants to a Chat conversation even when requested through internal interfaces.
 * **Run code on the host.** There is no shell access. With advanced file analysis off, the sandbox VM is never started for Chat; with it on, code runs only inside the sandbox described under [Advanced file analysis](#advanced-file-analysis), never on the host itself.
 * **Run in auto mode.** Chat conversations always run in the default permission mode. Auto mode and other reduced-supervision modes are rejected for Chat regardless of `autoModeEnabled`.
 * **Create or run scheduled tasks**, or list the ones that exist.
 * **Escalate into an agentic session.** The tools that launch Code sessions or dispatch background agent tasks are removed. When a request needs capabilities Chat doesn't have, Claude says so and suggests starting a task instead.
-* **Read other conversations.** Claude has no tools that list sessions or read other sessions' transcripts, so Claude can't search or quote the user's other chats, tasks, or Code sessions.
+* **Read Code sessions.** Claude can search and read the user's [earlier chats and tasks](https://claude.com/docs/third-party/claude-desktop/data-storage.md#access-between-tasks), but not Code sessions. Before Claude Desktop 19.56994.0, Claude can't read other chats and tasks either.
 
 The app enforces these restrictions on Claude, not only in the UI. Some of them don't apply to a plugin that the conversation loads: its [hooks and mods](https://claude.com/docs/third-party/claude-desktop/data-storage.md#chat-conversations) run on the device as the user.
 
@@ -70,14 +71,14 @@ On a device that can run Claude's virtual machine, [Unified Claude](https://clau
 The execution environment is intentionally narrower than a task's sandbox:
 
 * Code runs in the same isolated local VM that tasks use, and each command runs independently. For Chat, the VM starts only on the first analysis call, or at the start of a turn with files attached.
-* The only conversation data the sandbox sees is the conversation's attached files (read-only), its scratch directory (writable), its own transcript and saved tool results, such as connector results (read-only), and, for a conversation inside a project, that project's memory (read-only), plus read-only reference material bundled by the app. The sandbox sees no user folders except, for a conversation inside a project, [the project's folders](#project-folders-in-chat) (read-only), and no other sessions' working directories or transcripts.
+* The only conversation data the sandbox sees is the conversation's attached files (read-only), its scratch directory (writable), its own transcript and saved tool results, such as connector results (read-only), and, for a conversation inside a project, that project's memory (read-only), plus read-only reference material bundled by the app. The sandbox sees no user folders except, for a conversation inside a project, [the project's folders](#project-folders-in-chat) (read-only), and no other sessions' working directories or transcripts. The conversation's own transcript and saved tool results can include text that Claude read from the user's [other chats and tasks](https://claude.com/docs/third-party/claude-desktop/data-storage.md#access-between-tasks).
 * The sandbox doesn't see project folders in a conversation that starts while a rule for `"Read"`, `"Grep"`, or `"Glob"` is set in `disabledBuiltinTools`, in `builtinToolPolicy` with a value other than `"allow"`, or as a deny or ask rule in Claude Code's own managed settings on the device.
 
 File content leaves the device by the same routes as the rest of the conversation, listed under [Chat conversations](https://claude.com/docs/third-party/claude-desktop/data-storage.md#chat-conversations).
 
 ### Sandbox network access
 
-Commands that Claude runs in the advanced file analysis sandbox can reach the hosts in [`coworkEgressAllowedHosts`](https://claude.com/docs/third-party/claude-desktop/configuration#coworkegressallowedhosts). A command-line tool that a [plugin](https://claude.com/docs/third-party/claude-desktop/extensions.md#controlling-user-extensions) adds to the sandbox can also reach the hosts that its plugin declares. Those hosts don't need to be in the list. If the list is unset or empty, no host is allowed for other commands.
+Commands that Claude runs in the advanced file analysis sandbox can reach the hosts in [`allowedEgressHosts`](https://claude.com/docs/third-party/claude-desktop/configuration#allowedegresshosts). A command-line tool that a [plugin](https://claude.com/docs/third-party/claude-desktop/extensions.md#controlling-user-extensions) adds to the sandbox can also reach the hosts that its plugin declares. Those hosts don't need to be in the list. If the list is unset or empty, no host is allowed for other commands.
 
 * **Other hosts.** A web request to any other host gets a `403 Forbidden` response with the header `X-Proxy-Error: blocked-by-allowlist`. `pip install` reports this as `Tunnel connection failed: 403 Forbidden`.
 * **Package installs.** Package managers contact their default index, so list its hosts. For pip, list `pypi.org` and `files.pythonhosted.org`. To install from a private mirror, list its host. The command must name the mirror, for example with pip's `--index-url`.
@@ -105,7 +106,7 @@ Where `desktopHome` is unset and Unified Claude is off, for example in some earl
 | Key | Default | Effect |
 | - | - | - |
 | [`chatTabEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#chattabenabled) | off | Makes Chat available. |
-| [`chatAdvancedFileAnalysisEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#chatadvancedfileanalysisenabled) | off | Allows code execution in the sandbox described under [Advanced file analysis](#advanced-file-analysis), on attached files and, inside a project, on files in the project's folders. Has no effect unless Chat is enabled. |
+| `chatAdvancedFileAnalysisEnabled` | off | Allows code execution in the sandbox described under [Advanced file analysis](#advanced-file-analysis), on attached files and, inside a project, on files in the project's folders. Has no effect unless Chat is enabled. |
 
 While `desktopHome` is unset and Unified Claude is off:
 

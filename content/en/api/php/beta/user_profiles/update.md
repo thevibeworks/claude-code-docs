@@ -180,3 +180,77 @@ var_dump($betaUserProfile);
   "updated_at": "2026-03-15T10:00:00Z"
 }
 ```
+
+## Example (Claude Platform on AWS)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\Aws;
+
+$client = new Aws\Client();
+
+$betaUserProfile = $client->beta->userProfiles->update(
+  'uprof_011CZkZCu8hGbp5mYRQgUmz9',
+  accessType: 'application',
+  externalUserDetails: [
+    'accountStatus' => 'suspended',
+    'country' => 'SE',
+    'emailHash' => 'x',
+    'entityType' => 'individual',
+    'nameHash' => 'x',
+    'onboardedAt' => new \DateTimeImmutable('2019-12-27T18:11:19.117Z'),
+    'referenceID' => 'x',
+  ],
+  metadata: ['foo' => 'string'],
+  name: 'x',
+  policyAttestations: [
+    'foo' => ['eligibilityListID' => 'eligibility_list_id', 'type' => 'list'],
+  ],
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($betaUserProfile);
+```
+
+## Example (Google Cloud, Anthropic managed)
+
+```php
+<?php
+
+require_once dirname(__DIR__).'/vendor/autoload.php';
+
+use Anthropic\Beta\AnthropicBeta;
+
+use Anthropic\GoogleCloud;
+
+$client = new GoogleCloud\Client();
+
+$betaUserProfile = $client->beta->userProfiles->update(
+  'uprof_011CZkZCu8hGbp5mYRQgUmz9',
+  accessType: 'application',
+  externalUserDetails: [
+    'accountStatus' => 'suspended',
+    'country' => 'SE',
+    'emailHash' => 'x',
+    'entityType' => 'individual',
+    'nameHash' => 'x',
+    'onboardedAt' => new \DateTimeImmutable('2019-12-27T18:11:19.117Z'),
+    'referenceID' => 'x',
+  ],
+  metadata: ['foo' => 'string'],
+  name: 'x',
+  policyAttestations: [
+    'foo' => ['eligibilityListID' => 'eligibility_list_id', 'type' => 'list'],
+  ],
+  betas: [AnthropicBeta::COMPUTER_USE_2024_10_22],
+  workspaceID: 'wrkspc_011CZkZaBF1tNoB5wlCeusgy',
+);
+
+var_dump($betaUserProfile);
+```

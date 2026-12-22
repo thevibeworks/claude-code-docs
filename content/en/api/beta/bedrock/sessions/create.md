@@ -135,6 +135,8 @@ Creates a session. In a session that has an `s3_mount` or `s3_object` resource, 
 
   - `"user-profiles-billing-2026-10-01"`
 
+  - `"resumption-2026-10-08"`
+
 ## Body parameters
 
 - `agent: string or BetaManagedAgentsAgentParams or BetaManagedAgentsBedrockAgentWithOverridesParams`

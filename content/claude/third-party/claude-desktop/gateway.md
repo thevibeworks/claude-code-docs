@@ -28,6 +28,7 @@ The gateway must implement the Anthropic [Messages API](https://docs.claude.com/
 
 * **`POST /v1/messages`** is required, with [streaming](https://docs.claude.com/en/api/streaming) and [tool use](https://docs.claude.com/en/docs/tool-use)
 * **`GET /v1/models`** is optional. If the gateway implements it, Claude Desktop discovers the available models. If not, [list the models yourself](#models).
+* **`GET /api/oauth/usage`** is optional. If the gateway implements it, users [see their own limits](https://claude.com/docs/third-party/claude-desktop/gateway-spend-limits.md#show-users-their-limits), and a notice when they're near one. It isn't used with a static API key.
 
 Then check your gateway against the [gateway requirements](https://claude.com/docs/third-party/claude-desktop/gateway-requirements.md).
 
@@ -105,7 +106,7 @@ The model picker gets its models in one of these ways:
 
 If your gateway doesn't implement `GET /v1/models`, give every `inferenceModels` entry the full model ID your gateway accepts. The app then skips the `/v1/models` call.
 
-A bare tier alias such as `sonnet` can't be resolved without discovery, so a list that contains one keeps discovery on. If discovery stays on and your gateway answers the call with an error, the app falls back to the `inferenceModels` list immediately. A gateway that accepts the call and hangs delays the model list by up to 10 seconds at launch.
+A bare tier alias such as `sonnet` can't be resolved without discovery, so a list that contains one keeps discovery on. If discovery stays on and your gateway answers the call with an error, the app falls back to the `inferenceModels` list immediately. A gateway that accepts the call and hangs delays the model list at launch by up to 30 seconds in Claude Desktop 19.56994.0 or later, and by up to 10 seconds in earlier versions.
 
 ### Routing aliases
 
@@ -494,16 +495,14 @@ integerRange: 300–1,800Since 1.44121.1
 
 booleanSince 4.16336.0
 
-**Server-side Auto mode checks.** Temporary setting: sends session details, such as folder paths and a user name, so your gateway’s provider checks risky actions.
+**Server-side Auto mode checks.** Sends session details so your provider checks risky actions. Deprecated for Auto mode: off will cover only shell commands outside it.
 
 > [accordion] More detail
 >
-> While off, a built-in check reviews risky actions, but not the Claude tab's Manual shell commands. If Anthropic has ended it for you, Code asks users about risky actions or refuses them, and scheduled tasks can't run them.
+> While off, Manual shell commands in the Claude tab get no check. A built-in check reviews other risky actions until Anthropic ends it. Apps then ignore off for those. This setting is deprecated in favor of **Allow Auto mode**: turn that off to keep session details from your provider in Code.
 >
-> Once this setting is gone, only Code with **Allow Auto mode** off skips the provider's check.
+> While on, Auto and Claude tab Manual requests carry an `anthropic-beta` value and `safeguards`, session details such as rules, folder paths and a user name. Once that check ends, wherever Auto mode is allowed, other modes can send them too, for browser actions.
 >
-> While on, Auto and Claude tab Manual requests carry a `safeguards` field with session details such as rules, folder paths and a user name. They add one `anthropic-beta` value, which Code keeps after Auto.
->
-> Your gateway must pass both on, and `safeguard_results` and tool-use IDs back, unchanged. If it drops the result or answers 400, 403, 422, 500 or 502, Auto uses the built-in check. Other errors or an unreadable result can break every turn: turn this off and restart the app.
+> Your gateway must forward both, and return `safeguard_results` and tool-use IDs, unchanged. Without the built-in check, a dropped result can block safe actions. If messages fail, turn both settings off and have users restart.
 
 ***

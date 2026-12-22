@@ -84,6 +84,10 @@ To let Claude reach a site that no plugin covers, on a Pro, Max, or Ultra plan l
 
 Then ask again. If Claude still can't reach the site, wait a few minutes and start a new chat. Network settings in the Claude Science desktop app don't apply in Claude by themselves.
 
+## When R shows an SSL connect error
+
+If R on [your own compute](https://claude.com/docs/claude-science-in-claude/your-own-compute.md) fails with `SSL connect error`, the site may use outdated encryption that its admin needs to update. Until then, ask Claude to download the file with R's `curl` package, with `ssl_cipher_list` and `ssl_ec_curves` set to `"DEFAULT"`.
+
 ## When a service needs an API key
 
 [Save an API key](https://claude.com/docs/claude-science-in-claude/connectors-and-skills.md#save-an-api-key-for-a-site) for a site listed in **Settings > Capabilities > Credentials**. Add the key there or on the card under Claude's reply, and keep it out of your messages.
@@ -141,7 +145,7 @@ If a figure, table, or other preview stays blank or won't open, your network, VP
 
 ## When Claude asks for approval often
 
-To have Claude ask less often, select **Auto** in the permission setting in the message box. Claude then keeps working without stopping to ask about each step, and automated safety checks run before it takes most actions. If your message box shows separate **Chat** and **Cowork** options, you don't have this setting yet. [Claude Cowork and chat are one Claude](https://support.claude.com/en/articles/16761823) explains it.
+To have Claude ask less often, select **Auto** in the permission setting in the message box. Claude then keeps working without stopping to ask about each step, and [automated safety checks](https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork#h_c274f6c9b5) run before it takes most actions. If your message box shows separate **Chat** and **Cowork** options, you don't have this setting yet. [Claude Cowork and chat are one Claude](https://support.claude.com/en/articles/16761823) explains it.
 
 If you have a custom role on an Enterprise plan and a connector's approval prompt doesn't offer **Always allow**, ask an Owner to set that connector to **Always allow** for your role in [**Organization settings > Roles**](https://claude.ai/admin-settings/roles).
 

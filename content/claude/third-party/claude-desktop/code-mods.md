@@ -50,7 +50,7 @@ A mod in a plugin that Claude Desktop copies to an SSH host doesn't load there (
 
 ## What a mod can do without approval
 
-A mod's code runs as the user, [outside the sandbox](https://code.claude.com/docs/en/sandbox-reference#what-runs-outside-the-sandbox). It can read and write files, run programs, and make network requests itself, and your tool policies don't apply to those actions. For example, in a Code session it can reach hosts that aren't in [`coworkEgressAllowedHosts`](https://claude.com/docs/third-party/claude-desktop/configuration#coworkegressallowedhosts).
+A mod's code runs as the user, [outside the sandbox](https://code.claude.com/docs/en/sandbox-reference#what-runs-outside-the-sandbox). It can read and write files, run programs, and make network requests itself, and your tool policies don't apply to those actions. For example, in a Code session it can reach hosts that aren't in [`allowedEgressHosts`](https://claude.com/docs/third-party/claude-desktop/configuration#allowedegresshosts).
 
 ### Tool calls that a mod makes
 
