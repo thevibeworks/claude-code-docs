@@ -28,11 +28,11 @@ A Messages API request goes through the workspace that its credential acts on. A
 
 Access Transparency is a Compliance API record of access to your data by Anthropic personnel, for [everything that Access Transparency covers](https://platform.claude.com/docs/en/manage-claude/access-transparency#what-access-transparency-covers). Where they differ, the rules in this section replace those on the [Access Transparency](https://platform.claude.com/docs/en/manage-claude/access-transparency) page and in the EFS guide’s [Check Access Transparency](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency#check-access-transparency) section.
 
-These rules apply on Claude Platform, Claude Platform on AWS, and Claude Models on Google Cloud (Anthropic managed). After [Anthropic’s setup](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-set-up#anthropic-setup), Access Transparency turns on permanently for one workspace at a time in the organization that carries your customers’ traffic:
+These rules apply on Claude Platform, Claude Platform on AWS, and Claude Models on Google Cloud (Anthropic managed). Access Transparency turns on permanently for one workspace at a time in the organization that carries your customers’ traffic:
 
 | Topic | Rule |
 | ----- | ----- |
-| What turns it on | Turning on EFS or turning off [Anthropic Human Review](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency#turn-off-anthropic-human-review) for a workspace, new or existing. Registering a bucket turns nothing on. |
+| What turns it on | Turning on EFS or turning off [Anthropic Human Review](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency#turn-off-anthropic-human-review) for a workspace, new or existing.<br />Attaching a bucket or a customer-managed key. Anthropic can refuse either while Human Review is on.<br />It doesn’t turn on when you only register a bucket. |
 | Where it’s on | That workspace only. Your other workspaces get no records unless Access Transparency is already on for your whole organization. |
 | When it starts recording | Up to 2 hours after it turns on, in new workspaces too. Access in those hours might get no record. |
 | A new workspace | A workspace you create with EFS on has Access Transparency on before its first request, but recording can still start up to 2 hours later. |
@@ -78,8 +78,8 @@ On Claude Models on Google Cloud (Anthropic managed) and Claude Platform on AWS,
     As an admin, go to the Console’s [Grants or Programs](https://platform.claude.com/settings/grants) page and click **Open Verification Portal**. Then, follow [Accept the terms on Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/setup-claude-models-on-google-cloud-anthropic-managed#accept-the-terms) or [Accept the terms on Claude Platform on AWS](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/setup-claude-platform-on-aws#accept-the-terms).
   </Step>
 
-  <Step title="Wait for your account team">
-    Contact your Anthropic account team for the next setup steps. Don’t start them until the team confirms [Anthropic’s setup](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-set-up#anthropic-setup).
+  <Step title="Contact your account team">
+    Ask your Anthropic account team for the remaining setup steps. Start those steps only after the team confirms that your organization can offer EFS to your customers.
   </Step>
 </Steps>
 

@@ -3050,6 +3050,14 @@ puts(result)
 
                         See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
 
+                        - `:"claude-opus-5-6"`
+
+                          Powerful intelligence for coding, knowledge work, and long-running agents
+
+                        - `:"claude-sonnet-5-6"`
+
+                          Efficient model for coding and agents
+
                         - `:"claude-fable-5-2"`
 
                           Built for the most ambitious work in coding, enterprise workflows, and the sciences
@@ -3901,7 +3909,7 @@ puts(result)
 
             - `:drop_block`
 
-        - `display_: optional :summarized | :omitted | :updates | nil`
+        - `display_: optional :summarized | :omitted | :updates | :titles | nil`
 
           Controls how thinking content appears in the response. When set to `summarized`, thinking is returned normally. When set to `omitted`, thinking content is redacted but a signature is returned for multi-turn continuity. The default depends on the model; see [Controlling thinking display](https://platform.claude.com/docs/en/build-with-claude/thinking?sdk_languages=ruby#controlling-thinking-display).
 
@@ -3910,6 +3918,8 @@ puts(result)
           - `:omitted`
 
           - `:updates`
+
+          - `:titles`
 
       - `class BetaThinkingConfigDisabled`
 
@@ -3927,7 +3937,7 @@ puts(result)
 
           Controls for block binding: what happens when a thinking block this request sends back fails the conversation check. `null`, absent or an empty object means every default.
 
-        - `display_: optional :summarized | :omitted | :updates | nil`
+        - `display_: optional :summarized | :omitted | :updates | :titles | nil`
 
           Controls how thinking content appears in the response. When set to `summarized`, thinking is returned normally. When set to `omitted`, thinking content is redacted but a signature is returned for multi-turn continuity. The default depends on the model; see [Controlling thinking display](https://platform.claude.com/docs/en/build-with-claude/thinking?sdk_languages=ruby#controlling-thinking-display).
 
@@ -3936,6 +3946,8 @@ puts(result)
           - `:omitted`
 
           - `:updates`
+
+          - `:titles`
 
   - `:default`
 
@@ -4392,6 +4404,8 @@ puts(result)
   - `:"mcp-client-2026-11-21"`
 
   - `:"platform-efs-attestation-2026-11-05"`
+
+  - `:"thinking-display-titles-2026-12-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -7065,6 +7079,14 @@ puts(result)
 
                     See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
 
+                    - `:"claude-opus-5-6"`
+
+                      Powerful intelligence for coding, knowledge work, and long-running agents
+
+                    - `:"claude-sonnet-5-6"`
+
+                      Efficient model for coding and agents
+
                     - `:"claude-fable-5-2"`
 
                       Built for the most ambitious work in coding, enterprise workflows, and the sciences
@@ -7688,19 +7710,20 @@ puts(result)
 
   - `stop_reason: BetaStopReason | nil`
 
-    The reason that we stopped.
+    The reason the response stopped.
 
-    This may be one the following values:
+    Possible values:
 
-    * `"end_turn"`: the model reached a natural stopping point
-    * `"max_tokens"`: we exceeded the requested `max_tokens` or the model's maximum
-    * `"stop_sequence"`: one of your provided custom `stop_sequences` was generated
-    * `"tool_use"`: the model invoked one or more tools
-    * `"pause_turn"`: we paused a long-running turn. You may provide the response back as-is in a subsequent request to let the model continue.
-    * `"refusal"`: when streaming classifiers intervene to handle potential policy violations
-    * `"model_context_window_exceeded"`: we exceeded the model's context window
+    * `"end_turn"`: The model reached a natural stopping point.
+    * `"max_tokens"`: The response reached your `max_tokens` limit or the model's maximum.
+    * `"stop_sequence"`: The model generated one of your `stop_sequences`.
+    * `"tool_use"`: The model called one or more tools.
+    * `"pause_turn"`: The API paused a long-running turn. To continue, send the response back as-is in another request.
+    * `"refusal"`: Streaming classifiers intervened to handle a possible policy violation.
+    * `"model_context_window_exceeded"`: The model reached its context window limit.
+    * `"schema_enforcement_failed"`: The model's output didn't match the schema of your output format or strict tool. Discard the response, and don't run its tool calls.
 
-    In non-streaming mode this value is always non-null. In streaming mode, it is null in the `message_start` event and non-null otherwise.
+    This value is null only in the `message_start` event of a streaming response.
 
     - `:end_turn`
 
@@ -7717,6 +7740,8 @@ puts(result)
     - `:refusal`
 
     - `:model_context_window_exceeded`
+
+    - `:schema_enforcement_failed`
 
   - `stop_sequence: String | nil`
 
@@ -8729,7 +8754,7 @@ puts(beta_message)
         "cache_creation_input_tokens": 0,
         "cache_read_input_tokens": 0,
         "input_tokens": 0,
-        "model": "claude-fable-5-2",
+        "model": "claude-opus-5-6",
         "output_tokens": 0,
         "type": "message"
       }
@@ -11758,6 +11783,14 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
 
                         See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
 
+                        - `:"claude-opus-5-6"`
+
+                          Powerful intelligence for coding, knowledge work, and long-running agents
+
+                        - `:"claude-sonnet-5-6"`
+
+                          Efficient model for coding and agents
+
                         - `:"claude-fable-5-2"`
 
                           Built for the most ambitious work in coding, enterprise workflows, and the sciences
@@ -12522,7 +12555,7 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
 
         - `:drop_block`
 
-    - `display_: optional :summarized | :omitted | :updates | nil`
+    - `display_: optional :summarized | :omitted | :updates | :titles | nil`
 
       Controls how thinking content appears in the response. When set to `summarized`, thinking is returned normally. When set to `omitted`, thinking content is redacted but a signature is returned for multi-turn continuity. The default depends on the model; see [Controlling thinking display](https://platform.claude.com/docs/en/build-with-claude/thinking?sdk_languages=ruby#controlling-thinking-display).
 
@@ -12531,6 +12564,8 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
       - `:omitted`
 
       - `:updates`
+
+      - `:titles`
 
   - `class BetaThinkingConfigDisabled`
 
@@ -12548,7 +12583,7 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
 
       Controls for block binding: what happens when a thinking block this request sends back fails the conversation check. `null`, absent or an empty object means every default.
 
-    - `display_: optional :summarized | :omitted | :updates | nil`
+    - `display_: optional :summarized | :omitted | :updates | :titles | nil`
 
       Controls how thinking content appears in the response. When set to `summarized`, thinking is returned normally. When set to `omitted`, thinking content is redacted but a signature is returned for multi-turn continuity. The default depends on the model; see [Controlling thinking display](https://platform.claude.com/docs/en/build-with-claude/thinking?sdk_languages=ruby#controlling-thinking-display).
 
@@ -12557,6 +12592,8 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
       - `:omitted`
 
       - `:updates`
+
+      - `:titles`
 
 - `tool_choice: optional BetaToolChoice`
 
@@ -12886,6 +12923,8 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
 
   - `:"platform-efs-attestation-2026-11-05"`
 
+  - `:"thinking-display-titles-2026-12-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
 - `user_profile_id: optional String` (header parameter)
@@ -13109,6 +13148,14 @@ puts(beta_message_tokens_count)
 
     See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
 
+    - `:"claude-opus-5-6"`
+
+      Powerful intelligence for coding, knowledge work, and long-running agents
+
+    - `:"claude-sonnet-5-6"`
+
+      Efficient model for coding and agents
+
     - `:"claude-fable-5-2"`
 
       Built for the most ambitious work in coding, enterprise workflows, and the sciences
@@ -13252,6 +13299,14 @@ puts(beta_message_tokens_count)
     The model that will complete your prompt.
 
     See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
+
+    - `:"claude-opus-5-6"`
+
+      Powerful intelligence for coding, knowledge work, and long-running agents
+
+    - `:"claude-sonnet-5-6"`
+
+      Efficient model for coding and agents
 
     - `:"claude-fable-5-2"`
 
@@ -16496,6 +16551,14 @@ puts(beta_message_tokens_count)
                       The model that will complete your prompt.
 
                       See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
+
+                      - `:"claude-opus-5-6"`
+
+                        Powerful intelligence for coding, knowledge work, and long-running agents
+
+                      - `:"claude-sonnet-5-6"`
+
+                        Efficient model for coding and agents
 
                       - `:"claude-fable-5-2"`
 
@@ -25872,6 +25935,14 @@ puts(beta_message_tokens_count)
 
                 See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
 
+                - `:"claude-opus-5-6"`
+
+                  Powerful intelligence for coding, knowledge work, and long-running agents
+
+                - `:"claude-sonnet-5-6"`
+
+                  Efficient model for coding and agents
+
                 - `:"claude-fable-5-2"`
 
                   Built for the most ambitious work in coding, enterprise workflows, and the sciences
@@ -28040,6 +28111,14 @@ puts(beta_message_tokens_count)
                 The model that will complete your prompt.
 
                 See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
+
+                - `:"claude-opus-5-6"`
+
+                  Powerful intelligence for coding, knowledge work, and long-running agents
+
+                - `:"claude-sonnet-5-6"`
+
+                  Efficient model for coding and agents
 
                 - `:"claude-fable-5-2"`
 
@@ -33557,6 +33636,14 @@ puts(beta_message_tokens_count)
 
                   See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
 
+                  - `:"claude-opus-5-6"`
+
+                    Powerful intelligence for coding, knowledge work, and long-running agents
+
+                  - `:"claude-sonnet-5-6"`
+
+                    Efficient model for coding and agents
+
                   - `:"claude-fable-5-2"`
 
                     Built for the most ambitious work in coding, enterprise workflows, and the sciences
@@ -36875,6 +36962,14 @@ puts(beta_message_tokens_count)
 
                   See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
 
+                  - `:"claude-opus-5-6"`
+
+                    Powerful intelligence for coding, knowledge work, and long-running agents
+
+                  - `:"claude-sonnet-5-6"`
+
+                    Efficient model for coding and agents
+
                   - `:"claude-fable-5-2"`
 
                     Built for the most ambitious work in coding, enterprise workflows, and the sciences
@@ -38073,6 +38168,14 @@ puts(beta_message_tokens_count)
 
       See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
 
+      - `:"claude-opus-5-6"`
+
+        Powerful intelligence for coding, knowledge work, and long-running agents
+
+      - `:"claude-sonnet-5-6"`
+
+        Efficient model for coding and agents
+
       - `:"claude-fable-5-2"`
 
         Built for the most ambitious work in coding, enterprise workflows, and the sciences
@@ -38224,6 +38327,14 @@ puts(beta_message_tokens_count)
       The model that will complete your prompt.
 
       See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
+
+      - `:"claude-opus-5-6"`
+
+        Powerful intelligence for coding, knowledge work, and long-running agents
+
+      - `:"claude-sonnet-5-6"`
+
+        Efficient model for coding and agents
 
       - `:"claude-fable-5-2"`
 
@@ -38478,6 +38589,14 @@ puts(beta_message_tokens_count)
 
     See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
 
+    - `:"claude-opus-5-6"`
+
+      Powerful intelligence for coding, knowledge work, and long-running agents
+
+    - `:"claude-sonnet-5-6"`
+
+      Efficient model for coding and agents
+
     - `:"claude-fable-5-2"`
 
       Built for the most ambitious work in coding, enterprise workflows, and the sciences
@@ -38567,6 +38686,14 @@ puts(beta_message_tokens_count)
     The model that will complete your prompt.
 
     See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
+
+    - `:"claude-opus-5-6"`
+
+      Powerful intelligence for coding, knowledge work, and long-running agents
+
+    - `:"claude-sonnet-5-6"`
+
+      Efficient model for coding and agents
 
     - `:"claude-fable-5-2"`
 
@@ -38703,6 +38830,14 @@ puts(beta_message_tokens_count)
 
     See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
 
+    - `:"claude-opus-5-6"`
+
+      Powerful intelligence for coding, knowledge work, and long-running agents
+
+    - `:"claude-sonnet-5-6"`
+
+      Efficient model for coding and agents
+
     - `:"claude-fable-5-2"`
 
       Built for the most ambitious work in coding, enterprise workflows, and the sciences
@@ -38803,6 +38938,14 @@ puts(beta_message_tokens_count)
     The model that will complete your prompt.
 
     See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
+
+    - `:"claude-opus-5-6"`
+
+      Powerful intelligence for coding, knowledge work, and long-running agents
+
+    - `:"claude-sonnet-5-6"`
+
+      Efficient model for coding and agents
 
     - `:"claude-fable-5-2"`
 
@@ -38992,7 +39135,7 @@ puts(beta_message_tokens_count)
 
           - `:drop_block`
 
-      - `display_: optional :summarized | :omitted | :updates | nil`
+      - `display_: optional :summarized | :omitted | :updates | :titles | nil`
 
         Controls how thinking content appears in the response. When set to `summarized`, thinking is returned normally. When set to `omitted`, thinking content is redacted but a signature is returned for multi-turn continuity. The default depends on the model; see [Controlling thinking display](https://platform.claude.com/docs/en/build-with-claude/thinking?sdk_languages=ruby#controlling-thinking-display).
 
@@ -39001,6 +39144,8 @@ puts(beta_message_tokens_count)
         - `:omitted`
 
         - `:updates`
+
+        - `:titles`
 
     - `class BetaThinkingConfigDisabled`
 
@@ -39018,7 +39163,7 @@ puts(beta_message_tokens_count)
 
         Controls for block binding: what happens when a thinking block this request sends back fails the conversation check. `null`, absent or an empty object means every default.
 
-      - `display_: optional :summarized | :omitted | :updates | nil`
+      - `display_: optional :summarized | :omitted | :updates | :titles | nil`
 
         Controls how thinking content appears in the response. When set to `summarized`, thinking is returned normally. When set to `omitted`, thinking content is redacted but a signature is returned for multi-turn continuity. The default depends on the model; see [Controlling thinking display](https://platform.claude.com/docs/en/build-with-claude/thinking?sdk_languages=ruby#controlling-thinking-display).
 
@@ -39027,6 +39172,8 @@ puts(beta_message_tokens_count)
         - `:omitted`
 
         - `:updates`
+
+        - `:titles`
 
 ### Beta Fallback Refusal Trigger
 
@@ -39077,6 +39224,14 @@ puts(beta_message_tokens_count)
       The model that will complete your prompt.
 
       See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
+
+      - `:"claude-opus-5-6"`
+
+        Powerful intelligence for coding, knowledge work, and long-running agents
+
+      - `:"claude-sonnet-5-6"`
+
+        Efficient model for coding and agents
 
       - `:"claude-fable-5-2"`
 
@@ -39266,7 +39421,7 @@ puts(beta_message_tokens_count)
 
             - `:drop_block`
 
-        - `display_: optional :summarized | :omitted | :updates | nil`
+        - `display_: optional :summarized | :omitted | :updates | :titles | nil`
 
           Controls how thinking content appears in the response. When set to `summarized`, thinking is returned normally. When set to `omitted`, thinking content is redacted but a signature is returned for multi-turn continuity. The default depends on the model; see [Controlling thinking display](https://platform.claude.com/docs/en/build-with-claude/thinking?sdk_languages=ruby#controlling-thinking-display).
 
@@ -39275,6 +39430,8 @@ puts(beta_message_tokens_count)
           - `:omitted`
 
           - `:updates`
+
+          - `:titles`
 
       - `class BetaThinkingConfigDisabled`
 
@@ -39292,7 +39449,7 @@ puts(beta_message_tokens_count)
 
           Controls for block binding: what happens when a thinking block this request sends back fails the conversation check. `null`, absent or an empty object means every default.
 
-        - `display_: optional :summarized | :omitted | :updates | nil`
+        - `display_: optional :summarized | :omitted | :updates | :titles | nil`
 
           Controls how thinking content appears in the response. When set to `summarized`, thinking is returned normally. When set to `omitted`, thinking content is redacted but a signature is returned for multi-turn continuity. The default depends on the model; see [Controlling thinking display](https://platform.claude.com/docs/en/build-with-claude/thinking?sdk_languages=ruby#controlling-thinking-display).
 
@@ -39301,6 +39458,8 @@ puts(beta_message_tokens_count)
           - `:omitted`
 
           - `:updates`
+
+          - `:titles`
 
   - `:default`
 
@@ -39570,6 +39729,14 @@ puts(beta_message_tokens_count)
       The model that will complete your prompt.
 
       See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
+
+      - `:"claude-opus-5-6"`
+
+        Powerful intelligence for coding, knowledge work, and long-running agents
+
+      - `:"claude-sonnet-5-6"`
+
+        Efficient model for coding and agents
 
       - `:"claude-fable-5-2"`
 
@@ -43535,6 +43702,14 @@ puts(beta_message_tokens_count)
 
                     See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
 
+                    - `:"claude-opus-5-6"`
+
+                      Powerful intelligence for coding, knowledge work, and long-running agents
+
+                    - `:"claude-sonnet-5-6"`
+
+                      Efficient model for coding and agents
+
                     - `:"claude-fable-5-2"`
 
                       Built for the most ambitious work in coding, enterprise workflows, and the sciences
@@ -44158,19 +44333,20 @@ puts(beta_message_tokens_count)
 
   - `stop_reason: BetaStopReason | nil`
 
-    The reason that we stopped.
+    The reason the response stopped.
 
-    This may be one the following values:
+    Possible values:
 
-    * `"end_turn"`: the model reached a natural stopping point
-    * `"max_tokens"`: we exceeded the requested `max_tokens` or the model's maximum
-    * `"stop_sequence"`: one of your provided custom `stop_sequences` was generated
-    * `"tool_use"`: the model invoked one or more tools
-    * `"pause_turn"`: we paused a long-running turn. You may provide the response back as-is in a subsequent request to let the model continue.
-    * `"refusal"`: when streaming classifiers intervene to handle potential policy violations
-    * `"model_context_window_exceeded"`: we exceeded the model's context window
+    * `"end_turn"`: The model reached a natural stopping point.
+    * `"max_tokens"`: The response reached your `max_tokens` limit or the model's maximum.
+    * `"stop_sequence"`: The model generated one of your `stop_sequences`.
+    * `"tool_use"`: The model called one or more tools.
+    * `"pause_turn"`: The API paused a long-running turn. To continue, send the response back as-is in another request.
+    * `"refusal"`: Streaming classifiers intervened to handle a possible policy violation.
+    * `"model_context_window_exceeded"`: The model reached its context window limit.
+    * `"schema_enforcement_failed"`: The model's output didn't match the schema of your output format or strict tool. Discard the response, and don't run its tool calls.
 
-    In non-streaming mode this value is always non-null. In streaming mode, it is null in the `message_start` event and non-null otherwise.
+    This value is null only in the `message_start` event of a streaming response.
 
     - `:end_turn`
 
@@ -44187,6 +44363,8 @@ puts(beta_message_tokens_count)
     - `:refusal`
 
     - `:model_context_window_exceeded`
+
+    - `:schema_enforcement_failed`
 
   - `stop_sequence: String | nil`
 
@@ -47577,6 +47755,14 @@ puts(beta_message_tokens_count)
 
                     See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
 
+                    - `:"claude-opus-5-6"`
+
+                      Powerful intelligence for coding, knowledge work, and long-running agents
+
+                    - `:"claude-sonnet-5-6"`
+
+                      Efficient model for coding and agents
+
                     - `:"claude-fable-5-2"`
 
                       Built for the most ambitious work in coding, enterprise workflows, and the sciences
@@ -48142,6 +48328,14 @@ puts(beta_message_tokens_count)
 
         See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
 
+        - `:"claude-opus-5-6"`
+
+          Powerful intelligence for coding, knowledge work, and long-running agents
+
+        - `:"claude-sonnet-5-6"`
+
+          Efficient model for coding and agents
+
         - `:"claude-fable-5-2"`
 
           Built for the most ambitious work in coding, enterprise workflows, and the sciences
@@ -48443,6 +48637,14 @@ puts(beta_message_tokens_count)
     The model that will complete your prompt.
 
     See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
+
+    - `:"claude-opus-5-6"`
+
+      Powerful intelligence for coding, knowledge work, and long-running agents
+
+    - `:"claude-sonnet-5-6"`
+
+      Efficient model for coding and agents
 
     - `:"claude-fable-5-2"`
 
@@ -51459,6 +51661,14 @@ puts(beta_message_tokens_count)
                         The model that will complete your prompt.
 
                         See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
+
+                        - `:"claude-opus-5-6"`
+
+                          Powerful intelligence for coding, knowledge work, and long-running agents
+
+                        - `:"claude-sonnet-5-6"`
+
+                          Efficient model for coding and agents
 
                         - `:"claude-fable-5-2"`
 
@@ -54993,6 +55203,14 @@ puts(beta_message_tokens_count)
 
                     See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
 
+                    - `:"claude-opus-5-6"`
+
+                      Powerful intelligence for coding, knowledge work, and long-running agents
+
+                    - `:"claude-sonnet-5-6"`
+
+                      Efficient model for coding and agents
+
                     - `:"claude-fable-5-2"`
 
                       Built for the most ambitious work in coding, enterprise workflows, and the sciences
@@ -55600,6 +55818,8 @@ puts(beta_message_tokens_count)
 
       - `:model_context_window_exceeded`
 
+      - `:schema_enforcement_failed`
+
     - `stop_sequence: String | nil`
 
   - `usage: BetaMessageDeltaUsage`
@@ -55762,6 +55982,14 @@ puts(beta_message_tokens_count)
           The model that will complete your prompt.
 
           See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
+
+          - `:"claude-opus-5-6"`
+
+            Powerful intelligence for coding, knowledge work, and long-running agents
+
+          - `:"claude-sonnet-5-6"`
+
+            Efficient model for coding and agents
 
           - `:"claude-fable-5-2"`
 
@@ -58765,6 +58993,14 @@ puts(beta_message_tokens_count)
 
                       See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
 
+                      - `:"claude-opus-5-6"`
+
+                        Powerful intelligence for coding, knowledge work, and long-running agents
+
+                      - `:"claude-sonnet-5-6"`
+
+                        Efficient model for coding and agents
+
                       - `:"claude-fable-5-2"`
 
                         Built for the most ambitious work in coding, enterprise workflows, and the sciences
@@ -59388,19 +59624,20 @@ puts(beta_message_tokens_count)
 
     - `stop_reason: BetaStopReason | nil`
 
-      The reason that we stopped.
+      The reason the response stopped.
 
-      This may be one the following values:
+      Possible values:
 
-      * `"end_turn"`: the model reached a natural stopping point
-      * `"max_tokens"`: we exceeded the requested `max_tokens` or the model's maximum
-      * `"stop_sequence"`: one of your provided custom `stop_sequences` was generated
-      * `"tool_use"`: the model invoked one or more tools
-      * `"pause_turn"`: we paused a long-running turn. You may provide the response back as-is in a subsequent request to let the model continue.
-      * `"refusal"`: when streaming classifiers intervene to handle potential policy violations
-      * `"model_context_window_exceeded"`: we exceeded the model's context window
+      * `"end_turn"`: The model reached a natural stopping point.
+      * `"max_tokens"`: The response reached your `max_tokens` limit or the model's maximum.
+      * `"stop_sequence"`: The model generated one of your `stop_sequences`.
+      * `"tool_use"`: The model called one or more tools.
+      * `"pause_turn"`: The API paused a long-running turn. To continue, send the response back as-is in another request.
+      * `"refusal"`: Streaming classifiers intervened to handle a possible policy violation.
+      * `"model_context_window_exceeded"`: The model reached its context window limit.
+      * `"schema_enforcement_failed"`: The model's output didn't match the schema of your output format or strict tool. Discard the response, and don't run its tool calls.
 
-      In non-streaming mode this value is always non-null. In streaming mode, it is null in the `message_start` event and non-null otherwise.
+      This value is null only in the `message_start` event of a streaming response.
 
       - `:end_turn`
 
@@ -59417,6 +59654,8 @@ puts(beta_message_tokens_count)
       - `:refusal`
 
       - `:model_context_window_exceeded`
+
+      - `:schema_enforcement_failed`
 
     - `stop_sequence: String | nil`
 
@@ -62545,6 +62784,14 @@ puts(beta_message_tokens_count)
 
                         See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
 
+                        - `:"claude-opus-5-6"`
+
+                          Powerful intelligence for coding, knowledge work, and long-running agents
+
+                        - `:"claude-sonnet-5-6"`
+
+                          Efficient model for coding and agents
+
                         - `:"claude-fable-5-2"`
 
                           Built for the most ambitious work in coding, enterprise workflows, and the sciences
@@ -63168,19 +63415,20 @@ puts(beta_message_tokens_count)
 
       - `stop_reason: BetaStopReason | nil`
 
-        The reason that we stopped.
+        The reason the response stopped.
 
-        This may be one the following values:
+        Possible values:
 
-        * `"end_turn"`: the model reached a natural stopping point
-        * `"max_tokens"`: we exceeded the requested `max_tokens` or the model's maximum
-        * `"stop_sequence"`: one of your provided custom `stop_sequences` was generated
-        * `"tool_use"`: the model invoked one or more tools
-        * `"pause_turn"`: we paused a long-running turn. You may provide the response back as-is in a subsequent request to let the model continue.
-        * `"refusal"`: when streaming classifiers intervene to handle potential policy violations
-        * `"model_context_window_exceeded"`: we exceeded the model's context window
+        * `"end_turn"`: The model reached a natural stopping point.
+        * `"max_tokens"`: The response reached your `max_tokens` limit or the model's maximum.
+        * `"stop_sequence"`: The model generated one of your `stop_sequences`.
+        * `"tool_use"`: The model called one or more tools.
+        * `"pause_turn"`: The API paused a long-running turn. To continue, send the response back as-is in another request.
+        * `"refusal"`: Streaming classifiers intervened to handle a possible policy violation.
+        * `"model_context_window_exceeded"`: The model reached its context window limit.
+        * `"schema_enforcement_failed"`: The model's output didn't match the schema of your output format or strict tool. Discard the response, and don't run its tool calls.
 
-        In non-streaming mode this value is always non-null. In streaming mode, it is null in the `message_start` event and non-null otherwise.
+        This value is null only in the `message_start` event of a streaming response.
 
         - `:end_turn`
 
@@ -63197,6 +63445,8 @@ puts(beta_message_tokens_count)
         - `:refusal`
 
         - `:model_context_window_exceeded`
+
+        - `:schema_enforcement_failed`
 
       - `stop_sequence: String | nil`
 
@@ -66372,6 +66622,14 @@ puts(beta_message_tokens_count)
 
             See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
 
+            - `:"claude-opus-5-6"`
+
+              Powerful intelligence for coding, knowledge work, and long-running agents
+
+            - `:"claude-sonnet-5-6"`
+
+              Efficient model for coding and agents
+
             - `:"claude-fable-5-2"`
 
               Built for the most ambitious work in coding, enterprise workflows, and the sciences
@@ -68604,6 +68862,14 @@ puts(beta_message_tokens_count)
 
             See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
 
+            - `:"claude-opus-5-6"`
+
+              Powerful intelligence for coding, knowledge work, and long-running agents
+
+            - `:"claude-sonnet-5-6"`
+
+              Efficient model for coding and agents
+
             - `:"claude-fable-5-2"`
 
               Built for the most ambitious work in coding, enterprise workflows, and the sciences
@@ -70751,6 +71017,14 @@ puts(beta_message_tokens_count)
 
       See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
 
+      - `:"claude-opus-5-6"`
+
+        Powerful intelligence for coding, knowledge work, and long-running agents
+
+      - `:"claude-sonnet-5-6"`
+
+        Efficient model for coding and agents
+
       - `:"claude-fable-5-2"`
 
         Built for the most ambitious work in coding, enterprise workflows, and the sciences
@@ -71409,7 +71683,7 @@ puts(beta_message_tokens_count)
 
 ### Beta Stop Reason
 
-- `type BetaStopReason = :end_turn | :max_tokens | :stop_sequence | 5 more`
+- `type BetaStopReason = :end_turn | :max_tokens | :stop_sequence | 6 more`
 
   - `:end_turn`
 
@@ -71426,6 +71700,8 @@ puts(beta_message_tokens_count)
   - `:refusal`
 
   - `:model_context_window_exceeded`
+
+  - `:schema_enforcement_failed`
 
 ### Beta Summarize Compaction
 
@@ -73452,6 +73728,14 @@ puts(beta_message_tokens_count)
 
                   See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
 
+                  - `:"claude-opus-5-6"`
+
+                    Powerful intelligence for coding, knowledge work, and long-running agents
+
+                  - `:"claude-sonnet-5-6"`
+
+                    Efficient model for coding and agents
+
                   - `:"claude-fable-5-2"`
 
                     Built for the most ambitious work in coding, enterprise workflows, and the sciences
@@ -74693,7 +74977,7 @@ puts(beta_message_tokens_count)
 
       - `:drop_block`
 
-  - `display_: optional :summarized | :omitted | :updates | nil`
+  - `display_: optional :summarized | :omitted | :updates | :titles | nil`
 
     Controls how thinking content appears in the response. When set to `summarized`, thinking is returned normally. When set to `omitted`, thinking content is redacted but a signature is returned for multi-turn continuity. The default depends on the model; see [Controlling thinking display](https://platform.claude.com/docs/en/build-with-claude/thinking?sdk_languages=ruby#controlling-thinking-display).
 
@@ -74702,6 +74986,8 @@ puts(beta_message_tokens_count)
     - `:omitted`
 
     - `:updates`
+
+    - `:titles`
 
 ### Beta Thinking Config Between Tools
 
@@ -74743,7 +75029,7 @@ puts(beta_message_tokens_count)
 
       - `:drop_block`
 
-  - `display_: optional :summarized | :omitted | :updates | nil`
+  - `display_: optional :summarized | :omitted | :updates | :titles | nil`
 
     Controls how thinking content appears in the response. When set to `summarized`, thinking is returned normally. When set to `omitted`, thinking content is redacted but a signature is returned for multi-turn continuity. The default depends on the model; see [Controlling thinking display](https://platform.claude.com/docs/en/build-with-claude/thinking?sdk_languages=ruby#controlling-thinking-display).
 
@@ -74752,6 +75038,8 @@ puts(beta_message_tokens_count)
     - `:omitted`
 
     - `:updates`
+
+    - `:titles`
 
 ### Beta Thinking Config Param
 
@@ -74789,7 +75077,7 @@ puts(beta_message_tokens_count)
 
         - `:drop_block`
 
-    - `display_: optional :summarized | :omitted | :updates | nil`
+    - `display_: optional :summarized | :omitted | :updates | :titles | nil`
 
       Controls how thinking content appears in the response. When set to `summarized`, thinking is returned normally. When set to `omitted`, thinking content is redacted but a signature is returned for multi-turn continuity. The default depends on the model; see [Controlling thinking display](https://platform.claude.com/docs/en/build-with-claude/thinking?sdk_languages=ruby#controlling-thinking-display).
 
@@ -74798,6 +75086,8 @@ puts(beta_message_tokens_count)
       - `:omitted`
 
       - `:updates`
+
+      - `:titles`
 
   - `class BetaThinkingConfigDisabled`
 
@@ -74815,7 +75105,7 @@ puts(beta_message_tokens_count)
 
       Controls for block binding: what happens when a thinking block this request sends back fails the conversation check. `null`, absent or an empty object means every default.
 
-    - `display_: optional :summarized | :omitted | :updates | nil`
+    - `display_: optional :summarized | :omitted | :updates | :titles | nil`
 
       Controls how thinking content appears in the response. When set to `summarized`, thinking is returned normally. When set to `omitted`, thinking content is redacted but a signature is returned for multi-turn continuity. The default depends on the model; see [Controlling thinking display](https://platform.claude.com/docs/en/build-with-claude/thinking?sdk_languages=ruby#controlling-thinking-display).
 
@@ -74824,6 +75114,8 @@ puts(beta_message_tokens_count)
       - `:omitted`
 
       - `:updates`
+
+      - `:titles`
 
 ### Beta Thinking Delta
 
@@ -76959,6 +77251,14 @@ puts(beta_message_tokens_count)
 
         See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
 
+        - `:"claude-opus-5-6"`
+
+          Powerful intelligence for coding, knowledge work, and long-running agents
+
+        - `:"claude-sonnet-5-6"`
+
+          Efficient model for coding and agents
+
         - `:"claude-fable-5-2"`
 
           Built for the most ambitious work in coding, enterprise workflows, and the sciences
@@ -79015,6 +79315,14 @@ puts(beta_message_tokens_count)
         The model that will complete your prompt.
 
         See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
+
+        - `:"claude-opus-5-6"`
+
+          Powerful intelligence for coding, knowledge work, and long-running agents
+
+        - `:"claude-sonnet-5-6"`
+
+          Efficient model for coding and agents
 
         - `:"claude-fable-5-2"`
 
@@ -82457,6 +82765,14 @@ puts(beta_message_tokens_count)
 
       See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
 
+      - `:"claude-opus-5-6"`
+
+        Powerful intelligence for coding, knowledge work, and long-running agents
+
+      - `:"claude-sonnet-5-6"`
+
+        Efficient model for coding and agents
+
       - `:"claude-fable-5-2"`
 
         Built for the most ambitious work in coding, enterprise workflows, and the sciences
@@ -84615,6 +84931,14 @@ puts(beta_message_tokens_count)
         The model that will complete your prompt.
 
         See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
+
+        - `:"claude-opus-5-6"`
+
+          Powerful intelligence for coding, knowledge work, and long-running agents
+
+        - `:"claude-sonnet-5-6"`
+
+          Efficient model for coding and agents
 
         - `:"claude-fable-5-2"`
 
@@ -87847,6 +88171,14 @@ puts(beta_message_tokens_count)
                       The model that will complete your prompt.
 
                       See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
+
+                      - `:"claude-opus-5-6"`
+
+                        Powerful intelligence for coding, knowledge work, and long-running agents
+
+                      - `:"claude-sonnet-5-6"`
+
+                        Efficient model for coding and agents
 
                       - `:"claude-fable-5-2"`
 
@@ -93627,6 +93959,14 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
                             See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
 
+                            - `:"claude-opus-5-6"`
+
+                              Powerful intelligence for coding, knowledge work, and long-running agents
+
+                            - `:"claude-sonnet-5-6"`
+
+                              Efficient model for coding and agents
+
                             - `:"claude-fable-5-2"`
 
                               Built for the most ambitious work in coding, enterprise workflows, and the sciences
@@ -94478,7 +94818,7 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
                 - `:drop_block`
 
-            - `display_: optional :summarized | :omitted | :updates | nil`
+            - `display_: optional :summarized | :omitted | :updates | :titles | nil`
 
               Controls how thinking content appears in the response. When set to `summarized`, thinking is returned normally. When set to `omitted`, thinking content is redacted but a signature is returned for multi-turn continuity. The default depends on the model; see [Controlling thinking display](https://platform.claude.com/docs/en/build-with-claude/thinking?sdk_languages=ruby#controlling-thinking-display).
 
@@ -94487,6 +94827,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
               - `:omitted`
 
               - `:updates`
+
+              - `:titles`
 
           - `class BetaThinkingConfigDisabled`
 
@@ -94504,7 +94846,7 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
               Controls for block binding: what happens when a thinking block this request sends back fails the conversation check. `null`, absent or an empty object means every default.
 
-            - `display_: optional :summarized | :omitted | :updates | nil`
+            - `display_: optional :summarized | :omitted | :updates | :titles | nil`
 
               Controls how thinking content appears in the response. When set to `summarized`, thinking is returned normally. When set to `omitted`, thinking content is redacted but a signature is returned for multi-turn continuity. The default depends on the model; see [Controlling thinking display](https://platform.claude.com/docs/en/build-with-claude/thinking?sdk_languages=ruby#controlling-thinking-display).
 
@@ -94513,6 +94855,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
               - `:omitted`
 
               - `:updates`
+
+              - `:titles`
 
       - `:default`
 
@@ -94982,6 +95326,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
   - `:"platform-efs-attestation-2026-11-05"`
 
+  - `:"thinking-display-titles-2026-12-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
 - `user_profile_id: optional String` (header parameter)
@@ -95296,6 +95642,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
   - `:"platform-efs-attestation-2026-11-05"`
 
+  - `:"thinking-display-titles-2026-12-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
 - `workspace_id: optional String` (header parameter)
@@ -95591,6 +95939,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
   - `:"platform-efs-attestation-2026-11-05"`
 
+  - `:"thinking-display-titles-2026-12-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
 - `workspace_id: optional String` (header parameter)
@@ -95883,6 +96233,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
   - `:"platform-efs-attestation-2026-11-05"`
 
+  - `:"thinking-display-titles-2026-12-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
 - `workspace_id: optional String` (header parameter)
@@ -96168,6 +96520,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
   - `:"platform-efs-attestation-2026-11-05"`
 
+  - `:"thinking-display-titles-2026-12-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
 - `workspace_id: optional String` (header parameter)
@@ -96361,6 +96715,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
   - `:"mcp-client-2026-11-21"`
 
   - `:"platform-efs-attestation-2026-11-05"`
+
+  - `:"thinking-display-titles-2026-12-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 
@@ -99044,6 +99400,14 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
                           See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
 
+                          - `:"claude-opus-5-6"`
+
+                            Powerful intelligence for coding, knowledge work, and long-running agents
+
+                          - `:"claude-sonnet-5-6"`
+
+                            Efficient model for coding and agents
+
                           - `:"claude-fable-5-2"`
 
                             Built for the most ambitious work in coding, enterprise workflows, and the sciences
@@ -99667,19 +100031,20 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
         - `stop_reason: BetaStopReason | nil`
 
-          The reason that we stopped.
+          The reason the response stopped.
 
-          This may be one the following values:
+          Possible values:
 
-          * `"end_turn"`: the model reached a natural stopping point
-          * `"max_tokens"`: we exceeded the requested `max_tokens` or the model's maximum
-          * `"stop_sequence"`: one of your provided custom `stop_sequences` was generated
-          * `"tool_use"`: the model invoked one or more tools
-          * `"pause_turn"`: we paused a long-running turn. You may provide the response back as-is in a subsequent request to let the model continue.
-          * `"refusal"`: when streaming classifiers intervene to handle potential policy violations
-          * `"model_context_window_exceeded"`: we exceeded the model's context window
+          * `"end_turn"`: The model reached a natural stopping point.
+          * `"max_tokens"`: The response reached your `max_tokens` limit or the model's maximum.
+          * `"stop_sequence"`: The model generated one of your `stop_sequences`.
+          * `"tool_use"`: The model called one or more tools.
+          * `"pause_turn"`: The API paused a long-running turn. To continue, send the response back as-is in another request.
+          * `"refusal"`: Streaming classifiers intervened to handle a possible policy violation.
+          * `"model_context_window_exceeded"`: The model reached its context window limit.
+          * `"schema_enforcement_failed"`: The model's output didn't match the schema of your output format or strict tool. Discard the response, and don't run its tool calls.
 
-          In non-streaming mode this value is always non-null. In streaming mode, it is null in the `message_start` event and non-null otherwise.
+          This value is null only in the `message_start` event of a streaming response.
 
           - `:end_turn`
 
@@ -99696,6 +100061,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
           - `:refusal`
 
           - `:model_context_window_exceeded`
+
+          - `:schema_enforcement_failed`
 
         - `stop_sequence: String | nil`
 

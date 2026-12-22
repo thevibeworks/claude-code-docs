@@ -46,7 +46,7 @@ inference:
   region: us-east-1
   #model_id_prefix: global.anthropic.
   #model_id_overrides:
-  #  claude-opus-5-5: us.anthropic.claude-opus-5-5
+  #  claude-opus-5-6: us.anthropic.claude-opus-5-6
 ```
 
 The server signs its calls with whatever the AWS SDK’s default credential chain finds on the host. That can be a task role or a pod identity. On a workstation, it can be `AWS_PROFILE` or `AWS_ACCESS_KEY_ID`.
@@ -81,7 +81,7 @@ inference:
   foundry:
     resource: my-resource
   #model_id_overrides:
-  #  claude-opus-5-5: team-a-opus
+  #  claude-opus-5-6: team-a-opus
 ```
 
 `resource` is the name of your Foundry resource, the first part of its hostname: `<resource>.services.ai.azure.com`.
@@ -102,9 +102,21 @@ Your cloud account can have a model under a different ID from the one that the s
 First check which requests your gateway accepts:
 
 * **The same requests as the Claude API, with one long-lived credential:** Keep the default provider. Set `ANTHROPIC_BASE_URL` to the gateway’s address, and set `ANTHROPIC_API_KEY` or `ANTHROPIC_AUTH_TOKEN` to the credential that the gateway expects.
+
+  * If you use `ANTHROPIC_AUTH_TOKEN`, remove `ANTHROPIC_API_KEY` in the same change. Otherwise, the server sends that key to the gateway instead. The key is in `.env` on Docker Compose. On Kubernetes, it’s in the `cma-server-upstream` Secret. If your server values file has `earlierNames: true`, find the Secret’s name in [Earlier object and command names](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade/special-cases#object-names).
+  * On Docker Compose, set these variables in `.env`, not in your shell. Your shell’s values override the ones in `.env`, so put `env -u ANTHROPIC_BASE_URL -u ANTHROPIC_API_KEY -u ANTHROPIC_AUTH_TOKEN` in front of each `docker compose` command.
+
 * **The same requests as the Claude API, but with short-lived tokens, a credential in another header, or its own model IDs:** Set `inference.provider` to `gateway` and `inference.gateway.format` to `anthropic-messages`.
+
 * **Amazon Bedrock’s InvokeModel format:** Set `inference.provider` to `gateway` and `inference.gateway.format` to `bedrock-invoke`.
+
 * **The `rawPredict` format of Claude Models on Google Cloud (Google managed):** Set `inference.provider` to `gateway` and `inference.gateway.format` to `vertex-raw-predict`.
+
+Before you restart your servers, configure your gateway to handle model calls as follows:
+
+* **Thinking:** In Claude API requests, forward the whole `anthropic-beta` header and the `thinking.block_binding` request field. They let models keep their [earlier thinking](https://platform.claude.com/docs/en/managed-agents/self-hosted/configuration-reference#earlier-thinking).
+* **Streaming:** Pass on streamed replies as they arrive, or [long replies can fail](https://platform.claude.com/docs/en/managed-agents/self-hosted/troubleshooting#long-replies-fail).
+* **Caching:** Add no [`cache_control` breakpoints](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) if you keep the default provider. Add at most one if you use the `gateway` provider. If your gateway adds more, some turns can fail.
 
 This sample sets `inference.provider` to `gateway` and `inference.gateway.format` to `bedrock-invoke` for a gateway that takes one long-lived key. Put the key in an environment variable and name the variable, never the value:
 
@@ -116,7 +128,7 @@ inference:
     format: bedrock-invoke
     # Quote every model_map value.
     model_map:
-      claude-opus-5-5: "us.anthropic.claude-opus-5-5"
+      claude-opus-5-6: "us.anthropic.claude-opus-5-6"
       claude-sonnet-5: "us.anthropic.claude-sonnet-5"
   credentials:
     supplier: env
@@ -147,11 +159,13 @@ inference:
     format: anthropic-messages
     # Quote every model_map value.
     model_map:
-      claude-opus-5-5: "corp-claude-opus"
+      claude-opus-5-6: "corp-claude-opus"
       claude-sonnet-5: "corp-claude-sonnet"
 ```
 
 Here, `url` is the whole URL of the gateway’s Messages route, with no `{model}`.
+
+To keep a model’s earlier thinking with this format, first check that your gateway forwards `anthropic-beta` and `thinking.block_binding`, or turns can fail. Then, set `inference.thinking_binding` to `true`.
 
 For `format: vertex-raw-predict`, replace the `gateway` block with this one:
 
@@ -162,7 +176,7 @@ inference:
     format: vertex-raw-predict
     # Quote every model_map value.
     model_map:
-      claude-opus-5-5: "claude-opus-5-5"
+      claude-opus-5-6: "claude-opus-5-6"
       claude-sonnet-5: "claude-sonnet-5"
 ```
 
@@ -189,9 +203,9 @@ inference:
 The server then gets each token in two steps. First, it calls an HTTP callback that you build. The callback returns an assertion, a signed statement that’s usually a JSON Web Token (JWT). Then the server exchanges the assertion at your OAuth token endpoint for the access token that it sends to the gateway.
 
 * `auth` is how the server authenticates to the callback. The sample uses a client certificate. To use a bearer token that the server reads from a file, set `auth: { type: bearer_file, token_file: /etc/callback/token }`.
-* `exchange` names your OAuth token endpoint. The server sends that endpoint only `grant_type` and the assertion, with no client ID or secret.
-* If your token endpoint needs more than that, leave out `exchange`. Have your callback get the access token itself and return it in the `assertion` field, which the server then sends to the gateway.
-* On Kubernetes, put the certificate files in a Secret, name it in the chart’s `server.extensionFiles.secretName`, and point `cert_file` and `key_file` at `/run/cma-server/extension-files/`.
+* `exchange` names your OAuth token endpoint. By default, the server sends that endpoint only `grant_type` and the assertion. If the endpoint requires more, add `client_id`, `scope`, `params`, or `auth` to `exchange`. For their values, see [Short-lived gateway tokens](https://platform.claude.com/docs/en/managed-agents/self-hosted/configuration-reference#short-lived-gateway-tokens).
+* If those fields aren’t enough, leave out `exchange`. Have your callback get the access token itself and return it in the `assertion` field, which the server then sends to the gateway.
+* On Kubernetes, put the certificate files and any client secret in a Secret and name it in the chart’s `server.extensionFiles.secretName`. Point `cert_file`, `key_file`, and `secret_file` at their paths under `/run/cma-server/extension-files/`.
 
 The server sends the callback a `POST` request with this body:
 

@@ -30,8 +30,9 @@ If your customers [apply to Anthropic directly](https://platform.claude.com/docs
 | Missing control | Fix |
 | ----- | ----- |
 | **Add user profile** | [Create the user profile with the API](https://platform.claude.com/docs/en/manage-claude/user-profiles/attribute-requests#create-a-profile-for-each-end-customer). |
+| **Configure** on the **Programs** page | [Check your access to EFS](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-set-up#anthropic-setup). |
 | **EFS eligible** | Check that you have the Organization Admin role and that your organization [accepted the EFS terms](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-set-up#sign-the-terms).<br />If both are true, ask your account team. |
-| **Encryption keys** | Check that you have the Organization Admin role, then follow [Wait for Anthropic’s setup](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-set-up#anthropic-setup). |
+| **Encryption keys** | Check that you have the Organization Admin role and that **Organization** is selected on the **Data retention** page.<br />If the control is still missing a day after you got [access to EFS](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-set-up#anthropic-setup), ask your account team or [contact support](https://support.claude.com/en/articles/9015913-how-to-get-support). |
 | **Eligibility list version** | The Console can’t record a list match.<br />For a customer you found on the list, [mark the customer with the API](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-onboard#mark-eligible). |
 | The version you matched against, under **Eligibility list version** | First, match the customer against the [newest eligibility list](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-manage-customers#check-for-new-versions). |
 | A download for the eligibility list | The Console has none.<br />[Download the list with the API](https://platform.claude.com/docs/en/manage-claude/user-profiles/check-eligibility#download-with-the-api). |
@@ -65,12 +66,18 @@ If you expected a status, these steps find the cause:
 
 ## A customer’s feature stays `inactive`
 
-If one of the [features that a customer’s approval covers](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-status-fields-and-events#programs-field), such as `storage`, stays `inactive`, check for these causes:
+A [feature that a customer’s approval covers](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-status-fields-and-events#programs-field), such as `storage`, can stay `inactive`. Check whether you marked the customer while you had only the zero data retention (ZDR) terms. That mark leaves `storage` set to `inactive`, and the status can stay `pending`.
 
-| Cause | Fix |
-| ----- | ----- |
-| A mark made under the zero data retention (ZDR) terms | If you marked the customer while you had only the ZDR terms, the status can stay `pending` and `storage` stays `inactive`.<br />To move them to EFS, wait for [Anthropic’s setup](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-set-up#anthropic-setup), stop their ZDR requests, [remove the mark](https://platform.claude.com/docs/en/manage-claude/user-profiles/check-eligibility#remove-a-mark), and [mark the customer again](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-onboard#mark-eligible). |
-| Any other cause | Ask your account team. |
+To move that customer to EFS, follow these steps:
+
+1. Finish [setting up your organization](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-set-up), including the EFS terms.
+2. Have your account team confirm that you can mark this customer for EFS. Wait for the answer, because the next steps end the customer’s ZDR.
+3. Move the customer’s ZDR requests to [30-day retention](https://platform.claude.com/docs/en/manage-claude/user-profiles/check-eligibility#separate-eligible-traffic) or pause them.
+4. [Remove the mark](https://platform.claude.com/docs/en/manage-claude/user-profiles/check-eligibility#remove-a-mark).
+5. [Mark the customer again](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-onboard#mark-eligible).
+6. [Check their status](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-onboard#check-status). Wait for Anthropic to approve the user profile before you move their requests to a workspace with EFS on.
+
+For any other cause, ask your account team. If you don’t have one, contact the [Anthropic sales team](https://claude.com/contact-sales).
 
 ## A bucket’s activation is refused after you deleted the customer’s user profile
 

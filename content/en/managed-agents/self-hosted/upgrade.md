@@ -63,7 +63,7 @@ Before the maintenance window, extract the new release and give it a copy of you
        sh "$releases/<archive>/compose/keep-names.sh" && cp .env compose.config.yaml "$releases/<archive>/compose/"
        ```
 
-       The `keep-names.sh` script records your database and volume names in `.env` so that the new stack finds your data. If a command fails, fix the cause and rerun them all before you edit the new files. A rerun overwrites those files.
+       The `keep-names.sh` script records your database and volume names in `.env` so that the new stack finds your data. If a command fails, [resolve the error](https://platform.claude.com/docs/en/managed-agents/self-hosted/troubleshooting#prepare-fails) before you edit the new files.
 
     5. If you use agent identity or a separate database role for migrations, follow [Customized deployments](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade/special-cases#customized-deployments).
 
@@ -138,6 +138,8 @@ The remaining changes depend on your setup:
 | Plans to keep skills in a bucket with `skills.store` | Wait until you’re sure that you’ll keep 0.20.0. After your servers run with it, 0.18.0 and earlier don’t start on your database. |
 | Kubernetes with an egress gateway whose certificate authority isn’t self-signed | If a tool such as cert-manager writes the certificate, remove that certificate from the tool permanently. After step 3 of [Stop running work](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade#run-the-upgrade), [renew the certificate](https://platform.claude.com/docs/en/managed-agents/self-hosted/agent-identity#renew-the-certificate), which creates a self-signed authority. Otherwise, the egress gateway doesn’t start. |
 | Kubernetes with a quota or policy that caps memory | Allow 6 GiB for each server, or it doesn’t start. To keep the old limits on memory and session size instead, set `server.resources.limits.memory` to `4Gi`. |
+| A Google Kubernetes Engine (GKE) cluster or sandbox chart that [still uses `v1alpha1`](https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes#choose-your-path) | [Hold cluster upgrades](https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes#hold-upgrades), which can break sandboxes, and rehearse the steps for your GKE version. On 1.36.3-gke.1767000 or later, you run them in step 3 of [Start the new release](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade#start-the-new-release). On an earlier version, see [when to move to `v1beta1`](https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes#move-to-v1beta1). |
+| GKE 1.36.3-gke.1767000 or later | Use either Helm 3 or Helm 4.1.1 or later. The sandbox chart can refuse Helm 4.0.0 through 4.1.0. |
 
 If you run 0.18.0 or any later release, skip to [Stop running work](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade#run-the-upgrade).
 
@@ -173,6 +175,7 @@ The remaining changes depend on your setup:
 | A connection pooler or connection strings that you wrote | [Check your connection strings](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade/special-cases#database-connections) for forms that stop the migration or your server. |
 | A model gateway, proxy, or inference provider that refuses compaction requests | Under `compaction.summary_triggers`, list each model ID with a token count that’s 60% of its context window. Otherwise, long sessions fail. |
 | Kubernetes with `egress.gateway.internalCIDRs` | Delete IPv6 entries, which the chart refuses. Check that the egress gateway reaches the Kubernetes API, DNS, and your server without that list. |
+| Kubernetes with the egress gateway | Set `egress.gateway.resources.limits.memory` to `1Gi` if you pass `--reuse-values` or if your sandbox values file has a lower limit. With less, the egress gateway can run out of memory and cut off your sandboxes. |
 | Docker Compose with a dotless hostname, such as `proxy`, in an `issuer_url`, a vault credential, or a URL that an existing session uses | The name stops resolving. Keep it, because tokens and credentials depend on it. In `docker-compose.yml`, map it to its address under `extra_hosts` for `cma-server`. Do the same for any `cma-egress` service. |
 | Docker Compose with any other dotless name for an outside host | Use the fully qualified name. |
 
@@ -195,14 +198,15 @@ The remaining changes depend on your setup:
 | If you have | What to do |
 | ----- | ----- |
 | A session with hundreds of megabytes of events (10,000 turns take about 140 MB) | Raise `limits.max_event_read_bytes` past that size and add server memory, or the session can end permanently. |
+| Agents that use MCP servers | Set `mcp.max_result_bytes` to `102400` to keep the old 100 KiB limit on a stored result. After a rollback, a larger result can end its session permanently. Remove the setting when you’re sure that you’ll keep 0.20.0 and your servers have enough memory for results of up to 8 MiB. |
+| Agents that use fast mode either with Claude Opus 4.8 or with any model on Amazon Bedrock, Microsoft Foundry, or a `bedrock-invoke` model gateway | Update them to meet the [requirements for fast mode](https://platform.claude.com/docs/en/managed-agents/self-hosted/inference-provider/feature-support#fast-mode). Otherwise, existing agents run at standard speed with no error, and you can’t save one or override a session’s model with fast mode. |
 | A proxy, a firewall with path rules, or a model gateway | Follow [Proxies, firewalls, and model gateways](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade/special-cases#proxies) before you upgrade or change a proxy. Otherwise, requests can fail, and sessions can lose files. |
 | An `@` after the host in your server’s `ANTHROPIC_BASE_URL`, AWS endpoint, or credential profile’s `base_url` | Write it as `%40`, or your server doesn’t start. |
 | An `@` after the host in an `issuer_url` | Get an address without one from your identity provider, or your server doesn’t start. |
 | `claude-opus-4-6` or `claude-opus-4-7` through a model gateway or Amazon Bedrock | If requests for 128,000 output tokens are refused or throttled there, set `max_tokens: 64000` for those models under `models.settings`. |
-| Google Kubernetes Engine (GKE) | Hold cluster upgrades with a maintenance exclusion, because GKE 1.36.3-gke.1767000 and later can break sandboxes. After this upgrade, follow the GKE steps in the [documentation in the new archive](https://platform.claude.com/docs/en/managed-agents/self-hosted#where-to-start). |
-| Kubernetes with `egress.mode: gateway` | Keep node-level DNS, such as NodeLocal DNSCache, off sandbox nodes. Sandboxes that can reach it don’t start. |
+| Kubernetes with `egress.mode` set to `closed` or `gateway` | [Run the startup checks yourself](https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes#test-an-address) and close any open route. Sandboxes don’t start if they can reach the internet over IPv6 or reach node-level DNS, such as NodeLocal DNSCache. |
 | Kubernetes with images preloaded on nodes | Set `image.pullPolicy` to `IfNotPresent` in every sandbox values file, or sandboxes don’t start. |
-| Docker Compose | Leave disk space for each session’s `/workspace`, which stays for up to 7 idle days. To shorten that, set `CMA_SANDBOX_WORKSPACE_KEEP` in `.env` to a value such as `3d`. |
+| Docker Compose | Leave disk space for each session’s `/workspace`, which usually stays for 7 idle days. To shorten that, set `CMA_SANDBOX_WORKSPACE_KEEP` in `.env` to a value such as `3d`. |
 
 If you run 0.16.0, skip to [Stop running work](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade#run-the-upgrade).
 
@@ -350,7 +354,9 @@ The new release migrates the database and then starts your server.
        helm upgrade cma-server kubernetes/server/chart --namespace cma-server -f cma-server-values.yaml --wait
        ```
 
-    3. After that command succeeds, upgrade the sandbox chart, which starts the dispatcher again. For each environment, run this command with its Helm release name, namespace, and sandbox values file:
+    3. After that command succeeds, upgrade the sandbox chart, which starts the dispatcher again.
+
+       On GKE 1.36.3-gke.1767000 or later with sandboxes on the `v1alpha1` API, follow the [steps for your GKE version](https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes#choose-your-path). On any other cluster, run this command for each environment with its Helm release name, namespace, and sandbox values file:
 
        ```bash
        helm upgrade cma kubernetes/chart --namespace cma -f cma-values.yaml --wait

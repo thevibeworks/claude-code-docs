@@ -62,15 +62,16 @@ Each setting has a key in the [settings file](https://platform.claude.com/docs/e
 * **Lists:** A list is a YAML list in the file, and a comma-separated string in a variable.
 * **Durations:** A duration is a number with a unit, such as `30s`, `5m`, or `1h`.
 * **Integers:** An integer is plain digits, with no sign, leading zero, or underscore.
+* **Text:** In the file, quote text that looks like a number or boolean, such as `"0123"`. Otherwise, the server might not start, or Helm might change the value with no error.
 
-At startup, the server logs the settings that you set and most defaults, each with where its value came from, such as `server.addr=0.0.0.0:8400 (file)`. It logs `***` in place of a secret, except a server API key that it generated itself.
+At startup, the server logs the settings that you set and most defaults, each with where its value came from, such as `server.addr=0.0.0.0:8400 (file)`. It logs `***` in place of a secret.
 
 ## Server and logging
 
 | Setting<br />Environment variable | Default | Description |
 | ----- | ----- | ----- |
 | `server.addr`<br />`CMA_SERVER__ADDR` | `127.0.0.1:8400` | The address that the server listens on. |
-| `server.api_key`<br />`CMA_SERVER__API_KEY` | None | The [server API key](https://platform.claude.com/docs/en/managed-agents/self-hosted#the-three-credentials). Required with `store.backend: postgres`, unless `auth.refuse_server_api_key` is `true`. With `memory`, the server generates a key if you set none, and logs it at startup. |
+| `server.api_key`<br />`CMA_SERVER__API_KEY` | None | The [server API key](https://platform.claude.com/docs/en/managed-agents/self-hosted#the-three-credentials). Required with `store.backend: postgres`, unless `auth.refuse_server_api_key` is `true`. With `memory`, if you set no key, the server generates one, saves it in a file, and logs the file’s path. |
 | `server.id_marker`<br />`CMA_SERVER__ID_MARKER` | `local` | What follows the prefix in each ID that the server creates. `local` gives `sesn_local_01…`, and `none` gives `sesn_01…`, as on the hosted service. |
 | `server.shutdown_delay`<br />`CMA_SERVER__SHUTDOWN_DELAY` | `0s` | How long the server keeps serving after a stop signal, while its readiness probe answers `not_ready`. The maximum is `5m`. |
 | `server.max_connections`<br />`CMA_SERVER__MAX_CONNECTIONS` | `0` | The most connections that the server holds open at once on `server.addr`. `0` means no limit. At the limit, a new connection waits until another closes or its client gives up. Event streams, worker polls, and health probes all count. On Kubernetes, the kubelet restarts a pod whose probes wait too long. |
@@ -87,15 +88,27 @@ Every setting in this table except `store.backend` applies only with `store.back
 | Setting<br />Environment variable | Default | Description |
 | ----- | ----- | ----- |
 | `store.backend`<br />`CMA_STORE__BACKEND` | `memory` | Where the server keeps its data. The values are `memory`, which a restart erases, and `postgres`. |
-| `store.database_url`<br />`CMA_STORE__DATABASE_URL` | None | The PostgreSQL connection string. Required with `postgres`. |
+| `store.database_url`<br />`CMA_STORE__DATABASE_URL` | None | The PostgreSQL connection string. Required with `postgres`. If you write your own, follow the [connection string rules](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade/special-cases#database-connections). |
 | `store.control_database_url`<br />`CMA_STORE__CONTROL_DATABASE_URL` | The value of `store.database_url` | The connection string for the server’s own upkeep connections, such as its heartbeat. |
 | `store.listen_database_url`<br />`CMA_STORE__LISTEN_DATABASE_URL` | The value of `store.database_url` | The connection string for the one connection on which the server listens for notifications. A connection pooler in transaction mode can’t carry that connection. |
 | `store.migrate_database_url`<br />`CMA_STORE__MIGRATE_DATABASE_URL` | The value of `store.database_url` | The connection string that the server’s `migrate` command uses. A connection pooler in transaction mode can’t carry that connection. |
+| `store.migrate_grant_to`<br />`CMA_STORE__MIGRATE_GRANT_TO` | None | The database role that your servers use if a different role runs `migrate`. Each migration grants your servers’ role the privileges that it needs. On Kubernetes, set the chart’s `migrate.grantTo` instead. |
 | `store.pool_max_conns`<br />`CMA_STORE__POOL_MAX_CONNS` | `24` | The most database connections that one server’s pool opens. The minimum is `4`. |
 | `store.event_poll_interval`<br />`CMA_STORE__EVENT_POLL_INTERVAL` | `25ms` | How often each server asks the database for the latest events in the sessions that its clients are streaming. An event that another server recorded waits at most about this long to reach the stream. |
 | `store.credentials_encryption_key`<br />`CMA_STORE__CREDENTIALS_ENCRYPTION_KEY`<br />Environment only | None | The key that encrypts stored credentials in the database, as 32 random bytes in base64. The Docker Compose and Kubernetes installs set it. The server doesn’t start without it, unless `store.allow_unencrypted_credentials` is `true`. |
-| `store.allow_unencrypted_credentials`<br />`CMA_STORE__ALLOW_UNENCRYPTED_CREDENTIALS` | `false` | Whether the server can start without `store.credentials_encryption_key`. Without the key, it stores credentials in the database in plain text. `true` has no effect if `git.allowed_hostnames` lists a host, or if you install with Docker Compose or the server Helm chart. |
+| `store.allow_unencrypted_credentials`<br />`CMA_STORE__ALLOW_UNENCRYPTED_CREDENTIALS` | `false` | Whether the server can start without `store.credentials_encryption_key`. Without the key, it stores credentials in the database in plain text. Some deployments [always need the key](https://platform.claude.com/docs/en/managed-agents/self-hosted/configuration-reference#encryption-key). |
 | `store.credentials_encryption_keys_retiring`<br />`CMA_STORE__CREDENTIALS_ENCRYPTION_KEYS_RETIRING`<br />Environment only | None | Earlier encryption keys that the server can still decrypt with during a key rotation. This setting needs `store.credentials_encryption_key`. |
+
+### Encryption key
+
+If you lose or overwrite your only copy of the encryption key, you lose the credentials that it encrypted. Even with `store.allow_unencrypted_credentials`, you need a key in these cases:
+
+* The database has ever had one.
+* You use Docker Compose.
+* You set `git.allowed_hostnames`.
+* You store [OAuth credentials](https://platform.claude.com/docs/en/managed-agents/self-hosted/mcp-servers#oauth) without a secret manager.
+
+On Kubernetes, the Secret that holds your server’s keys must have a `CMA_STORE__CREDENTIALS_ENCRYPTION_KEY` entry, even an empty one.
 
 ## Inference provider
 
@@ -104,9 +117,39 @@ To set up a provider, see [Inference provider](https://platform.claude.com/docs/
 | Setting<br />Environment variable | Default | Description |
 | ----- | ----- | ----- |
 | `inference.provider`<br />`CMA_INFERENCE__PROVIDER` | `anthropic` | Where the server sends model calls. The values are `anthropic`, `bedrock`, `vertex`, `foundry`, and `gateway`. |
-| `inference.headers`<br />File only | None | Request headers that the server adds to every model call, as a map of header name to value. Quote every value. The server refuses to start on an unquoted value that YAML doesn’t read as text, such as `true` or `0042`. With `gateway`, a value can also be `{ from: request_id }` or `{ from: session_id }`. |
+| `inference.headers`<br />File only | None | Request headers that the server adds to every model call, as a map of header name to value. Quote every fixed value. The server refuses to start on an unquoted value that YAML doesn’t read as text, such as `true` or `0042`. A value can also [identify the call or its session](https://platform.claude.com/docs/en/managed-agents/self-hosted/configuration-reference#request-headers). |
 | `inference.model_fallback`<br />`CMA_INFERENCE__MODEL_FALLBACK` | `true` | `anthropic` only. Whether model calls ask for [server-side fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback). Those calls carry a `fallbacks` field and the header `anthropic-beta: server-side-fallback-2026-07-01`. A proxy that you name in `ANTHROPIC_BASE_URL` might reject the field or the header. If it answers with a `400` or a `422`, the server sends the call again without them. |
 | `inference.metadata.user_id`<br />`CMA_INFERENCE__METADATA__USER_ID` | None | `anthropic` and `foundry` only, or `gateway` with `format: anthropic-messages`. One identifier that the server sends as `metadata.user_id` with every model call. The startup log prints it. Without this setting, the server sends the label `cma-server`. You can’t turn `metadata.user_id` off. If the provider or a proxy rejects it, every model call fails. See [What leaves your network](https://platform.claude.com/docs/en/managed-agents/self-hosted-data-and-access#what-leaves-your-network). |
+
+### Request headers
+
+To meter usage by agent or person, write a value in `inference.headers` as `{ from: <source> }`. The sources include the following:
+
+| Source | Value |
+| ----- | ----- |
+| `request_id` | The ID of the model call |
+| `session_id` | The ID of the session |
+| `agent_id` | The ID of the session’s agent, even on a subagent’s calls |
+| `environment_id` | The ID of the session’s environment |
+| `creator_subject` | The single sign-on subject of the session’s creator (`server` for the server API key) |
+| `creator_issuer` | The `issuer_url` of the creator’s identity provider (`cma` for the server API key) |
+
+The two creator sources are for metering at your own model gateway, not for granting access. The server omits them from calls to an inference provider’s own hostname. A subject can be an email address, so have your model gateway remove both headers before it forwards a call.
+
+### Earlier thinking
+
+The server can send a model’s earlier thinking back with each call so that the model [keeps its reasoning](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks#outcomes).
+
+| Setting<br />Environment variable | Default | Description |
+| ----- | ----- | ----- |
+| `inference.thinking_binding`<br />`CMA_INFERENCE__THINKING_BINDING` | `true` (`false` with `gateway`) | `anthropic` and `bedrock` only, or `gateway` with `format: anthropic-messages`. Whether the server sends the `thinking.block_binding` field and the `thinking-binding-controls-2026-08-01` beta. |
+
+Where the setting is off or unavailable, [models that omit thinking text by default](https://platform.claude.com/docs/en/build-with-claude/thinking/reference/configuration#display-defaults-by-model) lose their earlier reasoning with no error.
+
+Change the default in these cases:
+
+* **Your model gateway [forwards the field and the beta](https://platform.claude.com/docs/en/managed-agents/self-hosted/inference-provider#model-gateway):** Turn the setting on for the `gateway` provider.
+* **Turns fail because your provider or model gateway refuses the field or the beta:** Turn the setting off. Some refusals don’t fail the turn, because the server resends the call without the field and the beta.
 
 ### Cloud providers
 
@@ -153,6 +196,11 @@ These settings apply only with `inference.credentials.supplier: oauth_exchange`.
 | `inference.credentials.assertion.forward_metadata`<br />`CMA_INFERENCE__CREDENTIALS__ASSERTION__FORWARD_METADATA` | None | The session metadata keys whose values the server sends to the callback. They arrive as `session.metadata` in the request body. The values are whatever the API caller wrote, so check them against your own records. |
 | `inference.credentials.exchange.token_url`<br />`CMA_INFERENCE__CREDENTIALS__EXCHANGE__TOKEN_URL` | None | Required for an exchange. The OAuth token endpoint where the server exchanges the assertion for a token. |
 | `inference.credentials.exchange.grant_type`<br />`CMA_INFERENCE__CREDENTIALS__EXCHANGE__GRANT_TYPE` | None | Required for an exchange. The `grant_type` that the server sends, such as `urn:ietf:params:oauth:grant-type:jwt-bearer`. |
+| `inference.credentials.exchange.client_id`<br />`CMA_INFERENCE__CREDENTIALS__EXCHANGE__CLIENT_ID` | None | Required with `exchange.auth`. The server’s OAuth client ID. |
+| `inference.credentials.exchange.scope`<br />`CMA_INFERENCE__CREDENTIALS__EXCHANGE__SCOPE` | None | The scopes that the server requests, separated by spaces. |
+| `inference.credentials.exchange.params`<br />File only | None | Up to 16 extra request parameters, as a map of parameter name to value. |
+| `inference.credentials.exchange.auth.type`<br />`CMA_INFERENCE__CREDENTIALS__EXCHANGE__AUTH__TYPE` | None | How the server authenticates to the token endpoint. For a client secret, use `client_secret_basic` or `client_secret_post`. |
+| `inference.credentials.exchange.auth.secret_file`<br />`CMA_INFERENCE__CREDENTIALS__EXCHANGE__AUTH__SECRET_FILE` | None | Required with `client_secret_basic` or `client_secret_post`. The path of a file that holds the client secret. |
 | `inference.credentials.exchange.encoding`<br />`CMA_INFERENCE__CREDENTIALS__EXCHANGE__ENCODING` | `form` | How the server encodes the exchange request, `form` or `multipart`. |
 | `inference.credentials.exchange.expiry`<br />`CMA_INFERENCE__CREDENTIALS__EXCHANGE__EXPIRY` | `expires_in` | Where the server reads the token’s lifetime. `expires_in` means the earlier of the response’s `expires_in` and the token’s `exp` claim. `jwt_exp` means the `exp` claim alone. |
 | `inference.credentials.exchange.headers`<br />File only | None | Extra request headers for the token endpoint, as a map of header name to value. Quote every value, as for `inference.headers`. |
@@ -175,7 +223,7 @@ Each entry of `auth.issuers` takes these fields:
 | ----- | ----- | ----- |
 | `name` | None | Required. A label for the issuer in log lines. The server also records it as part of the creator of each resource. |
 | `issuer_url` | None | Required. The issuer’s URL, exactly as in the `iss` claim of its tokens. The server fetches signing keys from this host and from the `jwks_uri` host that the issuer’s discovery document names. If your network limits outbound connections, admit both hosts. |
-| `audiences` | None | Required. The values that a token’s `aud` claim can carry. If applications forward tokens that they already hold, list each application’s client ID. |
+| `audiences` | None | Required. The values that a token’s `aud` claim can carry. To accept tokens that an application already holds, list its client ID. Do this only if its tokens go nowhere else, because the server accepts them from anyone who holds one. |
 | `roles` | None | A list of `group` and `role` pairs. A group matches exactly, or as a pattern in which `*` stands for any run of characters and `?` for one character. A role is `admin`, `developer`, or `user`. The highest matching role wins. Set `roles`, `default_role`, or both. |
 | `default_role` | None | The role of a caller whose groups match no `roles` entry. Set it only if everyone who can get a token for this audience should have access. |
 | `subject_claim` | `sub` | The claim that identifies the caller. A name that starts with `/` is a JSON Pointer into nested claims. |
@@ -252,7 +300,7 @@ To allow an MCP server, see [MCP servers for self-hosted Claude Managed Agents](
 
 | Setting<br />Environment variable | Default | Description |
 | ----- | ----- | ----- |
-| `mcp.allowed_hostnames`<br />`CMA_MCP__ALLOWED_HOSTNAMES` | None | The exact hostnames of the MCP servers that the server can connect to. Without it, the server connects to none. |
+| `mcp.allowed_hostnames`<br />`CMA_MCP__ALLOWED_HOSTNAMES` | None | The exact hostnames of the MCP servers that the server can connect to. Without it, the server connects to none. List a host either alone, which allows every port, or as one `host:port` entry for each port. The server doesn’t start if you list a host both ways. |
 | `mcp.private_hostnames`<br />File only | None | The hostnames from `mcp.allowed_hostnames` that can resolve to a private address. |
 | `mcp.max_result_bytes`<br />`CMA_MCP__MAX_RESULT_BYTES` | `8388608` (8 MiB) | The most bytes of one MCP tool result that a session keeps. The server drops the rest. The minimum is `1024`. Even with a higher value, the server refuses a response over 8 MiB. |
 
@@ -345,12 +393,49 @@ To set up a file store, see [Files API for self-hosted Claude Managed Agents](ht
 | ----- | ----- | ----- |
 | `limits.max_active_sessions`<br />`CMA_LIMITS__MAX_ACTIVE_SESSIONS` | `64` | `store.backend: memory` only. The most sessions that run a turn at once. `0` means no limit. |
 | `limits.max_live_subagent_threads`<br />`CMA_LIMITS__MAX_LIVE_SUBAGENT_THREADS` | `25` | The most subagent threads that one session can hold at once. A thread counts until it’s archived or terminated, so an idle thread counts. At the limit, the agent can’t start another subagent. The minimum is `1`, and the maximum is `4000`. |
+| `limits.max_streams_per_session`<br />`CMA_LIMITS__MAX_STREAMS_PER_SESSION` | `64` | The most event streams that clients can have open on each server for one session and its threads. At the limit, opening another returns a `429` error. `0` means no limit. |
 | `scheduler.max_concurrent_turns`<br />`CMA_SCHEDULER__MAX_CONCURRENT_TURNS` | `128` | `store.backend: postgres` only. The most turns that one server runs at once. The minimum is `1`. The server keeps extra slots for subagent turns alone. Their number is a quarter of this value, and at least `4`. With the default, one server can run 128 turns plus 32 subagent turns. Workflow agents have a separate limit of the same size as this setting. |
 | `scheduler.claim_poll_interval`<br />`CMA_SCHEDULER__CLAIM_POLL_INTERVAL` | `1s` | `store.backend: postgres` only. How often a server with a free turn slot looks in the database for waiting work. The minimum is `50ms`. |
 | `scheduler.sandbox_claim`<br />`CMA_SCHEDULER__SANDBOX_CLAIM` | `immediate` | When a worker can start a session’s sandbox. `immediate` means as soon as the session is created, so the first tool call waits least. `tool_call` means at the session’s first tool call that needs the sandbox, so a session that makes none uses no sandbox. |
+| `limits.event_stream_idle_timeout`<br />`CMA_LIMITS__EVENT_STREAM_IDLE_TIMEOUT` | `10m` | How long a client’s event stream can go without an event before the server closes it. The value must be greater than zero. |
 | `limits.model_call_timeout`<br />`CMA_LIMITS__MODEL_CALL_TIMEOUT` | `20m` | How long one model call can run, retries included, before the server cancels it. |
 | `limits.stream_idle_timeout`<br />`CMA_LIMITS__STREAM_IDLE_TIMEOUT` | `5m` | How long a model call’s response can deliver nothing before the server gives up that attempt. |
 | `limits.mcp_call_timeout`<br />`CMA_LIMITS__MCP_CALL_TIMEOUT` | `4m` | How long one MCP tool call can run before the server gives it up. |
+
+### Session size
+
+Two limits can permanently end a very long or large session. If you change either one from its default, use at least 1 MiB.
+
+| Setting<br />Environment variable | Default | Description |
+| ----- | ----- | ----- |
+| `limits.max_event_read_bytes`<br />`CMA_LIMITS__MAX_EVENT_READ_BYTES` | `0` (based on memory) | The most bytes of one thread’s events that the server reads into memory. If a turn reads a larger thread, the session ends. |
+| `limits.max_model_request_bytes`<br />`CMA_LIMITS__MAX_MODEL_REQUEST_BYTES` | `67108864` (64 MiB) | The most bytes of messages that one model call can hold. If dropping images and PDFs and then summarizing doesn’t make the messages fit, the session ends. Raise this limit only for a model gateway that accepts larger calls. |
+
+By default, `limits.max_event_read_bytes` depends on the container’s memory limit. The startup log’s `event read limit` line shows the value in effect.
+
+Raising only the setting can make a server run out of memory. For longer sessions, raise the memory limit instead. A 6 GiB memory limit gives a read limit of 1 GiB, and 10 GiB gives 2 GiB.
+
+<Tabs>
+  <Tab title="Docker Compose">
+    By default, the `cma-server` container has no memory limit, which gives a read limit of 512 MiB. To raise the read limit:
+
+    1. In `docker-compose.yml`, give the `cma-server` service a memory limit of 6 GiB or more.
+
+    2. Wait for sessions to go idle and for their [sandboxes to stop](https://platform.claude.com/docs/en/managed-agents/self-hosted/sandbox-files#how-long-files-last), so that you don’t interrupt sessions or lose unsaved memories.
+
+    3. In a terminal with no `ANTHROPIC_`, `CMA_`, `SSL_CERT_`, or proxy variables set, run the following command. Use the same `COMPOSE_FILE` value or `-f` options that started the stack:
+
+       ```bash
+       docker compose up -d --force-recreate cma-server
+       ```
+
+    4. Check that `docker compose ps cma-server` shows `healthy`.
+  </Tab>
+
+  <Tab title="Kubernetes">
+    Raise the chart’s `server.resources.limits.memory` from its default of 6 GiB. If you set `server.goMemLimit`, raise that too. Then, [apply the change](https://platform.claude.com/docs/en/managed-agents/self-hosted/configuration-reference#apply-a-change-to-the-settings-file).
+  </Tab>
+</Tabs>
 
 ## Models and compaction
 
@@ -374,7 +459,26 @@ Each entry of `models.settings` changes a model in the catalog or adds one. For 
 | `effort_default` | The effort level of a session whose agent names none. It must be one of `effort_levels`. Required with `effort_supported: true` on a model with no built-in default. |
 | `thinking` | The thinking mode that the server requests, `enabled` or `adaptive`. |
 | `thinking_budget` | The thinking budget, in tokens, that the server sends with `thinking: enabled`. |
-| `max_tokens` | The `max_tokens` value of each model call. |
+| `max_tokens` | The `max_tokens` value of each model call, which can’t exceed the model’s output limit. For a model that you add, the default is `64000`, unless its ID is a known model’s ID followed by a hyphen and more text. |
+
+### Prices
+
+The server uses these prices to compute a session’s cost for [session budgets](https://platform.claude.com/docs/en/managed-agents/budgets). In the settings file, put each price in quotes.
+
+| Setting<br />Environment variable | Default | Description |
+| ----- | ----- | ----- |
+| `pricing.models`<br />File only | Anthropic’s list prices as of your server’s release | A map of model ID to its `input` and `output` prices, in US dollars per million tokens. Models that you omit keep their defaults. |
+| `pricing.session_runtime_per_hour`<br />`CMA_PRICING__SESSION_RUNTIME_PER_HOUR` | `"0"` | The price in US dollars per hour that a session runs. |
+
+You can’t give a session a budget if any of its models has no price. If an ID that you added or mapped doesn’t start with a known model’s ID, give it a price:
+
+```yaml
+pricing:
+  models:
+    acme-sonnet:
+      input: "3"
+      output: "15"
+```
 
 ## Console on your server
 

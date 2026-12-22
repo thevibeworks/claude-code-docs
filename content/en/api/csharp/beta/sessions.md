@@ -83,6 +83,14 @@ Create Session
 
           See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
 
+          - `ClaudeOpus5_6("claude-opus-5-6")`
+
+            Powerful intelligence for coding, knowledge work, and long-running agents
+
+          - `ClaudeSonnet5_6("claude-sonnet-5-6")`
+
+            Efficient model for coding and agents
+
           - `ClaudeFable5_2("claude-fable-5-2")`
 
             Built for the most ambitious work in coding, enterprise workflows, and the sciences
@@ -156,6 +164,14 @@ Create Session
             The model that will power your agent.
 
             See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
+
+            - `ClaudeOpus5_6("claude-opus-5-6")`
+
+              Powerful intelligence for coding, knowledge work, and long-running agents
+
+            - `ClaudeSonnet5_6("claude-sonnet-5-6")`
+
+              Efficient model for coding and agents
 
             - `ClaudeFable5_2("claude-fable-5-2")`
 
@@ -1325,6 +1341,8 @@ Create Session
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
+    - `ThinkingDisplayTitles2026_12_01("thinking-display-titles-2026-12-01")`
+
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
 
   - `string workspaceID` (header parameter)
@@ -1390,6 +1408,14 @@ Create Session
         The model that will power your agent.
 
         See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
+
+        - `ClaudeOpus5_6("claude-opus-5-6")`
+
+          Powerful intelligence for coding, knowledge work, and long-running agents
+
+        - `ClaudeSonnet5_6("claude-sonnet-5-6")`
+
+          Efficient model for coding and agents
 
         - `ClaudeFable5_2("claude-fable-5-2")`
 
@@ -2862,6 +2888,8 @@ List Sessions
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
+    - `ThinkingDisplayTitles2026_12_01("thinking-display-titles-2026-12-01")`
+
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
 
   - `string workspaceID` (header parameter)
@@ -2927,6 +2955,14 @@ List Sessions
         The model that will power your agent.
 
         See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
+
+        - `ClaudeOpus5_6("claude-opus-5-6")`
+
+          Powerful intelligence for coding, knowledge work, and long-running agents
+
+        - `ClaudeSonnet5_6("claude-sonnet-5-6")`
+
+          Efficient model for coding and agents
 
         - `ClaudeFable5_2("claude-fable-5-2")`
 
@@ -4321,6 +4357,8 @@ Get Session
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
+    - `ThinkingDisplayTitles2026_12_01("thinking-display-titles-2026-12-01")`
+
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
 
   - `string workspaceID` (header parameter)
@@ -4386,6 +4424,14 @@ Get Session
         The model that will power your agent.
 
         See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
+
+        - `ClaudeOpus5_6("claude-opus-5-6")`
+
+          Powerful intelligence for coding, knowledge work, and long-running agents
+
+        - `ClaudeSonnet5_6("claude-sonnet-5-6")`
+
+          Efficient model for coding and agents
 
         - `ClaudeFable5_2("claude-fable-5-2")`
 
@@ -5794,6 +5840,8 @@ Update Session
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
+    - `ThinkingDisplayTitles2026_12_01("thinking-display-titles-2026-12-01")`
+
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
 
   - `string workspaceID` (header parameter)
@@ -5859,6 +5907,14 @@ Update Session
         The model that will power your agent.
 
         See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
+
+        - `ClaudeOpus5_6("claude-opus-5-6")`
+
+          Powerful intelligence for coding, knowledge work, and long-running agents
+
+        - `ClaudeSonnet5_6("claude-sonnet-5-6")`
+
+          Efficient model for coding and agents
 
         - `ClaudeFable5_2("claude-fable-5-2")`
 
@@ -7245,6 +7301,8 @@ Delete Session
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
+    - `ThinkingDisplayTitles2026_12_01("thinking-display-titles-2026-12-01")`
+
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
 
   - `string workspaceID` (header parameter)
@@ -7411,6 +7469,8 @@ Archive Session
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
+    - `ThinkingDisplayTitles2026_12_01("thinking-display-titles-2026-12-01")`
+
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
 
   - `string workspaceID` (header parameter)
@@ -7476,6 +7536,14 @@ Archive Session
         The model that will power your agent.
 
         See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
+
+        - `ClaudeOpus5_6("claude-opus-5-6")`
+
+          Powerful intelligence for coding, knowledge work, and long-running agents
+
+        - `ClaudeSonnet5_6("claude-sonnet-5-6")`
+
+          Efficient model for coding and agents
 
         - `ClaudeFable5_2("claude-fable-5-2")`
 
@@ -8834,6 +8902,14 @@ Console.WriteLine(betaManagedAgentsSession);
 
       See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
 
+      - `ClaudeOpus5_6("claude-opus-5-6")`
+
+        Powerful intelligence for coding, knowledge work, and long-running agents
+
+      - `ClaudeSonnet5_6("claude-sonnet-5-6")`
+
+        Efficient model for coding and agents
+
       - `ClaudeFable5_2("claude-fable-5-2")`
 
         Built for the most ambitious work in coding, enterprise workflows, and the sciences
@@ -8907,6 +8983,14 @@ Console.WriteLine(betaManagedAgentsSession);
         The model that will power your agent.
 
         See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
+
+        - `ClaudeOpus5_6("claude-opus-5-6")`
+
+          Powerful intelligence for coding, knowledge work, and long-running agents
+
+        - `ClaudeSonnet5_6("claude-sonnet-5-6")`
+
+          Efficient model for coding and agents
 
         - `ClaudeFable5_2("claude-fable-5-2")`
 
@@ -10332,6 +10416,14 @@ Console.WriteLine(betaManagedAgentsSession);
 
         See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
 
+        - `ClaudeOpus5_6("claude-opus-5-6")`
+
+          Powerful intelligence for coding, knowledge work, and long-running agents
+
+        - `ClaudeSonnet5_6("claude-sonnet-5-6")`
+
+          Efficient model for coding and agents
+
         - `ClaudeFable5_2("claude-fable-5-2")`
 
           Built for the most ambitious work in coding, enterprise workflows, and the sciences
@@ -11497,6 +11589,14 @@ Console.WriteLine(betaManagedAgentsSession);
       The model that will power your agent.
 
       See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
+
+      - `ClaudeOpus5_6("claude-opus-5-6")`
+
+        Powerful intelligence for coding, knowledge work, and long-running agents
+
+      - `ClaudeSonnet5_6("claude-sonnet-5-6")`
+
+        Efficient model for coding and agents
 
       - `ClaudeFable5_2("claude-fable-5-2")`
 
@@ -13008,6 +13108,14 @@ Console.WriteLine(betaManagedAgentsSession);
 
             See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
 
+            - `ClaudeOpus5_6("claude-opus-5-6")`
+
+              Powerful intelligence for coding, knowledge work, and long-running agents
+
+            - `ClaudeSonnet5_6("claude-sonnet-5-6")`
+
+              Efficient model for coding and agents
+
             - `ClaudeFable5_2("claude-fable-5-2")`
 
               Built for the most ambitious work in coding, enterprise workflows, and the sciences
@@ -13810,6 +13918,14 @@ Console.WriteLine(betaManagedAgentsSession);
 
           See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
 
+          - `ClaudeOpus5_6("claude-opus-5-6")`
+
+            Powerful intelligence for coding, knowledge work, and long-running agents
+
+          - `ClaudeSonnet5_6("claude-sonnet-5-6")`
+
+            Efficient model for coding and agents
+
           - `ClaudeFable5_2("claude-fable-5-2")`
 
             Built for the most ambitious work in coding, enterprise workflows, and the sciences
@@ -14486,6 +14602,14 @@ Console.WriteLine(betaManagedAgentsSession);
 
           See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
 
+          - `ClaudeOpus5_6("claude-opus-5-6")`
+
+            Powerful intelligence for coding, knowledge work, and long-running agents
+
+          - `ClaudeSonnet5_6("claude-sonnet-5-6")`
+
+            Efficient model for coding and agents
+
           - `ClaudeFable5_2("claude-fable-5-2")`
 
             Built for the most ambitious work in coding, enterprise workflows, and the sciences
@@ -15154,6 +15278,14 @@ Console.WriteLine(betaManagedAgentsSession);
 
         See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
 
+        - `ClaudeOpus5_6("claude-opus-5-6")`
+
+          Powerful intelligence for coding, knowledge work, and long-running agents
+
+        - `ClaudeSonnet5_6("claude-sonnet-5-6")`
+
+          Efficient model for coding and agents
+
         - `ClaudeFable5_2("claude-fable-5-2")`
 
           Built for the most ambitious work in coding, enterprise workflows, and the sciences
@@ -15819,6 +15951,14 @@ Console.WriteLine(betaManagedAgentsSession);
           The model that will power your agent.
 
           See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
+
+          - `ClaudeOpus5_6("claude-opus-5-6")`
+
+            Powerful intelligence for coding, knowledge work, and long-running agents
+
+          - `ClaudeSonnet5_6("claude-sonnet-5-6")`
+
+            Efficient model for coding and agents
 
           - `ClaudeFable5_2("claude-fable-5-2")`
 
@@ -16487,6 +16627,14 @@ Console.WriteLine(betaManagedAgentsSession);
         The model that will power your agent.
 
         See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
+
+        - `ClaudeOpus5_6("claude-opus-5-6")`
+
+          Powerful intelligence for coding, knowledge work, and long-running agents
+
+        - `ClaudeSonnet5_6("claude-sonnet-5-6")`
+
+          Efficient model for coding and agents
 
         - `ClaudeFable5_2("claude-fable-5-2")`
 
@@ -17179,6 +17327,14 @@ Console.WriteLine(betaManagedAgentsSession);
             The model that will power your agent.
 
             See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
+
+            - `ClaudeOpus5_6("claude-opus-5-6")`
+
+              Powerful intelligence for coding, knowledge work, and long-running agents
+
+            - `ClaudeSonnet5_6("claude-sonnet-5-6")`
+
+              Efficient model for coding and agents
 
             - `ClaudeFable5_2("claude-fable-5-2")`
 
@@ -17911,6 +18067,14 @@ Console.WriteLine(betaManagedAgentsSession);
         The model that will power your agent.
 
         See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
+
+        - `ClaudeOpus5_6("claude-opus-5-6")`
+
+          Powerful intelligence for coding, knowledge work, and long-running agents
+
+        - `ClaudeSonnet5_6("claude-sonnet-5-6")`
+
+          Efficient model for coding and agents
 
         - `ClaudeFable5_2("claude-fable-5-2")`
 
@@ -19485,6 +19649,8 @@ List Events
     - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
+
+    - `ThinkingDisplayTitles2026_12_01("thinking-display-titles-2026-12-01")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -21470,6 +21636,14 @@ List Events
 
           See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
 
+          - `ClaudeOpus5_6("claude-opus-5-6")`
+
+            Powerful intelligence for coding, knowledge work, and long-running agents
+
+          - `ClaudeSonnet5_6("claude-sonnet-5-6")`
+
+            Efficient model for coding and agents
+
           - `ClaudeFable5_2("claude-fable-5-2")`
 
             Built for the most ambitious work in coding, enterprise workflows, and the sciences
@@ -23211,6 +23385,8 @@ Send Events
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
+    - `ThinkingDisplayTitles2026_12_01("thinking-display-titles-2026-12-01")`
+
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
 
   - `string workspaceID` (header parameter)
@@ -23840,6 +24016,8 @@ Stream Events
     - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
+
+    - `ThinkingDisplayTitles2026_12_01("thinking-display-titles-2026-12-01")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -25825,6 +26003,14 @@ Stream Events
 
           See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
 
+          - `ClaudeOpus5_6("claude-opus-5-6")`
+
+            Powerful intelligence for coding, knowledge work, and long-running agents
+
+          - `ClaudeSonnet5_6("claude-sonnet-5-6")`
+
+            Efficient model for coding and agents
+
           - `ClaudeFable5_2("claude-fable-5-2")`
 
             Built for the most ambitious work in coding, enterprise workflows, and the sciences
@@ -27257,6 +27443,8 @@ Add Session Resource
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
+    - `ThinkingDisplayTitles2026_12_01("thinking-display-titles-2026-12-01")`
+
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
 
   - `string workspaceID` (header parameter)
@@ -27456,6 +27644,8 @@ List Session Resources
     - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
+
+    - `ThinkingDisplayTitles2026_12_01("thinking-display-titles-2026-12-01")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -27746,6 +27936,8 @@ Get Session Resource
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
+    - `ThinkingDisplayTitles2026_12_01("thinking-display-titles-2026-12-01")`
+
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
 
   - `string workspaceID` (header parameter)
@@ -28032,6 +28224,8 @@ Update Session Resource
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
+    - `ThinkingDisplayTitles2026_12_01("thinking-display-titles-2026-12-01")`
+
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
 
   - `string workspaceID` (header parameter)
@@ -28313,6 +28507,8 @@ Delete Session Resource
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
+    - `ThinkingDisplayTitles2026_12_01("thinking-display-titles-2026-12-01")`
+
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
 
   - `string workspaceID` (header parameter)
@@ -28518,6 +28714,8 @@ List Session Threads
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
+    - `ThinkingDisplayTitles2026_12_01("thinking-display-titles-2026-12-01")`
+
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
 
   - `string workspaceID` (header parameter)
@@ -28589,6 +28787,14 @@ List Session Threads
           The model that will power your agent.
 
           See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
+
+          - `ClaudeOpus5_6("claude-opus-5-6")`
+
+            Powerful intelligence for coding, knowledge work, and long-running agents
+
+          - `ClaudeSonnet5_6("claude-sonnet-5-6")`
+
+            Efficient model for coding and agents
 
           - `ClaudeFable5_2("claude-fable-5-2")`
 
@@ -29598,6 +29804,8 @@ Get Session Thread
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
+    - `ThinkingDisplayTitles2026_12_01("thinking-display-titles-2026-12-01")`
+
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
 
   - `string workspaceID` (header parameter)
@@ -29669,6 +29877,14 @@ Get Session Thread
           The model that will power your agent.
 
           See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
+
+          - `ClaudeOpus5_6("claude-opus-5-6")`
+
+            Powerful intelligence for coding, knowledge work, and long-running agents
+
+          - `ClaudeSonnet5_6("claude-sonnet-5-6")`
+
+            Efficient model for coding and agents
 
           - `ClaudeFable5_2("claude-fable-5-2")`
 
@@ -30675,6 +30891,8 @@ Archive Session Thread
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
+    - `ThinkingDisplayTitles2026_12_01("thinking-display-titles-2026-12-01")`
+
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
 
   - `string workspaceID` (header parameter)
@@ -30746,6 +30964,14 @@ Archive Session Thread
           The model that will power your agent.
 
           See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
+
+          - `ClaudeOpus5_6("claude-opus-5-6")`
+
+            Powerful intelligence for coding, knowledge work, and long-running agents
+
+          - `ClaudeSonnet5_6("claude-sonnet-5-6")`
+
+            Efficient model for coding and agents
 
           - `ClaudeFable5_2("claude-fable-5-2")`
 
@@ -31759,6 +31985,8 @@ List Session Thread Events
     - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
+
+    - `ThinkingDisplayTitles2026_12_01("thinking-display-titles-2026-12-01")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -33744,6 +33972,14 @@ List Session Thread Events
 
           See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
 
+          - `ClaudeOpus5_6("claude-opus-5-6")`
+
+            Powerful intelligence for coding, knowledge work, and long-running agents
+
+          - `ClaudeSonnet5_6("claude-sonnet-5-6")`
+
+            Efficient model for coding and agents
+
           - `ClaudeFable5_2("claude-fable-5-2")`
 
             Built for the most ambitious work in coding, enterprise workflows, and the sciences
@@ -35136,6 +35372,8 @@ Stream Session Thread Events
     - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
+
+    - `ThinkingDisplayTitles2026_12_01("thinking-display-titles-2026-12-01")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -37120,6 +37358,14 @@ Stream Session Thread Events
           The model that will power your agent.
 
           See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
+
+          - `ClaudeOpus5_6("claude-opus-5-6")`
+
+            Powerful intelligence for coding, knowledge work, and long-running agents
+
+          - `ClaudeSonnet5_6("claude-sonnet-5-6")`
+
+            Efficient model for coding and agents
 
           - `ClaudeFable5_2("claude-fable-5-2")`
 

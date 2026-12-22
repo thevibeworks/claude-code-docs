@@ -10,12 +10,16 @@ This path is for Claude Platform. On a [cloud platform](https://platform.claude.
 
 ## 1. Get the user profile approved
 
-First, [set up your organization](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-set-up). You need one approved user profile. Keep using one that’s already approved, even if setup creates another.
+If you haven’t yet, [set up your organization](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-set-up), and use the Claude Console for its workspace step.
 
-The Claude Console might ask about your end users when you [create the workspace with EFS on](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-set-up#set-up-key-and-bucket) or turn on EFS for it. If you have no approved user profile, the next step depends on that question:
+You need one user profile that’s approved for your whole application. Keep using any user profile that already has that approval, even if setup creates another.
 
-* **It asked:** Answering **No** with EFS selected creates or selects the user profile, which is [marked as non-promptable](https://platform.claude.com/docs/en/manage-claude/user-profiles/promptable-offerings). Copy the ID that the Console shows, and [wait for Anthropic’s approval](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-onboard#check-status).
-* **It didn’t ask, or you used the Admin API:** [Create the user profile](https://platform.claude.com/docs/en/manage-claude/user-profiles/attribute-requests#send-the-create-request) and ask your Anthropic account team for EFS approval.
+The Claude Console might ask about your end users when you [create the workspace with EFS on](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-set-up#set-up-key-and-bucket) or turn on EFS for it. If your application has no approved user profile, the next step depends on whether the Console asked:
+
+* **It asked:** Answering **No** with EFS selected creates or selects the user profile, which is [marked as non-promptable](https://platform.claude.com/docs/en/manage-claude/user-profiles/promptable-offerings). Copy its ID from the Console’s **User profiles** page, and [wait for Anthropic’s approval](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-onboard#check-status).
+* **It didn’t ask, or you turned on EFS with the Admin API:** [Create an `application` user profile](https://platform.claude.com/docs/en/manage-claude/user-profiles/attribute-requests#send-the-create-request) and request EFS approval for it.
+
+To request approval or follow up on it, ask your Anthropic account team. If you don’t have one, contact the [Anthropic sales team](https://claude.com/contact-sales).
 
 ## 2. Send the user profile ID on every request
 

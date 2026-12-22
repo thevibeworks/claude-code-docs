@@ -133,6 +133,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
+    - `THINKING_DISPLAY_TITLES_2026_12_01("thinking-display-titles-2026-12-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
   - `Optional<String> userProfileId` (header parameter)
@@ -3158,6 +3160,14 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
                               See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
 
+                              - `CLAUDE_OPUS_5_6("claude-opus-5-6")`
+
+                                Powerful intelligence for coding, knowledge work, and long-running agents
+
+                              - `CLAUDE_SONNET_5_6("claude-sonnet-5-6")`
+
+                                Efficient model for coding and agents
+
                               - `CLAUDE_FABLE_5_2("claude-fable-5-2")`
 
                                 Built for the most ambitious work in coding, enterprise workflows, and the sciences
@@ -4017,6 +4027,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
                 - `UPDATES("updates")`
 
+                - `TITLES("titles")`
+
             - `class BetaThinkingConfigDisabled`
 
               - `JsonValue type = "disabled"`
@@ -4042,6 +4054,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
                 - `OMITTED("omitted")`
 
                 - `UPDATES("updates")`
+
+                - `TITLES("titles")`
 
         - `JsonValue`
 
@@ -4708,6 +4722,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
+    - `THINKING_DISPLAY_TITLES_2026_12_01("thinking-display-titles-2026-12-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
   - `Optional<String> workspaceId` (header parameter)
@@ -5012,6 +5028,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
+    - `THINKING_DISPLAY_TITLES_2026_12_01("thinking-display-titles-2026-12-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
   - `Optional<String> workspaceId` (header parameter)
@@ -5313,6 +5331,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
+    - `THINKING_DISPLAY_TITLES_2026_12_01("thinking-display-titles-2026-12-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
   - `Optional<String> workspaceId` (header parameter)
@@ -5607,6 +5627,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
+    - `THINKING_DISPLAY_TITLES_2026_12_01("thinking-display-titles-2026-12-01")`
+
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
   - `Optional<String> workspaceId` (header parameter)
@@ -5809,6 +5831,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
     - `MCP_CLIENT_2026_11_21("mcp-client-2026-11-21")`
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
+
+    - `THINKING_DISPLAY_TITLES_2026_12_01("thinking-display-titles-2026-12-01")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
 
@@ -8494,6 +8518,14 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
                           See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
 
+                          - `CLAUDE_OPUS_5_6("claude-opus-5-6")`
+
+                            Powerful intelligence for coding, knowledge work, and long-running agents
+
+                          - `CLAUDE_SONNET_5_6("claude-sonnet-5-6")`
+
+                            Efficient model for coding and agents
+
                           - `CLAUDE_FABLE_5_2("claude-fable-5-2")`
 
                             Built for the most ambitious work in coding, enterprise workflows, and the sciences
@@ -9115,19 +9147,20 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
         - `Optional<BetaStopReason> stopReason`
 
-          The reason that we stopped.
+          The reason the response stopped.
 
-          This may be one the following values:
+          Possible values:
 
-          * `"end_turn"`: the model reached a natural stopping point
-          * `"max_tokens"`: we exceeded the requested `max_tokens` or the model's maximum
-          * `"stop_sequence"`: one of your provided custom `stop_sequences` was generated
-          * `"tool_use"`: the model invoked one or more tools
-          * `"pause_turn"`: we paused a long-running turn. You may provide the response back as-is in a subsequent request to let the model continue.
-          * `"refusal"`: when streaming classifiers intervene to handle potential policy violations
-          * `"model_context_window_exceeded"`: we exceeded the model's context window
+          * `"end_turn"`: The model reached a natural stopping point.
+          * `"max_tokens"`: The response reached your `max_tokens` limit or the model's maximum.
+          * `"stop_sequence"`: The model generated one of your `stop_sequences`.
+          * `"tool_use"`: The model called one or more tools.
+          * `"pause_turn"`: The API paused a long-running turn. To continue, send the response back as-is in another request.
+          * `"refusal"`: Streaming classifiers intervened to handle a possible policy violation.
+          * `"model_context_window_exceeded"`: The model reached its context window limit.
+          * `"schema_enforcement_failed"`: The model's output didn't match the schema of your output format or strict tool. Discard the response, and don't run its tool calls.
 
-          In non-streaming mode this value is always non-null. In streaming mode, it is null in the `message_start` event and non-null otherwise.
+          This value is null only in the `message_start` event of a streaming response.
 
           - `END_TURN("end_turn")`
 
@@ -9144,6 +9177,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
           - `REFUSAL("refusal")`
 
           - `MODEL_CONTEXT_WINDOW_EXCEEDED("model_context_window_exceeded")`
+
+          - `SCHEMA_ENFORCEMENT_FAILED("schema_enforcement_failed")`
 
         - `Optional<String> stopSequence`
 
@@ -12666,6 +12701,14 @@ public final class Main {
 
                           See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
 
+                          - `CLAUDE_OPUS_5_6("claude-opus-5-6")`
+
+                            Powerful intelligence for coding, knowledge work, and long-running agents
+
+                          - `CLAUDE_SONNET_5_6("claude-sonnet-5-6")`
+
+                            Efficient model for coding and agents
+
                           - `CLAUDE_FABLE_5_2("claude-fable-5-2")`
 
                             Built for the most ambitious work in coding, enterprise workflows, and the sciences
@@ -13287,19 +13330,20 @@ public final class Main {
 
         - `Optional<BetaStopReason> stopReason`
 
-          The reason that we stopped.
+          The reason the response stopped.
 
-          This may be one the following values:
+          Possible values:
 
-          * `"end_turn"`: the model reached a natural stopping point
-          * `"max_tokens"`: we exceeded the requested `max_tokens` or the model's maximum
-          * `"stop_sequence"`: one of your provided custom `stop_sequences` was generated
-          * `"tool_use"`: the model invoked one or more tools
-          * `"pause_turn"`: we paused a long-running turn. You may provide the response back as-is in a subsequent request to let the model continue.
-          * `"refusal"`: when streaming classifiers intervene to handle potential policy violations
-          * `"model_context_window_exceeded"`: we exceeded the model's context window
+          * `"end_turn"`: The model reached a natural stopping point.
+          * `"max_tokens"`: The response reached your `max_tokens` limit or the model's maximum.
+          * `"stop_sequence"`: The model generated one of your `stop_sequences`.
+          * `"tool_use"`: The model called one or more tools.
+          * `"pause_turn"`: The API paused a long-running turn. To continue, send the response back as-is in another request.
+          * `"refusal"`: Streaming classifiers intervened to handle a possible policy violation.
+          * `"model_context_window_exceeded"`: The model reached its context window limit.
+          * `"schema_enforcement_failed"`: The model's output didn't match the schema of your output format or strict tool. Discard the response, and don't run its tool calls.
 
-          In non-streaming mode this value is always non-null. In streaming mode, it is null in the `message_start` event and non-null otherwise.
+          This value is null only in the `message_start` event of a streaming response.
 
           - `END_TURN("end_turn")`
 
@@ -13316,6 +13360,8 @@ public final class Main {
           - `REFUSAL("refusal")`
 
           - `MODEL_CONTEXT_WINDOW_EXCEEDED("model_context_window_exceeded")`
+
+          - `SCHEMA_ENFORCEMENT_FAILED("schema_enforcement_failed")`
 
         - `Optional<String> stopSequence`
 
@@ -16586,6 +16632,14 @@ public final class Main {
 
                         See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
 
+                        - `CLAUDE_OPUS_5_6("claude-opus-5-6")`
+
+                          Powerful intelligence for coding, knowledge work, and long-running agents
+
+                        - `CLAUDE_SONNET_5_6("claude-sonnet-5-6")`
+
+                          Efficient model for coding and agents
+
                         - `CLAUDE_FABLE_5_2("claude-fable-5-2")`
 
                           Built for the most ambitious work in coding, enterprise workflows, and the sciences
@@ -17207,19 +17261,20 @@ public final class Main {
 
       - `Optional<BetaStopReason> stopReason`
 
-        The reason that we stopped.
+        The reason the response stopped.
 
-        This may be one the following values:
+        Possible values:
 
-        * `"end_turn"`: the model reached a natural stopping point
-        * `"max_tokens"`: we exceeded the requested `max_tokens` or the model's maximum
-        * `"stop_sequence"`: one of your provided custom `stop_sequences` was generated
-        * `"tool_use"`: the model invoked one or more tools
-        * `"pause_turn"`: we paused a long-running turn. You may provide the response back as-is in a subsequent request to let the model continue.
-        * `"refusal"`: when streaming classifiers intervene to handle potential policy violations
-        * `"model_context_window_exceeded"`: we exceeded the model's context window
+        * `"end_turn"`: The model reached a natural stopping point.
+        * `"max_tokens"`: The response reached your `max_tokens` limit or the model's maximum.
+        * `"stop_sequence"`: The model generated one of your `stop_sequences`.
+        * `"tool_use"`: The model called one or more tools.
+        * `"pause_turn"`: The API paused a long-running turn. To continue, send the response back as-is in another request.
+        * `"refusal"`: Streaming classifiers intervened to handle a possible policy violation.
+        * `"model_context_window_exceeded"`: The model reached its context window limit.
+        * `"schema_enforcement_failed"`: The model's output didn't match the schema of your output format or strict tool. Discard the response, and don't run its tool calls.
 
-        In non-streaming mode this value is always non-null. In streaming mode, it is null in the `message_start` event and non-null otherwise.
+        This value is null only in the `message_start` event of a streaming response.
 
         - `END_TURN("end_turn")`
 
@@ -17236,6 +17291,8 @@ public final class Main {
         - `REFUSAL("refusal")`
 
         - `MODEL_CONTEXT_WINDOW_EXCEEDED("model_context_window_exceeded")`
+
+        - `SCHEMA_ENFORCEMENT_FAILED("schema_enforcement_failed")`
 
       - `Optional<String> stopSequence`
 
@@ -20468,6 +20525,14 @@ public final class Main {
 
                       See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
 
+                      - `CLAUDE_OPUS_5_6("claude-opus-5-6")`
+
+                        Powerful intelligence for coding, knowledge work, and long-running agents
+
+                      - `CLAUDE_SONNET_5_6("claude-sonnet-5-6")`
+
+                        Efficient model for coding and agents
+
                       - `CLAUDE_FABLE_5_2("claude-fable-5-2")`
 
                         Built for the most ambitious work in coding, enterprise workflows, and the sciences
@@ -21089,19 +21154,20 @@ public final class Main {
 
     - `Optional<BetaStopReason> stopReason`
 
-      The reason that we stopped.
+      The reason the response stopped.
 
-      This may be one the following values:
+      Possible values:
 
-      * `"end_turn"`: the model reached a natural stopping point
-      * `"max_tokens"`: we exceeded the requested `max_tokens` or the model's maximum
-      * `"stop_sequence"`: one of your provided custom `stop_sequences` was generated
-      * `"tool_use"`: the model invoked one or more tools
-      * `"pause_turn"`: we paused a long-running turn. You may provide the response back as-is in a subsequent request to let the model continue.
-      * `"refusal"`: when streaming classifiers intervene to handle potential policy violations
-      * `"model_context_window_exceeded"`: we exceeded the model's context window
+      * `"end_turn"`: The model reached a natural stopping point.
+      * `"max_tokens"`: The response reached your `max_tokens` limit or the model's maximum.
+      * `"stop_sequence"`: The model generated one of your `stop_sequences`.
+      * `"tool_use"`: The model called one or more tools.
+      * `"pause_turn"`: The API paused a long-running turn. To continue, send the response back as-is in another request.
+      * `"refusal"`: Streaming classifiers intervened to handle a possible policy violation.
+      * `"model_context_window_exceeded"`: The model reached its context window limit.
+      * `"schema_enforcement_failed"`: The model's output didn't match the schema of your output format or strict tool. Discard the response, and don't run its tool calls.
 
-      In non-streaming mode this value is always non-null. In streaming mode, it is null in the `message_start` event and non-null otherwise.
+      This value is null only in the `message_start` event of a streaming response.
 
       - `END_TURN("end_turn")`
 
@@ -21118,6 +21184,8 @@ public final class Main {
       - `REFUSAL("refusal")`
 
       - `MODEL_CONTEXT_WINDOW_EXCEEDED("model_context_window_exceeded")`
+
+      - `SCHEMA_ENFORCEMENT_FAILED("schema_enforcement_failed")`
 
     - `Optional<String> stopSequence`
 

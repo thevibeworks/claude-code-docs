@@ -46,16 +46,25 @@ These specifications apply to `cloud` environments. Self-hosted sandboxes run on
 
 | Language | Version | Package manager |
 | ----- | ----- | ----- |
-| Python | 3.10, 3.11, 3.12, and 3.13 | pip, uv, poetry |
-| Node.js | 20, 21, and 22 (default) | npm, yarn, pnpm, bun |
-| Go | 1.24 (default) and 1.25 | Go modules |
-| Rust | Stable toolchain (rustup) | cargo |
-| Java | OpenJDK 21 | maven, gradle |
-| Ruby | 3.1, 3.2, and 3.3 (default) | bundler, gem |
-| PHP | 8.3 | composer |
-| C/C++ | GCC 13 and Clang | make, cmake, ninja |
+| Python | 3.10, 3.11 (default), 3.12, and 3.13 | pip, uv, Poetry |
+| Node.js | 22 (default) and 24 | npm, Yarn, pnpm, Bun |
+| Go | 1.27 | Go modules |
+| Rust | Stable toolchain (rustup) | Cargo |
+| Java | OpenJDK 21 | Maven, Gradle |
+| Ruby | 3.1, 3.2, and 3.3 (default) | Bundler, RubyGems |
+| PHP | 8.3 | Composer |
+| C/C++ | GCC 13 and Clang | make, CMake, Ninja |
 
-Common Python data and document libraries, including NumPy, pandas, Matplotlib, openpyxl, python-docx, python-pptx, and pypdf, are installed for the `python3` interpreter.
+The `python3`, `node`, and `ruby` commands run the versions marked as default. The other listed versions are also installed:
+
+* **Python:** Run another version by its own command, such as `python3.12`.
+* **Node.js:** Switch the current shell to Node.js 24 with `source use-node-24`.
+* **Ruby:** Switch the current shell by sourcing that version’s `use-ruby-*` script, which is on `PATH`.
+
+Common Python libraries are installed only for the default `python3` interpreter. They include:
+
+* **Data:** NumPy, pandas, and Matplotlib
+* **Documents:** openpyxl, python-docx, python-pptx, and pypdf
 
 ## Databases
 
@@ -112,4 +121,6 @@ The sandbox sets `PLAYWRIGHT_BROWSERS_PATH` to `/opt/pw-browsers`, so the pre-in
 | Architecture | x86\_64 (amd64) |
 | Memory | Up to 8 GB |
 | Disk space | Up to 10 GB |
-| Network | API-created environments default to [`unrestricted` networking](https://platform.claude.com/docs/en/managed-agents/environments#networking); sandboxes provisioned through Claude Studio default to `limited` |
+| Network | `unrestricted` or `limited`, set on each environment |
+
+For what each network mode allows and the defaults, see [Networking in Cloud environment setup](https://platform.claude.com/docs/en/managed-agents/environments#networking).

@@ -73,11 +73,15 @@ Create Session
 
       Replacement model. Accepts the model string, e.g. `claude-opus-5-5`, or a `model_config` object. Omit to use the agent's model.
 
-      - `type BetaManagedAgentsModel = :"claude-fable-5-2" | :"claude-haiku-5-5" | :"claude-sonnet-5-5" | 13 more | String`
+      - `type BetaManagedAgentsModel = :"claude-opus-5-6" | :"claude-sonnet-5-6" | :"claude-fable-5-2" | 15 more | String`
 
         The model that will power your agent.
 
         See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
+
+        - `:"claude-opus-5-6"`
+
+          Powerful intelligence for coding, knowledge work, and long-running agents
 
         - `:"claude-sonnet-5-6"`
 
@@ -1293,6 +1297,8 @@ Create Session
 
   - `:"platform-efs-attestation-2026-11-05"`
 
+  - `:"thinking-display-titles-2026-12-01"`
+
   - `:"user-profiles-billing-2026-10-01"`
 
 - `workspace_id: optional String` (header parameter)
@@ -1358,6 +1364,10 @@ Create Session
         The model that will power your agent.
 
         See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
+
+        - `:"claude-opus-5-6"`
+
+          Powerful intelligence for coding, knowledge work, and long-running agents
 
         - `:"claude-sonnet-5-6"`
 

@@ -13,7 +13,7 @@ Let Claude Code update your prompts for you
 Run your existing prompts first. Then, add text from this guide only where you see the behavior it describes. [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) has the techniques that aren’t specific to one model. For benchmarks and safety evaluations, see the announcement and system card, which the [Claude Sonnet 5.6](https://platform.claude.com/docs/en/models/sonnet-5-6/overview) model page links.
 
 <Note>
-  Some requests that work on Claude Sonnet 5.5 return a 400 error on Claude Sonnet 5.6. Before you switch, read about the changes to [turning thinking off](https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide#turn-off-up-front-thinking) and [editing earlier turns](https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide#keep-earlier-turns-unchanged). Also read about the changes to [structured outputs](https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide#schema-checks). Your application might also show nothing during thinking, because [thinking summaries don’t stream](https://platform.claude.com/docs/en/build-with-claude/thinking/reference/blocks#summaries-that-dont-stream).
+  Some requests that work on Claude Sonnet 5.5 return a 400 error on Claude Sonnet 5.6. Before you switch, read about the changes to [turning thinking off](https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide#turn-off-up-front-thinking) and [editing earlier turns](https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide#keep-earlier-turns-unchanged). Also read about the changes to [structured outputs](https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide#schema-checks).
 </Note>
 
 ## Where to start
@@ -22,6 +22,7 @@ Run your existing prompts first. Then, add text from this guide only where you s
 | ----- | ----- |
 | You’re unsure which effort level to use, or responses come back empty. | [Calibrate effort](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6#calibrate-effort) |
 | Your integration runs with thinking off, or you need faster replies. | [Migrate from thinking off](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6#migrate-from-thinking-off) |
+| Your application shows nothing while the model thinks. | [Summaries that don’t stream](https://platform.claude.com/docs/en/build-with-claude/thinking/reference/blocks#summaries-that-dont-stream) |
 | The model asks too many questions or makes changes that nobody asked for. | [Limit questions and unrequested changes](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6#questions-and-changes) |
 | A research agent searches for too long or stops too early. | [Limit long web research](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6#long-web-research) |
 | The model pauses between computer use actions. | [Reduce pauses in computer use](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6#computer-use) |

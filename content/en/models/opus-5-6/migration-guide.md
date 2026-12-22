@@ -94,7 +94,7 @@ Select your model under **Migrating from** to see its changes and its [migration
 
 ## Update the model ID
 
-Replace your model ID, such as <Where from-model="opus-5-5" label="Claude Opus 5.5">`claude-opus-5-5`</Where> <Where from-model="opus-5" label="Claude Opus 5">`claude-opus-5`</Where> <Where from-model="opus-4-8" label="Claude Opus 4.8">`claude-opus-4-8`</Where> <Where from-model="opus-4-7" label="Claude Opus 4.7">`claude-opus-4-7`</Where> <Where from-model="opus-4-6" label="Claude Opus 4.6">`claude-opus-4-6`</Where> <Where from-model="opus-4-5" label="Claude Opus 4.5">`claude-opus-4-5`</Where> <Where from-model="opus-4-1" label="Claude Opus 4.1">`claude-opus-4-1`</Where> <Where from-model="sonnet-5-5" label="Claude Sonnet 5.5">`claude-sonnet-5-5`</Where> <Where from-model="sonnet-5" label="Claude Sonnet 5">`claude-sonnet-5`</Where><Where from-model="sonnet-5-6" label="Claude Sonnet 5.6">`claude-sonnet-5-6`</Where>, with the Claude Opus 5.6 ID for your platform:
+Replace your model ID, such as <Where from-model="opus-5-5" label="Claude Opus 5.5">`claude-opus-5-5`</Where> <Where from-model="opus-5" label="Claude Opus 5">`claude-opus-5`</Where> <Where from-model="opus-4-8" label="Claude Opus 4.8">`claude-opus-4-8`</Where> <Where from-model="opus-4-7" label="Claude Opus 4.7">`claude-opus-4-7`</Where> <Where from-model="opus-4-6" label="Claude Opus 4.6">`claude-opus-4-6`</Where> <Where from-model="opus-4-5" label="Claude Opus 4.5">`claude-opus-4-5`</Where> <Where from-model="opus-4-1" label="Claude Opus 4.1">`claude-opus-4-1`</Where> <Where from-model="sonnet-5-5" label="Claude Sonnet 5.5">`claude-sonnet-5-5`</Where> <Where from-model="sonnet-5" label="Claude Sonnet 5">`claude-sonnet-5`</Where> <Where from-model="sonnet-5-6" label="Claude Sonnet 5.6">`claude-sonnet-5-6`</Where>, with the Claude Opus 5.6 ID for your platform:
 
 | Platform | Claude Opus 5.6 |
 | ----- | ----- |
@@ -111,7 +111,7 @@ Replace your model ID, such as <Where from-model="opus-5-5" label="Claude Opus 5
 * **Frameworks and gateways:** If yours adapts requests by model ID, check that your release recognizes this one. Otherwise, it might reject the ID or send settings that Claude Opus 5.6 rejects.
 * **Amazon Bedrock endpoints:** The ID in the table is for `bedrock-runtime` (the `InvokeModel` and `Converse` APIs). If you call `bedrock-mantle`, check its [supported models](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock#supported-models). If Claude Opus 5.6 isn’t listed, call `bedrock-runtime` instead. Before you change endpoints, check [support for the features you use](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy#feature-support), such as token counting.
 * **Amazon Bedrock regions:** The `global` prefix lets AWS route your requests worldwide. To keep them in one geography, you need that geography’s prefix. Before you switch, [check which prefixes Claude Opus 5.6 takes](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy#api-model-ids), because it might not take yours.
-* **Microsoft Foundry:** Create a Claude Opus 5.6 deployment, and send its name as the model ID. The model is [hosted only on Anthropic](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry#hosting-options). <Where from-model="opus-5-5 opus-5 opus-4-8 sonnet-5-5 sonnet-5" label="Claude Opus 5.5 or Claude Opus 5 or Claude Opus 4.8 or Claude Sonnet 5.5 or Claude Sonnet 5">If your current deployment is hosted on Azure, the switch changes where your prompts are processed.</Where><Where from-model="sonnet-5-6" label="Claude Sonnet 5.6">If your current deployment is hosted on Azure, the switch changes where your prompts are processed.</Where>
+* **Microsoft Foundry:** Create a Claude Opus 5.6 deployment, and send its name as the model ID. The model is [hosted only on Anthropic](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry#hosting-options). <Where from-model="opus-5-5 opus-5 opus-4-8 sonnet-5-5 sonnet-5 sonnet-5-6" label="Claude Opus 5.5 or Claude Opus 5 or Claude Opus 4.8 or Claude Sonnet 5.5 or Claude Sonnet 5 or Claude Sonnet 5.6">If your current deployment is hosted on Azure, the switch changes where your prompts are processed.</Where>
 
 <Where from-model="opus-4-6 opus-4-5 opus-4-1" label="Claude Opus 4.6 or Claude Opus 4.5 or Claude Opus 4.1">
 
@@ -1002,7 +1002,7 @@ Render each `text` block and each non-empty `thinking` block in order. Use the s
 
 ### Editing earlier turns returns an error by default
 
-On Claude Opus 5.6, [conversations need to be append-only](https://platform.claude.com/docs/en/models/opus-5-6/whats-new-opus-5-6#editing-earlier-turns). When you send a thinking block back, the API checks that the `system` (ruby: `system_`; csharp, go: `System`) prompt, `tools` (csharp, go: `Tools`), and messages before it haven’t changed. By default, a request that fails this [prefix check](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks#prefix-check) returns a [“bound to a different conversation” 400 error](https://platform.claude.com/docs/en/api/errors#thinking-block-conversation-mismatch). <Where from-model="opus-5-5 sonnet-5-5" label="Claude Opus 5.5 or Claude Sonnet 5.5">On your current model, the same request [might return no error](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks#possible-400-error).</Where> <Where from-model="opus-5 opus-4-8 opus-4-7 opus-4-6 opus-4-5 opus-4-1 sonnet-5" label="Claude Opus 5 or Claude Opus 4.8 or Claude Opus 4.7 or Claude Opus 4.6 or Claude Opus 4.5 or Claude Opus 4.1 or Claude Sonnet 5">The check doesn’t run on your current model.</Where><Where from-model="sonnet-5-6" label="Claude Sonnet 5.6">Your current model has the same rule. Keep earlier turns unchanged when a conversation switches models, too.</Where>
+On Claude Opus 5.6, [conversations need to be append-only](https://platform.claude.com/docs/en/models/opus-5-6/whats-new-opus-5-6#editing-earlier-turns). When you send a thinking block back, the API checks that the `system` (ruby: `system_`; csharp, go: `System`) prompt, `tools` (csharp, go: `Tools`), and messages before it haven’t changed. By default, a request that fails this [prefix check](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks#prefix-check) returns a [“bound to a different conversation” 400 error](https://platform.claude.com/docs/en/api/errors#thinking-block-conversation-mismatch). <Where from-model="opus-5-5 sonnet-5-5" label="Claude Opus 5.5 or Claude Sonnet 5.5">On your current model, the same request [might return no error](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks#possible-400-error).</Where> <Where from-model="opus-5 opus-4-8 opus-4-7 opus-4-6 opus-4-5 opus-4-1 sonnet-5" label="Claude Opus 5 or Claude Opus 4.8 or Claude Opus 4.7 or Claude Opus 4.6 or Claude Opus 4.5 or Claude Opus 4.1 or Claude Sonnet 5">The check doesn’t run on your current model.</Where> <Where from-model="sonnet-5-6" label="Claude Sonnet 5.6">Your current model has the same rule. Keep earlier turns unchanged when a conversation switches models, too.</Where>
 
 If a product such as the Claude Agent SDK manages your history, find out [whether the check affects you](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks#who-is-affected).
 
@@ -1029,7 +1029,7 @@ A [Message Batches item](https://platform.claude.com/docs/en/build-with-claude/p
 
 #### If you can’t avoid an edit
 
-A running conversation might already have an edit or need one that this guide asks for, such as a changed tool definition. <Where from-model="opus-5-5 sonnet-5-5" label="Claude Opus 5.5 or Claude Sonnet 5.5">The check also covers thinking blocks from before the switch.</Where> <Where from-model="opus-5 opus-4-8 opus-4-7 opus-4-6 opus-4-5 opus-4-1 sonnet-5" label="Claude Opus 5 or Claude Opus 4.8 or Claude Opus 4.7 or Claude Opus 4.6 or Claude Opus 4.5 or Claude Opus 4.1 or Claude Sonnet 5">An edit can fail the check only if the conversation already has blocks from a [model with preserved thinking](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks#outcomes), such as Claude Opus 5.6.</Where><Where from-model="sonnet-5-6" label="Claude Sonnet 5.6">The check also covers thinking blocks from before the switch.</Where> If the check would fail, either finish the conversation on your current model without this guide’s changes, or have the API drop the failing blocks.
+A running conversation might already have an edit or need one that this guide asks for, such as a changed tool definition. <Where from-model="opus-5-5 sonnet-5-5 sonnet-5-6" label="Claude Opus 5.5 or Claude Sonnet 5.5 or Claude Sonnet 5.6">The check also covers thinking blocks from before the switch.</Where> <Where from-model="opus-5 opus-4-8 opus-4-7 opus-4-6 opus-4-5 opus-4-1 sonnet-5" label="Claude Opus 5 or Claude Opus 4.8 or Claude Opus 4.7 or Claude Opus 4.6 or Claude Opus 4.5 or Claude Opus 4.1 or Claude Sonnet 5">An edit can fail the check only if the conversation already has blocks from a [model with preserved thinking](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks#outcomes), such as Claude Opus 5.6.</Where> If the check would fail, either finish the conversation on your current model without this guide’s changes, or have the API drop the failing blocks.
 
 To drop them, change each of the conversation’s remaining requests. Send the header `anthropic-beta: thinking-binding-controls-2026-08-01`, and add `block_binding` to the `thinking` field, next to any `display` setting:
 
@@ -1419,7 +1419,7 @@ With [structured outputs](https://platform.claude.com/docs/en/build-with-claude/
 Move to the [latest version of your SDK](https://platform.claude.com/docs/en/cli-sdks-libraries/overview#latest-versions), and update the code that reads responses:
 
 * **Check the stop reason first:** Use a JSON output only at `end_turn`, and run tool calls only at `tool_use`.
-* **Handle `schema_enforcement_failed`:** This stop reason comes with a 200 status. Discard the [invalid output](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/output-that-never-matches), and retry a limited number of times. Amazon Bedrock instead reports the failure as a 400 error or, on a stream, an `error` event.
+* **Handle `schema_enforcement_failed`:** This stop reason comes with a 200 status. Discard the [invalid output](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/output-that-never-matches), and retry a limited number of times. Amazon Bedrock instead reports the failure as a 400 error, or as an `error` event if you stream the response.
 * **Read a JSON output from the last `text` block:** An earlier block can hold unfinished JSON.
 * **Read values by key:** Optional fields, and all fields of a strict tool’s input, can come in any order.
 * **Catch parse errors:** In Python and TypeScript, `client.messages.parse()` can raise a JSON error.
@@ -2201,7 +2201,7 @@ You can retry a refused request on another model. Claude Opus 5.6’s permitted 
 
 * **Biology research:** Refusals have the `bio` category. If they affect your organization’s life sciences work on the Claude API, apply to the [Life Sciences Verification Program](https://www.anthropic.com/news/life-sciences-verification-program).
 * **LLM development:** Refusals have the `frontier_llm` category. For background, see Anthropic’s [post on AI research safeguards](https://www.anthropic.com/news/expanding-safeguards-ai-research).
-* **Cryptography research and related math:** Refusals have the `cryptanalysis` category.
+* **Cryptography and math research:** Refusals have the `cryptanalysis` category.
 * **Cybersecurity:** If legitimate security work gets `cyber` refusals, apply to the [Cyber Verification Program](https://support.claude.com/en/articles/14604842-real-time-cyber-safeguards-on-claude-opus-and-sonnet). The program doesn’t lift cryptography refusals.
 
 ## Recommended changes
@@ -2317,13 +2317,7 @@ To migrate to Claude Opus 5.6, make these changes:
 
 </Where>
 
-<Where from-model="sonnet-5-5" label="Claude Sonnet 5.5">
-
-* [Replace any Sonnet model](https://platform.claude.com/docs/en/models/opus-5-6/migration-guide#request-requirements) that you name as an advisor or a fallback.
-
-</Where>
-
-<Where from-model="sonnet-5-6" label="Claude Sonnet 5.6">
+<Where from-model="sonnet-5-5 sonnet-5-6" label="Claude Sonnet 5.5 or Claude Sonnet 5.6">
 
 * [Replace any Sonnet model](https://platform.claude.com/docs/en/models/opus-5-6/migration-guide#request-requirements) that you name as an advisor or a fallback.
 

@@ -20,6 +20,10 @@ This page shows how to add your identity provider, what each role can do, and ho
   </Step>
 
   <Step title="List the identity provider in the settings file">
+    <Warning>
+      Some providers, such as Google and GitHub Actions, sign tokens for all their customers under one issuer URL. With them, outsiders can get a token for your audience, so the `roles` entries in this step’s sample aren’t safe. If your provider works this way, follow [Providers that other organizations share](https://platform.claude.com/docs/en/managed-agents/self-hosted/configure#shared-issuer) when you write the entry.
+    </Warning>
+
     Add an entry under `auth.issuers` in the [settings file](https://platform.claude.com/docs/en/managed-agents/self-hosted/configuration-reference#where-settings-go):
 
     ```yaml
@@ -54,8 +58,8 @@ This page shows how to add your identity provider, what each role can do, and ho
 
 | Response | Cause | The server’s log line contains |
 | ----- | ----- | ----- |
-| `401`, the same as for a wrong API key | The token failed a check. The log line has the reason. | `oidc token` |
-| `403` | The token’s groups match no `roles` entry | `token holds no role` |
+| `401` | The token failed a check. The log line has the reason. | `oidc token` |
+| `403` | The token’s groups match no `roles` entry. | `token holds no role` |
 
 ### Microsoft Entra ID
 
@@ -63,6 +67,16 @@ Entra ID differs from other providers in two ways. Both settings go in the issue
 
 * **The person:** Entra ID gives a person a different `sub` in each client application, so the default would record one person as several creators. Set `subject_claim: oid`.
 * **The groups:** Entra ID leaves the `groups` claim out of a token if the person belongs to many groups. That person then matches no `roles` entry. To prevent this, have Entra ID emit only the groups assigned to the application. Or assign app roles to people in Entra ID, and set `groups_claim: roles` so that the server reads app roles in place of groups.
+
+### Providers that other organizations share
+
+If your provider has one `issuer_url` for all its customers, only your `roles` entries keep outsiders out. Follow these rules in the issuer entry:
+
+* Set `groups_claim` to a claim whose values only your own callers hold, such as `repository_owner_id` for GitHub Actions. For Google, use `sub`, because Google’s tokens have no groups. Don’t match on `email`, because a personal account can have a company address.
+* List each of those values in quotes as a `group`, with no `*` or `?`. Delete every other `roles` entry.
+* Don’t set `default_role`.
+
+If your own authorization service replaces the built-in roles, the server doesn’t read `roles`, so that service must refuse outsiders.
 
 ## What each role can do
 

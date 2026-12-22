@@ -22,7 +22,7 @@ Claude is a family of state-of-the-art large language models developed by Anthro
 
 ## Latest models
 
-If you’re unsure which model to use, start with [Claude Opus 5.6](https://platform.claude.com/docs/en/models/opus-5-6/overview) for most workloads. Use [Claude Fable 5.2](https://platform.claude.com/docs/en/models/fable-5-2/overview) for demanding reasoning and long-horizon agentic work, or when your evals on Claude Opus 5.6 at higher effort still fall short. All current models support text and image input, text output, multilingual capabilities, vision, and tool use. If your organization uses zero data retention, check the [data retention requirements](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements) before you choose Claude Opus 5.6 or Claude Fable 5.2.
+If you’re unsure which model to use, start with [Claude Opus 5.6](https://platform.claude.com/docs/en/models/opus-5-6/overview) for most workloads. Use [Claude Fable 5.2](https://platform.claude.com/docs/en/models/fable-5-2/overview) for demanding reasoning and long-horizon agentic work, or when your evals on Claude Opus 5.6 at higher effort still fall short. All current models support text and image input, text output, multilingual capabilities, and tool use. If your organization uses zero data retention, check the [data retention requirements](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements) before you choose Claude Opus 5.6 or Claude Fable 5.2.
 
 | Feature | Claude Fable 5.2 | Claude Opus 5.6 | Claude Sonnet 5.6 | Claude Haiku 5.5 |
 | :---- | :---- | :---- | :---- | :---- |
@@ -66,7 +66,7 @@ Once you’ve picked a model, [learn how to make your first API call](https://pl
 
 ## All models
 
-Older models might still be available, but where possible, you should default to the [latest models](https://platform.claude.com/docs/en/models/overview#latest-models-comparison). To move to a newer model, see the [migration guides](https://platform.claude.com/docs/en/about-claude/models/migration-guide). For retirement dates, see [model deprecations](https://platform.claude.com/docs/en/about-claude/model-deprecations).
+Older models might still be available, but where possible, you should default to the [latest models](https://platform.claude.com/docs/en/models/overview#latest-models-comparison). To move to a newer model, see [Migration guides](https://platform.claude.com/docs/en/about-claude/models/migration-guide). For retirement dates, see [Model deprecations](https://platform.claude.com/docs/en/about-claude/model-deprecations).
 
 | Model | Capabilities: Context window | Capabilities: Max output | Base tokens: Input | Base tokens: Output |
 | :---- | :---- | :---- | :---- | :---- |

@@ -1,32 +1,41 @@
 ---
 title: Manage a Claude Tag Bundle's plugins
 url: https://platform.claude.com/docs/en/manage-claude/claude-tag-bundle-plugins
-description: Find plugin IDs, then read and replace the plugins that a Claude Tag Bundle loads.
+description: Read, add, and remove the plugins that a Bundle loads, or stop a plugin from loading in Slack.
+featureMetadata:
+  status: beta
+  betaHeader: experimental-claude-tag-2026-10-21
 ---
 
-[Claude Tag](https://claude.com/docs/claude-tag/overview) is Claude working as a teammate in Slack. A Bundle, which claude.ai calls an [Access bundle](https://claude.com/docs/claude-tag/admins/add-connections), is a named set of access that Claude can use there. A Bundle can load plugins into Claude’s sessions. For what a plugin holds, see [Plugins and components](https://platform.claude.com/docs/en/manage-claude/plugins-api#plugins-and-components).
+> **Beta:** The Claude Tag API is available to Claude Enterprise organizations only.
 
-The endpoints on this page are part of the [Claude Tag API](https://platform.claude.com/docs/en/manage-claude/claude-tag-api), which is in beta and available to Claude Enterprise organizations only. Its scopes, required headers, rate limits, and error format apply here too.
+A [Claude Tag Bundle](https://platform.claude.com/docs/en/manage-claude/claude-tag-api/bundles) gives Claude tools in the Slack channels and workspaces that it’s attached to. It can load plugins into [Claude’s sessions](https://claude.com/docs/claude-tag/concepts/glossary#session), adding [plugin components](https://platform.claude.com/docs/en/manage-claude/plugins-api#plugins-and-components) such as skills, hooks, and MCP servers. Manage a Bundle’s plugins from your own systems so that Claude has each team’s workflows in Slack.
+
+## When to use Bundle plugins
+
+Use Bundle plugins when you:
+
+* Keep a version-controlled list of the plugins that Claude should load in Slack
+* Give a team a plugin from a pipeline
+* Need a plugin to stop loading in Slack
+
+To upload a plugin or change its contents, use the [Plugins API](https://platform.claude.com/docs/en/manage-claude/plugins-api).
 
 ## Before you begin
 
-To call these endpoints, you need the following:
+In addition to the [Claude Tag API prerequisites](https://platform.claude.com/docs/en/manage-claude/claude-tag-api#prerequisites), you need the following:
 
-* **A key:** Use an Enterprise Admin API key with `read:claude_tag` to read and `write:claude_tag` to replace. To find plugin IDs, add `read:plugins`. See [Claude Tag API prerequisites](https://platform.claude.com/docs/en/manage-claude/claude-tag-api#prerequisites). The samples read the key from `ANTHROPIC_API_KEY`.
-* **A Bundle ID:** It starts with `capp_`. To find it, see [List Bundles](https://platform.claude.com/docs/en/manage-claude/claude-tag-api#list-bundles).
+* **An Enterprise Admin API key:** Put it in `ANTHROPIC_API_KEY`. It needs these scopes:
 
-## Find plugin IDs
+  * `read:claude_tag`, to read a Bundle’s plugins
+  * `write:claude_tag`, to change them
+  * `read:plugins`, to find your organization’s plugin IDs
 
-A Bundle names each plugin by its ID, which starts with `plugin_`. Where you find the ID depends on who published the plugin:
-
-* **Your organization’s plugins:** List them with the Plugins API, using `GET /v1/organizations/plugins?owner_type=organization`, and take each plugin’s `id`. That request needs the `read:plugins` scope. The list is paginated, and the Plugins API is not available to organizations with HIPAA readiness enabled. For samples, see [List plugins](https://platform.claude.com/docs/en/manage-claude/plugins-api#list-plugins).
-* **Plugins that Anthropic publishes:** The Plugins API does not list them. Add the plugin to a Bundle in claude.ai, then [read that Bundle’s plugins](https://platform.claude.com/docs/en/manage-claude/claude-tag-bundle-plugins#read-a-bundles-plugins) to get its ID. You can then use the ID with other Bundles.
-
-Not every plugin that you find can be added. See [Which plugins you can add](https://platform.claude.com/docs/en/manage-claude/claude-tag-bundle-plugins#which-plugins-you-can-add).
+* **A Bundle ID:** [Find a Bundle](https://platform.claude.com/docs/en/manage-claude/claude-tag-api/bundles#list-bundles) to get its `capp_` ID.
 
 ## Read a Bundle’s plugins
 
-`GET /v1/organizations/claude_tag/bundles/{bundle_id}/plugins` returns the whole list in one response. There is no pagination.
+Send the Bundle’s ID to get its list of plugins:
 
 <CodeGroup>
   ```bash cURL
@@ -143,6 +152,8 @@ Not every plugin that you find can be added. See [Which plugins you can add](htt
   ```
 </CodeGroup>
 
+The JSON response lists each plugin’s ID in `plugin_ids`:
+
 ```json Response
 {
   "type": "bundle_plugins",
@@ -151,17 +162,30 @@ Not every plugin that you find can be added. See [Which plugins you can add](htt
 }
 ```
 
-`plugin_ids` (java: `pluginIds`; csharp: `PluginIds`; php: `pluginIDs`; go: `PluginIDs`) holds everything that the Bundle holds, including plugins that were deleted or hidden from members after they were added. It does not say whether a plugin loads. An entry that was stored in claude.ai might not be a plugin ID. You can send any of these entries back unchanged.
+The list can hold [plugins that don’t load](https://platform.claude.com/docs/en/manage-claude/claude-tag-api/bundle-rules-and-limits#plugin-reads), such as deleted ones.
 
-## Replace a Bundle’s plugins
+## Find plugin IDs
 
-`POST /v1/organizations/claude_tag/bundles/{bundle_id}/plugins` replaces the list with the one you send and returns the new list. The change can end a running session in a channel that uses the Bundle and start a new one in its place. An added plugin’s hooks and MCP servers run in the sessions that use the Bundle, and a key needs only the `write:claude_tag` scope to add one.
+To add a plugin, you need its ID, which starts with `plugin_`. Where you find it depends on who published the plugin:
+
+* **Your organization:** [List plugins](https://platform.claude.com/docs/en/manage-claude/plugins-api#list-plugins) with the Plugins API, filtered by `owner_type=organization`, and take each plugin’s `id`.
+* **Anthropic:** The Plugins API doesn’t list these plugins. [Read the plugins](https://platform.claude.com/docs/en/manage-claude/claude-tag-bundle-plugins#read) of a Bundle that should run the plugin, and then add it to that Bundle in claude.ai. Read them again to find the new ID, which also works with other Bundles.
+
+The API refuses to add a plugin that doesn’t meet the [conditions for adding plugins](https://platform.claude.com/docs/en/manage-claude/claude-tag-api/bundle-rules-and-limits#plugins-you-can-add).
+
+## Add or remove a plugin
+
+An update replaces the Bundle’s whole list of plugins. It also has these effects:
+
+* **Added plugins run code:** Their hooks and MCP servers run in the sessions that use the Bundle.
+* **Work can be interrupted:** An update can end a running session in a channel that uses the Bundle and start a new one in its place.
+* **A removal can be hard to undo:** The API can’t add some [removed plugins](https://platform.claude.com/docs/en/manage-claude/claude-tag-api/bundle-rules-and-limits#removed-plugins) back, such as one that’s limited to a group of members. [Organizations with restricted changes](https://platform.claude.com/docs/en/manage-claude/claude-tag-api/bundle-rules-and-limits#restricted-organizations) might be unable to add any back.
 
 <Warning>
-  The request removes every plugin that you leave out, including one that was added in claude.ai after you read the list. You can add a removed plugin back through this API only if your organization [can add plugins](https://platform.claude.com/docs/en/manage-claude/claude-tag-bundle-plugins#organizations-with-restricted-changes) and the plugin meets the conditions in [Which plugins you can add](https://platform.claude.com/docs/en/manage-claude/claude-tag-bundle-plugins#which-plugins-you-can-add).
+  An update removes every plugin that you leave out, including one added in claude.ai after you read the list.
 </Warning>
 
-To add one plugin, read the list and send it back with the new ID. This request adds a second plugin to the list in the previous response:
+Send the full list from a fresh read with an ID added or left out. You can send back entries that don’t load. This request adds a second plugin to the list from the previous response:
 
 <CodeGroup>
   ```bash cURL
@@ -307,6 +331,8 @@ To add one plugin, read the list and send it back with the new ID. This request 
   ```
 </CodeGroup>
 
+The response holds the new list:
+
 ```json Response
 {
   "type": "bundle_plugins",
@@ -315,105 +341,49 @@ To add one plugin, read the list and send it back with the new ID. This request 
 }
 ```
 
-`plugin_ids` (java: `pluginIds`; csharp: `PluginIds`; php: `pluginIDs`; go: `PluginIDs`) is the only field that the body takes. What you send in it determines the result:
+An empty list removes every plugin, and the [rules for plugin updates](https://platform.claude.com/docs/en/manage-claude/claude-tag-api/bundle-rules-and-limits#plugin-updates) show how to send one.
 
-| Value | Result |
-| ----- | ----- |
-| A list of IDs | Replaces the list. An ID sent twice counts once. Kept plugins stay in their order, and added ones follow in the order sent. |
-| An empty list or a `null` in the request body | Clears the list. |
-| Left out | Leaves the list unchanged. |
-
-To clear the list, send an empty one: `[]` (go: `[]string{}`; java: `List.of()`; cli: `--plugin-id '[]'`).
-
-An **added** plugin is one that the Bundle does not hold yet. These rules apply:
-
-* Only added plugins are checked against [the conditions for adding one](https://platform.claude.com/docs/en/manage-claude/claude-tag-bundle-plugins#which-plugins-you-can-add). If any is refused, nothing is stored.
-* A request that adds a plugin can hold at most 200 distinct IDs. A longer list can still be sent back or shortened.
-
-A session loads at most 200 plugins across all of its Bundles.
-
-Sessions that start after the change use the new list. A running session that continues does not gain an added plugin, and it might keep a removed one.
-
-Some changes are refused:
-
-* **In some Claude organizations:** They cannot add plugins or cannot change the list. See [Organizations with restricted changes](https://platform.claude.com/docs/en/manage-claude/claude-tag-bundle-plugins#organizations-with-restricted-changes).
-* **For some Bundles:** They can be changed only in claude.ai. See `bundle_on_call` and `bundle_attachment_not_supported` in [Error responses](https://platform.claude.com/docs/en/manage-claude/claude-tag-api#error-responses).
-
-### Send a list that you store
-
-Before you send a list that you store, read the current one. Merge in the plugins that were added in claude.ai since your last request, or your request removes them. For example, the list changes in claude.ai when one of the following happens:
-
-* A person edits it, which [read-only mode](https://platform.claude.com/docs/en/manage-claude/claude-tag-api#read-only-mode) does not prevent.
-* A person connects a credential for some services, and claude.ai adds Anthropic’s plugin for that service.
+If a request fails, find the fix in [Claude Tag API troubleshooting](https://platform.claude.com/docs/en/manage-claude/claude-tag-api/troubleshooting).
 
 ## Stop a plugin from loading
 
-Remove the plugin everywhere it was added:
+A plugin in a Bundle can keep loading even if its [installation settings](https://platform.claude.com/docs/en/manage-claude/plugins-api#installation-settings) make it `not_available` or limit it to a group of members.
 
-1. [List your Bundles](https://platform.claude.com/docs/en/manage-claude/claude-tag-api#list-bundles) and [read each Bundle’s plugins](https://platform.claude.com/docs/en/manage-claude/claude-tag-bundle-plugins#read-a-bundles-plugins). Note which Bundles hold the plugin.
-2. [Replace the list](https://platform.claude.com/docs/en/manage-claude/claude-tag-bundle-plugins#replace-a-bundles-plugins) of each of those Bundles with one that leaves the plugin out. Some Bundles can be changed only in claude.ai, so remove the plugin from those there.
-3. In claude.ai, remove the plugin from the other places where it was added, such as to all of Slack, to a workspace, or by a channel member. This API does not list all of these places. See [Attach plugins to Claude Tag](https://claude.com/docs/claude-tag/admins/add-connections#attach-plugins).
+These steps remove the plugin everywhere it was added, although a session that’s already running might keep it:
 
-A session that is already running might keep the plugin. Setting the plugin to `not_available` or limiting it to a group is not enough: a plugin that is already in a Bundle can keep loading.
+1. Remove the plugin from any list that your pipeline sends, so it isn’t added back.
 
-A plugin that is later deleted, withheld by content scanning, or hidden with its marketplace stops loading but stays in the list.
+2. [List your Bundles](https://platform.claude.com/docs/en/manage-claude/claude-tag-api/bundles#list-bundles) and read each one’s plugins. Note which Bundles hold the plugin.
 
-You can add the plugin back later if it then meets the conditions in [Which plugins you can add](https://platform.claude.com/docs/en/manage-claude/claude-tag-bundle-plugins#which-plugins-you-can-add).
+3. [Remove the plugin](https://platform.claude.com/docs/en/manage-claude/claude-tag-bundle-plugins#replace) from each of those Bundles.
 
-## Which plugins you can add
+4. If the API refuses one of the [Bundles that it can’t change](https://platform.claude.com/docs/en/manage-claude/claude-tag-api/bundle-rules-and-limits#claude-ai-only), remove the plugin from that Bundle in claude.ai.
 
-A plugin must meet all of the following conditions:
+5. In claude.ai, remove it from the other [places where plugins are attached](https://claude.com/docs/claude-tag/admins/add-connections#attach-plugins), which step 2 can miss. They include these:
 
-* Your organization owns it, or Anthropic publishes it. A member’s own plugin cannot be added.
-* If it comes from a marketplace that Anthropic publishes, your organization has not hidden that marketplace. Some of these plugins also need the marketplace added or the plugin approved in claude.ai first.
-* [Content scanning](https://platform.claude.com/docs/en/manage-claude/plugins-api#content-scanning) does not withhold it.
-* It has no [installation setting](https://platform.claude.com/docs/en/manage-claude/plugins-api#installation-settings) for a group.
-* No administrator has set it to `not_available`. If it has no organization-wide setting, the same applies to its marketplace’s default. A plugin that reads `not_available` only because nobody chose a setting can be added.
-* Your organization has not turned skills off in claude.ai. Plugins that Anthropic publishes for Claude Tag are exempt.
+   * All of Slack
+   * A Slack workspace
+   * A Slack channel where an admin or a member added it
 
-## Organizations with restricted changes
+## Considerations
 
-If more than one row describes your Claude organization, the first one determines the response.
+Plan for the following:
 
-| Your organization | A request that adds | A request that only removes |
-| ----- | ----- | ----- |
-| Has a restricted compliance configuration, such as zero data retention | `403` `compliance_configuration_restricted` | The same `403`, as for every `POST` |
-| Uses a [customer-managed encryption key](https://platform.claude.com/docs/en/manage-claude/cmek) (CMEK) | `403` `compliance_configuration_restricted`, `400` `cmek_operation_unsupported`, or `400` `cmek_not_ruled_out` | Can return `403` |
-| Is approved for CMEK or has a setup in which Anthropic cannot rule out such a key | `400` `cmek_not_ruled_out` | Allowed |
-| Stores its data outside the US | `503` on every try | Allowed |
-| Is not enabled to run Claude’s sessions in the cloud | Can return `403` `remote_sessions_not_enabled` | Allowed |
+* **A key can add code to sessions:** The `write:claude_tag` scope alone is enough to add a plugin, so limit who holds such a key.
+* **Some organizations can’t add plugins:** [Organizations with restricted changes](https://platform.claude.com/docs/en/manage-claude/claude-tag-api/bundle-rules-and-limits#restricted-organizations) include ones that store data outside the US.
 
-A request that both adds and removes is refused whole. These checks do not apply to reads, but an organization that uses CMEK can get a `403` with no `error_code` on any request. To find out what your organization can change, ask your Anthropic account team.
+## Reference
 
-## Troubleshooting
+<CardGroup cols={2}>
+  <Card title="Bundle plugins endpoints" icon="code-brackets" href="https://platform.claude.com/docs/en/api/beta/organization/claude_tag/bundles/plugins">
+    Get and update a Bundle’s plugins
+  </Card>
 
-The Claude Tag API’s [Error responses](https://platform.claude.com/docs/en/manage-claude/claude-tag-api#error-responses) apply. A replace request can also return `400` with one of these values in `error.details.error_code`:
+  <Card title="Claude Tag Bundle rules and limits" icon="stack" href="https://platform.claude.com/docs/en/manage-claude/claude-tag-api/bundle-rules-and-limits">
+    Look up which plugins you can add, entry rules, and limits
+  </Card>
 
-| `error_code` | Meaning | What to do |
-| ----- | ----- | ----- |
-| `plugin_not_available` | An added ID names no plugin that you can add. | Check each ID in `error.details.plugin_ids` against [Which plugins you can add](https://platform.claude.com/docs/en/manage-claude/claude-tag-bundle-plugins#which-plugins-you-can-add). If you just uploaded it, retry after its content scan completes. |
-| `plugin_limit_exceeded` | The request adds a plugin and holds more than 200 distinct IDs. | Send 200 or fewer. |
-
-These responses carry no `error_code`:
-
-| Status | Meaning | What to do |
-| ----- | ----- | ----- |
-| 400 | The request is malformed, such as an unknown field or an added entry that is not a plugin ID. | Correct what the message names. |
-| 409 | Another change overlapped your request while it ran, and nothing was stored. A change made between your read and your replace request does not cause it. | Read the list again and resend the change if it is still needed. |
-| 503 | Anthropic could not read the list or complete a check. A replace request might have been stored. | Read the list again, then retry with exponential backoff. If the request adds many plugins, add a few at a time, sending the whole list each time. |
-
-If a request that adds a plugin returns `503` every time, your organization might [store data outside the US](https://platform.claude.com/docs/en/manage-claude/claude-tag-bundle-plugins#organizations-with-restricted-changes). Stop retrying. If that does not apply, contact support.
-
-## Technical details
-
-### What the Activity Feed records
-
-A change records a `ccr_agent_proxy_profile_updated` event on the [Activity Feed](https://platform.claude.com/docs/en/manage-claude/claude-tag-api#activity-feed-events). The event holds the Bundle’s `id` in `profile_id` and lists `plugin_ids` in `updated_fields`. A request that changes nothing records no event, and a change that was stored despite a `503` might not record one.
-
-`plugin_ids_added` and `plugin_ids_removed` list the plugins that changed, up to 100 each. `plugin_ids_incomplete` is `true` when the lists might leave some out:
-
-* A list was cut at 100 plugins.
-* A removed entry was not a valid plugin ID.
-* Your organization uses CMEK or could not be checked for CMEK. Both lists can then be empty.
-
-An event with no `plugin_ids_incomplete` value does not name plugins.
+  <Card title="Claude Tag Activity Feed events" icon="clock" href="https://platform.claude.com/docs/en/manage-claude/claude-tag-api/activity-feed-events">
+    Look up the event that a plugin change records
+  </Card>
+</CardGroup>

@@ -3028,6 +3028,10 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
                             See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
 
+                            - `:"claude-opus-5-6"`
+
+                              Powerful intelligence for coding, knowledge work, and long-running agents
+
                             - `:"claude-sonnet-5-6"`
 
                               Efficient model for coding and agents
@@ -3883,7 +3887,7 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
                 - `:drop_block`
 
-            - `display_: optional :summarized | :omitted | :updates | nil`
+            - `display_: optional :summarized | :omitted | :updates | :titles | nil`
 
               Controls how thinking content appears in the response. When set to `summarized`, thinking is returned normally. When set to `omitted`, thinking content is redacted but a signature is returned for multi-turn continuity. The default depends on the model; see [Controlling thinking display](https://platform.claude.com/docs/en/build-with-claude/thinking?sdk_languages=ruby#controlling-thinking-display).
 
@@ -3892,6 +3896,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
               - `:omitted`
 
               - `:updates`
+
+              - `:titles`
 
           - `class BetaThinkingConfigDisabled`
 
@@ -3909,7 +3915,7 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
               Controls for block binding: what happens when a thinking block this request sends back fails the conversation check. `null`, absent or an empty object means every default.
 
-            - `display_: optional :summarized | :omitted | :updates | nil`
+            - `display_: optional :summarized | :omitted | :updates | :titles | nil`
 
               Controls how thinking content appears in the response. When set to `summarized`, thinking is returned normally. When set to `omitted`, thinking content is redacted but a signature is returned for multi-turn continuity. The default depends on the model; see [Controlling thinking display](https://platform.claude.com/docs/en/build-with-claude/thinking?sdk_languages=ruby#controlling-thinking-display).
 
@@ -3918,6 +3924,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
               - `:omitted`
 
               - `:updates`
+
+              - `:titles`
 
       - `:default`
 
@@ -4386,6 +4394,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
   - `:"mcp-client-2026-11-21"`
 
   - `:"platform-efs-attestation-2026-11-05"`
+
+  - `:"thinking-display-titles-2026-12-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
 

@@ -823,7 +823,7 @@ When you use `tools`, the API also automatically includes a special system promp
 
 | Model | Tool use system prompt tokens: auto, none | Tool use system prompt tokens: any, tool |
 | :---- | :---- | :---- |
-| Claude Opus 5.6 | 287 tokens |  |
+| Claude Opus 5.6 | 285 tokens |  |
 | Claude Opus 5.5 | 286 tokens |  |
 | Claude Opus 5 | 286 tokens | 406 tokens |
 | Claude Opus 4.8 | 290 tokens | 410 tokens |
@@ -832,7 +832,7 @@ When you use `tools`, the API also automatically includes a special system promp
 | Claude Opus 4.5 | 496 tokens | 588 tokens |
 | Claude Opus 4.1 ([retired, except on Claude Models on Google Cloud (Google managed) and Bedrock](https://platform.claude.com/docs/en/about-claude/model-deprecations)) | 313 tokens | 315 tokens |
 | Claude Opus 4 ([retired, except on Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/en/about-claude/model-deprecations)) | 313 tokens | 315 tokens |
-| Claude Sonnet 5.6 | 287 tokens |  |
+| Claude Sonnet 5.6 | 285 tokens |  |
 | Claude Sonnet 5.5 | 286 tokens |  |
 | Claude Sonnet 5 | 354 tokens | 474 tokens |
 | Claude Sonnet 4.6 | 497 tokens | 589 tokens |

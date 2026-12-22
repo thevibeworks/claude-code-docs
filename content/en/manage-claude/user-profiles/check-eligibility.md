@@ -696,7 +696,7 @@ Anthropic can add companies to the list and remove them, and each change is a ne
 
 Anthropic can also retire a version. If you send a retired version’s ID to mark an end customer, the request returns a `400` error. Match the end customer against the newest version and mark them with that version’s ID.
 
-A new or retired version doesn’t change the marks you already made, so you don’t need to send them again. An end customer who was eligible when you first served them with ZDR stays eligible, even if they come off the list, unless Anthropic tells you otherwise. For Claude Opus 5.6, an end customer must be eligible when you first serve them with ZDR on or after February 1, 2027.
+A new or retired version doesn’t change the marks you already made, so you don’t need to send them again. An end customer who was eligible when you first served them with ZDR stays eligible, even if they come off the list. That holds unless Anthropic tells you otherwise. For Claude Opus 5.6, an end customer must be eligible when you first serve them with ZDR on or after February 1, 2027.
 
 To end ZDR for an end customer, stop sending their requests with ZDR. [Remove their mark](https://platform.claude.com/docs/en/manage-claude/user-profiles/check-eligibility#remove-a-mark) only if they don’t also [have Enterprise Frontier Safeguards through you](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-eligibility-rules#customers-with-zdr).
 

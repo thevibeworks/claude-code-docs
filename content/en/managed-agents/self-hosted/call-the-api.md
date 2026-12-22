@@ -671,6 +671,8 @@ Besides printing `agent.message` text, the loop handles three events:
 * **A custom tool call, or a request to confirm a tool call:** Only your code can answer it. If your agent uses either, see [Answer tool calls that pause the session](https://platform.claude.com/docs/en/managed-agents/events-and-streaming#answer-tool-calls-that-pause-the-session).
 * **A call to a tool that a worker runs, such as `bash`:** This call normally doesn’t pause the session. If no worker takes the call for about 3 minutes, the session pauses until a worker returns the result. Your code has nothing to answer then. Keep the stream open, and the turn resumes when a worker runs the call.
 
+Your server can close a stream after 10 minutes with no events, even while the agent works. The sample loop doesn’t reconnect.
+
 For the other events that a session sends, and how to reconnect without missing any, see [Session event stream](https://platform.claude.com/docs/en/managed-agents/events-and-streaming).
 
 ## Move data in and out of a session
@@ -723,7 +725,9 @@ The command prints the worker’s settings, the command that starts a worker, an
 export ANTHROPIC_BASE_URL='http://127.0.0.1:8400'
 export ANTHROPIC_ENVIRONMENT_ID='env_...'
 export ANTHROPIC_ENVIRONMENT_KEY='sk-ant-oat01-...'
-# then: histchars= HISTFILE=/dev/null ant beta:worker poll --workdir /workspace
+# the agent gets an unrestricted shell that runs as you and can reach anything you can
+# in a new shell, make an empty directory, cd into it, paste the three export lines, then run the next line without its #
+# mkdir -p cma-workspace && histchars= HISTFILE=/dev/null ant beta:worker poll --workdir "$PWD/cma-workspace"
 # key id: 'etok_...'  expires: '...'
 ```
 
@@ -733,7 +737,9 @@ Keep the server API key off the machines that run workers. Run workers in a cont
 
 ### Run a local experiment
 
-Run the three `export` lines in the shell where you start the worker. Then start the worker with these commands, not the printed one. The first command creates the worker’s working directory, because the worker doesn’t create it:
+The agent’s commands can read everything that you can. On the machine that runs the quickstart stack, that includes the keys in `.env`, so prefer a disposable machine.
+
+To keep the server API key out of the worker’s variables, open a new shell where `ANTHROPIC_API_KEY` isn’t set. Run the three `export` lines there. Then, start the worker with these commands, not the printed one. The first command creates the worker’s working directory, because the worker doesn’t create it:
 
 ```bash
 mkdir -p "$HOME/cma-workspace" "$HOME/.config/cma"
@@ -771,6 +777,8 @@ For an SDK worker, two more points apply:
 An image of your own needs these packages and settings:
 
 * **Packages:** Git 2.38 or later, `curl`, `jq`, and ripgrep, which the worker’s `grep` tool searches with.
+
+* **An extra package on Kubernetes:** An `nc` that supports `-z`, `-w`, and IPv6. The sandbox’s [startup checks](https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes#startup-checks) use it.
 
 * **Shell settings:** `histchars`, `HISTFILE`, and `INPUTRC`, as in the local experiment, and `TERMINFO`. Put these lines in the Dockerfile, before any `USER` line:
 

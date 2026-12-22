@@ -3000,6 +3000,10 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
 
                           See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
 
+                          - `ClaudeOpus5_6("claude-opus-5-6")`
+
+                            Powerful intelligence for coding, knowledge work, and long-running agents
+
                           - `ClaudeSonnet5_6("claude-sonnet-5-6")`
 
                             Efficient model for coding and agents
@@ -3855,6 +3859,8 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
     - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
+
+    - `ThinkingDisplayTitles2026_12_01("thinking-display-titles-2026-12-01")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
 

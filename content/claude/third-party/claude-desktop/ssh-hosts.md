@@ -75,7 +75,7 @@ Claude Code and the programs that it starts, such as MCP servers, can write else
 
 ## Hosts with restrictions
 
-If a host restricts SFTP, SSH sessions, or memory, check what changes for remote sessions on that host.
+If a host logs or restricts SFTP, or restricts SSH sessions or memory, check what changes for remote sessions on that host.
 
 ### Hosts without SFTP
 
@@ -104,6 +104,16 @@ With Claude Desktop 4.23118.0 or later, some connections from Windows devices do
 > * **"refused the second sign-in"**: the host refused the sign-in for file transfer, for example because the user entered the same one-time code twice. If this happens each time, use a sign-in method that needs no prompt, such as a key held by the SSH agent.
 >
 > Then have the user quit and reopen Claude Desktop and start a new session.
+
+### Hosts that log or limit SFTP
+
+To record which files a remote session reads or writes, audit file access on the host itself, for example with `auditd` on Linux. The host's SFTP log doesn't show every file, and options on the `Subsystem sftp` line in the host's `sshd_config`, such as `-R` for read-only access, don't limit all of a session's file access:
+
+* **Claude Code**: Claude Code reads and edits files on the host directly.
+* **Claude Desktop**: the app can list and read files on the host without the host's SFTP service.
+* **Claude Desktop 4.23118.0 or later on Windows devices**: if the device connects with its OpenSSH client and the login asks for a one-time code or a PIN, the app can also transfer files, such as attachments, without the host's SFTP service.
+
+If a Windows device connects with the app's [built-in SSH client](https://claude.com/docs/third-party/claude-desktop/ssh-windows.md#prepare-windows-devices-for-the-openssh-client) instead, those transfers go through the SFTP service. The built-in client supports [less of the user's SSH configuration](https://claude.com/docs/third-party/claude-desktop/ssh-clients.md#ssh-configuration-on-the-device).
 
 ### Hosts that allow one session per connection
 

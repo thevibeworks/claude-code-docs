@@ -87,6 +87,8 @@ Every path starts with that one-time setup, and two questions set the rest.
 
 The answer affects which customers must be eligible for EFS. To answer, use the test in [Promptable and non-promptable offerings](https://platform.claude.com/docs/en/manage-claude/user-profiles/promptable-offerings#classify-an-offering). Yes means that your offering is promptable.
 
+Not every approved company can offer EFS for a promptable offering. If your offering is promptable and you aren’t sure that your company can, ask Anthropic before you start the setup. [Who can offer EFS](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms#become-a-platform-provider) says whom to contact.
+
 ### Who holds the key and bucket?
 
 Anthropic recommends you hold them unless a customer needs [their own bucket and key](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-customer-bucket). The choice also sets [whom a key or bucket failure affects](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-customer-bucket#how-it-works) and whether a customer might [see parts of your prompts](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/platforms-customer-bucket#what-your-customer-can-see).

@@ -4,7 +4,7 @@
 
 Custom data retention controls allow organizations to manage how long Claude stores conversation, project, and artifact data. This article explains how to set up and manage data retention periods for your organization.
 
-This feature is available to Enterprise plan customers. To set custom retention periods for your organization, you must have either a Primary Owner or Owner role.
+This feature is available to Enterprise plan customers. To set custom retention periods for your organization, you must be an Owner or Primary Owner, or have a custom role with the **Privacy** permission set to "Can manage."
 
 ## How data retention works
 
@@ -74,7 +74,7 @@ When data reaches the end of its retention period:
 
 To set custom retention periods:
 
-1. Log in to your Owner Enterprise plan account.
+1. Log in to your Enterprise plan account.
 
 2. Navigate to **[Organization settings > Data and Privacy](https://claude.ai/admin-settings/data-privacy-controls)**.
 

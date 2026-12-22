@@ -19,7 +19,7 @@ Your PostgreSQL database stays outside both. On another kind of cluster, the ste
 
 * **A cluster:** Kubernetes 1.30 or later, with:
 
-  * The Agent Sandbox controller (on GKE, the Agent Sandbox add-on; release 0.16.0 needs GKE 1.35, as [Set up the add-on on GKE](https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes#set-up-the-add-on-on-gke) says)
+  * The Agent Sandbox controller (on GKE, the [Agent Sandbox add-on](https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes#set-up-the-add-on-on-gke))
   * Nodes that run gVisor (on GKE, a [GKE Sandbox node pool](https://docs.cloud.google.com/kubernetes-engine/docs/how-to/sandbox-pods))
   * A network plugin that enforces NetworkPolicy (on GKE, Dataplane V2 or Calico)
 
@@ -183,6 +183,8 @@ Your PostgreSQL database stays outside both. On another kind of cluster, the ste
     * **Cloud DNS for GKE, which Autopilot clusters use:** `gke: {dns: cloudDns}`
     * **NodeLocal DNSCache:** `gke: {dns: nodeLocalCache, kubeDnsUpstreamIP: <address>}`. To print the address, run `kubectl -n kube-system get svc kube-dns-upstream -o jsonpath='{.spec.clusterIP}'`.
 
+    By default, sandboxes can’t start while your registry is down. To use images already on the nodes, set `image.pullPolicy` to `IfNotPresent`. With that policy, never reuse a tag, or nodes keep running the old image.
+
     Then, install the chart:
 
     ```bash
@@ -200,8 +202,10 @@ These steps use a new install’s names. If your server values file has `earlier
     In one terminal, forward the server’s port to your machine:
 
     ```bash
-    kubectl -n cma-server port-forward svc/cma-server 8400:8400
+    kubectl -n cma-server port-forward --address 127.0.0.1 svc/cma-server 8400:8400
     ```
+
+    With `--address 127.0.0.1`, the command fails if another program already holds the port. In that case, free the port and run the command again before you continue, because that program could read the keys that you send there. Use `127.0.0.1`, not `localhost`, to reach the server.
   </Step>
 
   <Step title="Point the CLI at your server">
@@ -279,33 +283,88 @@ To test your cluster and block pings, follow these steps:
 
 5. Repeat the ping and check that it reports `100% packet loss`.
 
+### Keep sandboxes off cluster DNS
+
+A network policy that gives all pods cluster DNS also lets sandboxes send data out in lookups. In `closed` and `gateway` modes, exclude pods labeled `anthropic.com/role: sandbox` from any such policy.
+
+The [startup checks](https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes#startup-checks) can miss that access. Run the DNS checks in the [documentation in your release’s archive](https://platform.claude.com/docs/en/managed-agents/self-hosted#where-to-start) when you install and whenever your policies change.
+
+### Startup checks
+
+A sandbox doesn’t start if it can connect to an address that should be blocked. In every mode, it tests the cluster’s API Service and cloud metadata services. In `closed` and `gateway` modes, it also tests these addresses:
+
+| Destination | Addresses | TCP ports |
+| ----- | ----- | ----- |
+| Internet | `1.1.1.1`, `2606:4700:4700::1111` | 53, 80, 443 |
+| Cluster DNS (`closed` only) | The servers in the pod’s `/etc/resolv.conf` | 53 |
+| NodeLocal DNSCache | `169.254.20.10` | 53 |
+| Google Cloud’s DNS | `169.254.169.254` | 53 |
+| Amazon VPC’s DNS | `169.254.169.253`, `fd00:ec2::253` | 53 |
+| LocalDNS on Azure Kubernetes Service (AKS) | `169.254.10.10`, `169.254.10.11` | 53 |
+| Azure’s DNS | `168.63.129.16` | 53 |
+
+When a check fails, the sandbox’s `worker` container logs `refusing to start: this pod can still reach`, followed by an address. Common causes include the following:
+
+* **Policies aren’t enforced:** Your network plugin must enforce them for the address’s IP version, including IPv6.
+* **Your own rule opens the address:** Exclude sandboxes from that network policy or host firewall rule.
+* **The address is a node’s DNS server:** Turn off [LocalDNS on AKS](https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes#aks-localdns) or [NodeLocal DNSCache](https://docs.cloud.google.com/kubernetes-engine/docs/how-to/nodelocal-dns-cache), which can also answer at the cluster DNS address. Update any `gke.dns` value in `cma-values.yaml` to match.
+
+#### Run the checks yourself
+
+Before you upgrade in `closed` or `gateway` mode, test the table’s addresses for your mode. Pick a sandbox pod as in steps 1 and 2 of the [ping check](https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes#check-pings). While the pod is running, use this command for each address and port:
+
+```bash
+kubectl -n cma exec <pod-name> -c worker -- nc -z -w 3 <address> <port> && echo reachable
+```
+
+If the command prints `reachable`, the startup check would fail. For a blocked address, `kubectl` reports only the exit code. An error about the pod or `nc` itself means that the test didn’t run.
+
 ## Set up the add-on on GKE
 
-Release 0.16.0 needs a cluster on GKE 1.35 and the Agent Sandbox add-on’s `v1alpha1` API. GKE can’t move a cluster back to an earlier minor version. If yours is on 1.36 or later, create a new cluster. A new cluster doesn’t have the `/workspace` volumes of your existing sessions, so copy out any files you need before you delete the old cluster.
+The Agent Sandbox add-on needs at least GKE 1.35.2-gke.1269000. Before 1.36.3-gke.1767000, an install uses the add-on’s `v1alpha1` API, and an automatic GKE upgrade can break your sandboxes.
 
-Starting in GKE 1.36.3-gke.1767000, the add-on moves to `v1beta1`, and [existing `v1alpha1` workloads can fail](https://docs.cloud.google.com/kubernetes-engine/docs/troubleshooting/known-issues#agentsandbox-v1alpha1-workload-failures) when a cluster upgrades to that version or later.
+If you’re installing release 0.16.0, stay on GKE 1.35 and [hold automatic upgrades](https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes#hold-upgrades), because GKE can’t move a cluster back to an earlier minor version.
 
-1. Turn on the add-on with `gcloud beta container clusters update <cluster> --enable-agent-sandbox`.
-2. Check that `kubectl api-versions | grep agents.x-k8s.io` lists `agents.x-k8s.io/v1alpha1`. Later GKE versions can list it too, so also confirm that the cluster is on 1.35.
-3. Add a [maintenance exclusion](https://docs.cloud.google.com/kubernetes-engine/docs/how-to/maintenance-windows-and-exclusions#configuring_a_maintenance_exclusion) with the `no_minor_upgrades` scope, because GKE upgrades clusters automatically.
+To set up the add-on for a new install of the latest release, follow these steps:
+
+1. If you can, upgrade the cluster to 1.36.3-gke.1767000 or later.
+2. Turn on the add-on with `gcloud beta container clusters update <cluster> --enable-agent-sandbox`. If it was already on, [check whether you need to migrate](https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes#choose-your-path), even if you have no sandboxes.
+3. If the cluster is still on an earlier version, [hold automatic upgrades](https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes#hold-upgrades). After you install, [migrate your sandboxes](https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes#upgrade-gke) before the hold ends.
+
+On GKE 1.36.3-gke.1767000 or later, avoid Helm 4.0.0 through 4.1.0. With those versions, the sandbox chart installs but can refuse a later `helm upgrade`.
 
 ## Other clusters
 
 Set `platform` in `cma-values.yaml` to `eks` for Amazon EKS, to `aks` for Azure Kubernetes Service (AKS), or to `generic` for any other cluster. All three need the upstream Agent Sandbox controller with its extensions, and a network plugin that enforces NetworkPolicy. They also need:
 
 * **Amazon EKS:** A node group with gVisor’s `runsc` registered as a containerd handler named `runsc`. Label the nodes `cma.anthropic.com/sandbox-node=true`, and taint them `cma.anthropic.com/sandbox-node=true:NoSchedule`. The chart registers the `gvisor` RuntimeClass against that handler.
-* **AKS:** A node pool with Pod Sandboxing, with the same label and taint as on Amazon EKS. Put the name of the cluster’s network policy engine (`cilium`, `calico`, or `azure`) in `aks.networkPolicy`. Keep `egress.mode: publicInternet`, the only mode that the chart accepts on AKS. Test the chart on your cluster before agents do real work on it.
+* **AKS:** A node pool with Pod Sandboxing, with the same label and taint as on Amazon EKS. Put the name of the cluster’s network policy engine (`cilium`, `calico`, or `azure`) in `aks.networkPolicy`. Test the chart on your cluster before agents do real work on it.
 * **Any other cluster:** A RuntimeClass for gVisor or another sandboxed runtime. Put its name in `runtimeClass.name`.
+
+On AKS, the `closed` and `gateway` modes need the `cilium` engine, [LocalDNS turned off](https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes#aks-localdns), and extra setup from the [documentation in your release’s archive](https://platform.claude.com/docs/en/managed-agents/self-hosted#where-to-start). With another engine, keep `egress.mode: publicInternet`.
 
 If the nodes of one of these clusters can’t run gVisor or Kata, you can [run sandboxes under `runc`](https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes/runc). Sandboxes then share their node’s kernel, which isolates them less.
 
-The folder `kubernetes/chart/examples/` in the archive has a complete values file for each kind of cluster.
+The folder `kubernetes/chart/examples/` in the archive has a complete values file for each kind of cluster. The Amazon EKS example [deletes a session’s files after 7 idle days](https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes#free-a-sessions-volume).
+
+### Turn off LocalDNS on AKS
+
+LocalDNS is a DNS proxy on each node, and AKS might turn it on automatically. In the `closed` and `gateway` [egress modes](https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes#what-sandboxes-can-reach), a sandbox that can reach it doesn’t start. For those modes, turn it off in every pool that can run sandboxes or the egress gateway.
+
+Save Microsoft’s [LocalDNS configuration template](https://learn.microsoft.com/azure/aks/localdns-custom) as `localdns.json` and set its top-level `mode` to `Disabled`. For a new pool, pass `--localdns-config ./localdns.json` to `az aks nodepool add`.
+
+Updating an existing pool reimages its nodes, which stops running commands but keeps `/workspace` files. If the test in the [documentation in your release’s archive](https://platform.claude.com/docs/en/managed-agents/self-hosted#where-to-start) shows that LocalDNS is on, update the pool:
+
+```bash
+az aks nodepool update --resource-group my-group --cluster-name my-cluster --name mypool \
+  --localdns-config ./localdns.json
+```
 
 ## Free a session’s volume
 
 By the chart’s defaults, each session has a 10 GiB volume for `/workspace`. The volume stays after the session’s pod goes away, so the session’s next message finds its files. If an error ends a session, the dispatcher usually deletes that session’s volume within about 5 minutes.
 
-With `dispatcher.retentionDays` set, the dispatcher can delete a volume once its session’s sandbox has been stopped for that many days. The session’s next sandbox then starts without the session’s files in `/workspace`, apart from new clones of its repositories. The dispatcher can keep a volume longer, so archive a session whose files must go.
+With `dispatcher.retentionDays` set, the dispatcher can delete a volume once its session’s sandbox has been stopped for that many days. The session’s next sandbox then starts without the session’s files in `/workspace`, apart from new clones of its repositories. Choose more days than a session’s longest wait for a message plus your longest outage. The dispatcher can keep a volume longer, so archive a session whose files must go.
 
 | To free | Do this |
 | ----- | ----- |
@@ -313,6 +372,8 @@ With `dispatcher.retentionDays` set, the dispatcher can delete a volume once its
 | The volumes of sessions that nobody archives | Set `dispatcher.retentionDays` in `cma-values.yaml`. Days that a sandbox was stopped before you set the value also count, so deletion can start within about 5 minutes after you apply it. The chart’s default, `0`, turns this off. |
 
 Deleting a session also frees its volume, usually within 20 minutes. The dispatcher frees no volumes while it can’t reach your server or while the server refuses its environment key.
+
+If your storage class’s reclaim policy is `Retain`, a volume’s disk and its files outlast any deletion, even an uninstall.
 
 Some earlier releases keep the [volumes of deleted sessions](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade/special-cases#deleted-sessions-volumes). Upgrading from one of them permanently deletes those volumes, so first copy out any files that you need.
 
@@ -331,7 +392,7 @@ If you deleted a session without archiving it and its volume stays, free the vol
 
 2. Confirm that the session is deleted. With the port forwarded and `ANTHROPIC_API_KEY` set as in [Run a session](https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes#run-a-session), run `ant --base-url http://127.0.0.1:8400 beta:sessions retrieve --session-id <session-id>`. Go on only if the answer is `404 Not Found` with `Session not found`. If the command prints a session, stop: that session isn’t deleted.
 
-3. Delete the Kubernetes object that owns the volume. The session’s files go with it:
+3. Delete the Kubernetes object that owns the volume. Unless the reclaim policy is `Retain`, the session’s files go with it:
 
    ```bash
    kubectl -n cma delete sandboxes -l anthropic.com/session-id=<session-id>
@@ -393,19 +454,237 @@ Run the commands in the second terminal from [Run a session](https://platform.cl
   </Step>
 </Steps>
 
+## Migrate sandboxes for a GKE upgrade
+
+GKE’s automatic upgrades replace the Agent Sandbox add-on’s `v1alpha1` API with `v1beta1`, so your sandboxes need to move too.
+
+### Who needs to migrate
+
+Migrate if your cluster or any install of the sandbox chart still uses `v1alpha1`. To check the cluster, print its stored versions:
+
+```bash
+kubectl get crd sandboxes.agents.x-k8s.io -o jsonpath='{.status.storedVersions}'
+```
+
+Repeat for `sandboxclaims`, `sandboxtemplates`, and `sandboxwarmpools`, each followed by `.extensions.agents.x-k8s.io`.
+
+To check each environment’s install, run `helm get manifest cma --namespace cma` with its own Helm release and namespace. Then, read the API version of the `SandboxTemplate` object.
+
+If either check shows `v1alpha1`, your path depends on your GKE version:
+
+| GKE version | APIs | What to do |
+| ----- | ----- | ----- |
+| Before 1.36.3-gke.1767000 | GKE serves `v1alpha1`. | [Hold upgrades](https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes#hold-upgrades) and then [move to `v1beta1`](https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes#move-to-v1beta1). |
+| 1.36.3-gke.1767000 or later, but before 1.37.2-gke.1325000 | GKE serves both, and [unmoved sandboxes can break](https://docs.cloud.google.com/kubernetes-engine/docs/troubleshooting/known-issues#agentsandbox-v1alpha1-workload-failures). | Hold upgrades and move immediately. |
+| 1.37.2-gke.1325000 or later | GKE removes `v1alpha1`. Without the move, no sandbox starts. | [Recover the cluster](https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes#recover). Don’t start with the move. |
+
+If an earlier move stopped partway and neither check shows `v1alpha1`, run [step 6 of the move](https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes#move-to-v1beta1), which is safe to repeat.
+
+### Hold automatic upgrades
+
+[Configure a maintenance exclusion](https://docs.cloud.google.com/kubernetes-engine/docs/how-to/maintenance-windows-and-exclusions#configuring_a_maintenance_exclusion) for your version and finish the move before it ends:
+
+| GKE version | Exclusion |
+| ----- | ----- |
+| 1.35 or a 1.36 patch from 1.36.3-gke.1767000 | `no_minor_upgrades` |
+| An earlier 1.36 patch or 1.37 | `no_upgrades`, whose length GKE limits |
+
+### Move to `v1beta1`
+
+You need the following:
+
+* A server that already runs the [latest release](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade)
+* That release’s archive, with its images pushed
+* Either Helm 3 or Helm 4.1.1 or later
+* Cluster administrator rights
+* Any automated sync, such as Argo CD’s, turned off until its source matches your changes
+
+If you’re also upgrading self-hosted Claude Managed Agents, the order depends on your GKE version:
+
+* **Before 1.36.3-gke.1767000:** Finish that upgrade first and move once you’re sure that you’ll keep the new release.
+* **1.36.3-gke.1767000 or later:** Upgrade the server chart and then follow [your GKE version’s path](https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes#choose-your-path) instead of the upgrade guide’s `helm upgrade` for the sandbox chart.
+
+Sandboxes can stop working from the cluster upgrade until the move ends. Rehearse on a staging cluster, and then move while few sessions are running.
+
+<Steps>
+  <Step title="Get GKE to serve both APIs">
+    <Warning>
+      GKE can’t return to 1.35, which you need to roll back to release 0.16.0 or earlier.
+    </Warning>
+
+    If your cluster is earlier than 1.36.3-gke.1767000, upgrade it to that version or a later 1.36 version. Continue as soon as this command returns no error:
+
+    ```bash
+    kubectl -n cma get sandboxes.v1beta1.agents.x-k8s.io,sandboxclaims.v1beta1.extensions.agents.x-k8s.io,sandboxtemplates.v1beta1.extensions.agents.x-k8s.io,sandboxwarmpools.v1beta1.extensions.agents.x-k8s.io
+    ```
+
+    If you get a `conversion webhook` error in the first few minutes, retry.
+  </Step>
+
+  <Step title="Edit each sandbox values file">
+    In each environment’s sandbox values file (`cma-values.yaml`), remove `gke.sandboxAPIVersion` if you set it. Check that any `image.tag` or `image.references` matches your server’s release.
+  </Step>
+
+  <Step title="Switch each environment">
+    From the top directory of your server’s release archive, delete the warm pools, upgrade the chart, and restart the dispatcher and any egress gateway. Use each environment’s own namespace, Helm release, values files, and `--set` options:
+
+    ```bash
+    kubectl -n cma delete sandboxwarmpools --all
+    helm upgrade cma kubernetes/chart --namespace cma -f cma-values.yaml --wait
+    kubectl -n cma rollout restart deployment
+    ```
+
+    Continue only after the upgrade succeeds. If it fails with only a [conflict on `.spec.replicas`](https://platform.claude.com/docs/en/managed-agents/self-hosted/troubleshooting#replicas-conflict), repeat this step with `--force-conflicts` added to `helm upgrade`.
+  </Step>
+
+  <Step title="Store every object as v1beta1">
+    If other applications use Agent Sandbox, [migrate their objects](https://agent-sandbox.sigs.k8s.io/docs/getting_started/api-migration-guide/) first. Then, run this loop, which covers the whole cluster:
+
+    ```bash
+    for type in sandboxes.agents.x-k8s.io sandboxclaims.extensions.agents.x-k8s.io \
+      sandboxtemplates.extensions.agents.x-k8s.io \
+      sandboxwarmpools.extensions.agents.x-k8s.io; do
+      kubectl get "$type" -A \
+        -o jsonpath='{range .items[*]}{.metadata.namespace} {.metadata.name}{"\n"}{end}' |
+        while read -r namespace name; do
+          kubectl -n "$namespace" patch "$type" "$name" --type=merge -p '{}'
+        done
+    done
+    ```
+
+    Fix the cause of any refused patch, and repeat the loop until every line ends in `patched (no change)`.
+  </Step>
+
+  <Step title="Record v1beta1 as the only stored version">
+    <Warning>
+      Finish step 4 first, because Kubernetes doesn’t check that you did. After `v1alpha1` is gone, you can’t read or delete an object that you missed.
+    </Warning>
+
+    Run these commands once for the cluster, or later GKE versions refuse new sandboxes:
+
+    ```bash
+    kubectl patch crd sandboxes.agents.x-k8s.io --subresource=status \
+      --type=merge -p '{"status":{"storedVersions":["v1beta1"]}}'
+    kubectl patch crd sandboxclaims.extensions.agents.x-k8s.io --subresource=status \
+      --type=merge -p '{"status":{"storedVersions":["v1beta1"]}}'
+    kubectl patch crd sandboxtemplates.extensions.agents.x-k8s.io --subresource=status \
+      --type=merge -p '{"status":{"storedVersions":["v1beta1"]}}'
+    kubectl patch crd sandboxwarmpools.extensions.agents.x-k8s.io --subresource=status \
+      --type=merge -p '{"status":{"storedVersions":["v1beta1"]}}'
+    ```
+  </Step>
+
+  <Step title="Update owner references">
+    Run this loop for each environment’s namespace, so that deleted sandboxes don’t leave volumes and Secrets behind:
+
+    ```bash
+    for object in $(kubectl -n cma get pvc,secrets,pods,services -o jsonpath='{range .items[?(@.metadata.ownerReferences[0].apiVersion=="agents.x-k8s.io/v1alpha1")]}{.kind}/{.metadata.name} {end}'); do
+      kubectl -n cma patch "$object" --type=json -p '[{"op":"replace","path":"/metadata/ownerReferences/0/apiVersion","value":"agents.x-k8s.io/v1beta1"}]'
+    done
+    ```
+
+    If an admission policy refuses the Secret edits, [leave Secrets out of the loop](https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes#secrets-refused).
+  </Step>
+</Steps>
+
+Then, [check the migration](https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes#check-the-result).
+
+#### If an admission policy refuses Secret edits
+
+Omit `secrets,` from the loop in step 6. Then, whenever a sandbox from before the move is deleted, delete the Secrets whose names start with `<sandbox-name>-nonce`. Otherwise, its session can’t get a new sandbox.
+
+### Recover a cluster that upgraded first
+
+If your cluster reached 1.37.2-gke.1325000 before you finished the move, list its API versions:
+
+```bash
+kubectl api-versions | grep agents.x-k8s.io
+```
+
+The fix depends on which versions appear:
+
+* **Both versions:** [Fix the stored versions](https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes#failed-to-convert).
+* **Only `v1beta1`:** [Reinstall the sandbox chart](https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes#no-matches-for-kind) for each environment whose [install still uses `v1alpha1`](https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes#choose-your-path). For the others, run [step 6 of the move](https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes#move-to-v1beta1).
+
+Then, [check the migration](https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes#check-the-result).
+
+#### Fix the stored versions
+
+While a resource type still records `v1alpha1`, no sandbox starts or resumes, and the dispatcher logs `failed to convert object version`.
+
+<Warning>
+  This fix could make every object of a type unreadable. Ask Google Cloud support first, unless step 4 of the move patched every object on 1.36.3-gke.1767000 or a later 1.36 version.
+</Warning>
+
+To fix the record, follow these steps:
+
+1. Run [step 5 of the move](https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes#move-to-v1beta1).
+2. [List the API versions](https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes#recover) until only `v1beta1` appears.
+3. Follow the fix for that result.
+
+#### Reinstall the sandbox chart
+
+If GKE removed `v1alpha1` before you switched an environment, `helm upgrade` fails with `no matches for kind "SandboxTemplate"`. Reinstall only after the cluster stops listing `v1alpha1`. Meet the [move’s requirements](https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes#move-to-v1beta1) and, if you can, rehearse on a staging cluster.
+
+Reinstalling erases Helm’s history but keeps sandboxes, volumes, and network policies. No session gets a sandbox until it’s done.
+
+<Steps>
+  <Step title="Edit the sandbox values file">
+    Remove `gke.sandboxAPIVersion` if you set it. Check that any `image.tag` or `image.references` matches your server’s release. Change no other `egress` or `gke` value, because reinstalling doesn’t remove old policies.
+  </Step>
+
+  <Step title="Reinstall the chart">
+    If you use Helm 4 and first installed from the archive’s Kustomize overlay, add `--server-side=false` to `helm install` in this step.
+
+    These commands delete Helm’s history and the objects that Helm can’t update. Then, they reinstall the chart. Run them from the top directory of your server’s release archive. Use the environment’s own namespace, Helm release (also in `name=cma`), values files, and `--set` options:
+
+    ```bash
+    kubectl -n cma delete sandboxtemplates,sandboxwarmpools --all
+    kubectl -n cma delete secret -l owner=helm,name=cma
+    helm install cma kubernetes/chart --namespace cma -f cma-values.yaml --wait
+    kubectl -n cma rollout restart deployment
+    ```
+
+    If the install fails, don’t run `helm uninstall`, which deletes the sandboxes’ network policies. Fix the cause and repeat this step, adding `--force-conflicts` to `helm install` if only `.spec.replicas` conflicts.
+  </Step>
+
+  <Step title="Update the owner references">
+    Run [step 6 of the move](https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes#move-to-v1beta1).
+  </Step>
+
+  <Step title="Delete leftover volumes">
+    <Warning>
+      Deleting a volume permanently deletes its files.
+    </Warning>
+
+    A sandbox that was deleted before step 3 leaves its volume behind. Compare `kubectl -n cma get pvc` with `kubectl -n cma get sandboxes`. Delete only the `workspace-<sandbox-name>` volumes whose sandbox isn’t listed.
+  </Step>
+</Steps>
+
+### Check the migration
+
+If you’re partway through upgrading self-hosted Managed Agents, first finish [Start the new release](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade#start-the-new-release). Run its `helm upgrade` for any sandbox chart that you didn’t switch or reinstall.
+
+Check that a [new session](https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes#run-a-session) and an older one can each run a command. If not, read the dispatcher’s log with `kubectl -n cma logs deployment/cma-dispatcher`. Remove any maintenance exclusion only when both work and [neither version check](https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes#choose-your-path) shows `v1alpha1`.
+
 ## Uninstall the stack
+
+These steps delete the `cma` and `cma-server` namespaces and everything in them, including Secrets, the sessions’ `/workspace` volumes, and any database. They don’t touch a database outside those namespaces. Before you start, save what you need:
+
+* [Copy the files that you need](https://platform.claude.com/docs/en/managed-agents/self-hosted/restore-a-backup#copy-files), and then return to this page. Every session loses its files, however old it is.
+* To use an outside database again, copy its password, the encryption key, and any earlier keys in `CMA_STORE__CREDENTIALS_ENCRYPTION_KEYS_RETIRING`. They’re in the `cma-server-db` and `cma-server-keys` Secrets. If your server values file has `earlierNames: true`, find those Secrets’ names in [Earlier object and command names](https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade/special-cases#object-names).
 
 If a tool such as Argo CD manages your deployment, turn off its automated sync permanently.
 
-Delete the sandboxes first. `helm uninstall` deletes the network policies that confine sandboxes, but the sandboxes that the dispatcher made for sessions keep running.
+Delete the sandboxes before you uninstall the charts. `helm uninstall` doesn’t stop the sandboxes that the dispatcher made for sessions, and they lose their network access.
 
-These steps don’t touch your database, but they delete the Secrets. To use the database again, you need your copy of the encryption key.
+If your storage class’s reclaim policy is `Retain`, the disks behind the deleted volumes stay until you delete them.
 
 <Steps>
   <Step title="Stop the dispatcher and delete the sandboxes">
     ```bash
     kubectl -n cma scale deployment/cma-dispatcher --replicas=0
-    kubectl -n cma delete sandboxwarmpool cma-sandbox
+    kubectl -n cma delete sandboxwarmpools --all
     kubectl -n cma delete sandboxclaims --all
     ```
 
@@ -422,6 +701,8 @@ These steps don’t touch your database, but they delete the Secrets. To use the
     ```bash
     kubectl -n cma get sandboxes,pods,pvc
     ```
+
+    Any `cma-egress` pods stay until the next step.
   </Step>
 
   <Step title="Uninstall the charts and delete the namespaces">

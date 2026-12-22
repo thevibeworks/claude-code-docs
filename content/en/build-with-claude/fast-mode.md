@@ -39,7 +39,7 @@ Fast mode runs the same model with a faster inference configuration. There is no
 
 * Up to 2.5x higher output tokens per second compared to standard speed
 * Speed benefits apply to output tokens per second (OTPS), not time to first token (TTFT)
-* Compatible with [streaming](https://platform.claude.com/docs/en/build-with-claude/streaming), where the OTPS gain is most visible
+* Compatible with [Streaming messages](https://platform.claude.com/docs/en/build-with-claude/streaming), where the OTPS gain is most visible
 
 ## Basic usage
 

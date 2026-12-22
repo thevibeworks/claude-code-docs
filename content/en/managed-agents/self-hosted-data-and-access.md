@@ -96,6 +96,8 @@ Setting `store.model_request_retention_days` to `0` stops the records, and it pe
 
 Sessions and their history stay in your database until you delete them. The server doesn’t delete a session because of its age, archived or not. Deleting a session through the API removes the session and its history from your database, though the server keeps the session’s ID. The server can refuse the delete while a session is running. The delete doesn’t reach copies elsewhere, such as database backups, exported logs and traces, or what the agent wrote to a [memory store](https://platform.claude.com/docs/en/managed-agents/memory). On Kubernetes, the session’s `/workspace` volume can stay after the delete, as [Free a session’s volume](https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes#free-a-sessions-volume) describes.
 
+On Docker Compose, each session’s `/workspace` files stay in a volume on the Docker host until [the stack removes that volume](https://platform.claude.com/docs/en/managed-agents/self-hosted/sandbox-files#how-long-files-last). A stopped stack removes no volumes. Everyone in the host’s `docker` group can read the files, including clones of private repositories.
+
 ### Terms for model calls
 
 For what the server sends to the model and what the model returns, the terms and retention settings depend on your inference provider:
