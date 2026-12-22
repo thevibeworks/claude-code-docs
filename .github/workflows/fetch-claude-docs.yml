@@ -102,10 +102,11 @@ jobs:
         if: steps.diff.outputs.changed == 'true'
         # Pinned: @main changed claude_args parsing in June 2026 and silently
         # broke 'Bash(gh pr:*)' -> 3 weeks of pushed branches with no PRs.
-        # The pin also fixes the Claude Code version, and so which models
-        # exist: v1.0.168 shipped 2.1.204, too old for Opus 5.5 (needs
-        # 2.1.280). Bump the pin with the model, never the model alone.
-        uses: anthropics/claude-code-action@v1.0.237
+        # The pin also fixes the Claude Code version, and so what it knows
+        # about a model: v1.0.237 ships 2.1.285, which runs Opus 5.6 in a 200k
+        # window; v1.0.298 ships 2.1.345, which gives it the full 1M. Bump the
+        # pin with the model, never the model alone.
+        uses: anthropics/claude-code-action@v1.0.298
         env:
           GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
         with:
@@ -114,7 +115,7 @@ jobs:
           allowed_bots: "claude-yolo[bot]"
           show_full_output: true
           claude_args: |
-            --model claude-opus-5-5
+            --model claude-opus-5-6
             --effort high
             --dangerously-skip-permissions
           prompt: |
@@ -252,6 +253,10 @@ jobs:
       - name: Publish decision
         env:
           GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
+          # `git push` below needs this one. With `allowed_bots` set, the
+          # action (v1.0.298) leaves origin on a credential helper that reads
+          # only GH_TOKEN, no longer on a URL with the token in it.
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
           BARK_SERVER: ${{ secrets.BARK_SERVER }}
           BARK_DEVICES: ${{ secrets.BARK_DEVICES }}
         run: |
