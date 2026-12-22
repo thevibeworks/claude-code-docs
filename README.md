@@ -32,8 +32,9 @@ claude "how do I set up hooks in the Agent SDK?"
 
 ## Content
 
-Counts are files on disk as of 2026-12-22; `uv run scripts/fetcher.py --tree`
-prints them live.
+Counts are files on disk as of 2026-12-22. `uv run scripts/fetcher.py --tree`
+shows what each source lists today. That is fewer, mostly because it leaves out
+the per-language copies of the API reference pages.
 
 | Source | Section | Files | What |
 |--------|---------|------:|------|
