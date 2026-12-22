@@ -39,6 +39,8 @@ Pick the credential that the app sends to your gateway:
 * **Single sign-on**: for per-user attribution and your identity provider's enforcement, such as MFA and conditional access. Each user signs in with their own work account. Follow [Set up single sign-on for an LLM gateway](https://claude.com/docs/third-party/claude-desktop/gateway-sso.md) in place of the **Configure the app** step.
 * **Credential helper**: where you already have tooling that obtains a gateway credential. The [helper](https://claude.com/docs/third-party/claude-desktop/credential-helper.md) (`inferenceCredentialHelper`) is an executable that prints the credential to stdout at runtime.
 
+If your gateway requires mutual TLS, also [set up a client certificate](#set-up-a-client-certificate) before you test the connection.
+
 **3. Configure the app**
 
 Open the [in-app configuration window](https://claude.com/docs/third-party/claude-desktop/in-app-configuration.md#open-the-configuration-window) (**Developer > Configure Third-Party Inference…**). In the **Connection** section, set **Inference provider** to **Gateway**, then fill in the **Gateway credentials** card:
@@ -58,6 +60,39 @@ Also [test Auto mode checks](https://claude.com/docs/third-party/claude-desktop/
 **5. Export and deploy the configuration**
 
 [Open the configuration window](https://claude.com/docs/third-party/claude-desktop/in-app-configuration.md#open-the-configuration-window) again, and click **Export** to produce a `.mobileconfig` (macOS) or `.reg` (Windows) file for your MDM. See [Deploy with MDM](https://claude.com/docs/third-party/claude-desktop/mdm.md).
+
+## Set up a client certificate
+
+If your gateway requires a TLS client certificate (mutual TLS, or mTLS), each device needs a certificate in two places. The app uses the operating system's certificate store for its own requests, such as **Test connection**. Sessions run on Claude Code, which reads the certificate and its private key from files.
+
+For Code sessions over SSH or in Windows Subsystem for Linux (WSL), also [give Claude Code a certificate](https://code.claude.com/docs/en/network-config#mtls-authentication) on the SSH host or in the WSL distribution. Before you create Claude Code managed settings on either one, see how to [keep Claude Desktop's restrictions with `parentSettingsBehavior`](https://claude.com/docs/third-party/claude-desktop/code#merge-the-two-policies).
+
+On each device:
+
+1. Install the certificate and its private key in the operating system's certificate store, such as the keychain on macOS.
+
+2. Save the certificate and its private key as PEM files, and limit read access to the users who run Claude Desktop on the device. If you can't export the key from the store, issue a separate certificate as files. Commands in a Code session may be able to read the files, so give each device its own certificate.
+
+3. Add the absolute paths of both files to `env` in [Claude Code managed settings](https://claude.com/docs/third-party/claude-desktop/code.md#interaction-with-claude-code%E2%80%99s-own-managed-settings). The paths apply to every user of the device. For example, on macOS:
+
+   ```json /Library/Application Support/ClaudeCode/managed-settings.json theme={null}
+   {
+     "env": {
+       "CLAUDE_CODE_CLIENT_CERT": "/path/to/client-cert.pem",
+       "CLAUDE_CODE_CLIENT_KEY": "/path/to/client-key.pem"
+     },
+     "parentSettingsBehavior": "merge"
+   }
+   ```
+
+   * **The device has no Claude Code managed settings yet**: include `parentSettingsBehavior`, or Claude Code ignores the sandbox and the other [managed policy](https://claude.com/docs/third-party/claude-desktop/code-keys.md#applied-as-managed-policy) values that Claude Desktop supplies. On Windows, a new file also [blocks WSL sessions until you allow them](https://claude.com/docs/third-party/claude-desktop/ssh-access.md#add-a-key-to-claude-code-managed-settings).
+   * **The device already has Claude Code managed settings**: add the two variables to those settings, and leave `parentSettingsBehavior` as it is.
+   * **Developers sign in to the Enterprise Admin Console from Claude Code**: also [name your organization in the managed settings](https://claude.com/docs/third-party/claude-desktop/admin-console-claude-code-reference.md#keep-managed-settings-beside-the-console), or Claude Code in the terminal and in VS Code ignores your console settings.
+   * **The private key is encrypted**: also set `CLAUDE_CODE_CLIENT_KEY_PASSPHRASE`. The settings hold the passphrase in plain text that the device's users can read.
+
+4. Configure the app for [an API key or a helper](#configure-the-app) or for [single sign-on](https://claude.com/docs/third-party/claude-desktop/gateway-sso.md#set-up-single-sign-on), then click **Apply Changes** and **Save & Restart**. The app presents the certificate only after you apply the gateway's address. If the app is already configured, quit and reopen it.
+
+5. To check the certificate in the store, click **Test connection** in the [configuration window](https://claude.com/docs/third-party/claude-desktop/in-app-configuration.md#open-the-configuration-window). To check the files, send a message in the Claude tab and in the Code tab, and confirm that Claude replies.
 
 ## Models
 

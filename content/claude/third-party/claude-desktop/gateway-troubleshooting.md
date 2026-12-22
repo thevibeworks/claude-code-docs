@@ -58,7 +58,7 @@ Check the audience, issuer, and keys that your gateway validates against [the to
 
 ## Certificate errors
 
-These errors come from the chain of TLS certificates behind your gateway's address.
+These errors come from the chain of TLS certificates behind your gateway's address, or from a missing client certificate.
 
 ### `SSL certificate verification failed (UNABLE_TO_VERIFY_LEAF_SIGNATURE)`
 
@@ -75,6 +75,12 @@ If the output doesn't include the intermediate certificate that issued the gatew
 ### `Unable to connect to API (INVALID_PURPOSE)`
 
 A certificate in your gateway's chain isn't valid for its purpose. Either a root or intermediate certificate isn't marked as a certificate authority, or a certificate's extended key usage leaves out server authentication. See [Check private root and intermediate certificates](https://claude.com/docs/third-party/claude-desktop/network-proxy.md#check-private-root-and-intermediate-certificates).
+
+### `Unable to connect to API (EPROTO)` or `No required SSL certificate was sent`
+
+Sessions can fail with either message when your gateway requires a client certificate and Claude Code has none, even if **Test connection** passes. [Set up a client certificate](https://claude.com/docs/third-party/claude-desktop/gateway.md#set-up-a-client-certificate) on the device.
+
+If the Code tab works and the Claude tab fails, check whether `CLAUDE_CODE_CLIENT_CERT` and `CLAUDE_CODE_CLIENT_KEY` are set in `~/.claude/settings.json`. Sessions in the Claude tab don't read that file, so [move each `CLAUDE_CODE_CLIENT_*` variable to Claude Code managed settings](https://claude.com/docs/third-party/claude-desktop/gateway#set-up-a-client-certificate).
 
 ## Model picker problems
 
