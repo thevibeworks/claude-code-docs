@@ -18,15 +18,17 @@ To get started with the Team plan, navigate to **[claude.ai/login](https://claud
 
 **Note:** If you already use Claude with a personal email address, your Team is a separate account under your work email address. Your existing chats and projects stay under your personal email address. Log in with that address to see them. Learn more in **[Move your personal Claude account to a Team or Enterprise organization](https://support.claude.com/en/articles/9267400-move-your-personal-claude-account-to-a-team-or-enterprise-organization#h_909699092e)**.
 
+---
+
 ## Upgrade from an individual plan to the Team plan
 
 If you already have a Free, Pro, Max, or Ultra account on your work email and want to upgrade to Team, sign in to your account and visit **[claude.ai/upgrade](https://claude.ai/upgrade)**. Follow the steps to create your Team.
 
-If you see the **Keep your personal account separate** checkbox, then upgrading to Team upgrades your existing organization in place by default. Your organization ID stays the same and your content stays.
+Your existing organization is upgraded in place only if the **Keep your personal account separate** checkbox is available and unchecked. In that case, your organization ID stays the same and your content stays. If checkout says "This will upgrade your personal account to a Team plan" and you don't see the checkbox, click "Change" to find it.
 
 **Note:** Once content has been moved into an organization, it can't be moved back to a personal account.
 
-If you don’t see the **Keep your personal account separate** checkbox, then this upgrade process will create a separate Team plan with a new organization ID instead. This applies to subscriptions purchased via the Apple App Store, paused plans, and plans using unsupported currencies.
+If the checkbox isn't available, this upgrade process will create a separate Team plan with a new organization ID instead. This applies to subscriptions purchased via the Apple App Store, paused plans, and plans using unsupported currencies.
 
 What else happens during an in-place upgrade:
 
@@ -56,9 +58,11 @@ Subscriptions purchased through the Google Play Store are eligible for in-place 
 
 If you choose to keep your personal account, your Team plan creates a separate Claude organization. You can switch between your personal account and the Team org by clicking your initials or name in the lower left corner and selecting the account you want to access. Data isn't shared between separate accounts.
 
-To use only your Team plan after upgrading separately, switch to your Team and go to **[Settings > Account > Close your personal account](https://claude.ai/settings/account)**. Choose "Bring what you can" (what can move goes into your Team) or "Start fresh" (nothing moves). Either way, your personal account closes and will be deleted, per our **[data retention practices](https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data)**.
+To use only your Team plan after upgrading separately, switch to your Team and go to **[Settings > Account > Close your personal account](https://claude.ai/settings/account)**. Choose "Bring what you can" (what can move goes into your Team) or "Start fresh" (nothing moves). Either way, your personal account closes and will be deleted, per our **[data retention practices](https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data)**. With either choice, unused credits you bought directly from us are refunded.
 
 If you bought your personal subscription directly from us, it's canceled for you. If you bought it through Google Play, we ask Google Play to cancel it. Check Google Play, and cancel there if your plan is still active. If you subscribed through the Apple App Store, **[the steps differ](https://support.claude.com/en/articles/9267400-move-your-personal-claude-account-to-a-team-or-enterprise-organization#h_02f3b1af17)**. See **[Move your personal Claude account to a Team or Enterprise organization](https://support.claude.com/en/articles/9267400-move-your-personal-claude-account-to-a-team-or-enterprise-organization)**.
+
+---
 
 ## Claim your team’s API credits
 

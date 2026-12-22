@@ -38,6 +38,8 @@ To open your allowlist and blocklist, navigate to **[Organization settings > Cap
 
 **Blocklist:** Specify sites you don't want Claude to open or act on. This adds an extra layer of protection beyond **[Claude's default blocked categories](https://support.claude.com/en/articles/12902428-using-claude-for-chrome-safely#h_34f8d5ca87)**. Set **Default for all sites** to "Allow all sites" (Claude can use any site except those on your blocklist) or "Block all sites" (in the browser, Claude can use only the sites on your allowlist, though localhost and private IP addresses may still work). Anthropic's own safety rules can still block a site either way. A link, button, form, or script on an allowed page can still reach a site you've blocked.
 
+**Subdomains and wildcards:** To cover a site and all its subdomains, add both example.com and *.example.com. The wildcard covers every subdomain, such as app.example.com, but not example.com itself. On the allowlist, wildcards for a whole domain ending, such as *.com, are ignored.
+
 **Recommendation:** Start with a more restrictive allowlist for the security of your organization's data, then expand access over time as you become comfortable with the extension's behavior.
 
 The list applies to your whole organization, and it also limits which sites Claude can use in the built-in browser. A change can take several minutes to apply. If you allow a site that was blocked, reload any page already open on it.

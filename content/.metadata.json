@@ -1,7 +1,7 @@
 {
   "metadata": {
     "version": "2.0",
-    "fetch_date": "2026-12-22T21:17:45.336853Z",
+    "fetch_date": "2026-12-22T22:11:16.616035Z",
     "section": "all"
   },
   "items": [
@@ -13862,8 +13862,8 @@
       "url": "https://support.claude.com/en/articles/8241126-upload-files-to-claude",
       "status": "success",
       "path": "support/8241126-upload-files-to-claude.md",
-      "sha256": "a38befb83f303c94df6ee3034e8d5d00745b8eb263e4e7158b7de3fe0315f55d",
-      "size": 2914
+      "sha256": "7caa1fd8b30c274f20a38627f55d34d3f30ebe34a88c6ee7c035f7a8a189acef",
+      "size": 3603
     },
     {
       "url": "https://support.claude.com/en/articles/8241188-claude-is-producing-links-that-don-t-work-and-falsely-claiming-that-it-has-sent-emails-or-produced-external-documents-what-s-going-on",
@@ -14121,8 +14121,8 @@
       "url": "https://support.claude.com/en/articles/9267247-get-started-with-the-team-plan",
       "status": "success",
       "path": "support/9267247-get-started-with-the-team-plan.md",
-      "sha256": "34602a5e5cf420fa5acb4983270db3cb27c2a4ed59a671de32c32d18152ad41c",
-      "size": 8272
+      "sha256": "bae795b13693d14989c139d0084c5443492a14efb3b85610bc8f45f9463aa82a",
+      "size": 8453
     },
     {
       "url": "https://support.claude.com/en/articles/9267276-roles-and-permissions",
@@ -14709,8 +14709,8 @@
       "url": "https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work",
       "status": "success",
       "path": "support/11647753-how-do-usage-and-length-limits-work.md",
-      "sha256": "680c16fa7b5b16ec6665c6f615aa41dc3b7dc2ca239edb13d4890a62397b72ec",
-      "size": 9191
+      "sha256": "0ff440d415dff6c58fb4945947e83b1f60a84480a12a6ab55afb7d8409887c34",
+      "size": 9254
     },
     {
       "url": "https://support.claude.com/en/articles/11725091-when-to-use-desktop-and-web-connectors",
@@ -14821,8 +14821,8 @@
       "url": "https://support.claude.com/en/articles/12012173-get-started-with-claude-in-chrome",
       "status": "success",
       "path": "support/12012173-get-started-with-claude-in-chrome.md",
-      "sha256": "69474b0638a1c46a12e1c9245c1f2973f24f82a9e988f05254bb8b3c676a1f9b",
-      "size": 15454
+      "sha256": "c466132ab22fc9d4abd6d77ca2d9597a2de0fe87050ae3b8dd36ebe6f39caaa4",
+      "size": 15442
     },
     {
       "url": "https://support.claude.com/en/articles/12053672-what-happens-to-a-user-s-data-when-they-are-removed-from-a-team-or-enterprise-organization",
@@ -14912,8 +14912,8 @@
       "url": "https://support.claude.com/en/articles/12386328-request-a-refund-for-a-paid-claude-plan",
       "status": "success",
       "path": "support/12386328-request-a-refund-for-a-paid-claude-plan.md",
-      "sha256": "039c4731a413610ea79eb2ff1c068c07ccbb742f5a2f859483302b50339dfa4a",
-      "size": 6737
+      "sha256": "107dbec99458299c6bb28ddf47c0885ec43d1ef176218b0938a0e991904c1079",
+      "size": 6741
     },
     {
       "url": "https://support.claude.com/en/articles/12386420-claude-code-faq",
@@ -14996,8 +14996,8 @@
       "url": "https://support.claude.com/en/articles/12622667-enterprise-configuration-for-claude-desktop",
       "status": "success",
       "path": "support/12622667-enterprise-configuration-for-claude-desktop.md",
-      "sha256": "4dce7e8b606243e94a9c79a05ece1f7836ed55268082adea65d76f24dfb958ea",
-      "size": 21230
+      "sha256": "e850b7488eefd8500049d5c5ca76459ebfadf35aa27a8ec31123d9a6b1ea969a",
+      "size": 21384
     },
     {
       "url": "https://support.claude.com/en/articles/12622703-deploy-claude-desktop-for-windows",
@@ -15115,8 +15115,8 @@
       "url": "https://support.claude.com/en/articles/13065128-claude-in-chrome-admin-controls",
       "status": "success",
       "path": "support/13065128-claude-in-chrome-admin-controls.md",
-      "sha256": "777dbab4120733eb42e5b1790ca869351a8befd2998777969d3c38f2c9d896ad",
-      "size": 11588
+      "sha256": "1819fcd39af92631fcae776b4d43c089739c3ee525c47d46f0b6a01061a9144e",
+      "size": 11872
     },
     {
       "url": "https://support.claude.com/en/articles/13117299-minimum-age-requirement-access-restriction",
@@ -16039,8 +16039,8 @@
       "url": "https://support.claude.com/en/articles/16764057-create-surveys-for-your-organization",
       "status": "success",
       "path": "support/16764057-create-surveys-for-your-organization.md",
-      "sha256": "3ac0ac0918ba57d74fa2814689486b29a127aa527f0f3c9d6334d28cbab68448",
-      "size": 4600
+      "sha256": "e0482f330c68f62cf05e15aa0acaffc8a4df7391a4c1a917dd3d2fb1788f986f",
+      "size": 4716
     },
     {
       "url": "https://support.claude.com/en/articles/16764810-assign-a-program-to-workspaces-in-claude-console",
@@ -16270,8 +16270,8 @@
       "url": "https://support.claude.com/en/articles/17828685-run-your-endpoint-detection-and-response-edr-sensor-in-claude-cowork-on-claude-desktop",
       "status": "success",
       "path": "support/17828685-run-your-endpoint-detection-and-response-edr-sensor-in-claude-cowork-on-claude-desktop.md",
-      "sha256": "6362ef7ffdc51f96cafe2fe60035d93761152fc1e2ccab8430d40a5a45915c6f",
-      "size": 4763
+      "sha256": "def9ae3f6c264bf27b3a06f920bafc9a257c7f29382ae7845c411847ef389e5d",
+      "size": 4770
     },
     {
       "url": "https://support.claude.com/en/articles/18185620-use-personal-finance-in-claude",
@@ -18055,8 +18055,8 @@
       "url": "https://claude.com/docs/government/deploy-desktop/configure",
       "status": "success",
       "path": "claude/government/deploy-desktop/configure.md",
-      "sha256": "a084e5ccefefdf655f180bda0dca5edebc8cde7cc7f9973604ed8028046243d7",
-      "size": 43347
+      "sha256": "1d60b90d23a09cff073c344b5b88ebaa122118ab31e78321b010370efaf42dbd",
+      "size": 43617
     },
     {
       "url": "https://claude.com/docs/government/deploy-desktop/windows-checklist",
@@ -18995,6 +18995,13 @@
       "path": "claude/third-party/claude-desktop/offline-installation.md",
       "sha256": "e0e5548dc7782fed816b85628e92b5b80a5a3b96cccb78ad2870a64f714ac280",
       "size": 13106
+    },
+    {
+      "url": "https://claude.com/docs/third-party/claude-desktop/older-servers",
+      "status": "success",
+      "path": "claude/third-party/claude-desktop/older-servers.md",
+      "sha256": "b4ba8868db4c621f0215f4a9a5b3bc494c8b858c4cbfe7bba49c7b982e442961",
+      "size": 7803
     },
     {
       "url": "https://claude.com/docs/third-party/claude-desktop/organization-plugins",
@@ -38500,8 +38507,8 @@
     }
   ],
   "summary": {
-    "total": 5661,
-    "downloaded": 5282,
+    "total": 5662,
+    "downloaded": 5283,
     "skipped": 0,
     "failed": 0,
     "dead": 379,

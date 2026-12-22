@@ -40,8 +40,6 @@ Follow these steps to connect Claude in Chrome in your desktop app:
 
 4. Toggle the connector on, then download and install the extension if you haven’t already.
 
-![](https://downloads.intercomcdn.com/i/o/lupk8zyo/2604933811/ae37c41fc808dbdf48d135338334/6cc9ba4b-9d31-43a2-ab80-8048b5f9d791)
-
 Completing these steps will add Claude in Chrome to the “Connectors” drop-down on your chats with Claude. This is disabled by default, so you’ll need to enable it manually for each conversation.
 
 ### Chat with Claude in the browser side panel
@@ -71,16 +69,6 @@ The side panel starts in "Automatically approve" mode: Claude works continuously
 To open the side panel, click the Claude icon in your Chrome toolbar. It stays visible while you browse. If you haven't installed the extension yet, see **[Install Claude in Chrome](#h_e0aabae2db)** below.
 
 **Note:** The side panel reads the tab you're on with no extra setup. Tasks that need your local files, your computer, or Claude driving Chrome from another surface still need the Claude Desktop app open and connected, even though your session runs in the cloud.
-
-**To switch back to the classic side panel:**
-
-If you'd rather use the previous side panel, you can switch back at any time:
-
-1. Open the side panel in Chrome.
-
-2. Click the three dots in the upper right corner.
-
-3. Select "Switch back to classic."
 
 **Note:** Recorded workflows are available in the classic side panel only.
 
@@ -154,7 +142,9 @@ Claude can now read browser console output, including errors, network requests, 
 
 ### Scheduled tasks
 
-Set recurring browser tasks to run automatically on your schedule. Set it once and Claude handles it from there—daily, weekly, monthly, or annually. You can schedule your Claude in Chrome shortcuts to run automatically by clicking the clock icon in the upper right corner of the extension panel.
+To run a task on a schedule, use **[scheduled tasks in Claude](https://support.claude.com/en/articles/13854387)**. If the task needs Chrome, set it up in Claude Desktop and turn on **Require this computer**. It runs while your computer is awake and Claude Desktop is open.
+
+On Team and Enterprise plans, shortcuts you already scheduled in the extension keep running, and the classic side panel can still schedule new ones.
 
 ### Multi-tab functionality
 
@@ -188,9 +178,11 @@ Share visual information directly with Claude by uploading images or capturing s
 
 Give Claude an image and tell it where to upload, whether it's an expense report, form attachment, or picture upload.
 
-### Shortcuts
+### Skills and shortcuts
 
-Save your best-working prompts as shortcuts and reuse these proven workflows instantly:
+To reuse instructions, save them as a **[skill](https://support.claude.com/en/articles/12512180)** and type "/" in the side panel to run it.
+
+Shortcuts are the older way to do this. They work only in the classic side panel, on Team and Enterprise plans:
 
 1. After crafting a prompt that works well, save it as a shortcut.
 
@@ -200,7 +192,7 @@ Save your best-working prompts as shortcuts and reuse these proven workflows ins
 
 4. Edit or delete shortcuts through the extension settings.
 
-You can also schedule shortcuts to automate recurring tasks.
+On Pro and Max plans, shortcuts no longer run. If you saved some, you can still see and copy them in the extension's settings.
 
 ### Contextual suggestions
 
