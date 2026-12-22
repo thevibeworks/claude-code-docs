@@ -318,6 +318,7 @@ jobs:
               echo "ALERT_NOTE=Bark reached no device; the PR landed: $PR_URL" >> "$GITHUB_ENV"
               exit 1
             fi
+            echo "BARK_RESULT=bark-ok" >> "$GITHUB_ENV"
           fi
 
       # Tripwire kept as belt-and-suspenders: a pushed branch without a PR, or
@@ -396,7 +397,7 @@ jobs:
         if: success() && steps.diff.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: bash .github/scripts/ci-alert.sh close
+        run: bash .github/scripts/ci-alert.sh close "${BARK_RESULT:-}"
 
       - name: Alert on failure (Bark)
         if: failure()
