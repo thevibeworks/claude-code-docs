@@ -1,14 +1,14 @@
 # Claude Code Docs
 
 > Auto-updating archive of Anthropic's builder documentation: every source
-> that publishes markdown, fetched 4x daily. 4,100 files from six live sources,
+> that publishes markdown, fetched 4x daily. 5,700+ files from six live sources,
 > Anthropic's legal and policy pages with their version history, and a frozen
 > archive of the engineering blog.
 
 [![fetch](https://github.com/thevibeworks/claude-code-docs/actions/workflows/fetch-claude-docs.yml/badge.svg)](https://github.com/thevibeworks/claude-code-docs/actions/workflows/fetch-claude-docs.yml)
 [![review](https://github.com/thevibeworks/claude-code-docs/actions/workflows/claude-review.yml/badge.svg)](https://github.com/thevibeworks/claude-code-docs/actions/workflows/claude-review.yml)
 [![license](https://img.shields.io/github/license/thevibeworks/claude-code-docs)](LICENSE)
-[![files](https://img.shields.io/badge/files-4%2C100-blue)](#content)
+[![files](https://img.shields.io/badge/files-5%2C700%2B-blue)](#content)
 
 Clone this repo and point Claude Code at it. Every doc, tutorial, cookbook,
 skill, and engineering post Anthropic publishes on a markdown surface --
@@ -32,18 +32,18 @@ claude "how do I set up hooks in the Agent SDK?"
 
 ## Content
 
-Counts are files on disk as of 2026-09-09; `uv run scripts/fetcher.py --tree`
+Counts are files on disk as of 2026-12-22; `uv run scripts/fetcher.py --tree`
 prints them live.
 
 | Source | Section | Files | What |
 |--------|---------|------:|------|
-| code.claude.com | `--section claude-code` | 198 | Claude Code + Agent SDK docs |
-| platform.claude.com | `--section api` | 2,228 | API reference, build guides |
-| claude.com/docs | `--section products` | 226 | Claude Tag, Cowork, office agents, connectors |
-| modelcontextprotocol.io | `--section mcp` | 347 | MCP spec, SDKs, governance |
-| github.com/anthropics | `--section github` | 764 | Cookbooks, skills, plugins, courses, SDK docs |
-| support.claude.com | `--section support` | 372 | Help articles |
-| anthropic.com/legal | `--section legal` | 92 | Terms, Usage Policy, privacy, Supported Regions; every listed version |
+| code.claude.com | `--section claude-code` | 279 | Claude Code + Agent SDK docs |
+| platform.claude.com | `--section api` | 2,858 | API reference, build guides |
+| claude.com/docs | `--section products` | 388 | Claude Tag, Cowork, office agents, connectors |
+| modelcontextprotocol.io | `--section mcp` | 373 | MCP spec, SDKs, governance |
+| github.com/anthropics | `--section github` | 1,100 | Cookbooks, skills, plugins, courses, SDK docs |
+| support.claude.com | `--section support` | 492 | Help articles |
+| anthropic.com/legal | `--section legal` | 110 | Terms, Usage Policy, privacy, Supported Regions; every listed version |
 | anthropic.com | frozen 2026-07-08 | 158 | Engineering, research, news posts -- see below |
 
 The legal pages need no markdown variant. Each page embeds its CMS document and
