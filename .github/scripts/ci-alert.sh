@@ -3,7 +3,7 @@
 #
 # Usage:
 #   .github/scripts/ci-alert.sh open <run-id> [quota|defect] [note]   # on failure
-#   .github/scripts/ci-alert.sh close                                 # on success
+#   .github/scripts/ci-alert.sh close [bark-ok]                       # on success
 #
 # Until this script, the only failure alert here was a Bark push. The Bark
 # key in this repo's secrets went dead (every call from at least 2026-10-12
@@ -114,6 +114,12 @@ This issue closes automatically on the next green run. The usual causes:
     # close step would fire the failure path and reopen what it just closed.
     # And the open-issues list lags a close, so read the issue's real state
     # before claiming to close it.
+    #
+    # Minor changes merge without a Bark ping, so their green run says nothing
+    # about a dead Bark key: #1564 was closed that way on 2026-12-20 and the
+    # same fault came back as #1577. If the last failure was Bark's, only a run
+    # whose ping arrived (`bark-ok`) closes the issue.
+    bark="${2:-}"
     closed=0
     for pair in "$DEFECT_TITLE|$DEFECT_LABEL" "$QUOTA_TITLE|$QUOTA_LABEL"; do
       title="${pair%%|*}"; label="${pair##*|}"
@@ -123,6 +129,15 @@ This issue closes automatically on the next green run. The usual causes:
       if [[ "$state" != "open" ]]; then
         echo "ci-alert: #$num already closed (stale list)" >&2
         continue
+      fi
+      if [[ "$label" == "$DEFECT_LABEL" && "$bark" != "bark-ok" ]]; then
+        last="$(gh api "repos/$REPO/issues/$num/comments?per_page=100" \
+          -q '[.[].body | select(startswith("Again ("))] | last // empty')"
+        [[ -n "$last" ]] || last="$(gh api "repos/$REPO/issues/$num" -q .body | grep '^Failing run:' || true)"
+        if [[ "$last" == *"Bark reached no device"* ]]; then
+          echo "ci-alert: #$num stays open: its last failure was Bark, and this run sent no ping" >&2
+          continue
+        fi
       fi
       gh api -X PATCH "repos/$REPO/issues/$num" -f state=closed \
         -f state_reason=completed >/dev/null
