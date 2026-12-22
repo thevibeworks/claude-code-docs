@@ -122,7 +122,7 @@ Video: Chat, Cowork, and Code (2 min 51 s). Narrated with an AI-generated voice,
 
 Connecting Microsoft 365, installing plugins your organization offers, and adding a skill, all from **Plugins** in the sidebar. Read more: [Plugins in Claude Desktop](https://claude.com/docs/government/desktop/plugins.md) and [Skills in Claude Desktop](https://claude.com/docs/government/desktop/skills.md).
 
-<video controls preload="metadata" playsInline src="https://mintcdn.com/claude-ai/y-RztQuqQ-X4FY_L/images/government/videos/user-04-connectors-plugins-and-skills-v5.mp4?fit=max&auto=format&n=y-RztQuqQ-X4FY_L&q=85&s=4c9ee90297e8097f7fa1a038623221ca" aria-label="Video walkthrough: Connectors, plugins, and skills from your agency" />
+<video controls preload="metadata" playsInline src="https://mintcdn.com/claude-ai/qa3PuVNCuNlJGkte/images/government/videos/user-04-connectors-plugins-and-skills-v6.mp4?fit=max&auto=format&n=qa3PuVNCuNlJGkte&q=85&s=b6163e27d485d34480ae88ecd4e15289" aria-label="Video walkthrough: Connectors, plugins, and skills from your agency" />
 
 Video: Connectors, plugins, and skills from your agency (1 min 35 s). Narrated with an AI-generated voice, with on-screen captions.
 

@@ -16,6 +16,10 @@ agent:
 
 For changes to the apps themselves, see the [Claude Desktop changelog](https://claude.com/docs/cowork/changelog.md), its [configuration changelog](https://claude.com/docs/third-party/claude-desktop/configuration-changelog.md), and the [Claude Code changelog](https://code.claude.com/docs/en/changelog).
 
+**2026.12.22.1**
+
+* Added [warnings](https://claude.com/docs/government/account/usage.md#usage-limit-warnings) in Chat, Cowork, and Code when a member nears their 5-hour or 7-day usage limit, on Claude Desktop 19.56994.0 or later.
+
 **2026.12.16.1**
 
 * (breaking) Changed some names in the [CSV exports](https://claude.com/docs/government/org-admin/analytics.md#csv-exports) of an organization's **Analytics** page. In the **Credit burndown** file, `spend_usd` is now `account_spend_usd`. In `export_info.csv`, `credit_from` and `credit_to` are now `credit_burndown_from` and `credit_burndown_to`. The **Credit top-ups** download now has one date in its file name instead of a range.

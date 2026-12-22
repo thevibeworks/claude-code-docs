@@ -110,7 +110,7 @@ The option you select under **Tool access** applies to that chat. Outside a proj
 
 Everything about a connector you've added is on its own page. Go to [your connectors](https://claude.ai/customize/connectors/yours) and select the connector. From that page you can:
 
-* **Set tool permissions**: under **Tool permissions**, choose **Always allow**, **Needs approval**, or **Blocked** for each group of tools or for a single tool
+* **Set tool permissions**: under **Tool permissions**, choose **Always allow**, **Needs approval**, **Always ask**, or **Blocked** for each group of tools or for a single tool. To have Claude ask even in **Auto** mode, select [**Always ask**](https://claude.com/docs/cowork/safety.md#have-claude-always-ask-before-using-a-connector-tool). Not every account has this option.
 * **Disconnect**: select **Disconnect**, on the page or in its three-dot menu, to sign Claude out of the service. The connector's page then shows **Connect**, so you can sign in again later
 * **Remove**: open the three-dot menu and select **Remove** to take the connector off your account. On Team and Enterprise plans, an Owner removes a connector for the organization from **Organization settings > Connectors**
 
