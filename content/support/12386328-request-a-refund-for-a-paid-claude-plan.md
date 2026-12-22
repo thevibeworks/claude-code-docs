@@ -32,7 +32,7 @@ In the European Economic Area and the United Kingdom, you may receive a refund w
 
 ## Refunds for usage credits
 
-Usage credit purchases are non-refundable, including when you cancel your subscription or delete your account. Credits you bought directly from us are refunded when you upgrade to a Team plan in place, move your personal account to an organization, close your personal account using the **Start fresh** option, or when your personal account closes at a domain claim deadline. Credits you've already used are never refunded.
+Usage credit purchases are non-refundable, including when you cancel your subscription or delete your account. Credits you bought directly from us are refunded when you upgrade to a Team plan in place, when you move your personal account to an organization (for example, with **Bring what you can**) or close it with **Start fresh**, or when it closes at a domain claim deadline. Credits you've already used are never refunded.
 
 The exceptions are where local law gives you a refund right for unused credits, and cases of fraud.
 

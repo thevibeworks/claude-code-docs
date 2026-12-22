@@ -24,6 +24,8 @@ Approved vendors:
 
 - AIR
 
+- Bay
+
 - CrowdStrike
 
 - Evoke Security
