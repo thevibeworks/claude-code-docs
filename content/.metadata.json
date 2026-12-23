@@ -1,7 +1,7 @@
 {
   "metadata": {
     "version": "2.0",
-    "fetch_date": "2026-12-23T06:53:36.444983Z",
+    "fetch_date": "2026-12-23T12:47:35.565452Z",
     "section": "all"
   },
   "items": [
@@ -36966,24 +36966,7 @@
       "size": 2862
     }
   ],
-  "failures": [
-    {
-      "url": "https://support.claude.com/en/articles/13163631-configuring-session-security-settings",
-      "error": "moved to https://support.claude.com/en/articles/13163631-configure-session-security-settings.md"
-    },
-    {
-      "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/combine-with-strict-tool-use",
-      "error": "moved to https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use.md"
-    },
-    {
-      "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/later-models",
-      "error": "moved to https://platform.claude.com/docs/en/build-with-claude/structured-outputs.md"
-    },
-    {
-      "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/output-that-never-matches",
-      "error": "moved to https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting.md"
-    }
-  ],
+  "failures": [],
   "dead": [
     {
       "url": "https://platform.claude.com/docs/en/manage-claude/oauth-apps/sign-in-with-claude-button",
@@ -36996,6 +36979,10 @@
     {
       "url": "https://code.claude.com/docs/en/champion-kit",
       "reason": "moved -> https://claude.dev/champion-kit"
+    },
+    {
+      "url": "https://support.claude.com/en/articles/13163631-configuring-session-security-settings",
+      "reason": "moved -> https://support.claude.com/en/articles/13163631-configure-session-security-settings"
     },
     {
       "url": "https://platform.claude.com/docs/en/intro",
@@ -38016,6 +38003,18 @@
     {
       "url": "https://platform.claude.com/docs/en/manage-claude/oauth-apps/linked-billing/link-button",
       "reason": "moved -> https://platform.claude.com/docs/en/manage-claude/oauth-apps/buttons"
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/combine-with-strict-tool-use",
+      "reason": "moved -> https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use"
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/later-models",
+      "reason": "moved -> https://platform.claude.com/docs/en/build-with-claude/structured-outputs"
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/output-that-never-matches",
+      "reason": "moved -> https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting"
     },
     {
       "url": "https://platform.claude.com/docs/en/about-claude/use-case-guides/classification",
