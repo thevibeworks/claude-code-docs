@@ -309,6 +309,8 @@ Create a Credential
 
   - `:"platform-efs-attestation-2026-11-05"`
 
+  - `:"resumption-2026-10-08"`
+
   - `:"thinking-display-titles-2026-12-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
@@ -695,6 +697,8 @@ List Credentials
 
   - `:"platform-efs-attestation-2026-11-05"`
 
+  - `:"resumption-2026-10-08"`
+
   - `:"thinking-display-titles-2026-12-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
@@ -1054,6 +1058,8 @@ Retrieve a Credential
   - `:"mcp-client-2026-11-21"`
 
   - `:"platform-efs-attestation-2026-11-05"`
+
+  - `:"resumption-2026-10-08"`
 
   - `:"thinking-display-titles-2026-12-01"`
 
@@ -1559,6 +1565,8 @@ Update a Credential
 
   - `:"platform-efs-attestation-2026-11-05"`
 
+  - `:"resumption-2026-10-08"`
+
   - `:"thinking-display-titles-2026-12-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
@@ -1923,6 +1931,8 @@ Delete a Credential
 
   - `:"platform-efs-attestation-2026-11-05"`
 
+  - `:"resumption-2026-10-08"`
+
   - `:"thinking-display-titles-2026-12-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
@@ -2137,6 +2147,8 @@ Archive a Credential
   - `:"mcp-client-2026-11-21"`
 
   - `:"platform-efs-attestation-2026-11-05"`
+
+  - `:"resumption-2026-10-08"`
 
   - `:"thinking-display-titles-2026-12-01"`
 
@@ -2501,6 +2513,8 @@ Validate an MCP OAuth Credential
   - `:"mcp-client-2026-11-21"`
 
   - `:"platform-efs-attestation-2026-11-05"`
+
+  - `:"resumption-2026-10-08"`
 
   - `:"thinking-display-titles-2026-12-01"`
 

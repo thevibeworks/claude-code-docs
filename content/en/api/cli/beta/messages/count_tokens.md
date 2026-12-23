@@ -4144,11 +4144,11 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 - `--user-profile-id: optional string` (header parameter)
 
@@ -4246,6 +4246,22 @@ Each code below is the value of `error.details.error_code` in the response body.
 
   The request body holds more JSON values than the limit. Each string, number, boolean, null, array and object counts, at any depth; object keys do not. Send a request with fewer values.
 
+- `resumption_request_changed` (HTTP status 400)
+
+  The request differs from the paused request in a field that it must keep, or the blocks you appended are not the complete blocks returned before the pause. The message names the first field that differs. Send the same value, or the complete blocks.
+
+- `resumption_token_invalid` (HTTP status 400)
+
+  `resumption.token` is malformed or was not issued by Anthropic. Send the token from the paused response, unchanged.
+
+- `resumption_token_required` (HTTP status 400)
+
+  With `resumption` enabled, only a token can continue this response. Send the token from the paused response. If it has no token, start a new turn or disable `resumption`.
+
+- `resumption_token_unusable` (HTTP status 400)
+
+  The request could not continue from `resumption.token`. To start a new turn, remove the token and the blocks you appended, or on a Thread, create a new Thread.
+
 - `tool_name_conflict` (HTTP status 400)
 
   A tool made available in `messages` takes a name that an available tool of another kind, or of another MCP server, already holds.
@@ -4273,6 +4289,10 @@ Each code below is the value of `error.details.error_code` in the response body.
 - `compaction_unavailable` (HTTP status 529)
 
   The compaction could not be completed for a transient server reason. Retry the request.
+
+- `resumption_token_check_unavailable` (HTTP status 529)
+
+  The server cannot check `resumption.token`, for a temporary reason. The token stays usable. Send the same request again.
 
 ## Example
 

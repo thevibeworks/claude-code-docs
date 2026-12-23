@@ -155,6 +155,8 @@ Lists the thread's events. The result of a built-in tool call can be a `user.too
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
@@ -3241,6 +3243,8 @@ Streams the thread's events. The result of a built-in tool call can be a `user.t
   - `"mcp-client-2026-11-21"`
 
   - `"platform-efs-attestation-2026-11-05"`
+
+  - `"resumption-2026-10-08"`
 
   - `"thinking-display-titles-2026-12-01"`
 

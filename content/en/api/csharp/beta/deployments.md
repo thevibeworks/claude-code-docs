@@ -507,6 +507,8 @@ Create Deployment
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
+    - `Resumption2026_10_08("resumption-2026-10-08")`
+
     - `ThinkingDisplayTitles2026_12_01("thinking-display-titles-2026-12-01")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -1369,6 +1371,8 @@ List Deployments
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
+    - `Resumption2026_10_08("resumption-2026-10-08")`
+
     - `ThinkingDisplayTitles2026_12_01("thinking-display-titles-2026-12-01")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -2160,6 +2164,8 @@ Get Deployment
     - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
+
+    - `Resumption2026_10_08("resumption-2026-10-08")`
 
     - `ThinkingDisplayTitles2026_12_01("thinking-display-titles-2026-12-01")`
 
@@ -3320,6 +3326,8 @@ Update Deployment
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
+    - `Resumption2026_10_08("resumption-2026-10-08")`
+
     - `ThinkingDisplayTitles2026_12_01("thinking-display-titles-2026-12-01")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -4100,6 +4108,8 @@ Archive Deployment
     - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
+
+    - `Resumption2026_10_08("resumption-2026-10-08")`
 
     - `ThinkingDisplayTitles2026_12_01("thinking-display-titles-2026-12-01")`
 
@@ -4882,6 +4892,8 @@ Run Deployment Now
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
+    - `Resumption2026_10_08("resumption-2026-10-08")`
+
     - `ThinkingDisplayTitles2026_12_01("thinking-display-titles-2026-12-01")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -5315,6 +5327,8 @@ Pause Deployment
     - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
+
+    - `Resumption2026_10_08("resumption-2026-10-08")`
 
     - `ThinkingDisplayTitles2026_12_01("thinking-display-titles-2026-12-01")`
 
@@ -6096,6 +6110,8 @@ Unpause Deployment
     - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
+
+    - `Resumption2026_10_08("resumption-2026-10-08")`
 
     - `ThinkingDisplayTitles2026_12_01("thinking-display-titles-2026-12-01")`
 

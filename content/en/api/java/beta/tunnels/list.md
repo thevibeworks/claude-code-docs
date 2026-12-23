@@ -143,11 +143,11 @@ Lists tunnels. Results are ordered by creation time, newest first; archived tunn
 
     - `PLATFORM_EFS_ATTESTATION_2026_11_05("platform-efs-attestation-2026-11-05")`
 
+    - `RESUMPTION_2026_10_08("resumption-2026-10-08")`
+
     - `THINKING_DISPLAY_TITLES_2026_12_01("thinking-display-titles-2026-12-01")`
 
     - `USER_PROFILES_BILLING_2026_10_01("user-profiles-billing-2026-10-01")`
-
-    - `RESUMPTION_2026_10_08("resumption-2026-10-08")`
 
   - `Optional<String> workspaceId` (header parameter)
 
@@ -181,7 +181,7 @@ Lists tunnels. Results are ordered by creation time, newest first; archived tunn
 
   - `Optional<String> displayName`
 
-    Human-readable name for the tunnel (1-255 characters). Null if unset.
+    Human-readable name for the tunnel (1-255 characters). Null if unset or withheld.
 
   - `String domain`
 

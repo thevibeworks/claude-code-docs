@@ -153,6 +153,8 @@ Create a Memory Store
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
+    - `Resumption2026_10_08("resumption-2026-10-08")`
+
     - `ThinkingDisplayTitles2026_12_01("thinking-display-titles-2026-12-01")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -427,6 +429,8 @@ List Memory Stores
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
+    - `Resumption2026_10_08("resumption-2026-10-08")`
+
     - `ThinkingDisplayTitles2026_12_01("thinking-display-titles-2026-12-01")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -687,6 +691,8 @@ Retrieve a Memory Store
     - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
+
+    - `Resumption2026_10_08("resumption-2026-10-08")`
 
     - `ThinkingDisplayTitles2026_12_01("thinking-display-titles-2026-12-01")`
 
@@ -962,6 +968,8 @@ Update a Memory Store
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
+    - `Resumption2026_10_08("resumption-2026-10-08")`
+
     - `ThinkingDisplayTitles2026_12_01("thinking-display-titles-2026-12-01")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -1216,6 +1224,8 @@ Delete a Memory Store
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
+    - `Resumption2026_10_08("resumption-2026-10-08")`
+
     - `ThinkingDisplayTitles2026_12_01("thinking-display-titles-2026-12-01")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -1423,6 +1433,8 @@ Archive a Memory Store
     - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
+
+    - `Resumption2026_10_08("resumption-2026-10-08")`
 
     - `ThinkingDisplayTitles2026_12_01("thinking-display-titles-2026-12-01")`
 
@@ -1762,6 +1774,8 @@ Create a Memory
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
+    - `Resumption2026_10_08("resumption-2026-10-08")`
+
     - `ThinkingDisplayTitles2026_12_01("thinking-display-titles-2026-12-01")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -2075,6 +2089,8 @@ List Memories
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
+    - `Resumption2026_10_08("resumption-2026-10-08")`
+
     - `ThinkingDisplayTitles2026_12_01("thinking-display-titles-2026-12-01")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -2377,6 +2393,8 @@ Retrieve a Memory
     - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
+
+    - `Resumption2026_10_08("resumption-2026-10-08")`
 
     - `ThinkingDisplayTitles2026_12_01("thinking-display-titles-2026-12-01")`
 
@@ -2684,6 +2702,8 @@ Update a Memory
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
+    - `Resumption2026_10_08("resumption-2026-10-08")`
+
     - `ThinkingDisplayTitles2026_12_01("thinking-display-titles-2026-12-01")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -2960,6 +2980,8 @@ Delete a Memory
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
+    - `Resumption2026_10_08("resumption-2026-10-08")`
+
     - `ThinkingDisplayTitles2026_12_01("thinking-display-titles-2026-12-01")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -3223,6 +3245,8 @@ List Memory Versions
     - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
+
+    - `Resumption2026_10_08("resumption-2026-10-08")`
 
     - `ThinkingDisplayTitles2026_12_01("thinking-display-titles-2026-12-01")`
 
@@ -3594,6 +3618,8 @@ Retrieve a Memory Version
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
+    - `Resumption2026_10_08("resumption-2026-10-08")`
+
     - `ThinkingDisplayTitles2026_12_01("thinking-display-titles-2026-12-01")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -3964,6 +3990,8 @@ Redact a Memory Version
     - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
+
+    - `Resumption2026_10_08("resumption-2026-10-08")`
 
     - `ThinkingDisplayTitles2026_12_01("thinking-display-titles-2026-12-01")`
 

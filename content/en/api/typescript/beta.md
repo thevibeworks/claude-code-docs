@@ -203,20 +203,6 @@ HTTP status 400, error code `request_body_timeout`
 
     - `error_code: "request_body_timeout"`
 
-### BetaStorageNotApprovedError
-
-HTTP status 400, error code `storage_not_approved`
-
-- `class BetaStorageNotApprovedError extends BadRequestError`
-
-  Anthropic has not approved keeping data in a customer-owned storage bucket for the organization, project or user profile this request applies to, or has paused or withdrawn its approval. If you did not expect this, contact Anthropic.
-
-  - `errorCode: "storage_not_approved"`
-
-  - `details: BetaStorageNotApprovedErrorDetails`
-
-    - `error_code: "storage_not_approved"`
-
 ### BetaIPNotInAllowedRangeError
 
 HTTP status 403, error code `ip_not_in_allowed_range`
@@ -562,7 +548,7 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
 ```ts
 /** Beta names you can send in the `anthropic-beta` header. See [Beta headers](https://platform.claude.com/docs/en/api/beta-headers?sdk_languages=typescript) for how to send them and where to find the name a feature needs. */
-type AnthropicBeta = (string & {}) | "computer-use-2024-10-22" | "computer-use-2025-01-24" | "output-128k-2025-02-19" | "mcp-client-2025-04-04" | "mcp-client-2025-11-20" | "dev-full-thinking-2025-05-14" | "interleaved-thinking-2025-05-14" | "code-execution-2025-05-22" | "context-1m-2025-08-07" | "context-management-2025-06-27" | "model-context-window-exceeded-2025-08-26" | "fast-mode-2026-02-01" | "output-300k-2026-03-24" | "user-profiles-2026-03-24" | "user-profiles-2026-08-18" | "user-profiles-2026-09-04" | "advisor-tool-2026-03-01" | "managed-agents-2026-04-01" | "dreaming-2026-04-21" | "thinking-token-count-2026-05-13" | "server-side-fallback-2026-06-01" | "server-side-fallback-2026-07-01" | "fallback-credit-2026-06-01" | "fallback-credit-2026-07-01" | "agent-memory-2026-07-22" | "mid-conversation-tool-changes-2026-07-01" | "compact-2026-01-12" | "computer-use-2025-11-24" | "mcp-tunnels-2026-06-22" | "structured-outputs-2025-11-13" | "task-budgets-2026-03-13" | "thinking-display-updates-2026-08-18" | "mid-conversation-output-config-2026-07-01" | "thinking-binding-controls-2026-08-01" | "mid-conversation-system-clear-at-2026-08-21" | "compact-2026-09-04" | "inline-tools-2026-09-15" | "mcp-client-2026-09-15" | "ce-plugins-2026-09-01" | "spend-limit-reads-2026-09-26" | "telemetry-destinations-2026-08-11" | "webhooks-2026-10-07" | "admin-user-sign-out-2026-10-08" | "message-threads-2026-08-12" | "analytics-usage-cost-2026-08-24" | "experimental-claude-tag-2026-10-21" | "admin-ip-allowlist-2026-10-22" | "ce-claude-code-managed-settings-2026-10-06" | "ce-connectors-2026-09-16" | "ce-project-tags-2026-10-09" | "efs-2026-10-01" | "google-managed-data-controls-2026-09-01" | "mcp-client-2026-11-21" | "platform-efs-attestation-2026-11-05" | "thinking-display-titles-2026-12-01" | "user-profiles-billing-2026-10-01";
+type AnthropicBeta = (string & {}) | "computer-use-2024-10-22" | "computer-use-2025-01-24" | "output-128k-2025-02-19" | "mcp-client-2025-04-04" | "mcp-client-2025-11-20" | "dev-full-thinking-2025-05-14" | "interleaved-thinking-2025-05-14" | "code-execution-2025-05-22" | "context-1m-2025-08-07" | "context-management-2025-06-27" | "model-context-window-exceeded-2025-08-26" | "fast-mode-2026-02-01" | "output-300k-2026-03-24" | "user-profiles-2026-03-24" | "user-profiles-2026-08-18" | "user-profiles-2026-09-04" | "advisor-tool-2026-03-01" | "managed-agents-2026-04-01" | "dreaming-2026-04-21" | "thinking-token-count-2026-05-13" | "server-side-fallback-2026-06-01" | "server-side-fallback-2026-07-01" | "fallback-credit-2026-06-01" | "fallback-credit-2026-07-01" | "agent-memory-2026-07-22" | "mid-conversation-tool-changes-2026-07-01" | "compact-2026-01-12" | "computer-use-2025-11-24" | "mcp-tunnels-2026-06-22" | "structured-outputs-2025-11-13" | "task-budgets-2026-03-13" | "thinking-display-updates-2026-08-18" | "mid-conversation-output-config-2026-07-01" | "thinking-binding-controls-2026-08-01" | "mid-conversation-system-clear-at-2026-08-21" | "compact-2026-09-04" | "inline-tools-2026-09-15" | "mcp-client-2026-09-15" | "ce-plugins-2026-09-01" | "spend-limit-reads-2026-09-26" | "telemetry-destinations-2026-08-11" | "webhooks-2026-10-07" | "admin-user-sign-out-2026-10-08" | "message-threads-2026-08-12" | "analytics-usage-cost-2026-08-24" | "experimental-claude-tag-2026-10-21" | "admin-ip-allowlist-2026-10-22" | "ce-claude-code-managed-settings-2026-10-06" | "ce-connectors-2026-09-16" | "ce-project-tags-2026-10-09" | "efs-2026-10-01" | "google-managed-data-controls-2026-09-01" | "mcp-client-2026-11-21" | "platform-efs-attestation-2026-11-05" | "resumption-2026-10-08" | "thinking-display-titles-2026-12-01" | "user-profiles-billing-2026-10-01";
 
 interface BetaModelCapabilities {
   /** Whether the model accepts async tools: the `wait_20261101` tool, a `tool_result` whose `status` is `running`, and later results for the same tool call. When `supported` is false, a request that uses any of them gets a 400 from this model. */
@@ -1026,6 +1012,23 @@ console.log(betaMessage.id);
     "service_tier": "standard",
     "speed": "standard"
   },
+  "incomplete_content": [
+    {
+      "citations": [
+        {
+          "cited_text": "The grass is green. The sky is blue.",
+          "document_index": 0,
+          "document_title": "My Document",
+          "end_char_index": 36,
+          "file_id": "file_011CNha8iCJcU1wXNR6q4V8w",
+          "start_char_index": 0,
+          "type": "char_location"
+        }
+      ],
+      "text": "text",
+      "type": "incomplete_text"
+    }
+  ],
   "input_transformations": []
 }
 ```
@@ -1113,6 +1116,10 @@ interface MessageCreateParams {
   metadata?: BetaMetadata;
   /** Configuration options for the model's output, such as the output format. */
   output_config?: BetaOutputConfig;
+  /** With `{"type": "enabled"}`, a response that stops at `max_tokens`, the server timeout, `pause_turn` or a refusal leaves any incomplete block out of `content`, and `stop_details.resumption` says whether a token continues the turn. After a refusal, the token is for another model. `{"type": "disabled"}`, the default, returns no token. */
+  resumption?: BetaResumptionParam | null; // beta header: resumption-2026-10-08
+  /** How many minutes the server works on the request: an integer from 15 to 60. The default is 60. The value is an upper bound and is not precise. A request that is still running at the timeout ends in a `timeout_error`. With `resumption` enabled, it ends with `stop_reason: "server_timeout"` instead, unless it has no new output or the server cannot stop it cleanly. A client that enables `resumption` can set its own timeout to the same value. */
+  server_timeout_minutes?: number | null; // minimum: 15, maximum: 60, beta header: resumption-2026-10-08
   /** Determines whether to use priority capacity (if available) or standard capacity for this request. Anthropic offers different levels of service for your API requests. See [service-tiers](https://platform.claude.com/docs/en/api/service-tiers?sdk_languages=typescript) for details. */
   service_tier?: "auto" | "standard_only";
   /** The inference speed mode for this request. `"fast"` enables high output-tokens-per-second inference. Some models require the `fast-mode-2026-02-01` beta header when `speed` is `"fast"`. See [fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode?sdk_languages=typescript) for which models. */
@@ -1258,7 +1265,7 @@ interface BetaMessage {
   /** Conversational role of the generated message. This will always be `"assistant"`. */
   role: "assistant";
   /** Structured information about why model output stopped. This is `null` when the `stop_reason` has no additional detail to report. */
-  stop_details: BetaRefusalStopDetails | null;
+  stop_details: BetaStopDetails | null;
   /**
    * The reason the response stopped.
    *
@@ -1280,6 +1287,8 @@ interface BetaMessage {
   stop_sequence: string | null;
   /** Billing and rate-limit usage. Anthropic's API bills and rate-limits by token counts, as tokens represent the underlying cost to our systems. Under the hood, the API transforms requests into a format suitable for the model. The model's output then goes through a parsing stage before becoming an API response. As a result, the token counts in `usage` will not match one-to-one with the exact visible content of an API request or response. For example, `output_tokens` will be non-zero, even for an empty string response from Claude. Total input tokens in a request is the summation of `input_tokens`, `cache_creation_input_tokens`, and `cache_read_input_tokens`. */
   usage: BetaUsage;
+  /** The block that was left out of `content` because the response stopped before the block finished. `[]` when no block was left out or the block is not shown, and in `message_start`: a streaming client builds the list from the block that closes with `incomplete: true`. Do not send an item back in a request. */
+  incomplete_content?: Array<BetaIncompleteContentBlock>; // beta header: resumption-2026-10-08
   /** Changes the API made to the request's input before showing it to the model, and blocks that failed a binding check but were left unchanged: one entry per block, in request order. Two entry types today. `thinking_dropped` — a `thinking`, `redacted_thinking` or `connector_text` block from the request's `messages` that was removed from the prompt instead of being shown to the model because it failed a binding check. `thinking_mismatch_allowed` — a `thinking` or `redacted_thinking` block that failed the conversation check (the conversation before it differs from the one it was created in, or it carries no record of one on a model that requires it) and was shown to the model all the same, because that check is not enforced for this request. More entry types may be added over time; ignore types you do not recognize. Requires `anthropic-beta: thinking-binding-controls-2026-08-01`. Present on every such response from a model that supports extended thinking, as `[]` when there is no entry to report; without the beta, blocks are removed or left in place all the same but nothing is reported. Removed blocks contribute nothing to `usage.input_tokens`; blocks left in place count as sent. When streaming, the array is final in `message_start`; the final `message_delta` event carries it only when a server-side model fallback happened mid-stream, in which case it holds the serving model's entries and replaces the one in `message_start`. */
   input_transformations?: Array<BetaInputTransformation> | null; // beta header: thinking-binding-controls-2026-08-01
 }
@@ -1292,6 +1301,10 @@ type BetaRawMessageStreamEvent = BetaRawMessageStartEvent | BetaRawMessageDeltaE
 Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=typescript).
 
 On a streaming call, the errors listed below apply when the API rejects the request before the stream starts. An error partway through the stream can arrive as a more general error type. To identify it, use its error code, if it has one, not its type.
+
+- `AccessTransparencyNotApprovedError` (HTTP status 400, error code `access_transparency_not_approved`)
+
+  Access Transparency applies to this request, and Anthropic has not approved Access Transparency for the request's user profile or, if there is none, for the organization. Use an approved user profile, use a workspace without Access Transparency if your organization has one, or contact Anthropic support.
 
 - `AvailableToolsLimitExceededError` (HTTP status 400, error code `available_tools_limit_exceeded`)
 
@@ -1349,6 +1362,10 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 
   The `compaction` block's `tool_changes` differs from what was returned with the block.
 
+- `HumanReviewExemptionNotApprovedError` (HTTP status 400, error code `human_review_exemption_not_approved`)
+
+  Human review is off for this request, and Anthropic has not approved that for the user profile the request names or, if none is named or attached to the workspace, for the organization. Name an approved user profile, use a workspace with human review on, or contact Anthropic support.
+
 - `ImageDimensionsTooLargeError` (HTTP status 400, error code `image_dimensions_too_large`)
 
   The longest side of one or more images in the request exceeds the image size limit. Scale each image in `paths` so that neither side exceeds `max_side_length_pixels`, or remove it, then retry.
@@ -1388,6 +1405,26 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 - `RequestJSONValuesLimitExceededError` (HTTP status 400, error code `request_json_values_limit_exceeded`)
 
   The request body holds more JSON values than the limit. Each string, number, boolean, null, array and object counts, at any depth; object keys do not. Send a request with fewer values.
+
+- `BetaResumptionRequestChangedError` (HTTP status 400, error code `resumption_request_changed`)
+
+  The request differs from the paused request in a field that it must keep, or the blocks you appended are not the complete blocks returned before the pause. The message names the first field that differs. Send the same value, or the complete blocks.
+
+- `BetaResumptionTokenInvalidError` (HTTP status 400, error code `resumption_token_invalid`)
+
+  `resumption.token` is malformed or was not issued by Anthropic. Send the token from the paused response, unchanged.
+
+- `BetaResumptionTokenRequiredError` (HTTP status 400, error code `resumption_token_required`)
+
+  With `resumption` enabled, only a token can continue this response. Send the token from the paused response. If it has no token, start a new turn or disable `resumption`.
+
+- `BetaResumptionTokenUnusableError` (HTTP status 400, error code `resumption_token_unusable`)
+
+  The request could not continue from `resumption.token`. To start a new turn, remove the token and the blocks you appended, or on a Thread, create a new Thread.
+
+- `StorageNotApprovedError` (HTTP status 400, error code `storage_not_approved`)
+
+  Anthropic has not approved keeping data in a customer-owned storage bucket for the organization, project or user profile this request applies to, or has paused or withdrawn its approval. If you did not expect this, contact Anthropic.
 
 - `ThreadAlreadyContinuedError` (HTTP status 400, error code `thread_already_continued`)
 
@@ -1473,6 +1510,14 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 
   The request's JSON schemas can't be compiled now, usually because the organization reached its schema compilation limit. Retry after the time in the `retry-after` header.
 
+- `AuthorizationCheckInconclusiveError` (HTTP status 503, error code `authorization_check_inconclusive`)
+
+  A required authorization check could not be completed for this request, and retrying will not help. Contact Anthropic support.
+
+- `AuthorizationCheckUnavailableError` (HTTP status 503, error code `authorization_check_unavailable`)
+
+  One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry, after the `Retry-After` delay if the response gives one.
+
 - `CMEKKeyUnreachableError` (HTTP status 503, error code `cmek_key_unreachable`)
 
   The workspace's customer-managed encryption key could not be reached. Retry the request; if this continues, check that the key is available in your key management service, or contact Anthropic support.
@@ -1484,6 +1529,10 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 - `CompactionUnavailableError` (HTTP status 529, error code `compaction_unavailable`)
 
   The compaction could not be completed for a transient server reason. Retry the request.
+
+- `BetaResumptionTokenCheckUnavailableError` (HTTP status 529, error code `resumption_token_check_unavailable`)
+
+  The server cannot check `resumption.token`, for a temporary reason. The token stays usable. Send the same request again.
 
 #### Types
 
@@ -1620,6 +1669,8 @@ interface BetaOutputConfig {
   task_budget?: BetaTokenTaskBudget | null; // beta header: task-budgets-2026-03-13
 }
 
+type BetaResumptionParam = BetaResumptionEnabled | BetaResumptionDisabled;
+
 interface BetaTextBlockParam {
   type: "text";
   text: string; // minLength: 1
@@ -1713,29 +1764,19 @@ interface BetaDiagnostics {
   cache_miss_reason: BetaCacheMissReason | null;
 }
 
-interface BetaRefusalStopDetails {
-  type: "refusal";
-  /**
-   * The policy category that triggered the refusal. `null` when the refusal doesn't map to a named category.
-   * - `"cyber"`: The request could enable cyber harm, such as malware or exploit development. Benign cybersecurity work can also trigger this category.
-   * - `"bio"`: The request could enable biological harm, such as dangerous lab methods. Beneficial life sciences work can also trigger this category.
-   * - `"frontier_llm"`: The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
-   * - `"reasoning_extraction"`: The request asks the model to reproduce its internal reasoning in the response text. To get reasoning in a structured form instead, use [adaptive thinking](https://platform.claude.com/docs/en/build-with-claude/adaptive-thinking?sdk_languages=typescript).
-   * - `"general_harms"`: The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
-   * - `"cryptanalysis"`: The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
-   */
-  category: "cyber" | "bio" | "frontier_llm" | "reasoning_extraction" | "general_harms" | "cryptanalysis" | null;
-  /** Human-readable explanation of the refusal. This text is not guaranteed to be stable. `null` when no explanation is available for the category. */
-  explanation: string | null;
-  /** Opaque code that refunds the cache-miss cost when retrying this refused request on the fallback model. Pass it as `fallback_credit_token` on the retry request. Expires 5 minutes after the refusal. The retry is sent either with the same request body (`system`, `messages`, `tools`, and other render-shaping fields), or with the same body plus one appended `assistant` message whose content is the partial text (with any trailing whitespace stripped from the final text block) and paired server-tool blocks from this refusal — which also authorizes that appended turn as an assistant-prefill continuation on models that otherwise disallow prefill. A token minted mid-server-tool-loop whose partial content was continuable may only be redeemed the second way — if a same-body retry is rejected with a 400 saying the token must be redeemed by continuing the partial response, retry the second way instead. Either way: same workspace, same platform; a mismatch is a 400. Resending a token for an already-warm prefix is permitted but yields no additional credit. `null` when the refused model isn't eligible for a fallback credit. */
-  fallback_credit_token: string | null; // beta header: fallback-credit-2026-06-01 or fallback-credit-2026-07-01 or server-side-fallback-2026-06-01 or server-side-fallback-2026-07-01
-  /** Whether the accompanying `fallback_credit_token` may be redeemed with the appended-assistant retry form. Only set when `fallback_credit_token` is present. `true`: retry by resending the same request body plus one appended `assistant` message whose content is this response's `content` with any trailing whitespace stripped from the final text block and unpaired `tool_use` blocks omitted (the same appended-turn shape described on `fallback_credit_token`), with the token attached. `false`: retry by resending the original request body unchanged, with the token attached — the appended-assistant form is not available for this refusal (no continuable partial content, or the request uses `output_format` or a `tool_choice` that forces tool use). One exception: when the request used `output_format` or a forced `tool_choice` and the refusal arrived after server tools (including MCP connector tools) had already executed, the token may not be redeemable by either retry form; if the exact-body retry is then rejected with a 400 saying the token must be redeemed by continuing the partial response, discard the token and retry without it. Advisory: if an appended-assistant retry is rejected with a 400 despite `true`, fall back to resending the original request body with the token. */
-  fallback_has_prefill_claim: boolean | null; // beta header: fallback-credit-2026-06-01 or fallback-credit-2026-07-01 or server-side-fallback-2026-06-01 or server-side-fallback-2026-07-01
-  /** The server's suggested retry target for this refusal. Populated when a fallback attempt could not be made (the fallback model's rate limit was exhausted, or it was overloaded); names the fallback model the caller can retry directly. Null otherwise. */
-  recommended_model: string | null; // beta header: server-side-fallback-2026-06-01 or server-side-fallback-2026-07-01
-}
+type BetaStopDetails =
+  | BetaRefusalStopDetails
+  | BetaPauseStopDetails // beta header: resumption-2026-10-08
+  | BetaMaxTokensStopDetails // beta header: resumption-2026-10-08
+  | BetaServerTimeoutStopDetails // beta header: resumption-2026-10-08
+  | BetaEndTurnStopDetails // beta header: resumption-2026-10-08
+  | BetaToolUseStopDetails // beta header: resumption-2026-10-08
+  | BetaStopSequenceStopDetails // beta header: resumption-2026-10-08
+  | BetaCompactionStopDetails // beta header: resumption-2026-10-08
+  | BetaModelContextWindowExceededStopDetails // beta header: resumption-2026-10-08
+  | BetaSchemaEnforcementFailedStopDetails; // beta header: resumption-2026-10-08
 
-type BetaStopReason = "end_turn" | "max_tokens" | "stop_sequence" | "tool_use" | "pause_turn" | "compaction" | "refusal" | "model_context_window_exceeded" | "schema_enforcement_failed";
+type BetaStopReason = "end_turn" | "max_tokens" | "stop_sequence" | "tool_use" | "pause_turn" | "server_timeout" | "compaction" | "refusal" | "model_context_window_exceeded" | "schema_enforcement_failed";
 
 interface BetaUsage {
   /** Breakdown of cached tokens by TTL */
@@ -1772,6 +1813,13 @@ interface BetaUsage {
   /** The inference speed mode used for this request. */
   speed: "standard" | "fast" | null;
 }
+
+type BetaIncompleteContentBlock =
+  | BetaIncompleteTextBlock
+  | BetaIncompleteThinkingBlock
+  | BetaIncompleteToolUseBlock
+  | BetaIncompleteServerToolUseBlock
+  | BetaIncompleteMCPToolUseBlock; // beta header: mcp-client-2025-04-04 or mcp-client-2025-11-20 or mcp-client-2026-09-15 or mcp-client-2026-11-21
 
 type BetaInputTransformation = BetaThinkingDroppedInputTransformation | BetaThinkingMismatchAllowedInputTransformation;
 
@@ -1813,11 +1861,15 @@ interface BetaRawContentBlockDeltaEvent {
   type: "content_block_delta";
   delta: BetaRawContentBlockDelta;
   index: number;
+  /** `true` when the response that returned the token already showed this output. */
+  replayed?: boolean; // beta header: resumption-2026-10-08
 }
 
 interface BetaRawContentBlockStopEvent {
   type: "content_block_stop";
   index: number;
+  /** `true` when the block is left out of `content`, because the response stopped or a fallback model took over before the block was complete. A `fallback` block that follows has the same `index`. Do not run an incomplete `tool_use` block, or parse the input of an incomplete `tool_use`, `server_tool_use` or `mcp_tool_use` block. `false` when the block is in `content`. */
+  incomplete?: boolean; // beta header: resumption-2026-10-08
 }
 
 interface BetaUserMessageParam {
@@ -2585,6 +2637,18 @@ interface BetaTokenTaskBudget {
   remaining?: number | null; // minimum: 0
 }
 
+/** Pause the turn at a limit. */
+interface BetaResumptionEnabled {
+  type: "enabled";
+  /** The token in `stop_details.resumption` of the response that this request continues. */
+  token?: string | null;
+}
+
+/** End the response at a limit. */
+interface BetaResumptionDisabled {
+  type: "disabled";
+}
+
 type BetaTextCitationParam = BetaCitationCharLocationParam | BetaCitationPageLocationParam | BetaCitationContentBlockLocationParam | BetaCitationWebSearchResultLocationParam | BetaCitationSearchResultLocationParam;
 
 interface BetaCitationCharLocationParam {
@@ -3227,6 +3291,105 @@ interface BetaCacheMissUnavailable {
   type: "unavailable";
 }
 
+/** Structured information about a refusal. */
+interface BetaRefusalStopDetails {
+  type: "refusal";
+  /**
+   * The policy category that triggered the refusal. `null` when the refusal doesn't map to a named category.
+   * - `"cyber"`: The request could enable cyber harm, such as malware or exploit development. Benign cybersecurity work can also trigger this category.
+   * - `"bio"`: The request could enable biological harm, such as dangerous lab methods. Beneficial life sciences work can also trigger this category.
+   * - `"frontier_llm"`: The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
+   * - `"reasoning_extraction"`: The request asks the model to reproduce its internal reasoning in the response text. To get reasoning in a structured form instead, use [adaptive thinking](https://platform.claude.com/docs/en/build-with-claude/adaptive-thinking?sdk_languages=typescript).
+   * - `"general_harms"`: The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
+   * - `"cryptanalysis"`: The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
+   */
+  category: "cyber" | "bio" | "frontier_llm" | "reasoning_extraction" | "general_harms" | "cryptanalysis" | null;
+  /** Human-readable explanation of the refusal. This text is not guaranteed to be stable. `null` when no explanation is available for the category. */
+  explanation: string | null;
+  /** Opaque code that refunds the cache-miss cost when retrying this refused request on the fallback model. Pass it as `fallback_credit_token` on the retry request. Expires 5 minutes after the refusal. The retry is sent either with the same request body (`system`, `messages`, `tools`, and other render-shaping fields), or with the same body plus one appended `assistant` message whose content is the partial text (with any trailing whitespace stripped from the final text block) and paired server-tool blocks from this refusal — which also authorizes that appended turn as an assistant-prefill continuation on models that otherwise disallow prefill. A token minted mid-server-tool-loop whose partial content was continuable may only be redeemed the second way — if a same-body retry is rejected with a 400 saying the token must be redeemed by continuing the partial response, retry the second way instead. Either way: same workspace, same platform; a mismatch is a 400. Resending a token for an already-warm prefix is permitted but yields no additional credit. `null` when the refused model isn't eligible for a fallback credit. */
+  fallback_credit_token: string | null; // beta header: fallback-credit-2026-06-01 or fallback-credit-2026-07-01 or server-side-fallback-2026-06-01 or server-side-fallback-2026-07-01
+  /** Whether the accompanying `fallback_credit_token` may be redeemed with the appended-assistant retry form. Only set when `fallback_credit_token` is present. `true`: retry by resending the same request body plus one appended `assistant` message whose content is this response's `content` with any trailing whitespace stripped from the final text block and unpaired `tool_use` blocks omitted (the same appended-turn shape described on `fallback_credit_token`), with the token attached. `false`: retry by resending the original request body unchanged, with the token attached — the appended-assistant form is not available for this refusal (no continuable partial content, or the request uses `output_format` or a `tool_choice` that forces tool use). One exception: when the request used `output_format` or a forced `tool_choice` and the refusal arrived after server tools (including MCP connector tools) had already executed, the token may not be redeemable by either retry form; if the exact-body retry is then rejected with a 400 saying the token must be redeemed by continuing the partial response, discard the token and retry without it. Advisory: if an appended-assistant retry is rejected with a 400 despite `true`, fall back to resending the original request body with the token. */
+  fallback_has_prefill_claim: boolean | null; // beta header: fallback-credit-2026-06-01 or fallback-credit-2026-07-01 or server-side-fallback-2026-06-01 or server-side-fallback-2026-07-01
+  /** The server's suggested retry target for this refusal. Populated when a fallback attempt could not be made (the fallback model's rate limit was exhausted, or it was overloaded); names the fallback model the caller can retry directly. Null otherwise. */
+  recommended_model: string | null; // beta header: server-side-fallback-2026-06-01 or server-side-fallback-2026-07-01
+  /** Whether another model can take over the turn with a token. `null` when the request does not enable `resumption`. When it is set, `fallback_credit_token` and `fallback_has_prefill_claim` are `null`. */
+  resumption: BetaRefusalStopDetailsResumption | null; // beta header: resumption-2026-10-08
+}
+
+/** The server paused the turn. The caller continues it by sending the request again with the response's content at the end of `messages` in an `assistant` message. That request also sends the token, or disables `resumption`. */
+interface BetaPauseStopDetails {
+  type: "pause_turn";
+  /** Whether this stop has a token. */
+  resumption: BetaStopDetailsResumption;
+}
+
+/** The response reached `max_tokens`. */
+interface BetaMaxTokensStopDetails {
+  type: "max_tokens";
+  /** Whether this stop has a token. */
+  resumption: BetaStopDetailsResumption;
+}
+
+/** The response reached the server timeout. */
+interface BetaServerTimeoutStopDetails {
+  type: "server_timeout";
+  /** Whether this stop has a token. */
+  resumption: BetaStopDetailsResumption;
+}
+
+/** The model reached a natural stopping point. */
+interface BetaEndTurnStopDetails {
+  type: "end_turn";
+}
+
+/** The model called one or more tools. */
+interface BetaToolUseStopDetails {
+  type: "tool_use";
+}
+
+/** The model wrote a stop sequence. */
+interface BetaStopSequenceStopDetails {
+  type: "stop_sequence";
+}
+
+/** The server compacted the conversation. */
+interface BetaCompactionStopDetails {
+  type: "compaction";
+}
+
+/** The turn filled the model's context window. */
+interface BetaModelContextWindowExceededStopDetails {
+  type: "model_context_window_exceeded";
+}
+
+/** The model's output didn't match your schema. */
+interface BetaSchemaEnforcementFailedStopDetails {
+  type: "schema_enforcement_failed";
+}
+
+type BetaStopDetailsResumption = BetaResumptionAvailable | BetaResumptionUnavailable;
+
+/** This stop has a token. */
+interface BetaResumptionAvailable {
+  type: "available";
+  /** Opaque token that continues the turn. Send the request again with the response's content at the end of `messages` in an `assistant` message, and `resumption` set to `{"type": "enabled", "token": "..."}`, using this value as the token. Store the token and send it back unchanged, within 24 hours. It can be far larger than the rest of the response, and its size and encoding can change. */
+  token: string;
+}
+
+type BetaRefusalStopDetailsResumption = BetaResumptionAvailableOnOtherModel | BetaResumptionUnavailable;
+
+/** This refusal has a token for another model. */
+interface BetaResumptionAvailableOnOtherModel {
+  type: "available_on_other_model";
+  /** Opaque token that lets another model take over the turn. Send the request again with `model` set to a permitted fallback target of the model that refused, without `fallbacks`, and with `resumption` set to `{"type": "enabled", "token": "..."}`, using this value as the token. To continue the turn, end `messages` in all of the complete blocks of the turn. To start again, send none of them. The token expires 5 minutes after the refusal. */
+  token: string;
+}
+
+/** This stop has no token. */
+interface BetaResumptionUnavailable {
+  type: "unavailable";
+}
+
 interface BetaCacheCreation {
   /** The number of input tokens used to create the 1 hour cache entry. */
   ephemeral_1h_input_tokens: number; // default: 0, minimum: 0
@@ -3341,6 +3504,49 @@ interface BetaFallbackMessageIterationUsage {
   output_tokens: number; // minimum: 0
 }
 
+interface BetaIncompleteTextBlock {
+  type: "incomplete_text";
+  citations: Array<BetaTextCitation> | null;
+  text: string;
+}
+
+interface BetaIncompleteThinkingBlock {
+  type: "incomplete_thinking";
+  thinking: string;
+}
+
+interface BetaIncompleteToolUseBlock {
+  type: "incomplete_tool_use";
+  name: string;
+  /** The input so far. It can be empty, and it can be invalid JSON. */
+  partial_json: string;
+  tool_use_id: string;
+  toolset_name: string | null;
+  /** Which party invoked the tool call: the model directly, or a server tool on its behalf. */
+  caller?: BetaToolUseCaller;
+}
+
+interface BetaIncompleteServerToolUseBlock {
+  type: "incomplete_server_tool_use";
+  name: string;
+  /** The input so far. It can be empty, and it can be invalid JSON. */
+  partial_json: string;
+  tool_use_id: string;
+  /** Which party invoked the tool call: the model directly, or a server tool on its behalf. */
+  caller?: BetaToolUseCaller;
+}
+
+interface BetaIncompleteMCPToolUseBlock {
+  type: "incomplete_mcp_tool_use";
+  name: string;
+  /** The input so far. It can be empty, and it can be invalid JSON. */
+  partial_json: string;
+  server_name: string;
+  tool_use_id: string;
+}
+
+type BetaToolUseCaller = BetaDirectCaller | BetaServerToolCaller | BetaServerToolCaller20260120;
+
 interface BetaThinkingDroppedInputTransformation {
   /** Always `thinking_dropped` for this entry type. */
   type: "thinking_dropped";
@@ -3363,7 +3569,7 @@ interface Delta {
   /** Information about the container used in this request. This will be non-null if a container tool (e.g. code execution) was used. */
   container: BetaContainer | null;
   /** Structured information about why model output stopped. This is `null` when the `stop_reason` has no additional detail to report. */
-  stop_details: BetaRefusalStopDetails | null;
+  stop_details: BetaStopDetails | null;
   stop_reason: BetaStopReason | null;
   stop_sequence: string | null;
 }
@@ -4626,6 +4832,8 @@ interface MessageCountTokensParams {
   mcp_servers?: Array<BetaRequestMCPServerURLDefinition>; // maxItems: 20, beta header: mcp-client-2025-04-04 or mcp-client-2025-11-20 or mcp-client-2026-09-15 or mcp-client-2026-11-21
   /** Configuration options for the model's output, such as the output format. */
   output_config?: BetaOutputConfig;
+  /** Accepted here so that you can count the request that continues a paused turn. The request must match the paused request in the fields that this endpoint accepts. The block that the token stands for is counted. Counting does not use the token up. */
+  resumption?: BetaResumptionParam | null; // beta header: resumption-2026-10-08
   /** The inference speed mode for this request. `"fast"` enables high output-tokens-per-second inference. Some models require the `fast-mode-2026-02-01` beta header when `speed` is `"fast"`. See [fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode?sdk_languages=typescript) for which models. */
   speed?: "standard" | "fast" | null;
   /** System prompt. A system prompt is a way of providing context and instructions to Claude, such as specifying a particular goal or role. See our [guide to system prompts](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices?sdk_languages=typescript#give-claude-a-role). */
@@ -4798,6 +5006,22 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
   The request body holds more JSON values than the limit. Each string, number, boolean, null, array and object counts, at any depth; object keys do not. Send a request with fewer values.
 
+- `BetaResumptionRequestChangedError` (HTTP status 400, error code `resumption_request_changed`)
+
+  The request differs from the paused request in a field that it must keep, or the blocks you appended are not the complete blocks returned before the pause. The message names the first field that differs. Send the same value, or the complete blocks.
+
+- `BetaResumptionTokenInvalidError` (HTTP status 400, error code `resumption_token_invalid`)
+
+  `resumption.token` is malformed or was not issued by Anthropic. Send the token from the paused response, unchanged.
+
+- `BetaResumptionTokenRequiredError` (HTTP status 400, error code `resumption_token_required`)
+
+  With `resumption` enabled, only a token can continue this response. Send the token from the paused response. If it has no token, start a new turn or disable `resumption`.
+
+- `BetaResumptionTokenUnusableError` (HTTP status 400, error code `resumption_token_unusable`)
+
+  The request could not continue from `resumption.token`. To start a new turn, remove the token and the blocks you appended, or on a Thread, create a new Thread.
+
 - `ToolNameConflictError` (HTTP status 400, error code `tool_name_conflict`)
 
   A tool made available in `messages` takes a name that an available tool of another kind, or of another MCP server, already holds.
@@ -4825,6 +5049,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 - `CompactionUnavailableError` (HTTP status 529, error code `compaction_unavailable`)
 
   The compaction could not be completed for a transient server reason. Retry the request.
+
+- `BetaResumptionTokenCheckUnavailableError` (HTTP status 529, error code `resumption_token_check_unavailable`)
+
+  The server cannot check `resumption.token`, for a temporary reason. The token stays usable. Send the same request again.
 
 #### Types
 
@@ -5115,6 +5343,10 @@ interface MessageCreateParamsNonStreaming {
   metadata?: BetaMetadata;
   /** Configuration options for the model's output, such as the output format. */
   output_config?: BetaOutputConfig;
+  /** With `{"type": "enabled"}`, a response that stops at `max_tokens`, the server timeout, `pause_turn` or a refusal leaves any incomplete block out of `content`, and `stop_details.resumption` says whether a token continues the turn. After a refusal, the token is for another model. `{"type": "disabled"}`, the default, returns no token. */
+  resumption?: BetaResumptionParam | null; // beta header: resumption-2026-10-08
+  /** How many minutes the server works on the request: an integer from 15 to 60. The default is 60. The value is an upper bound and is not precise. A request that is still running at the timeout ends in a `timeout_error`. With `resumption` enabled, it ends with `stop_reason: "server_timeout"` instead, unless it has no new output or the server cannot stop it cleanly. A client that enables `resumption` can set its own timeout to the same value. */
+  server_timeout_minutes?: number | null; // minimum: 15, maximum: 60, beta header: resumption-2026-10-08
   /** Determines whether to use priority capacity (if available) or standard capacity for this request. Anthropic offers different levels of service for your API requests. See [service-tiers](https://platform.claude.com/docs/en/api/service-tiers?sdk_languages=typescript) for details. */
   service_tier?: "auto" | "standard_only";
   /** The inference speed mode for this request. `"fast"` enables high output-tokens-per-second inference. Some models require the `fast-mode-2026-02-01` beta header when `speed` is `"fast"`. See [fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode?sdk_languages=typescript) for which models. */
@@ -21398,7 +21630,7 @@ interface BetaEligibilityList {
 
 Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=typescript).
 
-- `BetaAuthorizationCheckUnavailableError` (HTTP status 503, error code `authorization_check_unavailable`)
+- `AuthorizationCheckUnavailableError` (HTTP status 503, error code `authorization_check_unavailable`)
 
   One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry, after the `Retry-After` delay if the response gives one.
 
@@ -21502,7 +21734,7 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
   No version of an eligibility list that the organization can read has this ID.
 
-- `BetaAuthorizationCheckUnavailableError` (HTTP status 503, error code `authorization_check_unavailable`)
+- `AuthorizationCheckUnavailableError` (HTTP status 503, error code `authorization_check_unavailable`)
 
   One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry, after the `Retry-After` delay if the response gives one.
 
@@ -21593,7 +21825,7 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
   No version of an eligibility list that the organization can read has this ID.
 
-- `BetaAuthorizationCheckUnavailableError` (HTTP status 503, error code `authorization_check_unavailable`)
+- `AuthorizationCheckUnavailableError` (HTTP status 503, error code `authorization_check_unavailable`)
 
   One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry, after the `Retry-After` delay if the response gives one.
 
@@ -22726,7 +22958,7 @@ interface BetaTunnel {
   archived_at: string | null; // format: date-time
   /** RFC 3339 datetime string indicating when the tunnel was created. */
   created_at: string; // format: date-time
-  /** Human-readable name for the tunnel (1-255 characters). Null if unset. */
+  /** Human-readable name for the tunnel (1-255 characters). Null if unset or withheld. */
   display_name: string | null;
   /** Anthropic-assigned hostname for the tunnel. MCP server URLs whose host is a subdomain of this value are routed through the tunnel. Globally unique and never reused, even after the tunnel is archived. */
   domain: string;
@@ -22852,7 +23084,7 @@ interface TunnelListParams {
 
 The Tunnels API is in research preview. It requires the `anthropic-beta: mcp-tunnels-2026-06-22` header and may change without a deprecation period. It supersedes the Admin API endpoints at `/v1/organizations/tunnels`, which remain available during a migration window.
 
-Archives a tunnel. Archival is irreversible: every non-archived certificate on the tunnel is archived in the same operation, the hostname is retired and never re-allocated, and the tunnel token is invalidated. Retrying against an already-archived tunnel returns the existing record unchanged.
+Archives a tunnel. Archival is irreversible: every non-archived certificate on the tunnel is archived in the same operation, the hostname is retired and never re-allocated, and the tunnel token is invalidated. Retrying against an already-archived tunnel changes nothing and returns the tunnel.
 
 #### Example request
 
@@ -23967,6 +24199,23 @@ console.log(betaComplianceReviewItem.id);
           "service_tier": "standard",
           "speed": "standard"
         },
+        "incomplete_content": [
+          {
+            "citations": [
+              {
+                "cited_text": "The grass is green. The sky is blue.",
+                "document_index": 0,
+                "document_title": "My Document",
+                "end_char_index": 36,
+                "file_id": "file_011CNha8iCJcU1wXNR6q4V8w",
+                "start_char_index": 0,
+                "type": "char_location"
+              }
+            ],
+            "text": "text",
+            "type": "incomplete_text"
+          }
+        ],
         "input_transformations": []
       },
       "type": "create_message"
@@ -25175,7 +25424,7 @@ interface BetaFederationIssuer {
   issuer_url: string;
   /** How signing keys are obtained for signature verification. */
   jwks: BetaJWKSDiscovery | BetaJWKSExplicitURL | BetaJWKSInline;
-  /** If set, Anthropic's JWKS poller has paused polling for this issuer after repeated fetch failures. Re-enable by sending `jwks_polling_disabled: false` via the issuer update endpoint (POST) once the upstream JWKS endpoint is fixed. An OAuth caller cannot send this when the issuer backs a rule with any scope other than `workspace:developer` or `workspace:inference`; use a Console session. */
+  /** If set, Anthropic's JWKS poller has paused polling for this issuer after repeated fetch failures. Re-enable by sending `jwks_polling_disabled: false` via the issuer update endpoint (POST) once the upstream JWKS endpoint is fixed. You may need a Console session for this if the issuer backs a rule with any scope other than `workspace:developer` or `workspace:inference`. See [Permissions and constraints](https://platform.claude.com/docs/en/manage-claude/wif-admin-api?sdk_languages=typescript#permissions-and-constraints). */
   jwks_polling_disabled_at: string | null; // format: date-time
   /** Maximum allowed iat→exp spread for assertions from this issuer (1-176400 seconds, i.e. up to 49h). Assertions must carry both `iat` and `exp`; a missing `iat` is rejected. */
   max_jwt_lifetime_seconds: number;
@@ -25391,9 +25640,10 @@ Partially update a federation issuer.
 Setting `jwks` replaces the full JWKS shape at once. Archived issuers
 cannot be updated; this returns 400. Create a new issuer instead.
 
-Updating an issuer that backs a rule with a scope outside
-`workspace:developer` or `workspace:inference` requires a Console
-session.
+To update an issuer that backs a rule with a scope other than
+`workspace:developer` or `workspace:inference`, you may need a Console
+session. See [Permissions and
+constraints](https://platform.claude.com/docs/en/manage-claude/wif-admin-api?sdk_languages=typescript#permissions-and-constraints).
 
 #### Example request
 
@@ -25575,9 +25825,11 @@ Rules on well-known shared issuers (GitHub Actions, GitLab, Buildkite,
 Terraform Cloud, Google) must constrain tenant identity via an
 identity-bearing claim, a tenant-pinning subject prefix (such as
 `repo:YOUR_ORG/...`), or a CEL condition referencing one of those
-identity claims (e.g. `claims.repository_owner`). OAuth callers may only
+identity claims (e.g. `claims.repository_owner`). With an OAuth token, you can
 manage rules whose `oauth_scope` is `workspace:developer` or
-`workspace:inference`; other scopes require a Console session.
+`workspace:inference`. For other scopes, you may need a Console session. See
+[Permissions and
+constraints](https://platform.claude.com/docs/en/manage-claude/wif-admin-api?sdk_languages=typescript#permissions-and-constraints).
 
 #### Example request
 
@@ -25651,7 +25903,7 @@ interface RuleCreateParams {
   match: BetaFederationRuleMatch;
   /** Slug identifier (lowercase, digits, hyphens). Unique within the organization; a duplicate name returns 409. */
   name: string; // minLength: 1, maxLength: 255
-  /** Space-separated OAuth scopes. OAuth callers may only set `workspace:developer` or `workspace:inference`; other scopes (such as `org:admin`) require a Console session. */
+  /** Space-separated OAuth scopes. With an OAuth token, you can set `workspace:developer` or `workspace:inference`. To set other scopes, such as `org:admin`, you may need a Console session. See [Permissions and constraints](https://platform.claude.com/docs/en/manage-claude/wif-admin-api?sdk_languages=typescript#permissions-and-constraints). */
   oauth_scope: string; // minLength: 1
   /** Identity that tokens minted via this rule act as. Currently always a `service_account` target. */
   target: BetaServiceAccountTarget;
@@ -25939,9 +26191,11 @@ identity claims (e.g. `claims.repository_owner`). On these issuers the
 requirement is re-checked on every update; if an existing rule's stored
 match does not yet constrain tenant identity, any update (even a rename
 or description change) must also supply a conforming `match` in the same
-request. OAuth callers may only manage rules whose `oauth_scope` is
-`workspace:developer` or `workspace:inference`; other scopes require a
-Console session.
+request. With an OAuth token, you can
+manage rules whose `oauth_scope` is `workspace:developer` or
+`workspace:inference`. For other scopes, you may need a Console session. See
+[Permissions and
+constraints](https://platform.claude.com/docs/en/manage-claude/wif-admin-api?sdk_languages=typescript#permissions-and-constraints).
 
 #### Example request
 
@@ -26019,7 +26273,7 @@ interface RuleUpdateParams {
   match?: BetaFederationRuleMatch | null;
   /** Replaces the slug identifier (lowercase, digits, hyphens). Unique within the organization; a duplicate name returns 409. */
   name?: string | null; // minLength: 1, maxLength: 255
-  /** Replaces the space-separated OAuth scopes granted on minted tokens. OAuth callers may only set `workspace:developer` or `workspace:inference`; other scopes (such as `org:admin`) require a Console session. */
+  /** Replaces the space-separated OAuth scopes granted on minted tokens. With an OAuth token, you can set `workspace:developer` or `workspace:inference`. To set other scopes, such as `org:admin`, you may need a Console session. See [Permissions and constraints](https://platform.claude.com/docs/en/manage-claude/wif-admin-api?sdk_languages=typescript#permissions-and-constraints). */
   oauth_scope?: string | null; // minLength: 1
   /** Replaces the entire target object. Currently always a `service_account` target. */
   target?: BetaServiceAccountTarget | null;
@@ -26053,9 +26307,11 @@ Token exchange through this rule stops immediately. Idempotent;
 re-archiving returns the rule with its original `archived_at`. Archiving
 clears the rule's workspace targeting (`workspace_id` and
 `workspace_ids` are emptied). Tokens already minted before archive
-remain valid until they expire. OAuth callers may only manage rules
-whose `oauth_scope` is `workspace:developer` or `workspace:inference`;
-other scopes require a Console session.
+remain valid until they expire. With an OAuth token, you can
+manage rules whose `oauth_scope` is `workspace:developer` or
+`workspace:inference`. For other scopes, you may need a Console session. See
+[Permissions and
+constraints](https://platform.claude.com/docs/en/manage-claude/wif-admin-api?sdk_languages=typescript#permissions-and-constraints).
 
 #### Example request
 
@@ -26151,9 +26407,11 @@ workspace must both belong to your organization. Membership of the
 rule's target service account in this workspace is not checked at
 enablement: token exchange into this workspace is rejected unless the
 target is a member (it is implicitly a member of the default workspace).
-Archived rules are rejected with 400. OAuth callers may only manage rules
-whose `oauth_scope` is `workspace:developer` or `workspace:inference`;
-other scopes require a Console session.
+Archived rules are rejected with 400. With an OAuth token, you can
+manage rules whose `oauth_scope` is `workspace:developer` or
+`workspace:inference`. For other scopes, you may need a Console session. See
+[Permissions and
+constraints](https://platform.claude.com/docs/en/manage-claude/wif-admin-api?sdk_languages=typescript#permissions-and-constraints).
 
 #### Example request
 
@@ -26300,10 +26558,11 @@ interface WorkspaceListParams {
 
 Disable a federation rule for a workspace.
 
-Idempotent; succeeds even if the enablement was already removed. OAuth
-callers may only manage rules whose `oauth_scope` is
-`workspace:developer` or `workspace:inference`; other scopes require a
-Console session.
+Idempotent; succeeds even if the enablement was already removed. With an
+OAuth token, you can manage rules whose `oauth_scope` is
+`workspace:developer` or `workspace:inference`. For other scopes, you may
+need a Console session. See [Permissions and
+constraints](https://platform.claude.com/docs/en/manage-claude/wif-admin-api?sdk_languages=typescript#permissions-and-constraints).
 
 #### Example request
 
@@ -26680,9 +26939,9 @@ Create a service account.
 A service account is a named workload identity that federation rules
 target. `organization_role` is `developer` (default) or `admin`. A token
 with `org:admin` scope can do only what the service account's roles allow.
-Creating an `admin`-role service account requires an interactive
-credential (a user OAuth token or a Console session) — a workload may only
-create `developer`-role service accounts.
+To create an `admin`-role service account, you may need an interactive
+credential (a user OAuth token or a Console session). See [Permissions and
+constraints](https://platform.claude.com/docs/en/manage-claude/wif-admin-api?sdk_languages=typescript#permissions-and-constraints).
 
 #### Example request
 
@@ -26902,8 +27161,10 @@ Update a service account.
 
 Only `description` and `organization_role` are mutable; `name` cannot be
 changed. Archived service accounts cannot be updated; this returns 400.
-Setting `organization_role` to `admin` (even when unchanged) requires an
-interactive credential (a user OAuth token or a Console session).
+To set `organization_role` to `admin` (even when unchanged), you may need an
+interactive credential (a user OAuth token or a Console session). See
+[Permissions and
+constraints](https://platform.claude.com/docs/en/manage-claude/wif-admin-api?sdk_languages=typescript#permissions-and-constraints).
 
 #### Example request
 
@@ -27400,6 +27661,10 @@ interface BetaExternalStorage {
 
 Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=typescript).
 
+- `AccessTransparencyRequiredError` (HTTP status 400, error code `access_transparency_required`)
+
+  The request needs Access Transparency, which is off, and can't turn it on. The error's `message` says what to do next.
+
 - `BetaGrantRequiredError` (HTTP status 400, error code `grant_required`)
 
   Anthropic has not approved External Storage for the organization, for the Workspace or, for storage bound to a user profile, for that user profile. Contact your Anthropic account team.
@@ -27428,7 +27693,7 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
   The organization already has External Storage for this bucket that it has not deleted. List the organization's External Storage to find it.
 
-- `BetaAuthorizationCheckUnavailableError` (HTTP status 503, error code `authorization_check_unavailable`)
+- `AuthorizationCheckUnavailableError` (HTTP status 503, error code `authorization_check_unavailable`)
 
   One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry, after the `Retry-After` delay if the response gives one.
 
@@ -27969,7 +28234,7 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
   The request came from a Claude sandbox with restricted network access, which is not allowed to make this request. Send it from outside the sandbox, or from a sandbox with unrestricted network access.
 
-- `BetaAuthorizationCheckUnavailableError` (HTTP status 503, error code `authorization_check_unavailable`)
+- `AuthorizationCheckUnavailableError` (HTTP status 503, error code `authorization_check_unavailable`)
 
   One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry, after the `Retry-After` delay if the response gives one.
 
@@ -28357,7 +28622,7 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
   The request names a region code that the control does not take from this organization. The message names the field.
 
-- `BetaStorageNotApprovedError` (HTTP status 400, error code `storage_not_approved`)
+- `StorageNotApprovedError` (HTTP status 400, error code `storage_not_approved`)
 
   Anthropic has not approved keeping data in a customer-owned storage bucket for the organization, project or user profile this request applies to, or has paused or withdrawn its approval. If you did not expect this, contact Anthropic.
 
@@ -28373,7 +28638,7 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
   The bucket is already in use, or was in use recently. Name a different bucket.
 
-- `BetaAuthorizationCheckUnavailableError` (HTTP status 503, error code `authorization_check_unavailable`)
+- `AuthorizationCheckUnavailableError` (HTTP status 503, error code `authorization_check_unavailable`)
 
   One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry, after the `Retry-After` delay if the response gives one.
 
@@ -29060,6 +29325,10 @@ interface WorkspaceCreateParams {
 
 Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=typescript).
 
+- `AccessTransparencyRequiredError` (HTTP status 400, error code `access_transparency_required`)
+
+  The request needs Access Transparency, which is off, and can't turn it on. The error's `message` says what to do next.
+
 - `BetaApprovalRequiredError` (HTTP status 400, error code `approval_required`)
 
   Turning human review off needs Anthropic's approval for the organization, and the organization doesn't have it. Contact Anthropic support to request approval.
@@ -29140,7 +29409,7 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
   The external key changed while the request was validating it. Send the request again.
 
-- `BetaAuthorizationCheckUnavailableError` (HTTP status 503, error code `authorization_check_unavailable`)
+- `AuthorizationCheckUnavailableError` (HTTP status 503, error code `authorization_check_unavailable`)
 
   One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry, after the `Retry-After` delay if the response gives one.
 
@@ -29392,6 +29661,10 @@ interface WorkspaceUpdateParams {
 
 Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=typescript).
 
+- `AccessTransparencyRequiredError` (HTTP status 400, error code `access_transparency_required`)
+
+  The request needs Access Transparency, which is off, and can't turn it on. The error's `message` says what to do next.
+
 - `BetaApprovalRequiredError` (HTTP status 400, error code `approval_required`)
 
   Turning human review off needs Anthropic's approval for the organization, and the organization doesn't have it. Contact Anthropic support to request approval.
@@ -29492,7 +29765,7 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
   Another request changed the Workspace, so this request left the setting named in `field` as it is. The error's `message` says which of this request's other changes are in place. Read the Workspace and send the request again if you still want the change.
 
-- `BetaAuthorizationCheckUnavailableError` (HTTP status 503, error code `authorization_check_unavailable`)
+- `AuthorizationCheckUnavailableError` (HTTP status 503, error code `authorization_check_unavailable`)
 
   One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry, after the `Retry-After` delay if the response gives one.
 
@@ -49946,10 +50219,5 @@ interface BetaRequestBodyTimeoutErrorDetails {
 /** The bucket is already in use, or was in use recently. Name a different bucket. */
 interface BetaStorageInUseErrorDetails {
   error_code: "storage_in_use";
-}
-
-/** Anthropic has not approved keeping data in a customer-owned storage bucket for the organization, project or user profile this request applies to, or has paused or withdrawn its approval. If you did not expect this, contact Anthropic. */
-interface BetaStorageNotApprovedErrorDetails {
-  error_code: "storage_not_approved";
 }
 ```

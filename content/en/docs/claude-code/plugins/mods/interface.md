@@ -18,7 +18,7 @@ A mod can draw its own interface in Claude Code and change parts of the interfac
 
 This map shows where a mod can draw in a terminal session:
 
-![Map of a Claude Code terminal session in fullscreen rendering. A mod can add a pane as a sidebar on the right, a toast at the top right of the transcript, a log line in the transcript, a band above the prompt, and a status line under the prompt. A mod can redraw messages, tool call rows, and the spinner. The prompt is Claude Code's own.](https://mintcdn.com/claude-code/dgiVO_Od1X1faduV/images/mods-screen-map.svg?fit=max\&auto=format\&n=dgiVO_Od1X1faduV\&q=85\&s=5fda26b6609c62b68c6f9e528c1590ea)
+![Map of a Claude Code terminal session in fullscreen rendering. A mod can add a pane as a sidebar on the right, a toast at the top right of the transcript, a log line in the transcript, a band above the prompt, and a status line under the prompt. A mod can redraw messages, tool call rows, and the spinner. The prompt is Claude Code's own.](https://mintcdn.com/claude-code/gL7ZNMqlDOLl_1GR/images/mods-screen-map.svg?fit=max\&auto=format\&n=gL7ZNMqlDOLl_1GR\&q=85\&s=438ce26d480d03ad19dc153987a97a83)
 
 In a narrower terminal, the pane sits above the prompt instead of beside the transcript.
 

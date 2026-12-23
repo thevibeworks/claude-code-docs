@@ -137,6 +137,8 @@ Creates a tunnel. Creation allocates a fresh hostname and provisions the tunnel;
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
+    - `Resumption2026_10_08("resumption-2026-10-08")`
+
     - `ThinkingDisplayTitles2026_12_01("thinking-display-titles-2026-12-01")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -173,7 +175,7 @@ Creates a tunnel. Creation allocates a fresh hostname and provisions the tunnel;
 
   - `required string? DisplayName`
 
-    Human-readable name for the tunnel (1-255 characters). Null if unset.
+    Human-readable name for the tunnel (1-255 characters). Null if unset or withheld.
 
   - `required string Domain`
 
@@ -335,6 +337,8 @@ Fetches a tunnel by ID.
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
+    - `Resumption2026_10_08("resumption-2026-10-08")`
+
     - `ThinkingDisplayTitles2026_12_01("thinking-display-titles-2026-12-01")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -371,7 +375,7 @@ Fetches a tunnel by ID.
 
   - `required string? DisplayName`
 
-    Human-readable name for the tunnel (1-255 characters). Null if unset.
+    Human-readable name for the tunnel (1-255 characters). Null if unset or withheld.
 
   - `required string Domain`
 
@@ -543,6 +547,8 @@ Lists tunnels. Results are ordered by creation time, newest first; archived tunn
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
+    - `Resumption2026_10_08("resumption-2026-10-08")`
+
     - `ThinkingDisplayTitles2026_12_01("thinking-display-titles-2026-12-01")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -579,7 +585,7 @@ Lists tunnels. Results are ordered by creation time, newest first; archived tunn
 
   - `required string? DisplayName`
 
-    Human-readable name for the tunnel (1-255 characters). Null if unset.
+    Human-readable name for the tunnel (1-255 characters). Null if unset or withheld.
 
   - `required string Domain`
 
@@ -626,7 +632,7 @@ await foreach (var item in page.Paginate())
 
 The Tunnels API is in research preview. It requires the `anthropic-beta: mcp-tunnels-2026-06-22` header and may change without a deprecation period. It supersedes the Admin API endpoints at `/v1/organizations/tunnels`, which remain available during a migration window.
 
-Archives a tunnel. Archival is irreversible: every non-archived certificate on the tunnel is archived in the same operation, the hostname is retired and never re-allocated, and the tunnel token is invalidated. Retrying against an already-archived tunnel returns the existing record unchanged.
+Archives a tunnel. Archival is irreversible: every non-archived certificate on the tunnel is archived in the same operation, the hostname is retired and never re-allocated, and the tunnel token is invalidated. Retrying against an already-archived tunnel changes nothing and returns the tunnel.
 
 ### Parameters
 
@@ -748,6 +754,8 @@ Archives a tunnel. Archival is irreversible: every non-archived certificate on t
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
+    - `Resumption2026_10_08("resumption-2026-10-08")`
+
     - `ThinkingDisplayTitles2026_12_01("thinking-display-titles-2026-12-01")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -784,7 +792,7 @@ Archives a tunnel. Archival is irreversible: every non-archived certificate on t
 
   - `required string? DisplayName`
 
-    Human-readable name for the tunnel (1-255 characters). Null if unset.
+    Human-readable name for the tunnel (1-255 characters). Null if unset or withheld.
 
   - `required string Domain`
 
@@ -945,6 +953,8 @@ Reveals a tunnel's connector token. The value is fetched live on each call; Anth
     - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
+
+    - `Resumption2026_10_08("resumption-2026-10-08")`
 
     - `ThinkingDisplayTitles2026_12_01("thinking-display-titles-2026-12-01")`
 
@@ -1131,6 +1141,8 @@ Rotates a tunnel's connector token. Rotation invalidates the current token for n
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
+    - `Resumption2026_10_08("resumption-2026-10-08")`
+
     - `ThinkingDisplayTitles2026_12_01("thinking-display-titles-2026-12-01")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -1208,7 +1220,7 @@ Console.WriteLine(betaTunnelToken);
 
   - `required string? DisplayName`
 
-    Human-readable name for the tunnel (1-255 characters). Null if unset.
+    Human-readable name for the tunnel (1-255 characters). Null if unset or withheld.
 
   - `required string Domain`
 
@@ -1367,6 +1379,8 @@ Registers a public CA certificate on a tunnel. Anthropic verifies the gateway's 
     - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
+
+    - `Resumption2026_10_08("resumption-2026-10-08")`
 
     - `ThinkingDisplayTitles2026_12_01("thinking-display-titles-2026-12-01")`
 
@@ -1580,6 +1594,8 @@ Fetches a tunnel certificate by ID.
     - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
+
+    - `Resumption2026_10_08("resumption-2026-10-08")`
 
     - `ThinkingDisplayTitles2026_12_01("thinking-display-titles-2026-12-01")`
 
@@ -1804,6 +1820,8 @@ Lists the certificates registered on a tunnel. Archived certificates are exclude
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
+    - `Resumption2026_10_08("resumption-2026-10-08")`
+
     - `ThinkingDisplayTitles2026_12_01("thinking-display-titles-2026-12-01")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -2019,6 +2037,8 @@ Archives a tunnel certificate, removing it from the set Anthropic trusts for the
     - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
+
+    - `Resumption2026_10_08("resumption-2026-10-08")`
 
     - `ThinkingDisplayTitles2026_12_01("thinking-display-titles-2026-12-01")`
 

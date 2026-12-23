@@ -135,11 +135,11 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 - `"anthropic-user-profile-id": optional string`
 
@@ -7759,6 +7759,119 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
 
       Structured information about a refusal.
 
+      - `type: "refusal"`
+
+        default: refusal
+
+      - `category: "cyber" or "bio" or "frontier_llm" or 3 more or null`
+
+        The policy category that triggered the refusal.
+
+        `null` when the refusal doesn't map to a named category.
+
+        - `"cyber"`
+
+          The request could enable cyber harm, such as malware or exploit development. Benign cybersecurity work can also trigger this category.
+
+        - `"bio"`
+
+          The request could enable biological harm, such as dangerous lab methods. Beneficial life sciences work can also trigger this category.
+
+        - `"frontier_llm"`
+
+          The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
+
+        - `"reasoning_extraction"`
+
+          The request asks the model to reproduce its internal reasoning in the response text. To get reasoning in a structured form instead, use [adaptive thinking](https://platform.claude.com/docs/en/build-with-claude/adaptive-thinking?sdk_languages=http).
+
+        - `"general_harms"`
+
+          The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
+
+        - `"cryptanalysis"`
+
+          The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
+
+      - `explanation: string or null`
+
+        Human-readable explanation of the refusal.
+
+        This text is not guaranteed to be stable. `null` when no explanation is available for the category.
+
+      - `fallback_credit_token: string or null`
+
+        Opaque code that refunds the cache-miss cost when retrying this refused
+        request on the fallback model. Pass it as `fallback_credit_token` on the
+        retry request. Expires 5 minutes after the refusal.
+
+        The retry is sent either with the same request body (`system`, `messages`,
+        `tools`, and other render-shaping fields), or with the same body plus one
+        appended `assistant` message whose content is the partial text (with any
+        trailing whitespace stripped from the final text block) and paired
+        server-tool blocks from this refusal — which also authorizes that
+        appended turn as an assistant-prefill continuation on models that otherwise
+        disallow prefill. A token minted mid-server-tool-loop whose partial content
+        was continuable may only be redeemed the second way — if a same-body retry
+        is rejected with a 400 saying the token must be redeemed by continuing the
+        partial response, retry the second way instead. Either way: same workspace,
+        same platform; a mismatch is a 400. Resending a token for an already-warm
+        prefix is permitted but yields no additional credit.
+
+        `null` when the refused model isn't eligible for a fallback credit.
+
+      - `fallback_has_prefill_claim: boolean or null`
+
+        Whether the accompanying `fallback_credit_token` may be redeemed with the
+        appended-assistant retry form. Only set when `fallback_credit_token` is
+        present.
+
+        `true`: retry by resending the same request body plus one appended
+        `assistant` message whose content is this response's `content` with any
+        trailing whitespace stripped from the final text block and unpaired
+        `tool_use` blocks omitted (the same appended-turn shape described on
+        `fallback_credit_token`), with the token attached. `false`: retry by
+        resending the original request body unchanged, with the token attached —
+        the appended-assistant form is not available for this refusal (no
+        continuable partial content, or the request uses `output_format` or a
+        `tool_choice` that forces tool use). One exception: when the request used
+        `output_format` or a forced `tool_choice` and the refusal arrived after
+        server tools (including MCP connector tools) had already executed, the
+        token may not be redeemable by either retry form; if the exact-body retry
+        is then rejected with a 400 saying the token must be redeemed by
+        continuing the partial response, discard the token and retry without it.
+
+        Advisory: if an appended-assistant retry is rejected with a 400 despite
+        `true`, fall back to resending the original request body with the token.
+
+      - `recommended_model: string or null`
+
+        The server's suggested retry target for this refusal. Populated when a fallback attempt could not be made (the fallback model's rate limit was exhausted, or it was overloaded); names the fallback model the caller can retry directly. Null otherwise.
+
+      - `resumption: BetaRefusalStopDetailsResumption or null`
+
+        Whether another model can take over the turn with a token. `null` when the request does not enable `resumption`. When it is set, `fallback_credit_token` and `fallback_has_prefill_claim` are `null`.
+
+        - `BetaResumptionAvailableOnOtherModel object`
+
+          This refusal has a token for another model.
+
+          - `type: "available_on_other_model"`
+
+            default: available_on_other_model
+
+          - `token: string`
+
+            Opaque token that lets another model take over the turn. Send the request again with `model` set to a permitted fallback target of the model that refused, without `fallbacks`, and with `resumption` set to `{"type": "enabled", "token": "..."}`, using this value as the token. To continue the turn, end `messages` in all of the complete blocks of the turn. To start again, send none of them. The token expires 5 minutes after the refusal.
+
+        - `BetaResumptionUnavailable object`
+
+          This stop has no token.
+
+          - `type: "unavailable"`
+
+            default: unavailable
+
     - `BetaPauseStopDetails object`
 
       The server paused the turn. The caller continues it by sending the request again with the response's content at the end of `messages` in an `assistant` message. That request also sends the token, or disables `resumption`.
@@ -7788,10 +7901,6 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
         - `BetaResumptionUnavailable object`
 
           This stop has no token.
-
-          - `type: "unavailable"`
-
-            default: unavailable
 
     - `BetaMaxTokensStopDetails object`
 
@@ -7856,6 +7965,14 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
       - `type: "model_context_window_exceeded"`
 
         default: model_context_window_exceeded
+
+    - `BetaSchemaEnforcementFailedStopDetails object`
+
+      The model's output didn't match your schema.
+
+      - `type: "schema_enforcement_failed"`
+
+        default: schema_enforcement_failed
 
   - `stop_reason: BetaStopReason or null`
 
@@ -8781,6 +8898,10 @@ Each code below is the value of `error.details.error_code` in the response body.
 
 On a streaming call, the errors listed below apply when the API rejects the request before the stream starts. Once the stream has started, the response status is already 200, so a later error comes through the stream, with no status of its own. To identify it, use `error.details.error_code` if the error has one, and `error.type` if not.
 
+- `access_transparency_not_approved` (HTTP status 400)
+
+  Access Transparency applies to this request, and Anthropic has not approved Access Transparency for the request's user profile or, if there is none, for the organization. Use an approved user profile, use a workspace without Access Transparency if your organization has one, or contact Anthropic support.
+
 - `available_tools_limit_exceeded` (HTTP status 400)
 
   The tools available after a message exceed a limit on their number or their size.
@@ -8837,6 +8958,10 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 
   The `compaction` block's `tool_changes` differs from what was returned with the block.
 
+- `human_review_exemption_not_approved` (HTTP status 400)
+
+  Human review is off for this request, and Anthropic has not approved that for the user profile the request names or, if none is named or attached to the workspace, for the organization. Name an approved user profile, use a workspace with human review on, or contact Anthropic support.
+
 - `image_dimensions_too_large` (HTTP status 400)
 
   The longest side of one or more images in the request exceeds the image size limit. Scale each image in `paths` so that neither side exceeds `max_side_length_pixels`, or remove it, then retry.
@@ -8876,6 +9001,26 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 - `request_json_values_limit_exceeded` (HTTP status 400)
 
   The request body holds more JSON values than the limit. Each string, number, boolean, null, array and object counts, at any depth; object keys do not. Send a request with fewer values.
+
+- `resumption_request_changed` (HTTP status 400)
+
+  The request differs from the paused request in a field that it must keep, or the blocks you appended are not the complete blocks returned before the pause. The message names the first field that differs. Send the same value, or the complete blocks.
+
+- `resumption_token_invalid` (HTTP status 400)
+
+  `resumption.token` is malformed or was not issued by Anthropic. Send the token from the paused response, unchanged.
+
+- `resumption_token_required` (HTTP status 400)
+
+  With `resumption` enabled, only a token can continue this response. Send the token from the paused response. If it has no token, start a new turn or disable `resumption`.
+
+- `resumption_token_unusable` (HTTP status 400)
+
+  The request could not continue from `resumption.token`. To start a new turn, remove the token and the blocks you appended, or on a Thread, create a new Thread.
+
+- `storage_not_approved` (HTTP status 400)
+
+  Anthropic has not approved keeping data in a customer-owned storage bucket for the organization, project or user profile this request applies to, or has paused or withdrawn its approval. If you did not expect this, contact Anthropic.
 
 - `thread_already_continued` (HTTP status 400)
 
@@ -8961,6 +9106,14 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 
   The request's JSON schemas can't be compiled now, usually because the organization reached its schema compilation limit. Retry after the time in the `retry-after` header.
 
+- `authorization_check_inconclusive` (HTTP status 503)
+
+  A required authorization check could not be completed for this request, and retrying will not help. Contact Anthropic support.
+
+- `authorization_check_unavailable` (HTTP status 503)
+
+  One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry, after the `Retry-After` delay if the response gives one.
+
 - `cmek_key_unreachable` (HTTP status 503)
 
   The workspace's customer-managed encryption key could not be reached. Retry the request; if this continues, check that the key is available in your key management service, or contact Anthropic support.
@@ -8972,6 +9125,10 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 - `compaction_unavailable` (HTTP status 529)
 
   The compaction could not be completed for a transient server reason. Retry the request.
+
+- `resumption_token_check_unavailable` (HTTP status 529)
+
+  The server cannot check `resumption.token`, for a temporary reason. The token stays usable. Send the same request again.
 
 ## Example
 
@@ -9102,6 +9259,23 @@ curl https://api.anthropic.com/v1/messages \
     "service_tier": "standard",
     "speed": "standard"
   },
+  "incomplete_content": [
+    {
+      "citations": [
+        {
+          "cited_text": "The grass is green. The sky is blue.",
+          "document_index": 0,
+          "document_title": "My Document",
+          "end_char_index": 36,
+          "file_id": "file_011CNha8iCJcU1wXNR6q4V8w",
+          "start_char_index": 0,
+          "type": "char_location"
+        }
+      ],
+      "text": "text",
+      "type": "incomplete_text"
+    }
+  ],
   "input_transformations": []
 }
 ```

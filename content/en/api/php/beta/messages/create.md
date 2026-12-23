@@ -5,7 +5,7 @@ url: https://platform.claude.com/docs/en/api/php/beta/messages/create
 
 # Create a Message
 
-`$client->beta->messages->create(int maxTokens, list<BetaMessageParam> messages, Model model, ?BetaBillingPolicy billingPolicy, ?BetaCacheControlEphemeral cacheControl, ?BetaCompactionConfig compaction, ?Container container, ?BetaContextManagementConfig contextManagement, ?BetaDiagnosticsParam diagnostics, ?FallbackCreditToken fallbackCreditToken, ?BetaFallbacksParam fallbacks, ?string inferenceGeo, ?list<BetaRequestMCPServerURLDefinition> mcpServers, ?BetaMetadata metadata, ?BetaOutputConfig outputConfig, ?BetaJSONOutputFormat outputFormat, ?ServiceTier serviceTier, ?Speed speed, ?list<string> stopSequences, ?System system, ?BetaThinkingConfigParam thinking, ?BetaMessageThreadParam thread, ?BetaToolChoice toolChoice, ?list<BetaToolUnion> tools, ?list<AnthropicBeta> betas, ?string userProfileID, ?string workspaceID): BetaMessage`
+`$client->beta->messages->create(int maxTokens, list<BetaMessageParam> messages, Model model, ?BetaBillingPolicy billingPolicy, ?BetaCacheControlEphemeral cacheControl, ?BetaCompactionConfig compaction, ?Container container, ?BetaContextManagementConfig contextManagement, ?BetaDiagnosticsParam diagnostics, ?FallbackCreditToken fallbackCreditToken, ?BetaFallbacksParam fallbacks, ?string inferenceGeo, ?list<BetaRequestMCPServerURLDefinition> mcpServers, ?BetaMetadata metadata, ?BetaOutputConfig outputConfig, ?BetaJSONOutputFormat outputFormat, ?BetaResumptionParam resumption, ?int serverTimeoutMinutes, ?ServiceTier serviceTier, ?Speed speed, ?list<string> stopSequences, ?System system, ?BetaThinkingConfigParam thinking, ?BetaMessageThreadParam thread, ?BetaToolChoice toolChoice, ?list<BetaToolUnion> tools, ?list<AnthropicBeta> betas, ?string userProfileID, ?string workspaceID): BetaMessage`
 
 **POST** `/v1/messages`
 
@@ -364,7 +364,7 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
 
     This will always be `"assistant"`.
 
-  - `?BetaRefusalStopDetails stopDetails`
+  - `?BetaStopDetails stopDetails`
 
     Structured information about why model output stopped.
 
@@ -527,6 +527,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
 On a streaming call, the errors listed below apply when the API rejects the request before the stream starts. An error partway through the stream can arrive as a more general error type. To identify it, use its error code, if it has one, not its type.
 
+- `AccessTransparencyNotApprovedException` (HTTP status 400, error code `access_transparency_not_approved`)
+
+  Access Transparency applies to this request, and Anthropic has not approved Access Transparency for the request's user profile or, if there is none, for the organization. Use an approved user profile, use a workspace without Access Transparency if your organization has one, or contact Anthropic support.
+
 - `AvailableToolsLimitExceededException` (HTTP status 400, error code `available_tools_limit_exceeded`)
 
   The tools available after a message exceed a limit on their number or their size.
@@ -583,6 +587,10 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 
   The `compaction` block's `tool_changes` differs from what was returned with the block.
 
+- `HumanReviewExemptionNotApprovedException` (HTTP status 400, error code `human_review_exemption_not_approved`)
+
+  Human review is off for this request, and Anthropic has not approved that for the user profile the request names or, if none is named or attached to the workspace, for the organization. Name an approved user profile, use a workspace with human review on, or contact Anthropic support.
+
 - `ImageDimensionsTooLargeException` (HTTP status 400, error code `image_dimensions_too_large`)
 
   The longest side of one or more images in the request exceeds the image size limit. Scale each image in `paths` so that neither side exceeds `max_side_length_pixels`, or remove it, then retry.
@@ -622,6 +630,26 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 - `RequestJSONValuesLimitExceededException` (HTTP status 400, error code `request_json_values_limit_exceeded`)
 
   The request body holds more JSON values than the limit. Each string, number, boolean, null, array and object counts, at any depth; object keys do not. Send a request with fewer values.
+
+- `BetaResumptionRequestChangedException` (HTTP status 400, error code `resumption_request_changed`)
+
+  The request differs from the paused request in a field that it must keep, or the blocks you appended are not the complete blocks returned before the pause. The message names the first field that differs. Send the same value, or the complete blocks.
+
+- `BetaResumptionTokenInvalidException` (HTTP status 400, error code `resumption_token_invalid`)
+
+  `resumption.token` is malformed or was not issued by Anthropic. Send the token from the paused response, unchanged.
+
+- `BetaResumptionTokenRequiredException` (HTTP status 400, error code `resumption_token_required`)
+
+  With `resumption` enabled, only a token can continue this response. Send the token from the paused response. If it has no token, start a new turn or disable `resumption`.
+
+- `BetaResumptionTokenUnusableException` (HTTP status 400, error code `resumption_token_unusable`)
+
+  The request could not continue from `resumption.token`. To start a new turn, remove the token and the blocks you appended, or on a Thread, create a new Thread.
+
+- `StorageNotApprovedException` (HTTP status 400, error code `storage_not_approved`)
+
+  Anthropic has not approved keeping data in a customer-owned storage bucket for the organization, project or user profile this request applies to, or has paused or withdrawn its approval. If you did not expect this, contact Anthropic.
 
 - `ThreadAlreadyContinuedException` (HTTP status 400, error code `thread_already_continued`)
 
@@ -707,6 +735,14 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 
   The request's JSON schemas can't be compiled now, usually because the organization reached its schema compilation limit. Retry after the time in the `retry-after` header.
 
+- `AuthorizationCheckInconclusiveException` (HTTP status 503, error code `authorization_check_inconclusive`)
+
+  A required authorization check could not be completed for this request, and retrying will not help. Contact Anthropic support.
+
+- `AuthorizationCheckUnavailableException` (HTTP status 503, error code `authorization_check_unavailable`)
+
+  One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry, after the `Retry-After` delay if the response gives one.
+
 - `CMEKKeyUnreachableException` (HTTP status 503, error code `cmek_key_unreachable`)
 
   The workspace's customer-managed encryption key could not be reached. Retry the request; if this continues, check that the key is available in your key management service, or contact Anthropic support.
@@ -718,6 +754,10 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 - `CompactionUnavailableException` (HTTP status 529, error code `compaction_unavailable`)
 
   The compaction could not be completed for a transient server reason. Retry the request.
+
+- `BetaResumptionTokenCheckUnavailableException` (HTTP status 529, error code `resumption_token_check_unavailable`)
+
+  The server cannot check `resumption.token`, for a temporary reason. The token stays usable. Send the same request again.
 
 ## Example
 
@@ -779,6 +819,8 @@ $betaMessage = $client->beta->messages->create(
     'taskBudget' => ['total' => 1024, 'type' => 'tokens', 'remaining' => 0],
   ],
   outputFormat: ['schema' => ['foo' => 'bar'], 'type' => 'json_schema'],
+  resumption: ['type' => 'enabled', 'token' => 'token'],
+  serverTimeoutMinutes: 15,
   serviceTier: 'auto',
   speed: 'standard',
   stopSequences: ['string'],
@@ -921,6 +963,23 @@ var_dump($betaMessage);
     "service_tier": "standard",
     "speed": "standard"
   },
+  "incomplete_content": [
+    {
+      "citations": [
+        {
+          "cited_text": "The grass is green. The sky is blue.",
+          "document_index": 0,
+          "document_title": "My Document",
+          "end_char_index": 36,
+          "file_id": "file_011CNha8iCJcU1wXNR6q4V8w",
+          "start_char_index": 0,
+          "type": "char_location"
+        }
+      ],
+      "text": "text",
+      "type": "incomplete_text"
+    }
+  ],
   "input_transformations": []
 }
 ```
@@ -985,6 +1044,8 @@ $betaMessage = $client->beta->messages->create(
     'taskBudget' => ['total' => 1024, 'type' => 'tokens', 'remaining' => 0],
   ],
   outputFormat: ['schema' => ['foo' => 'bar'], 'type' => 'json_schema'],
+  resumption: ['type' => 'enabled', 'token' => 'token'],
+  serverTimeoutMinutes: 15,
   serviceTier: 'auto',
   speed: 'standard',
   stopSequences: ['string'],
@@ -1110,6 +1171,8 @@ $betaMessage = $client->beta->messages->create(
     'taskBudget' => ['total' => 1024, 'type' => 'tokens', 'remaining' => 0],
   ],
   outputFormat: ['schema' => ['foo' => 'bar'], 'type' => 'json_schema'],
+  resumption: ['type' => 'enabled', 'token' => 'token'],
+  serverTimeoutMinutes: 15,
   serviceTier: 'auto',
   speed: 'standard',
   stopSequences: ['string'],
@@ -1235,6 +1298,8 @@ $betaMessage = $client->beta->messages->create(
     'taskBudget' => ['total' => 1024, 'type' => 'tokens', 'remaining' => 0],
   ],
   outputFormat: ['schema' => ['foo' => 'bar'], 'type' => 'json_schema'],
+  resumption: ['type' => 'enabled', 'token' => 'token'],
+  serverTimeoutMinutes: 15,
   serviceTier: 'auto',
   speed: 'standard',
   stopSequences: ['string'],
@@ -1360,6 +1425,8 @@ $betaMessage = $client->beta->messages->create(
     'taskBudget' => ['total' => 1024, 'type' => 'tokens', 'remaining' => 0],
   ],
   outputFormat: ['schema' => ['foo' => 'bar'], 'type' => 'json_schema'],
+  resumption: ['type' => 'enabled', 'token' => 'token'],
+  serverTimeoutMinutes: 15,
   serviceTier: 'auto',
   speed: 'standard',
   stopSequences: ['string'],
@@ -1485,6 +1552,8 @@ $betaMessage = $client->beta->messages->create(
     'taskBudget' => ['total' => 1024, 'type' => 'tokens', 'remaining' => 0],
   ],
   outputFormat: ['schema' => ['foo' => 'bar'], 'type' => 'json_schema'],
+  resumption: ['type' => 'enabled', 'token' => 'token'],
+  serverTimeoutMinutes: 15,
   serviceTier: 'auto',
   speed: 'standard',
   stopSequences: ['string'],

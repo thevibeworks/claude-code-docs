@@ -141,6 +141,8 @@ Registers a public CA certificate on a tunnel. Anthropic verifies the gateway's 
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
+    - `Resumption2026_10_08("resumption-2026-10-08")`
+
     - `ThinkingDisplayTitles2026_12_01("thinking-display-titles-2026-12-01")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -353,6 +355,8 @@ Fetches a tunnel certificate by ID.
     - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
+
+    - `Resumption2026_10_08("resumption-2026-10-08")`
 
     - `ThinkingDisplayTitles2026_12_01("thinking-display-titles-2026-12-01")`
 
@@ -577,6 +581,8 @@ Lists the certificates registered on a tunnel. Archived certificates are exclude
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
+    - `Resumption2026_10_08("resumption-2026-10-08")`
+
     - `ThinkingDisplayTitles2026_12_01("thinking-display-titles-2026-12-01")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
@@ -792,6 +798,8 @@ Archives a tunnel certificate, removing it from the set Anthropic trusts for the
     - `McpClient2026_11_21("mcp-client-2026-11-21")`
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
+
+    - `Resumption2026_10_08("resumption-2026-10-08")`
 
     - `ThinkingDisplayTitles2026_12_01("thinking-display-titles-2026-12-01")`
 

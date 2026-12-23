@@ -141,11 +141,11 @@ Lists tunnels. Results are ordered by creation time, newest first; archived tunn
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 - `--workspace-id: optional string` (header parameter)
 
@@ -183,7 +183,7 @@ Lists tunnels. Results are ordered by creation time, newest first; archived tunn
 
     - `display_name: string`
 
-      Human-readable name for the tunnel (1-255 characters). Null if unset.
+      Human-readable name for the tunnel (1-255 characters). Null if unset or withheld.
 
     - `domain: string`
 

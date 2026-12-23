@@ -3864,11 +3864,11 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
 
     - `PlatformEfsAttestation2026_11_05("platform-efs-attestation-2026-11-05")`
 
+    - `Resumption2026_10_08("resumption-2026-10-08")`
+
     - `ThinkingDisplayTitles2026_12_01("thinking-display-titles-2026-12-01")`
 
     - `UserProfilesBilling2026_10_01("user-profiles-billing-2026-10-01")`
-
-    - `Resumption2026_10_08("resumption-2026-10-08")`
 
   - `string userProfileID` (header parameter)
 
@@ -3970,6 +3970,22 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
   The request body holds more JSON values than the limit. Each string, number, boolean, null, array and object counts, at any depth; object keys do not. Send a request with fewer values.
 
+- `AnthropicBetaResumptionRequestChangedException` (HTTP status 400, error code `resumption_request_changed`)
+
+  The request differs from the paused request in a field that it must keep, or the blocks you appended are not the complete blocks returned before the pause. The message names the first field that differs. Send the same value, or the complete blocks.
+
+- `AnthropicBetaResumptionTokenInvalidException` (HTTP status 400, error code `resumption_token_invalid`)
+
+  `resumption.token` is malformed or was not issued by Anthropic. Send the token from the paused response, unchanged.
+
+- `AnthropicBetaResumptionTokenRequiredException` (HTTP status 400, error code `resumption_token_required`)
+
+  With `resumption` enabled, only a token can continue this response. Send the token from the paused response. If it has no token, start a new turn or disable `resumption`.
+
+- `AnthropicBetaResumptionTokenUnusableException` (HTTP status 400, error code `resumption_token_unusable`)
+
+  The request could not continue from `resumption.token`. To start a new turn, remove the token and the blocks you appended, or on a Thread, create a new Thread.
+
 - `AnthropicToolNameConflictException` (HTTP status 400, error code `tool_name_conflict`)
 
   A tool made available in `messages` takes a name that an available tool of another kind, or of another MCP server, already holds.
@@ -3997,6 +4013,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 - `AnthropicCompactionUnavailableException` (HTTP status 529, error code `compaction_unavailable`)
 
   The compaction could not be completed for a transient server reason. Retry the request.
+
+- `AnthropicBetaResumptionTokenCheckUnavailableException` (HTTP status 529, error code `resumption_token_check_unavailable`)
+
+  The server cannot check `resumption.token`, for a temporary reason. The token stays usable. Send the same request again.
 
 ## Example
 

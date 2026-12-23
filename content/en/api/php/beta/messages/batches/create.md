@@ -191,6 +191,8 @@ $betaMessageBatch = $client->beta->messages->batches->create(
         'outputFormat' => [
           'schema' => ['foo' => 'bar'], 'type' => 'json_schema',
         ],
+        'resumption' => ['type' => 'enabled', 'token' => 'token'],
+        'serverTimeoutMinutes' => 15,
         'serviceTier' => 'auto',
         'speed' => 'standard',
         'stopSequences' => ['string'],
@@ -357,6 +359,8 @@ $betaMessageBatch = $client->beta->messages->batches->create(
         'outputFormat' => [
           'schema' => ['foo' => 'bar'], 'type' => 'json_schema',
         ],
+        'resumption' => ['type' => 'enabled', 'token' => 'token'],
+        'serverTimeoutMinutes' => 15,
         'serviceTier' => 'auto',
         'speed' => 'standard',
         'stopSequences' => ['string'],
@@ -500,6 +504,8 @@ $betaMessageBatch = $client->beta->messages->batches->create(
         'outputFormat' => [
           'schema' => ['foo' => 'bar'], 'type' => 'json_schema',
         ],
+        'resumption' => ['type' => 'enabled', 'token' => 'token'],
+        'serverTimeoutMinutes' => 15,
         'serviceTier' => 'auto',
         'speed' => 'standard',
         'stopSequences' => ['string'],

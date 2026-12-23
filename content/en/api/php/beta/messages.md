@@ -7,7 +7,7 @@ url: https://platform.claude.com/docs/en/api/php/beta/messages
 
 ## Create a Message
 
-`$client->beta->messages->create(int maxTokens, list<BetaMessageParam> messages, Model model, ?BetaBillingPolicy billingPolicy, ?BetaCacheControlEphemeral cacheControl, ?BetaCompactionConfig compaction, ?Container container, ?BetaContextManagementConfig contextManagement, ?BetaDiagnosticsParam diagnostics, ?FallbackCreditToken fallbackCreditToken, ?BetaFallbacksParam fallbacks, ?string inferenceGeo, ?list<BetaRequestMCPServerURLDefinition> mcpServers, ?BetaMetadata metadata, ?BetaOutputConfig outputConfig, ?BetaJSONOutputFormat outputFormat, ?ServiceTier serviceTier, ?Speed speed, ?list<string> stopSequences, ?System system, ?BetaThinkingConfigParam thinking, ?BetaMessageThreadParam thread, ?BetaToolChoice toolChoice, ?list<BetaToolUnion> tools, ?list<AnthropicBeta> betas, ?string userProfileID, ?string workspaceID): BetaMessage`
+`$client->beta->messages->create(int maxTokens, list<BetaMessageParam> messages, Model model, ?BetaBillingPolicy billingPolicy, ?BetaCacheControlEphemeral cacheControl, ?BetaCompactionConfig compaction, ?Container container, ?BetaContextManagementConfig contextManagement, ?BetaDiagnosticsParam diagnostics, ?FallbackCreditToken fallbackCreditToken, ?BetaFallbacksParam fallbacks, ?string inferenceGeo, ?list<BetaRequestMCPServerURLDefinition> mcpServers, ?BetaMetadata metadata, ?BetaOutputConfig outputConfig, ?BetaJSONOutputFormat outputFormat, ?BetaResumptionParam resumption, ?int serverTimeoutMinutes, ?ServiceTier serviceTier, ?Speed speed, ?list<string> stopSequences, ?System system, ?BetaThinkingConfigParam thinking, ?BetaMessageThreadParam thread, ?BetaToolChoice toolChoice, ?list<BetaToolUnion> tools, ?list<AnthropicBeta> betas, ?string userProfileID, ?string workspaceID): BetaMessage`
 
 **POST** `/v1/messages`
 
@@ -158,6 +158,14 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
 - `outputConfig?: optional BetaOutputConfig`
 
   Configuration options for the model's output, such as the output format.
+
+- `resumption?: optional BetaResumptionParam`
+
+  With `{"type": "enabled"}`, a response that stops at `max_tokens`, the server timeout, `pause_turn` or a refusal leaves any incomplete block out of `content`, and `stop_details.resumption` says whether a token continues the turn. After a refusal, the token is for another model. `{"type": "disabled"}`, the default, returns no token.
+
+- `serverTimeoutMinutes?: optional int`
+
+  How many minutes the server works on the request: an integer from 15 to 60. The default is 60. The value is an upper bound and is not precise. A request that is still running at the timeout ends in a `timeout_error`. With `resumption` enabled, it ends with `stop_reason: "server_timeout"` instead, unless it has no new output or the server cannot stop it cleanly. A client that enables `resumption` can set its own timeout to the same value.
 
 - `serviceTier?: optional ServiceTier`
 
@@ -358,7 +366,7 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
 
     This will always be `"assistant"`.
 
-  - `?BetaRefusalStopDetails stopDetails`
+  - `?BetaStopDetails stopDetails`
 
     Structured information about why model output stopped.
 
@@ -398,6 +406,10 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
     For example, `output_tokens` will be non-zero, even for an empty string response from Claude.
 
     Total input tokens in a request is the summation of `input_tokens`, `cache_creation_input_tokens`, and `cache_read_input_tokens`.
+
+  - `?list<BetaIncompleteContentBlock> incompleteContent`
+
+    The block that was left out of `content` because the response stopped before the block finished. `[]` when no block was left out or the block is not shown, and in `message_start`: a streaming client builds the list from the block that closes with `incomplete: true`. Do not send an item back in a request.
 
   - `?list<BetaInputTransformation> inputTransformations`
 
@@ -497,17 +509,29 @@ Learn more about the Messages API in our [user guide](https://platform.claude.co
 
     - `int index`
 
+    - `?bool replayed`
+
+      `true` when the response that returned the token already showed this output.
+
   - `class BetaRawContentBlockStopEvent`
 
     - `"content_block_stop" type`
 
     - `int index`
 
+    - `?bool incomplete`
+
+      `true` when the block is left out of `content`, because the response stopped or a fallback model took over before the block was complete. A `fallback` block that follows has the same `index`. Do not run an incomplete `tool_use` block, or parse the input of an incomplete `tool_use`, `server_tool_use` or `mcp_tool_use` block. `false` when the block is in `content`.
+
 ### Errors
 
 Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=php).
 
 On a streaming call, the errors listed below apply when the API rejects the request before the stream starts. An error partway through the stream can arrive as a more general error type. To identify it, use its error code, if it has one, not its type.
+
+- `AccessTransparencyNotApprovedException` (HTTP status 400, error code `access_transparency_not_approved`)
+
+  Access Transparency applies to this request, and Anthropic has not approved Access Transparency for the request's user profile or, if there is none, for the organization. Use an approved user profile, use a workspace without Access Transparency if your organization has one, or contact Anthropic support.
 
 - `AvailableToolsLimitExceededException` (HTTP status 400, error code `available_tools_limit_exceeded`)
 
@@ -565,6 +589,10 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 
   The `compaction` block's `tool_changes` differs from what was returned with the block.
 
+- `HumanReviewExemptionNotApprovedException` (HTTP status 400, error code `human_review_exemption_not_approved`)
+
+  Human review is off for this request, and Anthropic has not approved that for the user profile the request names or, if none is named or attached to the workspace, for the organization. Name an approved user profile, use a workspace with human review on, or contact Anthropic support.
+
 - `ImageDimensionsTooLargeException` (HTTP status 400, error code `image_dimensions_too_large`)
 
   The longest side of one or more images in the request exceeds the image size limit. Scale each image in `paths` so that neither side exceeds `max_side_length_pixels`, or remove it, then retry.
@@ -604,6 +632,26 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 - `RequestJSONValuesLimitExceededException` (HTTP status 400, error code `request_json_values_limit_exceeded`)
 
   The request body holds more JSON values than the limit. Each string, number, boolean, null, array and object counts, at any depth; object keys do not. Send a request with fewer values.
+
+- `BetaResumptionRequestChangedException` (HTTP status 400, error code `resumption_request_changed`)
+
+  The request differs from the paused request in a field that it must keep, or the blocks you appended are not the complete blocks returned before the pause. The message names the first field that differs. Send the same value, or the complete blocks.
+
+- `BetaResumptionTokenInvalidException` (HTTP status 400, error code `resumption_token_invalid`)
+
+  `resumption.token` is malformed or was not issued by Anthropic. Send the token from the paused response, unchanged.
+
+- `BetaResumptionTokenRequiredException` (HTTP status 400, error code `resumption_token_required`)
+
+  With `resumption` enabled, only a token can continue this response. Send the token from the paused response. If it has no token, start a new turn or disable `resumption`.
+
+- `BetaResumptionTokenUnusableException` (HTTP status 400, error code `resumption_token_unusable`)
+
+  The request could not continue from `resumption.token`. To start a new turn, remove the token and the blocks you appended, or on a Thread, create a new Thread.
+
+- `StorageNotApprovedException` (HTTP status 400, error code `storage_not_approved`)
+
+  Anthropic has not approved keeping data in a customer-owned storage bucket for the organization, project or user profile this request applies to, or has paused or withdrawn its approval. If you did not expect this, contact Anthropic.
 
 - `ThreadAlreadyContinuedException` (HTTP status 400, error code `thread_already_continued`)
 
@@ -689,6 +737,14 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 
   The request's JSON schemas can't be compiled now, usually because the organization reached its schema compilation limit. Retry after the time in the `retry-after` header.
 
+- `AuthorizationCheckInconclusiveException` (HTTP status 503, error code `authorization_check_inconclusive`)
+
+  A required authorization check could not be completed for this request, and retrying will not help. Contact Anthropic support.
+
+- `AuthorizationCheckUnavailableException` (HTTP status 503, error code `authorization_check_unavailable`)
+
+  One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry, after the `Retry-After` delay if the response gives one.
+
 - `CMEKKeyUnreachableException` (HTTP status 503, error code `cmek_key_unreachable`)
 
   The workspace's customer-managed encryption key could not be reached. Retry the request; if this continues, check that the key is available in your key management service, or contact Anthropic support.
@@ -700,6 +756,10 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 - `CompactionUnavailableException` (HTTP status 529, error code `compaction_unavailable`)
 
   The compaction could not be completed for a transient server reason. Retry the request.
+
+- `BetaResumptionTokenCheckUnavailableException` (HTTP status 529, error code `resumption_token_check_unavailable`)
+
+  The server cannot check `resumption.token`, for a temporary reason. The token stays usable. Send the same request again.
 
 ### Example
 
@@ -761,6 +821,8 @@ $betaMessage = $client->beta->messages->create(
     'taskBudget' => ['total' => 1024, 'type' => 'tokens', 'remaining' => 0],
   ],
   outputFormat: ['schema' => ['foo' => 'bar'], 'type' => 'json_schema'],
+  resumption: ['type' => 'enabled', 'token' => 'token'],
+  serverTimeoutMinutes: 15,
   serviceTier: 'auto',
   speed: 'standard',
   stopSequences: ['string'],
@@ -903,6 +965,23 @@ var_dump($betaMessage);
     "service_tier": "standard",
     "speed": "standard"
   },
+  "incomplete_content": [
+    {
+      "citations": [
+        {
+          "cited_text": "The grass is green. The sky is blue.",
+          "document_index": 0,
+          "document_title": "My Document",
+          "end_char_index": 36,
+          "file_id": "file_011CNha8iCJcU1wXNR6q4V8w",
+          "start_char_index": 0,
+          "type": "char_location"
+        }
+      ],
+      "text": "text",
+      "type": "incomplete_text"
+    }
+  ],
   "input_transformations": []
 }
 ```
@@ -967,6 +1046,8 @@ $betaMessage = $client->beta->messages->create(
     'taskBudget' => ['total' => 1024, 'type' => 'tokens', 'remaining' => 0],
   ],
   outputFormat: ['schema' => ['foo' => 'bar'], 'type' => 'json_schema'],
+  resumption: ['type' => 'enabled', 'token' => 'token'],
+  serverTimeoutMinutes: 15,
   serviceTier: 'auto',
   speed: 'standard',
   stopSequences: ['string'],
@@ -1092,6 +1173,8 @@ $betaMessage = $client->beta->messages->create(
     'taskBudget' => ['total' => 1024, 'type' => 'tokens', 'remaining' => 0],
   ],
   outputFormat: ['schema' => ['foo' => 'bar'], 'type' => 'json_schema'],
+  resumption: ['type' => 'enabled', 'token' => 'token'],
+  serverTimeoutMinutes: 15,
   serviceTier: 'auto',
   speed: 'standard',
   stopSequences: ['string'],
@@ -1217,6 +1300,8 @@ $betaMessage = $client->beta->messages->create(
     'taskBudget' => ['total' => 1024, 'type' => 'tokens', 'remaining' => 0],
   ],
   outputFormat: ['schema' => ['foo' => 'bar'], 'type' => 'json_schema'],
+  resumption: ['type' => 'enabled', 'token' => 'token'],
+  serverTimeoutMinutes: 15,
   serviceTier: 'auto',
   speed: 'standard',
   stopSequences: ['string'],
@@ -1342,6 +1427,8 @@ $betaMessage = $client->beta->messages->create(
     'taskBudget' => ['total' => 1024, 'type' => 'tokens', 'remaining' => 0],
   ],
   outputFormat: ['schema' => ['foo' => 'bar'], 'type' => 'json_schema'],
+  resumption: ['type' => 'enabled', 'token' => 'token'],
+  serverTimeoutMinutes: 15,
   serviceTier: 'auto',
   speed: 'standard',
   stopSequences: ['string'],
@@ -1467,6 +1554,8 @@ $betaMessage = $client->beta->messages->create(
     'taskBudget' => ['total' => 1024, 'type' => 'tokens', 'remaining' => 0],
   ],
   outputFormat: ['schema' => ['foo' => 'bar'], 'type' => 'json_schema'],
+  resumption: ['type' => 'enabled', 'token' => 'token'],
+  serverTimeoutMinutes: 15,
   serviceTier: 'auto',
   speed: 'standard',
   stopSequences: ['string'],
@@ -1533,7 +1622,7 @@ var_dump($betaMessage);
 
 ## Count tokens in a Message
 
-`$client->beta->messages->countTokens(list<BetaMessageParam> messages, Model model, ?BetaBillingPolicy billingPolicy, ?BetaCacheControlEphemeral cacheControl, ?BetaCompactionConfig compaction, ?BetaContextManagementConfig contextManagement, ?list<BetaRequestMCPServerURLDefinition> mcpServers, ?BetaOutputConfig outputConfig, ?BetaJSONOutputFormat outputFormat, ?Speed speed, ?System system, ?BetaThinkingConfigParam thinking, ?BetaToolChoice toolChoice, ?list<Tool> tools, ?list<AnthropicBeta> betas, ?string userProfileID, ?string workspaceID): BetaMessageTokensCount`
+`$client->beta->messages->countTokens(list<BetaMessageParam> messages, Model model, ?BetaBillingPolicy billingPolicy, ?BetaCacheControlEphemeral cacheControl, ?BetaCompactionConfig compaction, ?BetaContextManagementConfig contextManagement, ?list<BetaRequestMCPServerURLDefinition> mcpServers, ?BetaOutputConfig outputConfig, ?BetaJSONOutputFormat outputFormat, ?BetaResumptionParam resumption, ?Speed speed, ?System system, ?BetaThinkingConfigParam thinking, ?BetaToolChoice toolChoice, ?list<Tool> tools, ?list<AnthropicBeta> betas, ?string userProfileID, ?string workspaceID): BetaMessageTokensCount`
 
 **POST** `/v1/messages/count_tokens`
 
@@ -1629,6 +1718,10 @@ Learn more about token counting in our [user guide](https://platform.claude.com/
 - `outputConfig?: optional BetaOutputConfig`
 
   Configuration options for the model's output, such as the output format.
+
+- `resumption?: optional BetaResumptionParam`
+
+  Accepted here so that you can count the request that continues a paused turn. The request must match the paused request in the fields that this endpoint accepts. The block that the token stands for is counted. Counting does not use the token up.
 
 - `speed?: optional Speed`
 
@@ -1818,6 +1911,22 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
   The request body holds more JSON values than the limit. Each string, number, boolean, null, array and object counts, at any depth; object keys do not. Send a request with fewer values.
 
+- `BetaResumptionRequestChangedException` (HTTP status 400, error code `resumption_request_changed`)
+
+  The request differs from the paused request in a field that it must keep, or the blocks you appended are not the complete blocks returned before the pause. The message names the first field that differs. Send the same value, or the complete blocks.
+
+- `BetaResumptionTokenInvalidException` (HTTP status 400, error code `resumption_token_invalid`)
+
+  `resumption.token` is malformed or was not issued by Anthropic. Send the token from the paused response, unchanged.
+
+- `BetaResumptionTokenRequiredException` (HTTP status 400, error code `resumption_token_required`)
+
+  With `resumption` enabled, only a token can continue this response. Send the token from the paused response. If it has no token, start a new turn or disable `resumption`.
+
+- `BetaResumptionTokenUnusableException` (HTTP status 400, error code `resumption_token_unusable`)
+
+  The request could not continue from `resumption.token`. To start a new turn, remove the token and the blocks you appended, or on a Thread, create a new Thread.
+
 - `ToolNameConflictException` (HTTP status 400, error code `tool_name_conflict`)
 
   A tool made available in `messages` takes a name that an available tool of another kind, or of another MCP server, already holds.
@@ -1845,6 +1954,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 - `CompactionUnavailableException` (HTTP status 529, error code `compaction_unavailable`)
 
   The compaction could not be completed for a transient server reason. Retry the request.
+
+- `BetaResumptionTokenCheckUnavailableException` (HTTP status 529, error code `resumption_token_check_unavailable`)
+
+  The server cannot check `resumption.token`, for a temporary reason. The token stays usable. Send the same request again.
 
 ### Example
 
@@ -1894,6 +2007,7 @@ $betaMessageTokensCount = $client->beta->messages->countTokens(
     'taskBudget' => ['total' => 1024, 'type' => 'tokens', 'remaining' => 0],
   ],
   outputFormat: ['schema' => ['foo' => 'bar'], 'type' => 'json_schema'],
+  resumption: ['type' => 'enabled', 'token' => 'token'],
   speed: 'standard',
   system: [
     [
@@ -2014,6 +2128,7 @@ $betaMessageTokensCount = $client->beta->messages->countTokens(
     'taskBudget' => ['total' => 1024, 'type' => 'tokens', 'remaining' => 0],
   ],
   outputFormat: ['schema' => ['foo' => 'bar'], 'type' => 'json_schema'],
+  resumption: ['type' => 'enabled', 'token' => 'token'],
   speed: 'standard',
   system: [
     [
@@ -2124,6 +2239,7 @@ $betaMessageTokensCount = $client->beta->messages->countTokens(
     'taskBudget' => ['total' => 1024, 'type' => 'tokens', 'remaining' => 0],
   ],
   outputFormat: ['schema' => ['foo' => 'bar'], 'type' => 'json_schema'],
+  resumption: ['type' => 'enabled', 'token' => 'token'],
   speed: 'standard',
   system: [
     [
@@ -2234,6 +2350,7 @@ $betaMessageTokensCount = $client->beta->messages->countTokens(
     'taskBudget' => ['total' => 1024, 'type' => 'tokens', 'remaining' => 0],
   ],
   outputFormat: ['schema' => ['foo' => 'bar'], 'type' => 'json_schema'],
+  resumption: ['type' => 'enabled', 'token' => 'token'],
   speed: 'standard',
   system: [
     [
@@ -2344,6 +2461,7 @@ $betaMessageTokensCount = $client->beta->messages->countTokens(
     'taskBudget' => ['total' => 1024, 'type' => 'tokens', 'remaining' => 0],
   ],
   outputFormat: ['schema' => ['foo' => 'bar'], 'type' => 'json_schema'],
+  resumption: ['type' => 'enabled', 'token' => 'token'],
   speed: 'standard',
   system: [
     [
@@ -2454,6 +2572,7 @@ $betaMessageTokensCount = $client->beta->messages->countTokens(
     'taskBudget' => ['total' => 1024, 'type' => 'tokens', 'remaining' => 0],
   ],
   outputFormat: ['schema' => ['foo' => 'bar'], 'type' => 'json_schema'],
+  resumption: ['type' => 'enabled', 'token' => 'token'],
   speed: 'standard',
   system: [
     [
@@ -6012,6 +6131,12 @@ var_dump($betaMessageTokensCount);
 
     The number of output tokens which were used.
 
+### Beta Compaction Stop Details
+
+- `class BetaCompactionStopDetails`
+
+  - `"compaction" type`
+
 ### Beta Computer Cursor Position Config
 
 - `class BetaComputerCursorPositionConfig`
@@ -7902,6 +8027,12 @@ var_dump($betaMessageTokensCount);
 
   - `string stderr`
 
+### Beta End Turn Stop Details
+
+- `class BetaEndTurnStopDetails`
+
+  - `"end_turn" type`
+
 ### Beta Fallback Block
 
 - `class BetaFallbackBlock`
@@ -8189,6 +8320,144 @@ var_dump($betaMessageTokensCount);
 
     What the server does when this image exceeds the model's maximum image size. `"downsize"` (the default) scales the image down to fit, which changes the dimensions the model observes without telling you. `"error"` instead rejects the request with a 400 error naming the image's dimensions and the largest dimensions that fit, so you can scale the image deliberately — your image is never silently scaled down.
 
+### Beta Incomplete Content Block
+
+- `class BetaIncompleteContentBlock`
+
+  - `class BetaIncompleteTextBlock`
+
+    - `"incomplete_text" type`
+
+    - `?list<BetaTextCitation> citations`
+
+    - `string text`
+
+  - `class BetaIncompleteThinkingBlock`
+
+    - `"incomplete_thinking" type`
+
+    - `string thinking`
+
+  - `class BetaIncompleteToolUseBlock`
+
+    - `"incomplete_tool_use" type`
+
+    - `string name`
+
+    - `string partialJSON`
+
+      The input so far. It can be empty, and it can be invalid JSON.
+
+    - `string toolUseID`
+
+    - `?string toolsetName`
+
+    - `?BetaToolUseCaller caller`
+
+      Which party invoked the tool call: the model directly, or a server tool on its behalf.
+
+  - `class BetaIncompleteServerToolUseBlock`
+
+    - `"incomplete_server_tool_use" type`
+
+    - `string name`
+
+    - `string partialJSON`
+
+      The input so far. It can be empty, and it can be invalid JSON.
+
+    - `string toolUseID`
+
+    - `?BetaToolUseCaller caller`
+
+      Which party invoked the tool call: the model directly, or a server tool on its behalf.
+
+  - `class BetaIncompleteMCPToolUseBlock`
+
+    - `"incomplete_mcp_tool_use" type`
+
+    - `string name`
+
+    - `string partialJSON`
+
+      The input so far. It can be empty, and it can be invalid JSON.
+
+    - `string serverName`
+
+    - `string toolUseID`
+
+### Beta Incomplete MCP Tool Use Block
+
+- `class BetaIncompleteMCPToolUseBlock`
+
+  - `"incomplete_mcp_tool_use" type`
+
+  - `string name`
+
+  - `string partialJSON`
+
+    The input so far. It can be empty, and it can be invalid JSON.
+
+  - `string serverName`
+
+  - `string toolUseID`
+
+### Beta Incomplete Server Tool Use Block
+
+- `class BetaIncompleteServerToolUseBlock`
+
+  - `"incomplete_server_tool_use" type`
+
+  - `string name`
+
+  - `string partialJSON`
+
+    The input so far. It can be empty, and it can be invalid JSON.
+
+  - `string toolUseID`
+
+  - `?BetaToolUseCaller caller`
+
+    Which party invoked the tool call: the model directly, or a server tool on its behalf.
+
+### Beta Incomplete Text Block
+
+- `class BetaIncompleteTextBlock`
+
+  - `"incomplete_text" type`
+
+  - `?list<BetaTextCitation> citations`
+
+  - `string text`
+
+### Beta Incomplete Thinking Block
+
+- `class BetaIncompleteThinkingBlock`
+
+  - `"incomplete_thinking" type`
+
+  - `string thinking`
+
+### Beta Incomplete Tool Use Block
+
+- `class BetaIncompleteToolUseBlock`
+
+  - `"incomplete_tool_use" type`
+
+  - `string name`
+
+  - `string partialJSON`
+
+    The input so far. It can be empty, and it can be invalid JSON.
+
+  - `string toolUseID`
+
+  - `?string toolsetName`
+
+  - `?BetaToolUseCaller caller`
+
+    Which party invoked the tool call: the model directly, or a server tool on its behalf.
+
 ### Beta Input JSON Delta
 
 - `class BetaInputJSONDelta`
@@ -8404,6 +8673,16 @@ var_dump($betaMessageTokensCount);
   - `array<string,mixed> schema`
 
     The JSON schema of the format
+
+### Beta Max Tokens Stop Details
+
+- `class BetaMaxTokensStopDetails`
+
+  - `"max_tokens" type`
+
+  - `BetaStopDetailsResumption resumption`
+
+    Whether this stop has a token.
 
 ### Beta MCP Tool
 
@@ -8916,7 +9195,7 @@ var_dump($betaMessageTokensCount);
 
     This will always be `"assistant"`.
 
-  - `?BetaRefusalStopDetails stopDetails`
+  - `?BetaStopDetails stopDetails`
 
     Structured information about why model output stopped.
 
@@ -8956,6 +9235,10 @@ var_dump($betaMessageTokensCount);
     For example, `output_tokens` will be non-zero, even for an empty string response from Claude.
 
     Total input tokens in a request is the summation of `input_tokens`, `cache_creation_input_tokens`, and `cache_read_input_tokens`.
+
+  - `?list<BetaIncompleteContentBlock> incompleteContent`
+
+    The block that was left out of `content` because the response stopped before the block finished. `[]` when no block was left out or the block is not shown, and in `message_start`: a streaming client builds the list from the block that closes with `incomplete: true`. Do not send an item back in a request.
 
   - `?list<BetaInputTransformation> inputTransformations`
 
@@ -9487,6 +9770,12 @@ var_dump($betaMessageTokensCount);
 
     This should be a uuid, hash value, or other opaque identifier. Anthropic may use this id to help detect abuse. Do not include any identifying information such as name, email address, or phone number.
 
+### Beta Model Context Window Exceeded Stop Details
+
+- `class BetaModelContextWindowExceededStopDetails`
+
+  - `"model_context_window_exceeded" type`
+
 ### Beta Output Config
 
 - `class BetaOutputConfig`
@@ -9518,6 +9807,16 @@ var_dump($betaMessageTokensCount);
     summarized thinking text returned in the response body. It may differ from the model's exact
     generation count by a small number of tokens. Always ≤ `output_tokens`;
     `output_tokens - thinking_tokens` approximates the non-reasoning output.
+
+### Beta Pause Stop Details
+
+- `class BetaPauseStopDetails`
+
+  - `"pause_turn" type`
+
+  - `BetaStopDetailsResumption resumption`
+
+    Whether this stop has a token.
 
 ### Beta Plain Text Source
 
@@ -9591,6 +9890,10 @@ var_dump($betaMessageTokensCount);
 
   - `int index`
 
+  - `?bool replayed`
+
+    `true` when the response that returned the token already showed this output.
+
 ### Beta Raw Content Block Start Event
 
 - `class BetaRawContentBlockStartEvent`
@@ -9608,6 +9911,10 @@ var_dump($betaMessageTokensCount);
   - `"content_block_stop" type`
 
   - `int index`
+
+  - `?bool incomplete`
+
+    `true` when the block is left out of `content`, because the response stopped or a fallback model took over before the block was complete. A `fallback` block that follows has the same `index`. Do not run an incomplete `tool_use` block, or parse the input of an incomplete `tool_use`, `server_tool_use` or `mcp_tool_use` block. `false` when the block is in `content`.
 
 ### Beta Raw Message Delta Event
 
@@ -9747,11 +10054,19 @@ var_dump($betaMessageTokensCount);
 
     - `int index`
 
+    - `?bool replayed`
+
+      `true` when the response that returned the token already showed this output.
+
   - `class BetaRawContentBlockStopEvent`
 
     - `"content_block_stop" type`
 
     - `int index`
+
+    - `?bool incomplete`
+
+      `true` when the block is left out of `content`, because the response stopped or a fallback model took over before the block was complete. A `fallback` block that follows has the same `index`. Do not run an incomplete `tool_use` block, or parse the input of an incomplete `tool_use`, `server_tool_use` or `mcp_tool_use` block. `false` when the block is in `content`.
 
 ### Beta Redacted Thinking Block
 
@@ -9843,6 +10158,26 @@ var_dump($betaMessageTokensCount);
   - `?string recommendedModel`
 
     The server's suggested retry target for this refusal. Populated when a fallback attempt could not be made (the fallback model's rate limit was exhausted, or it was overloaded); names the fallback model the caller can retry directly. Null otherwise.
+
+  - `?BetaRefusalStopDetailsResumption resumption`
+
+    Whether another model can take over the turn with a token. `null` when the request does not enable `resumption`. When it is set, `fallback_credit_token` and `fallback_has_prefill_claim` are `null`.
+
+### Beta Refusal Stop Details Resumption
+
+- `class BetaRefusalStopDetailsResumption`
+
+  - `class BetaResumptionAvailableOnOtherModel`
+
+    - `"available_on_other_model" type`
+
+    - `string token`
+
+      Opaque token that lets another model take over the turn. Send the request again with `model` set to a permitted fallback target of the model that refused, without `fallbacks`, and with `resumption` set to `{"type": "enabled", "token": "..."}`, using this value as the token. To continue the turn, end `messages` in all of the complete blocks of the turn. To start again, send none of them. The token expires 5 minutes after the refusal.
+
+  - `class BetaResumptionUnavailable`
+
+    - `"unavailable" type`
 
 ### Beta Request Document Block
 
@@ -10946,6 +11281,102 @@ var_dump($betaMessageTokensCount);
 
       The longest that one wait may last, in seconds. The model is told this limit. The API does not enforce it, so your code must end the wait.
 
+### Beta Resumption Available
+
+- `class BetaResumptionAvailable`
+
+  - `"available" type`
+
+  - `string token`
+
+    Opaque token that continues the turn. Send the request again with the response's content at the end of `messages` in an `assistant` message, and `resumption` set to `{"type": "enabled", "token": "..."}`, using this value as the token.
+
+    Store the token and send it back unchanged, within 24 hours. It can be far larger than the rest of the response, and its size and encoding can change.
+
+### Beta Resumption Available On Other Model
+
+- `class BetaResumptionAvailableOnOtherModel`
+
+  - `"available_on_other_model" type`
+
+  - `string token`
+
+    Opaque token that lets another model take over the turn. Send the request again with `model` set to a permitted fallback target of the model that refused, without `fallbacks`, and with `resumption` set to `{"type": "enabled", "token": "..."}`, using this value as the token. To continue the turn, end `messages` in all of the complete blocks of the turn. To start again, send none of them. The token expires 5 minutes after the refusal.
+
+### Beta Resumption Disabled
+
+- `class BetaResumptionDisabled`
+
+  - `"disabled" type`
+
+### Beta Resumption Enabled
+
+- `class BetaResumptionEnabled`
+
+  - `"enabled" type`
+
+  - `?string token`
+
+    The token in `stop_details.resumption` of the response that this request continues.
+
+### Beta Resumption Param
+
+- `class BetaResumptionParam`
+
+  - `class BetaResumptionEnabled`
+
+    - `"enabled" type`
+
+    - `?string token`
+
+      The token in `stop_details.resumption` of the response that this request continues.
+
+  - `class BetaResumptionDisabled`
+
+    - `"disabled" type`
+
+### Beta Resumption Request Changed Error Details
+
+- `class BetaResumptionRequestChangedErrorDetails`
+
+  - `"resumption_request_changed" errorCode`
+
+### Beta Resumption Token Check Unavailable Error Details
+
+- `class BetaResumptionTokenCheckUnavailableErrorDetails`
+
+  - `"resumption_token_check_unavailable" errorCode`
+
+### Beta Resumption Token Invalid Error Details
+
+- `class BetaResumptionTokenInvalidErrorDetails`
+
+  - `"resumption_token_invalid" errorCode`
+
+### Beta Resumption Token Required Error Details
+
+- `class BetaResumptionTokenRequiredErrorDetails`
+
+  - `"resumption_token_required" errorCode`
+
+### Beta Resumption Token Unusable Error Details
+
+- `class BetaResumptionTokenUnusableErrorDetails`
+
+  - `"resumption_token_unusable" errorCode`
+
+### Beta Resumption Unavailable
+
+- `class BetaResumptionUnavailable`
+
+  - `"unavailable" type`
+
+### Beta Schema Enforcement Failed Stop Details
+
+- `class BetaSchemaEnforcementFailedStopDetails`
+
+  - `"schema_enforcement_failed" type`
+
 ### Beta Search Result Block Param
 
 - `class BetaSearchResultBlockParam`
@@ -10963,6 +11394,16 @@ var_dump($betaMessageTokensCount);
     Create a cache control breakpoint at this content block.
 
   - `?BetaCitationsConfigParam citations`
+
+### Beta Server Timeout Stop Details
+
+- `class BetaServerTimeoutStopDetails`
+
+  - `"server_timeout" type`
+
+  - `BetaStopDetailsResumption resumption`
+
+    Whether this stop has a token.
 
 ### Beta Server Tool Caller
 
@@ -11050,6 +11491,145 @@ var_dump($betaMessageTokensCount);
 
     Skill version or 'latest' for most recent version
 
+### Beta Stop Details
+
+- `class BetaStopDetails`
+
+  - `class BetaRefusalStopDetails`
+
+    - `"refusal" type`
+
+    - `?Category category`
+
+      The policy category that triggered the refusal.
+
+      `null` when the refusal doesn't map to a named category.
+
+    - `?string explanation`
+
+      Human-readable explanation of the refusal.
+
+      This text is not guaranteed to be stable. `null` when no explanation is available for the category.
+
+    - `?string fallbackCreditToken`
+
+      Opaque code that refunds the cache-miss cost when retrying this refused
+      request on the fallback model. Pass it as `fallback_credit_token` on the
+      retry request. Expires 5 minutes after the refusal.
+
+      The retry is sent either with the same request body (`system`, `messages`,
+      `tools`, and other render-shaping fields), or with the same body plus one
+      appended `assistant` message whose content is the partial text (with any
+      trailing whitespace stripped from the final text block) and paired
+      server-tool blocks from this refusal — which also authorizes that
+      appended turn as an assistant-prefill continuation on models that otherwise
+      disallow prefill. A token minted mid-server-tool-loop whose partial content
+      was continuable may only be redeemed the second way — if a same-body retry
+      is rejected with a 400 saying the token must be redeemed by continuing the
+      partial response, retry the second way instead. Either way: same workspace,
+      same platform; a mismatch is a 400. Resending a token for an already-warm
+      prefix is permitted but yields no additional credit.
+
+      `null` when the refused model isn't eligible for a fallback credit.
+
+    - `?bool fallbackHasPrefillClaim`
+
+      Whether the accompanying `fallback_credit_token` may be redeemed with the
+      appended-assistant retry form. Only set when `fallback_credit_token` is
+      present.
+
+      `true`: retry by resending the same request body plus one appended
+      `assistant` message whose content is this response's `content` with any
+      trailing whitespace stripped from the final text block and unpaired
+      `tool_use` blocks omitted (the same appended-turn shape described on
+      `fallback_credit_token`), with the token attached. `false`: retry by
+      resending the original request body unchanged, with the token attached —
+      the appended-assistant form is not available for this refusal (no
+      continuable partial content, or the request uses `output_format` or a
+      `tool_choice` that forces tool use). One exception: when the request used
+      `output_format` or a forced `tool_choice` and the refusal arrived after
+      server tools (including MCP connector tools) had already executed, the
+      token may not be redeemable by either retry form; if the exact-body retry
+      is then rejected with a 400 saying the token must be redeemed by
+      continuing the partial response, discard the token and retry without it.
+
+      Advisory: if an appended-assistant retry is rejected with a 400 despite
+      `true`, fall back to resending the original request body with the token.
+
+    - `?string recommendedModel`
+
+      The server's suggested retry target for this refusal. Populated when a fallback attempt could not be made (the fallback model's rate limit was exhausted, or it was overloaded); names the fallback model the caller can retry directly. Null otherwise.
+
+    - `?BetaRefusalStopDetailsResumption resumption`
+
+      Whether another model can take over the turn with a token. `null` when the request does not enable `resumption`. When it is set, `fallback_credit_token` and `fallback_has_prefill_claim` are `null`.
+
+  - `class BetaPauseStopDetails`
+
+    - `"pause_turn" type`
+
+    - `BetaStopDetailsResumption resumption`
+
+      Whether this stop has a token.
+
+  - `class BetaMaxTokensStopDetails`
+
+    - `"max_tokens" type`
+
+    - `BetaStopDetailsResumption resumption`
+
+      Whether this stop has a token.
+
+  - `class BetaServerTimeoutStopDetails`
+
+    - `"server_timeout" type`
+
+    - `BetaStopDetailsResumption resumption`
+
+      Whether this stop has a token.
+
+  - `class BetaEndTurnStopDetails`
+
+    - `"end_turn" type`
+
+  - `class BetaToolUseStopDetails`
+
+    - `"tool_use" type`
+
+  - `class BetaStopSequenceStopDetails`
+
+    - `"stop_sequence" type`
+
+  - `class BetaCompactionStopDetails`
+
+    - `"compaction" type`
+
+  - `class BetaModelContextWindowExceededStopDetails`
+
+    - `"model_context_window_exceeded" type`
+
+  - `class BetaSchemaEnforcementFailedStopDetails`
+
+    - `"schema_enforcement_failed" type`
+
+### Beta Stop Details Resumption
+
+- `class BetaStopDetailsResumption`
+
+  - `class BetaResumptionAvailable`
+
+    - `"available" type`
+
+    - `string token`
+
+      Opaque token that continues the turn. Send the request again with the response's content at the end of `messages` in an `assistant` message, and `resumption` set to `{"type": "enabled", "token": "..."}`, using this value as the token.
+
+      Store the token and send it back unchanged, within 24 hours. It can be far larger than the rest of the response, and its size and encoding can change.
+
+  - `class BetaResumptionUnavailable`
+
+    - `"unavailable" type`
+
 ### Beta Stop Reason
 
 - `enum BetaStopReason`
@@ -11064,6 +11644,8 @@ var_dump($betaMessageTokensCount);
 
   - `"pause_turn"`
 
+  - `"server_timeout"`
+
   - `"compaction"`
 
   - `"refusal"`
@@ -11071,6 +11653,12 @@ var_dump($betaMessageTokensCount);
   - `"model_context_window_exceeded"`
 
   - `"schema_enforcement_failed"`
+
+### Beta Stop Sequence Stop Details
+
+- `class BetaStopSequenceStopDetails`
+
+  - `"stop_sequence" type`
 
 ### Beta Summarize Compaction
 
@@ -13342,6 +13930,12 @@ var_dump($betaMessageTokensCount);
 
     - `string toolID`
 
+### Beta Tool Use Stop Details
+
+- `class BetaToolUseStopDetails`
+
+  - `"tool_use" type`
+
 ### Beta Tool Uses Keep
 
 - `class BetaToolUsesKeep`
@@ -15042,6 +15636,78 @@ var_dump($betaMessageTokensCount);
 
   - `BetaWebSearchToolResultErrorCode errorCode`
 
+## Errors
+
+### BetaResumptionRequestChangedException
+
+HTTP status 400, error code `resumption_request_changed`
+
+- `class BetaResumptionRequestChangedException extends BadRequestException`
+
+  The request differs from the paused request in a field that it must keep, or the blocks you appended are not the complete blocks returned before the pause. The message names the first field that differs. Send the same value, or the complete blocks.
+
+  - `getErrorCode(): "resumption_request_changed"`
+
+  - `getDetails(): BetaResumptionRequestChangedErrorDetails`
+
+    - `"resumption_request_changed" errorCode`
+
+### BetaResumptionTokenInvalidException
+
+HTTP status 400, error code `resumption_token_invalid`
+
+- `class BetaResumptionTokenInvalidException extends BadRequestException`
+
+  `resumption.token` is malformed or was not issued by Anthropic. Send the token from the paused response, unchanged.
+
+  - `getErrorCode(): "resumption_token_invalid"`
+
+  - `getDetails(): BetaResumptionTokenInvalidErrorDetails`
+
+    - `"resumption_token_invalid" errorCode`
+
+### BetaResumptionTokenRequiredException
+
+HTTP status 400, error code `resumption_token_required`
+
+- `class BetaResumptionTokenRequiredException extends BadRequestException`
+
+  With `resumption` enabled, only a token can continue this response. Send the token from the paused response. If it has no token, start a new turn or disable `resumption`.
+
+  - `getErrorCode(): "resumption_token_required"`
+
+  - `getDetails(): BetaResumptionTokenRequiredErrorDetails`
+
+    - `"resumption_token_required" errorCode`
+
+### BetaResumptionTokenUnusableException
+
+HTTP status 400, error code `resumption_token_unusable`
+
+- `class BetaResumptionTokenUnusableException extends BadRequestException`
+
+  The request could not continue from `resumption.token`. To start a new turn, remove the token and the blocks you appended, or on a Thread, create a new Thread.
+
+  - `getErrorCode(): "resumption_token_unusable"`
+
+  - `getDetails(): BetaResumptionTokenUnusableErrorDetails`
+
+    - `"resumption_token_unusable" errorCode`
+
+### BetaResumptionTokenCheckUnavailableException
+
+HTTP status 529, error code `resumption_token_check_unavailable`
+
+- `class BetaResumptionTokenCheckUnavailableException extends OverloadedException`
+
+  The server cannot check `resumption.token`, for a temporary reason. The token stays usable. Send the same request again.
+
+  - `getErrorCode(): "resumption_token_check_unavailable"`
+
+  - `getDetails(): BetaResumptionTokenCheckUnavailableErrorDetails`
+
+    - `"resumption_token_check_unavailable" errorCode`
+
 ## Messages › Batches
 
 ### Create a Message Batch
@@ -15232,6 +15898,8 @@ $betaMessageBatch = $client->beta->messages->batches->create(
         'outputFormat' => [
           'schema' => ['foo' => 'bar'], 'type' => 'json_schema',
         ],
+        'resumption' => ['type' => 'enabled', 'token' => 'token'],
+        'serverTimeoutMinutes' => 15,
         'serviceTier' => 'auto',
         'speed' => 'standard',
         'stopSequences' => ['string'],
@@ -15398,6 +16066,8 @@ $betaMessageBatch = $client->beta->messages->batches->create(
         'outputFormat' => [
           'schema' => ['foo' => 'bar'], 'type' => 'json_schema',
         ],
+        'resumption' => ['type' => 'enabled', 'token' => 'token'],
+        'serverTimeoutMinutes' => 15,
         'serviceTier' => 'auto',
         'speed' => 'standard',
         'stopSequences' => ['string'],
@@ -15541,6 +16211,8 @@ $betaMessageBatch = $client->beta->messages->batches->create(
         'outputFormat' => [
           'schema' => ['foo' => 'bar'], 'type' => 'json_schema',
         ],
+        'resumption' => ['type' => 'enabled', 'token' => 'token'],
+        'serverTimeoutMinutes' => 15,
         'serviceTier' => 'auto',
         'speed' => 'standard',
         'stopSequences' => ['string'],

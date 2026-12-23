@@ -137,11 +137,11 @@ This endpoint accepts a Claude API key. It rejects the environment key and the w
 
   - `:"platform-efs-attestation-2026-11-05"`
 
+  - `:"resumption-2026-10-08"`
+
   - `:"thinking-display-titles-2026-12-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
-
-  - `:"resumption-2026-10-08"`
 
 - `workspace_id: optional String` (header parameter)
 

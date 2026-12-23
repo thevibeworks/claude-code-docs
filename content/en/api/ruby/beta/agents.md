@@ -1101,6 +1101,8 @@ Create Agent
 
   - `:"platform-efs-attestation-2026-11-05"`
 
+  - `:"resumption-2026-10-08"`
+
   - `:"thinking-display-titles-2026-12-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
@@ -2178,6 +2180,8 @@ List Agents
 
   - `:"platform-efs-attestation-2026-11-05"`
 
+  - `:"resumption-2026-10-08"`
+
   - `:"thinking-display-titles-2026-12-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
@@ -3234,6 +3238,8 @@ Get Agent
   - `:"mcp-client-2026-11-21"`
 
   - `:"platform-efs-attestation-2026-11-05"`
+
+  - `:"resumption-2026-10-08"`
 
   - `:"thinking-display-titles-2026-12-01"`
 
@@ -5257,6 +5263,8 @@ Update Agent
 
   - `:"platform-efs-attestation-2026-11-05"`
 
+  - `:"resumption-2026-10-08"`
+
   - `:"thinking-display-titles-2026-12-01"`
 
   - `:"user-profiles-billing-2026-10-01"`
@@ -6302,6 +6310,8 @@ Archive Agent
   - `:"mcp-client-2026-11-21"`
 
   - `:"platform-efs-attestation-2026-11-05"`
+
+  - `:"resumption-2026-10-08"`
 
   - `:"thinking-display-titles-2026-12-01"`
 
@@ -13860,6 +13870,8 @@ List Agent Versions
   - `:"mcp-client-2026-11-21"`
 
   - `:"platform-efs-attestation-2026-11-05"`
+
+  - `:"resumption-2026-10-08"`
 
   - `:"thinking-display-titles-2026-12-01"`
 

@@ -131,11 +131,11 @@ On the Claude API, create an action URL instead. See [Send an end customer a lin
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 - `--workspace-id: optional string` (header parameter)
 

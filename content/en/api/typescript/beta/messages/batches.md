@@ -192,7 +192,7 @@ interface Request {
   params: MessageCreateParamsNonStreaming;
 }
 
-type AnthropicBeta = (string & {}) | "computer-use-2024-10-22" | "computer-use-2025-01-24" | "output-128k-2025-02-19" | "mcp-client-2025-04-04" | "mcp-client-2025-11-20" | "dev-full-thinking-2025-05-14" | "interleaved-thinking-2025-05-14" | "code-execution-2025-05-22" | "context-1m-2025-08-07" | "context-management-2025-06-27" | "model-context-window-exceeded-2025-08-26" | "fast-mode-2026-02-01" | "output-300k-2026-03-24" | "user-profiles-2026-03-24" | "user-profiles-2026-08-18" | "user-profiles-2026-09-04" | "advisor-tool-2026-03-01" | "managed-agents-2026-04-01" | "dreaming-2026-04-21" | "thinking-token-count-2026-05-13" | "server-side-fallback-2026-06-01" | "server-side-fallback-2026-07-01" | "fallback-credit-2026-06-01" | "fallback-credit-2026-07-01" | "agent-memory-2026-07-22" | "mid-conversation-tool-changes-2026-07-01" | "compact-2026-01-12" | "computer-use-2025-11-24" | "mcp-tunnels-2026-06-22" | "structured-outputs-2025-11-13" | "task-budgets-2026-03-13" | "thinking-display-updates-2026-08-18" | "mid-conversation-output-config-2026-07-01" | "thinking-binding-controls-2026-08-01" | "mid-conversation-system-clear-at-2026-08-21" | "compact-2026-09-04" | "inline-tools-2026-09-15" | "mcp-client-2026-09-15" | "ce-plugins-2026-09-01" | "spend-limit-reads-2026-09-26" | "telemetry-destinations-2026-08-11" | "webhooks-2026-10-07" | "admin-user-sign-out-2026-10-08" | "message-threads-2026-08-12" | "analytics-usage-cost-2026-08-24" | "experimental-claude-tag-2026-10-21" | "admin-ip-allowlist-2026-10-22" | "ce-claude-code-managed-settings-2026-10-06" | "ce-connectors-2026-09-16" | "ce-project-tags-2026-10-09" | "efs-2026-10-01" | "google-managed-data-controls-2026-09-01" | "mcp-client-2026-11-21" | "platform-efs-attestation-2026-11-05" | "thinking-display-titles-2026-12-01" | "user-profiles-billing-2026-10-01";
+type AnthropicBeta = (string & {}) | "computer-use-2024-10-22" | "computer-use-2025-01-24" | "output-128k-2025-02-19" | "mcp-client-2025-04-04" | "mcp-client-2025-11-20" | "dev-full-thinking-2025-05-14" | "interleaved-thinking-2025-05-14" | "code-execution-2025-05-22" | "context-1m-2025-08-07" | "context-management-2025-06-27" | "model-context-window-exceeded-2025-08-26" | "fast-mode-2026-02-01" | "output-300k-2026-03-24" | "user-profiles-2026-03-24" | "user-profiles-2026-08-18" | "user-profiles-2026-09-04" | "advisor-tool-2026-03-01" | "managed-agents-2026-04-01" | "dreaming-2026-04-21" | "thinking-token-count-2026-05-13" | "server-side-fallback-2026-06-01" | "server-side-fallback-2026-07-01" | "fallback-credit-2026-06-01" | "fallback-credit-2026-07-01" | "agent-memory-2026-07-22" | "mid-conversation-tool-changes-2026-07-01" | "compact-2026-01-12" | "computer-use-2025-11-24" | "mcp-tunnels-2026-06-22" | "structured-outputs-2025-11-13" | "task-budgets-2026-03-13" | "thinking-display-updates-2026-08-18" | "mid-conversation-output-config-2026-07-01" | "thinking-binding-controls-2026-08-01" | "mid-conversation-system-clear-at-2026-08-21" | "compact-2026-09-04" | "inline-tools-2026-09-15" | "mcp-client-2026-09-15" | "ce-plugins-2026-09-01" | "spend-limit-reads-2026-09-26" | "telemetry-destinations-2026-08-11" | "webhooks-2026-10-07" | "admin-user-sign-out-2026-10-08" | "message-threads-2026-08-12" | "analytics-usage-cost-2026-08-24" | "experimental-claude-tag-2026-10-21" | "admin-ip-allowlist-2026-10-22" | "ce-claude-code-managed-settings-2026-10-06" | "ce-connectors-2026-09-16" | "ce-project-tags-2026-10-09" | "efs-2026-10-01" | "google-managed-data-controls-2026-09-01" | "mcp-client-2026-11-21" | "platform-efs-attestation-2026-11-05" | "resumption-2026-10-08" | "thinking-display-titles-2026-12-01" | "user-profiles-billing-2026-10-01";
 
 interface BetaMessageBatchRequestCounts {
   /** Number of requests in the Message Batch that have been canceled. This is zero until processing of the entire Message Batch has ended. */
@@ -287,6 +287,10 @@ interface MessageCreateParamsNonStreaming {
   metadata?: BetaMetadata;
   /** Configuration options for the model's output, such as the output format. */
   output_config?: BetaOutputConfig;
+  /** With `{"type": "enabled"}`, a response that stops at `max_tokens`, the server timeout, `pause_turn` or a refusal leaves any incomplete block out of `content`, and `stop_details.resumption` says whether a token continues the turn. After a refusal, the token is for another model. `{"type": "disabled"}`, the default, returns no token. */
+  resumption?: BetaResumptionParam | null; // beta header: resumption-2026-10-08
+  /** How many minutes the server works on the request: an integer from 15 to 60. The default is 60. The value is an upper bound and is not precise. A request that is still running at the timeout ends in a `timeout_error`. With `resumption` enabled, it ends with `stop_reason: "server_timeout"` instead, unless it has no new output or the server cannot stop it cleanly. A client that enables `resumption` can set its own timeout to the same value. */
+  server_timeout_minutes?: number | null; // minimum: 15, maximum: 60, beta header: resumption-2026-10-08
   /** Determines whether to use priority capacity (if available) or standard capacity for this request. Anthropic offers different levels of service for your API requests. See [service-tiers](https://platform.claude.com/docs/en/api/service-tiers?sdk_languages=typescript) for details. */
   service_tier?: "auto" | "standard_only";
   /** The inference speed mode for this request. `"fast"` enables high output-tokens-per-second inference. Some models require the `fast-mode-2026-02-01` beta header when `speed` is `"fast"`. See [fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode?sdk_languages=typescript) for which models. */
@@ -505,6 +509,8 @@ interface BetaOutputConfig {
   /** Configuration for token budget tracking across contexts. */
   task_budget?: BetaTokenTaskBudget | null; // beta header: task-budgets-2026-03-13
 }
+
+type BetaResumptionParam = BetaResumptionEnabled | BetaResumptionDisabled;
 
 interface BetaTextBlockParam {
   type: "text";
@@ -1320,6 +1326,18 @@ interface BetaTokenTaskBudget {
   total: number; // minimum: 1024
   /** Remaining tokens in the budget. Use this to track usage across contexts when implementing compaction client-side. Defaults to total if not provided. */
   remaining?: number | null; // minimum: 0
+}
+
+/** Pause the turn at a limit. */
+interface BetaResumptionEnabled {
+  type: "enabled";
+  /** The token in `stop_details.resumption` of the response that this request continues. */
+  token?: string | null;
+}
+
+/** End the response at a limit. */
+interface BetaResumptionDisabled {
+  type: "disabled";
 }
 
 type BetaTextCitationParam = BetaCitationCharLocationParam | BetaCitationPageLocationParam | BetaCitationContentBlockLocationParam | BetaCitationWebSearchResultLocationParam | BetaCitationSearchResultLocationParam;
@@ -3057,7 +3075,7 @@ interface BetaMessage {
   /** Conversational role of the generated message. This will always be `"assistant"`. */
   role: "assistant";
   /** Structured information about why model output stopped. This is `null` when the `stop_reason` has no additional detail to report. */
-  stop_details: BetaRefusalStopDetails | null;
+  stop_details: BetaStopDetails | null;
   /**
    * The reason the response stopped.
    *
@@ -3079,6 +3097,8 @@ interface BetaMessage {
   stop_sequence: string | null;
   /** Billing and rate-limit usage. Anthropic's API bills and rate-limits by token counts, as tokens represent the underlying cost to our systems. Under the hood, the API transforms requests into a format suitable for the model. The model's output then goes through a parsing stage before becoming an API response. As a result, the token counts in `usage` will not match one-to-one with the exact visible content of an API request or response. For example, `output_tokens` will be non-zero, even for an empty string response from Claude. Total input tokens in a request is the summation of `input_tokens`, `cache_creation_input_tokens`, and `cache_read_input_tokens`. */
   usage: BetaUsage;
+  /** The block that was left out of `content` because the response stopped before the block finished. `[]` when no block was left out or the block is not shown, and in `message_start`: a streaming client builds the list from the block that closes with `incomplete: true`. Do not send an item back in a request. */
+  incomplete_content?: Array<BetaIncompleteContentBlock>; // beta header: resumption-2026-10-08
   /** Changes the API made to the request's input before showing it to the model, and blocks that failed a binding check but were left unchanged: one entry per block, in request order. Two entry types today. `thinking_dropped` — a `thinking`, `redacted_thinking` or `connector_text` block from the request's `messages` that was removed from the prompt instead of being shown to the model because it failed a binding check. `thinking_mismatch_allowed` — a `thinking` or `redacted_thinking` block that failed the conversation check (the conversation before it differs from the one it was created in, or it carries no record of one on a model that requires it) and was shown to the model all the same, because that check is not enforced for this request. More entry types may be added over time; ignore types you do not recognize. Requires `anthropic-beta: thinking-binding-controls-2026-08-01`. Present on every such response from a model that supports extended thinking, as `[]` when there is no entry to report; without the beta, blocks are removed or left in place all the same but nothing is reported. Removed blocks contribute nothing to `usage.input_tokens`; blocks left in place count as sent. When streaming, the array is final in `message_start`; the final `message_delta` event carries it only when a server-side model fallback happened mid-stream, in which case it holds the serving model's entries and replaces the one in `message_start`. */
   input_transformations?: Array<BetaInputTransformation> | null; // beta header: thinking-binding-controls-2026-08-01
 }
@@ -3125,29 +3145,19 @@ interface BetaDiagnostics {
   cache_miss_reason: BetaCacheMissReason | null;
 }
 
-interface BetaRefusalStopDetails {
-  type: "refusal";
-  /**
-   * The policy category that triggered the refusal. `null` when the refusal doesn't map to a named category.
-   * - `"cyber"`: The request could enable cyber harm, such as malware or exploit development. Benign cybersecurity work can also trigger this category.
-   * - `"bio"`: The request could enable biological harm, such as dangerous lab methods. Beneficial life sciences work can also trigger this category.
-   * - `"frontier_llm"`: The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
-   * - `"reasoning_extraction"`: The request asks the model to reproduce its internal reasoning in the response text. To get reasoning in a structured form instead, use [adaptive thinking](https://platform.claude.com/docs/en/build-with-claude/adaptive-thinking?sdk_languages=typescript).
-   * - `"general_harms"`: The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
-   * - `"cryptanalysis"`: The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
-   */
-  category: "cyber" | "bio" | "frontier_llm" | "reasoning_extraction" | "general_harms" | "cryptanalysis" | null;
-  /** Human-readable explanation of the refusal. This text is not guaranteed to be stable. `null` when no explanation is available for the category. */
-  explanation: string | null;
-  /** Opaque code that refunds the cache-miss cost when retrying this refused request on the fallback model. Pass it as `fallback_credit_token` on the retry request. Expires 5 minutes after the refusal. The retry is sent either with the same request body (`system`, `messages`, `tools`, and other render-shaping fields), or with the same body plus one appended `assistant` message whose content is the partial text (with any trailing whitespace stripped from the final text block) and paired server-tool blocks from this refusal — which also authorizes that appended turn as an assistant-prefill continuation on models that otherwise disallow prefill. A token minted mid-server-tool-loop whose partial content was continuable may only be redeemed the second way — if a same-body retry is rejected with a 400 saying the token must be redeemed by continuing the partial response, retry the second way instead. Either way: same workspace, same platform; a mismatch is a 400. Resending a token for an already-warm prefix is permitted but yields no additional credit. `null` when the refused model isn't eligible for a fallback credit. */
-  fallback_credit_token: string | null; // beta header: fallback-credit-2026-06-01 or fallback-credit-2026-07-01 or server-side-fallback-2026-06-01 or server-side-fallback-2026-07-01
-  /** Whether the accompanying `fallback_credit_token` may be redeemed with the appended-assistant retry form. Only set when `fallback_credit_token` is present. `true`: retry by resending the same request body plus one appended `assistant` message whose content is this response's `content` with any trailing whitespace stripped from the final text block and unpaired `tool_use` blocks omitted (the same appended-turn shape described on `fallback_credit_token`), with the token attached. `false`: retry by resending the original request body unchanged, with the token attached — the appended-assistant form is not available for this refusal (no continuable partial content, or the request uses `output_format` or a `tool_choice` that forces tool use). One exception: when the request used `output_format` or a forced `tool_choice` and the refusal arrived after server tools (including MCP connector tools) had already executed, the token may not be redeemable by either retry form; if the exact-body retry is then rejected with a 400 saying the token must be redeemed by continuing the partial response, discard the token and retry without it. Advisory: if an appended-assistant retry is rejected with a 400 despite `true`, fall back to resending the original request body with the token. */
-  fallback_has_prefill_claim: boolean | null; // beta header: fallback-credit-2026-06-01 or fallback-credit-2026-07-01 or server-side-fallback-2026-06-01 or server-side-fallback-2026-07-01
-  /** The server's suggested retry target for this refusal. Populated when a fallback attempt could not be made (the fallback model's rate limit was exhausted, or it was overloaded); names the fallback model the caller can retry directly. Null otherwise. */
-  recommended_model: string | null; // beta header: server-side-fallback-2026-06-01 or server-side-fallback-2026-07-01
-}
+type BetaStopDetails =
+  | BetaRefusalStopDetails
+  | BetaPauseStopDetails // beta header: resumption-2026-10-08
+  | BetaMaxTokensStopDetails // beta header: resumption-2026-10-08
+  | BetaServerTimeoutStopDetails // beta header: resumption-2026-10-08
+  | BetaEndTurnStopDetails // beta header: resumption-2026-10-08
+  | BetaToolUseStopDetails // beta header: resumption-2026-10-08
+  | BetaStopSequenceStopDetails // beta header: resumption-2026-10-08
+  | BetaCompactionStopDetails // beta header: resumption-2026-10-08
+  | BetaModelContextWindowExceededStopDetails // beta header: resumption-2026-10-08
+  | BetaSchemaEnforcementFailedStopDetails; // beta header: resumption-2026-10-08
 
-type BetaStopReason = "end_turn" | "max_tokens" | "stop_sequence" | "tool_use" | "pause_turn" | "compaction" | "refusal" | "model_context_window_exceeded" | "schema_enforcement_failed";
+type BetaStopReason = "end_turn" | "max_tokens" | "stop_sequence" | "tool_use" | "pause_turn" | "server_timeout" | "compaction" | "refusal" | "model_context_window_exceeded" | "schema_enforcement_failed";
 
 interface BetaUsage {
   /** Breakdown of cached tokens by TTL */
@@ -3184,6 +3194,13 @@ interface BetaUsage {
   /** The inference speed mode used for this request. */
   speed: "standard" | "fast" | null;
 }
+
+type BetaIncompleteContentBlock =
+  | BetaIncompleteTextBlock
+  | BetaIncompleteThinkingBlock
+  | BetaIncompleteToolUseBlock
+  | BetaIncompleteServerToolUseBlock
+  | BetaIncompleteMCPToolUseBlock; // beta header: mcp-client-2025-04-04 or mcp-client-2025-11-20 or mcp-client-2026-09-15 or mcp-client-2026-11-21
 
 type BetaInputTransformation = BetaThinkingDroppedInputTransformation | BetaThinkingMismatchAllowedInputTransformation;
 
@@ -3251,6 +3268,105 @@ interface BetaCacheMissPreviousMessageNotFound {
 
 /** A `cache_miss_reason` for when the API can't give a diagnosis. The request itself was processed normally. This includes a request whose `model`, `system`, and `tools` match the previous request's but whose other prompt-affecting parameters, such as `thinking` or `tool_choice`, differ. See the [cache diagnostics guide](https://platform.claude.com/docs/en/build-with-claude/cache-diagnostics?sdk_languages=typescript#cache-miss-reason-types) to learn what to change for each reason. */
 interface BetaCacheMissUnavailable {
+  type: "unavailable";
+}
+
+/** Structured information about a refusal. */
+interface BetaRefusalStopDetails {
+  type: "refusal";
+  /**
+   * The policy category that triggered the refusal. `null` when the refusal doesn't map to a named category.
+   * - `"cyber"`: The request could enable cyber harm, such as malware or exploit development. Benign cybersecurity work can also trigger this category.
+   * - `"bio"`: The request could enable biological harm, such as dangerous lab methods. Beneficial life sciences work can also trigger this category.
+   * - `"frontier_llm"`: The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
+   * - `"reasoning_extraction"`: The request asks the model to reproduce its internal reasoning in the response text. To get reasoning in a structured form instead, use [adaptive thinking](https://platform.claude.com/docs/en/build-with-claude/adaptive-thinking?sdk_languages=typescript).
+   * - `"general_harms"`: The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
+   * - `"cryptanalysis"`: The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
+   */
+  category: "cyber" | "bio" | "frontier_llm" | "reasoning_extraction" | "general_harms" | "cryptanalysis" | null;
+  /** Human-readable explanation of the refusal. This text is not guaranteed to be stable. `null` when no explanation is available for the category. */
+  explanation: string | null;
+  /** Opaque code that refunds the cache-miss cost when retrying this refused request on the fallback model. Pass it as `fallback_credit_token` on the retry request. Expires 5 minutes after the refusal. The retry is sent either with the same request body (`system`, `messages`, `tools`, and other render-shaping fields), or with the same body plus one appended `assistant` message whose content is the partial text (with any trailing whitespace stripped from the final text block) and paired server-tool blocks from this refusal — which also authorizes that appended turn as an assistant-prefill continuation on models that otherwise disallow prefill. A token minted mid-server-tool-loop whose partial content was continuable may only be redeemed the second way — if a same-body retry is rejected with a 400 saying the token must be redeemed by continuing the partial response, retry the second way instead. Either way: same workspace, same platform; a mismatch is a 400. Resending a token for an already-warm prefix is permitted but yields no additional credit. `null` when the refused model isn't eligible for a fallback credit. */
+  fallback_credit_token: string | null; // beta header: fallback-credit-2026-06-01 or fallback-credit-2026-07-01 or server-side-fallback-2026-06-01 or server-side-fallback-2026-07-01
+  /** Whether the accompanying `fallback_credit_token` may be redeemed with the appended-assistant retry form. Only set when `fallback_credit_token` is present. `true`: retry by resending the same request body plus one appended `assistant` message whose content is this response's `content` with any trailing whitespace stripped from the final text block and unpaired `tool_use` blocks omitted (the same appended-turn shape described on `fallback_credit_token`), with the token attached. `false`: retry by resending the original request body unchanged, with the token attached — the appended-assistant form is not available for this refusal (no continuable partial content, or the request uses `output_format` or a `tool_choice` that forces tool use). One exception: when the request used `output_format` or a forced `tool_choice` and the refusal arrived after server tools (including MCP connector tools) had already executed, the token may not be redeemable by either retry form; if the exact-body retry is then rejected with a 400 saying the token must be redeemed by continuing the partial response, discard the token and retry without it. Advisory: if an appended-assistant retry is rejected with a 400 despite `true`, fall back to resending the original request body with the token. */
+  fallback_has_prefill_claim: boolean | null; // beta header: fallback-credit-2026-06-01 or fallback-credit-2026-07-01 or server-side-fallback-2026-06-01 or server-side-fallback-2026-07-01
+  /** The server's suggested retry target for this refusal. Populated when a fallback attempt could not be made (the fallback model's rate limit was exhausted, or it was overloaded); names the fallback model the caller can retry directly. Null otherwise. */
+  recommended_model: string | null; // beta header: server-side-fallback-2026-06-01 or server-side-fallback-2026-07-01
+  /** Whether another model can take over the turn with a token. `null` when the request does not enable `resumption`. When it is set, `fallback_credit_token` and `fallback_has_prefill_claim` are `null`. */
+  resumption: BetaRefusalStopDetailsResumption | null; // beta header: resumption-2026-10-08
+}
+
+/** The server paused the turn. The caller continues it by sending the request again with the response's content at the end of `messages` in an `assistant` message. That request also sends the token, or disables `resumption`. */
+interface BetaPauseStopDetails {
+  type: "pause_turn";
+  /** Whether this stop has a token. */
+  resumption: BetaStopDetailsResumption;
+}
+
+/** The response reached `max_tokens`. */
+interface BetaMaxTokensStopDetails {
+  type: "max_tokens";
+  /** Whether this stop has a token. */
+  resumption: BetaStopDetailsResumption;
+}
+
+/** The response reached the server timeout. */
+interface BetaServerTimeoutStopDetails {
+  type: "server_timeout";
+  /** Whether this stop has a token. */
+  resumption: BetaStopDetailsResumption;
+}
+
+/** The model reached a natural stopping point. */
+interface BetaEndTurnStopDetails {
+  type: "end_turn";
+}
+
+/** The model called one or more tools. */
+interface BetaToolUseStopDetails {
+  type: "tool_use";
+}
+
+/** The model wrote a stop sequence. */
+interface BetaStopSequenceStopDetails {
+  type: "stop_sequence";
+}
+
+/** The server compacted the conversation. */
+interface BetaCompactionStopDetails {
+  type: "compaction";
+}
+
+/** The turn filled the model's context window. */
+interface BetaModelContextWindowExceededStopDetails {
+  type: "model_context_window_exceeded";
+}
+
+/** The model's output didn't match your schema. */
+interface BetaSchemaEnforcementFailedStopDetails {
+  type: "schema_enforcement_failed";
+}
+
+type BetaStopDetailsResumption = BetaResumptionAvailable | BetaResumptionUnavailable;
+
+/** This stop has a token. */
+interface BetaResumptionAvailable {
+  type: "available";
+  /** Opaque token that continues the turn. Send the request again with the response's content at the end of `messages` in an `assistant` message, and `resumption` set to `{"type": "enabled", "token": "..."}`, using this value as the token. Store the token and send it back unchanged, within 24 hours. It can be far larger than the rest of the response, and its size and encoding can change. */
+  token: string;
+}
+
+type BetaRefusalStopDetailsResumption = BetaResumptionAvailableOnOtherModel | BetaResumptionUnavailable;
+
+/** This refusal has a token for another model. */
+interface BetaResumptionAvailableOnOtherModel {
+  type: "available_on_other_model";
+  /** Opaque token that lets another model take over the turn. Send the request again with `model` set to a permitted fallback target of the model that refused, without `fallbacks`, and with `resumption` set to `{"type": "enabled", "token": "..."}`, using this value as the token. To continue the turn, end `messages` in all of the complete blocks of the turn. To start again, send none of them. The token expires 5 minutes after the refusal. */
+  token: string;
+}
+
+/** This stop has no token. */
+interface BetaResumptionUnavailable {
   type: "unavailable";
 }
 
@@ -3367,6 +3483,49 @@ interface BetaFallbackMessageIterationUsage {
   /** The number of output tokens which were used. */
   output_tokens: number; // minimum: 0
 }
+
+interface BetaIncompleteTextBlock {
+  type: "incomplete_text";
+  citations: Array<BetaTextCitation> | null;
+  text: string;
+}
+
+interface BetaIncompleteThinkingBlock {
+  type: "incomplete_thinking";
+  thinking: string;
+}
+
+interface BetaIncompleteToolUseBlock {
+  type: "incomplete_tool_use";
+  name: string;
+  /** The input so far. It can be empty, and it can be invalid JSON. */
+  partial_json: string;
+  tool_use_id: string;
+  toolset_name: string | null;
+  /** Which party invoked the tool call: the model directly, or a server tool on its behalf. */
+  caller?: BetaToolUseCaller;
+}
+
+interface BetaIncompleteServerToolUseBlock {
+  type: "incomplete_server_tool_use";
+  name: string;
+  /** The input so far. It can be empty, and it can be invalid JSON. */
+  partial_json: string;
+  tool_use_id: string;
+  /** Which party invoked the tool call: the model directly, or a server tool on its behalf. */
+  caller?: BetaToolUseCaller;
+}
+
+interface BetaIncompleteMCPToolUseBlock {
+  type: "incomplete_mcp_tool_use";
+  name: string;
+  /** The input so far. It can be empty, and it can be invalid JSON. */
+  partial_json: string;
+  server_name: string;
+  tool_use_id: string;
+}
+
+type BetaToolUseCaller = BetaDirectCaller | BetaServerToolCaller | BetaServerToolCaller20260120;
 
 interface BetaThinkingDroppedInputTransformation {
   /** Always `thinking_dropped` for this entry type. */
