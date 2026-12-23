@@ -42,7 +42,7 @@ featureMetadata:
 
 ## Pass the schema in the request
 
-Set `additionalProperties` to `false` on every object, and remove any [unsupported features](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules#unsupported-features), which return a 400 error. On models later than Claude 5.5, also remove [keywords that aren’t part of JSON Schema](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/later-models#schema-keywords), such as OpenAPI’s `nullable`. Then, pass the schema in `output_config.format`:
+Set `additionalProperties` to `false` on every object, and remove any [unsupported features](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules#unsupported-features), which return a 400 error. Also remove [keywords that aren’t part of JSON Schema](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules#schema-keywords), such as OpenAPI’s `nullable`. Then, pass the schema in `output_config.format`:
 
 <Tabs>
   <Tab title="cURL">
@@ -570,7 +570,7 @@ Set `additionalProperties` to `false` on every object, and remove any [unsupport
 
 <CardGroup cols={2}>
   <Card title="Structured outputs schema rules" icon="check" href="https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules">
-    Supported JSON Schema features, property order, complexity limits, and caching.
+    Supported JSON Schema features, property order, complexity limits, and schema compilation.
   </Card>
 
   <Card title="Structured outputs SDK helpers" icon="terminal" href="https://platform.claude.com/docs/en/build-with-claude/structured-outputs/sdk-helpers">

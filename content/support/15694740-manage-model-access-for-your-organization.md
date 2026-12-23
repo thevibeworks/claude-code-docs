@@ -16,7 +16,7 @@ Model access and effort limits are determined at two levels:
 
 - **Custom role level:** for members on custom roles, each role grants access to a subset of the models enabled at the organization level. A role can also cap the maximum effort level members can select on each model, at or below the organization's cap for that model.
 
-The organization setting is the ceiling. A role can't grant access to a model that's disabled for the organization, and a role can't allow an effort level higher than the organization's cap. When the feature first becomes available, every model is enabled and set to its highest effort level at both levels, so nothing changes for your members until you adjust these settings. If you turn on the **[model router (beta)](https://support.claude.com/en/articles/18415222)**, it overrides model access and effort limits for Haiku 5.5, Sonnet 5.5, and Opus 5.5 in the unified Claude experience for members who have Auto.
+The organization setting is the ceiling. A role can't grant access to a model that's disabled for the organization, and a role can't allow an effort level higher than the organization's cap. When the feature first becomes available, every model is enabled and set to its highest effort level at both levels, so nothing changes for your members until you adjust these settings. If you turn on the **[model router (beta)](https://support.claude.com/en/articles/18415222)**, it overrides model access and effort limits for the Opus, Sonnet, and Haiku models that it chooses from in the unified Claude experience for members who have Auto.
 
 The automated safety check that reviews Claude's actions before they run can use a model that Anthropic chooses, even if that model is disabled for your organization or a member's role. This doesn't make the model available to members. Claude Tag is an exception in some cases: if a model its safety check uses is disabled for your organization or a member's role, some tasks may not run.
 
@@ -45,6 +45,8 @@ The automated safety check that reviews Claude's actions before they run can use
 If any custom role uses the model you’re disabling as its default, you’ll be prompted to change that role’s default before the change can be saved.
 
 ![](https://downloads.intercomcdn.com/i/o/lupk8zyo/2514693922/bfc5de6626eb19dca1d7caf818ca/c3cd8bb6-f86c-4d01-92da-6ae4ca966662)
+
+**Note:** A new model can be off when it launches, then take on the settings of your existing models in the same family, such as Opus, on a date shown on the Models page. Leaving the new model off doesn't prevent this. To keep it off, go to **[Organization settings > Models](https://claude.ai/admin-settings/models)** and click "Opt out" for that model before that date. You need to opt out of each new model separately. If your organization uses the model router (beta), it can still use new models after you opt out, so turn it off as well.
 
 ---
 

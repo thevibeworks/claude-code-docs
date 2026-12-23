@@ -229,28 +229,45 @@ Security reviews most often ask about the following in Chat:
 
 ## Access between chats and tasks
 
-Claude can read the user's other [tasks](https://claude.com/docs/third-party/claude-desktop/unified-claude.md#what-users-see-with-unified-claude) and, in Claude Desktop 19.56994.0 or later, also the user's chats. It does so without asking first. What Claude reads becomes part of the conversation, which goes to your inference provider. There are two ways, and neither reaches Code sessions.
+Claude can read the user's other chats and [tasks](https://claude.com/docs/third-party/claude-desktop/unified-claude.md#what-users-see-with-unified-claude) on the device without asking first. What Claude reads becomes part of the conversation, which goes to your inference provider. Claude uses a search or a list of tasks, and neither one reaches Code sessions. Before Claude Desktop 19.56994.0, Claude has only the list of tasks.
 
-**Search in chats and tasks**, in Claude Desktop 19.56994.0 or later: in a chat or a task, Claude can search the user's other chats and tasks on the device, list recent ones, and read one.
+### Turn off access between chats and tasks
 
-* **What Claude finds**: chats and tasks, archived ones included. In a [project](https://claude.com/docs/cowork/guide/projects.md), Claude finds only that project's. Outside a project, Claude finds only those that are in no project. Claude doesn't find runs of [scheduled tasks](https://claude.com/docs/third-party/claude-desktop/scheduled-tasks.md), [project chats](#project-chats), or their threads, and these don't have the search either
-* **What Claude reads**: what the user and Claude wrote, the text of attachments, and the names of the tools that Claude used with the paths of their files. Claude doesn't get the tools' results
-* **Tasks without memory**: a task that the user starts [without memory](#memory-controls-for-users) doesn't have the search, but other chats and tasks can find it
-
-**The list of tasks**: in a task, Claude can list the user's other tasks, runs of scheduled tasks included, and read what the user and Claude wrote in them. Projects don't keep tasks apart here. Claude can't list or read archived sessions or Chat conversations this way. With [Unified Claude](https://claude.com/docs/third-party/claude-desktop/unified-claude.md), conversations that start from the home screen are usually tasks.
-
-To turn off both ways for everyone, add these tool names to [`disabledBuiltinTools`](https://claude.com/docs/third-party/claude-desktop/configuration#disabledbuiltintools) in the [configuration source that applies on the device](https://claude.com/docs/third-party/claude-desktop/configuration-format.md#which-configuration-source-applies-on-a-device).
+To turn off the search and the list of tasks for everyone, add these tool names to [`disabledBuiltinTools`](https://claude.com/docs/third-party/claude-desktop/configuration#disabledbuiltintools) in the [configuration source that applies on the device](https://claude.com/docs/third-party/claude-desktop/configuration-format.md#which-configuration-source-applies-on-a-device):
 
 ```json theme={null}
-["mcp__session_info__list_sessions", "mcp__session_info__read_transcript"]
+[
+  "mcp__session_info__list_sessions",
+  "mcp__session_info__read_transcript"
+]
 ```
 
-* **If your configuration already has either name**: the search is off too
-* **If you use [project chats](#project-chats)**: `mcp__session_info__read_transcript` in the list removes them
+Either name turns off the search, and `mcp__session_info__read_transcript` also removes [project chats](#project-chats). Claude can still open live artifacts, designs, and slide decks that were made in other sessions.
 
-If you don't turn off both ways, users can do so in their own chats and tasks in Claude Desktop 19.56994.0 or later: they turn off **Search and reference chats** under **Settings > Your Claude**. The toggle starts on, except in an organization on the [Enterprise Admin Console](https://claude.com/docs/third-party/claude-desktop/admin-console.md) that is [HIPAA-ready](https://support.claude.com/en/articles/13296973-hipaa-ready-enterprise-plans). In such an organization, the toggle starts off: Claude can't search, but in a task Claude can still list and read the user's other tasks. To stop that as well, list the two tool names above.
+* **To turn off only the search**: list `mcp__session_info__conversation_search` instead of those two names.
+* **To let each user choose**: list none of these names. In Claude Desktop 19.56994.0 or later, a user can go to **Settings > Your Claude** and turn off **Search and reference chats**. That stops both the search and the list of tasks in the user's own chats and tasks.
 
-Claude can still open live artifacts, designs, and slide decks that were made in other sessions.
+The **Search and reference chats** toggle starts on, except in a [HIPAA-ready](https://support.claude.com/en/articles/13296973-hipaa-ready-enterprise-plans) organization on the [Enterprise Admin Console](https://claude.com/docs/third-party/claude-desktop/admin-console.md). A toggle that starts off stops only the search, so in a task Claude can still list and read the user's other tasks. To stop that as well, list both names from the JSON example.
+
+### What the search and the list of tasks reach
+
+With [Unified Claude](https://claude.com/docs/third-party/claude-desktop/unified-claude.md), conversations that start from the home screen are usually tasks. The search and the list of tasks reach different sessions:
+
+| Scope | Search | List of tasks |
+| - | - | - |
+| Where Claude can use it | In a chat or a task | In a task |
+| Finds tasks | Yes | Yes |
+| Finds chats | Yes | No |
+| Finds archived sessions | Yes | No |
+| Finds runs of [scheduled tasks](https://claude.com/docs/third-party/claude-desktop/scheduled-tasks.md) | No | Yes |
+| Keeps [projects](https://claude.com/docs/cowork/guide/projects.md) apart | Yes | No |
+
+In both cases, Claude reads what the user and Claude wrote. These details apply to the search, with which Claude can also list recent chats and tasks and read one:
+
+* **Projects**: in a project, Claude finds only that project's chats and tasks. Outside a project, Claude finds only those that are in no project.
+* **Attachments and tools**: Claude also reads the text of attachments, and the names of the tools that Claude used with the paths of their files. Claude doesn't get the tools' results.
+* **Scheduled runs, [project chats](#project-chats), and their threads**: Claude can't search from these sessions, and the search doesn't find them.
+* **Tasks [without memory](#memory-controls-for-users)**: Claude can't search from such a task, but other chats and tasks can find it.
 
 ### Project chats
 

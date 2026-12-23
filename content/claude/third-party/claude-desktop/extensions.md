@@ -163,7 +163,7 @@ Neither a user nor an administrator can approve a blocked skill. Turning scannin
 
 > [accordion] Which model runs a scan
 >
-> How well a scan detects a malicious skill depends on the model that runs it. From your [model list](https://claude.com/docs/third-party/claude-desktop/models.md#model-list-and-default-model), Claude Desktop prefers Opus, then Sonnet, then Haiku, then another model. A skill with a text file over 100 KB, or over 400 KB of text in total, is scanned by Claude Opus 5.5, or by Claude Sonnet 5.5 if your list doesn't have Claude Opus 5.5. In Claude Desktop 19.56994.0 or later, a skill of that size is scanned by the first of these in your list: Claude Opus 5.6, Claude Opus 5.5, Claude Sonnet 5.6, Claude Sonnet 5.5.
+> How well a scan detects a malicious skill depends on the model that runs it. From your [model list](https://claude.com/docs/third-party/claude-desktop/models.md#model-list-and-default-model), Claude Desktop prefers Opus, then Sonnet, then Haiku, then another model. A skill with a text file over 100 KB, or over 400 KB of text in total, is scanned by one of the [models that allow larger skills](#models-that-allow-larger-skills).
 >
 > If your model IDs don't contain "opus", "sonnet", or "haiku", set `anthropicFamilyTier` to one of those values on the `inferenceModels` entry that should run scans. `anthropicFamilyTier` also makes that model [stand in for its tier](https://claude.com/docs/third-party/claude-desktop/configuration.md#inferencemodels) in tasks and Code sessions.
 
@@ -177,7 +177,7 @@ A scan record identifies the user and includes the skill's name, the result, and
 
 While skill scanning is on, Claude Desktop doesn't save a skill that contains any of these:
 
-* More than 1 MB of text, if your model list has Claude Opus 5.5 or Claude Sonnet 5.5 under a [recognized ID](#models-that-allow-larger-skills). In Claude Desktop 19.56994.0 or later, Claude Opus 5.6 and Claude Sonnet 5.6 count too
+* More than 1 MB of text, if your model list has a [model that allows larger skills](#models-that-allow-larger-skills) under a recognized ID
 * A text file over 100 KB, or more than 400 KB of text, with any other model list
 * A file that isn't UTF-8 text, such as a Word, Excel, or PowerPoint file
 * A compiled program or an archive, such as an `.exe`, `.jar`, or `.tar` file
@@ -187,7 +187,9 @@ The limits don't apply to [files that a scan skips](#what-skill-scanning-doesn%E
 
 > [accordion] Models that allow larger skills
 >
-> The 1 MB limit needs a model ID that providers use, such as `claude-opus-5-5` or `us.anthropic.claude-sonnet-5-5`. For another ID that routes to either model, such as a gateway alias or an Amazon Bedrock application inference profile ARN, set `behavesAs` to `claude-opus-5-5` or `claude-sonnet-5-5` on the `inferenceModels` entry for that ID. In Claude Desktop 19.56994.0 or later, `claude-opus-5-6` and `claude-sonnet-5-6` work in the same way. `behavesAs` also changes [how sessions on that ID behave](https://claude.com/docs/third-party/claude-desktop/models.md#map-an-unrecognized-model-id-to-a-claude-model). `anthropicFamilyTier` doesn't change the size limits.
+> Claude Desktop prefers these models for a larger skill, in this order: Claude Opus 5.6, Claude Opus 5.5, Claude Sonnet 5.6, and Claude Sonnet 5.5. Before Claude Desktop 19.56994.0, only Claude Opus 5.5 and Claude Sonnet 5.5 allow larger skills.
+>
+> The 1 MB limit needs a model ID that providers use, such as `claude-opus-5-5` or `us.anthropic.claude-sonnet-5-5`. For another ID that routes to one of these models, such as a gateway alias or an Amazon Bedrock application inference profile ARN, set `behavesAs` on the `inferenceModels` entry for that ID. Use the matching value: `claude-opus-5-6`, `claude-opus-5-5`, `claude-sonnet-5-6`, or `claude-sonnet-5-5`. `behavesAs` also changes [how sessions on that ID behave](https://claude.com/docs/third-party/claude-desktop/models.md#map-an-unrecognized-model-id-to-a-claude-model). `anthropicFamilyTier` doesn't change the size limits.
 >
 > To check which limits apply on a device that has scanning on, go to **Help > Troubleshooting > Generate Diagnostic Report**, click **Export to file**, and open `skills.txt` in the saved `.zip` file. The line that starts with `Scan size limits in force:` gives both limits in bytes.
 

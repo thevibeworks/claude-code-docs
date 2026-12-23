@@ -1,8 +1,12 @@
 # Compare cloud providers
 
-Claude Desktop on 3P works with Amazon Bedrock, Google Cloud, and Microsoft Foundry. The biggest difference is who processes conversation data. AWS and Google Cloud do this on their own platforms. On Microsoft Foundry, Anthropic does.
-
 This guide is for admins of organizations on Claude Enterprise plans.
+
+Claude Desktop on 3P works with Amazon Bedrock, Google Cloud's Agent Platform, and Microsoft Foundry. The biggest difference is who processes conversation data. On Amazon Bedrock and Agent Platform, the cloud provider does. On Microsoft Foundry, Anthropic does.
+
+Claude Desktop on 3P also works with **[Claude Platform on AWS](https://claude.com/docs/third-party/claude-desktop/claude-platform-on-aws)** and **[Claude Models on Google Cloud (Anthropic managed)](https://claude.com/docs/third-party/claude-desktop/google-cloud-anthropic-managed)**, which the table below doesn't cover. On these two providers, your users' conversations are sent to Anthropic and governed by Anthropic's **[Commercial Terms of Service](https://www.anthropic.com/legal/commercial-terms)**.
+
+**Important:** Anthropic's BAA doesn't cover Claude Desktop on Claude Platform on AWS or Claude Models on Google Cloud (Anthropic managed), even with HIPAA readiness enabled. Keep PHI out of sessions that use these providers.
 
 This article is part of **[Move from Claude Enterprise to Claude Desktop on a cloud provider](https://support.claude.com/en/articles/18426225)**, which defines the terms wave, overlap period, and cutoff date.
 

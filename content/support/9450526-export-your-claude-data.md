@@ -24,6 +24,8 @@ Please note:
 
 - The download link will expire 24 hours after it's created, and it may work only once, so download the file right away.
 
+- If only a small file called `manifest.json` downloads, open it to find the links to your data. While you're signed in to the same account, open one link at a time and let each file finish downloading.
+
 - Some newer chats may be in a separate ZIP file. Unzip each file into its own folder, because files with the same name may overwrite each other. In these chats, long tool results may be shortened and some details left out.
 
 - The export we email when a personal account closes may be missing some newer chats or their messages, so export your data before it closes.

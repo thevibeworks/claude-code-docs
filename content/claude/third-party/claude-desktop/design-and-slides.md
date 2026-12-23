@@ -51,12 +51,17 @@ Design and Slides work in [Unified Claude](https://claude.com/docs/third-party/c
 
 On the home screen, users can start a design or a deck by typing `/design` or `/slides` in the message box, followed by what they want to make. Claude's design and deck tools aren't available in Code sessions.
 
-In Claude Desktop 19.56994.0 or later, Claude can also create and change designs and decks in runs of [scheduled tasks](https://claude.com/docs/third-party/claude-desktop/scheduled-tasks.md). From the same release, Claude asks the user less often before it creates a design or a deck, or saves changes to one. In scheduled runs, it mostly doesn't ask.
+In Claude Desktop 19.56994.0 or later, Claude can also create and change designs and decks in runs of [scheduled tasks](https://claude.com/docs/third-party/claude-desktop/scheduled-tasks.md). In those versions, **Manual** mode has these approvals:
+
+* **In a task**: Claude asks before it creates a design or a deck, and before the task first saves each one. Claude can make later saves without asking.
+* **In a chat or a scheduled run**: Claude can create and save designs and decks without asking.
+* **In all of these sessions**: Claude still asks before some changes, such as uploading an image or a font, or adding a file directly from one of the user's folders.
 
 These restrictions apply to Design and Slides in Claude Desktop on 3P:
 
 * **Sharing with other users**: not available.
-* **Comments**: users can comment on designs and decks. They can also send a comment to Claude, with **Send to Claude** or `@claude`. The comment goes to the chat or task that the design or deck was last open beside, or else to the one that made it. If neither is available, a comment sent from the design's or deck's own page starts a new task, unless the Claude tab is off. In Claude Desktop 19.56994.0 or later, when Claude reads the comments on a design or a deck, Claude also sees the comments that the user didn't send to Claude. Before that release, Claude sees only the comment threads sent to Claude. Claude can reply to the threads that it sees and mark them as resolved without asking the user.
+* **Comments**: users can comment on designs and decks. They can also send a comment to Claude, with **Send to Claude** or `@claude`. The comment goes to the chat or task that the design or deck was last open beside, or else to the one that made it. If neither is available, a comment sent from the design's or deck's own page starts a new task, unless the Claude tab is off.
+* **Comments that Claude sees**: in Claude Desktop 19.56994.0 or later, when Claude reads the comments on a design or a deck, Claude also sees the comments that the user didn't send to Claude. Before that release, Claude sees only the comment threads sent to Claude. Claude can reply to the threads that it sees and mark them as resolved without asking the user.
 * **Export**: designs export to HTML, PDF, and PNG, and **Entire project (.zip)** exports a design's pages, files, and uploads. Decks export to PowerPoint, PDF, and HTML. In Claude Desktop 6.28899.2 or later, users can also export a slide as PNG. Users can't export a design to PowerPoint, or send designs and decks to Google Slides, other tools, or Claude Code.
 * **Connectors**: designs and decks can't use connectors.
 * **Web content**: designs and decks don't load images, fonts, or scripts from the web in Claude Desktop. Their exported HTML files can, when someone opens them in a browser. In Claude Desktop 18.57950.0 or later, links in designs and decks open in the user's web browser.

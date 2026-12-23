@@ -23,7 +23,7 @@ A patch release, where only the third number changes, has no migration. You can 
 You need the following on the machine where you run the upgrade:
 
 * **The new release’s archive:** Each release comes as a `.tar.gz` file.
-* **`age`:** The backup commands use the [`age` encryption tool](https://age-encryption.org).
+* **`age`:** The backup commands use the [`age` encryption tool](https://age-encryption.org). Use version 1.4.0 or later.
 * **`pg_dump`, if you deploy on Kubernetes:** Use the same major version as your database server (16 or later), or a restore can fail. Check that it can connect to your database. The default install keeps the password in the `cma-server-db` Secret.
 
 ## Prepare the new release

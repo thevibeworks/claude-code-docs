@@ -26,6 +26,8 @@ On a Pro, Max, or Ultra plan, add the plugins at [claude.ai/science](https://cla
 
 On Team and Enterprise plans, an Owner turns on Claude Science in Claude first, in [**Organization settings > Claude Science**](https://claude.ai/admin-settings/claude-science). If an Owner hasn't already installed the plugins for you, add them at [claude.ai/science](https://claude.ai/science).
 
+If your organization hasn't set up Claude Science and allows requests for it, select **Request access** at [claude.ai/science](https://claude.ai/science) to ask an Owner. On a Team plan, Claude may also offer **Request access** in a chat on your computer. Owners find your request on the [**Requests** tab](https://claude.ai/admin-settings/notifications?tab=requests) in **Organization settings**, under **Notifications** or **Home**.
+
 **1. Open setup**
 
 * **From claude.ai/science**: go to [claude.ai/science](https://claude.ai/science) and turn on Claude Science.

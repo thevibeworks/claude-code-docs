@@ -44,6 +44,14 @@ You can migrate from a Team plan to a sales-assisted Enterprise plan through the
 
 - **Expect a brief disruption at cutover:** Your users won’t be able to access Claude while provisioning is in progress. After the migration is complete, all users, including admins and standard users, should log out and log back in to refresh their session and clear any cached legacy settings.
 
+## Upgrade through AWS Marketplace
+
+The public Claude Enterprise listing on AWS Marketplace doesn't upgrade an existing Team organization. To upgrade through AWS, **[contact sales](https://claude.com/contact-sales)** and ask for a private offer. Not every organization qualifies.
+
+With a private offer, your organization keeps its conversations, projects, members, and permissions. You'll need to turn some settings back on, such as skills.
+
+**Important:** After you accept the private offer, don't click "Set up product" or "Set up your account" in AWS Marketplace. Either one creates a new organization without your Team plan data.
+
 ## After you migrate
 
 After your self-serve or sales-assisted migration is complete, we recommend reviewing the following settings.

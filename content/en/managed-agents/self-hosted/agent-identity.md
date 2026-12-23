@@ -357,10 +357,11 @@ To install the egress gateway, follow these steps:
 
   <Step title="Create the certificate authority and the gateway key">
     ```bash
-    (umask 077 && openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:P-256 -nodes -days 825 \
+    (umask 077 && openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:P-384 -pkeyopt ec_param_enc:named_curve -nodes -days 825 \
       -subj "/CN=cma-server egress gateway" \
       -addext "basicConstraints=critical,CA:TRUE,pathlen:0" \
       -addext "keyUsage=critical,keyCertSign,cRLSign" \
+      -addext "subjectKeyIdentifier=hash" \
       -keyout egress-ca.key -out egress-ca.crt)
     kubectl -n cma create secret tls cma-egress-ca --cert=egress-ca.crt --key=egress-ca.key
     kubectl -n cma-server create configmap cma-egress-ca --from-file=ca.crt=egress-ca.crt

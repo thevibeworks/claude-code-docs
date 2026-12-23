@@ -69,7 +69,7 @@ The settings under **Templates** and the Legal plugin setting don't control acce
 
 ## Manage certified queries and live sharing
 
-Certified queries and live sharing are in **Organization settings > Artifacts > Data**. Both are on by default on Team plans. On Enterprise plans, live sharing is off by default, and certified queries turn on by default for most organizations on January 6, 2027, unless an owner has already saved a setting. For organizations with customer-managed encryption keys (CMEK) or zero data retention (ZDR), certified queries stay off until an owner turns them on. Certified queries and live sharing aren't available to organizations with a hybrid deployment.
+Certified queries and live sharing are in **Organization settings > Artifacts > Data**. Both are on by default on Team plans. On Enterprise plans, live sharing is off by default, and certified queries turn on by default for most organizations on January 6, 2027, unless an owner has already saved a setting. For organizations with customer-managed encryption keys (CMEK) or organization-wide zero data retention (ZDR), certified queries stay off until an owner turns them on. Certified queries and live sharing aren't available to organizations with a hybrid deployment.
 
 | **Setting**           | **What it controls**                                                                                                                              |
 | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |

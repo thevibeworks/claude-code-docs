@@ -68,7 +68,7 @@ With Resumable Messages enabled, every response has `stop_details`. When it has 
 * **A value such as `end_turn`:** The turn ends. Follow [Handle the last response](https://platform.claude.com/docs/en/build-with-claude/resumption#handle-the-last-response).
 * **`tool_use`:** Add this response’s `content` to the turn’s `assistant` message. Then, follow [Client tools](https://platform.claude.com/docs/en/build-with-claude/resumption-special-cases#client-tools), because earlier responses can have tool calls too.
 * **`refusal`:** Don’t run the response’s tool calls. Follow [Refusals and fallback with Resumable Messages](https://platform.claude.com/docs/en/build-with-claude/resumption-refusals).
-* **`schema_enforcement_failed`:** Discard the response, and don’t run its tool calls. See [Handling output that never matches a schema](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/output-that-never-matches).
+* **`schema_enforcement_failed`:** In this rare case, discard the response, and don’t run its tool calls. See [Troubleshooting structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting#schema-enforcement-failed).
 * **`model_context_window_exceeded`:** See [The response has no token](https://platform.claude.com/docs/en/build-with-claude/resumption-troubleshooting#the-response-has-no-token).
 * **`max_tokens`, `server_timeout`, or `pause_turn`:** `stop_details.resumption` has another type, such as `unavailable`. See [Stops with no token](https://platform.claude.com/docs/en/build-with-claude/resumption-requests#stops-with-no-token) and [The response has no token](https://platform.claude.com/docs/en/build-with-claude/resumption-troubleshooting#the-response-has-no-token).
 

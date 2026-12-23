@@ -204,7 +204,11 @@ A skill can tell Claude to read reference files from its plugin's install folder
 
 Claude's Write and Edit tools are still refused in these folders. For shell commands, see [Network and file limits](#network-and-file-limits).
 
-For a plugin that a Claude Code managed-settings file turns on, these reads require Claude Desktop 4.23118.0 or later. For a plugin that a macOS configuration profile for Claude Code or an `HKLM` registry policy turns on, they require Claude Desktop 5.1231.0 or later. Where `disableSideloadFlags` is `true`, for a plugin that a user installs from a marketplace, they require Claude Desktop 7.37095.0 or later.
+For some plugins, these reads require a minimum version of Claude Desktop:
+
+* **Turned on by a Claude Code managed-settings file**: 4.23118.0
+* **Turned on by a macOS configuration profile for Claude Code or an `HKLM` registry policy**: 5.1231.0
+* **Installed by a user from a marketplace, where `disableSideloadFlags` is `true`**: 7.37095.0
 
 Keep plugin folders out of `allowedWorkspaceFolders`, which is for the folders that Claude works in. A plugin's folder holds hooks and commands that Claude Code runs.
 

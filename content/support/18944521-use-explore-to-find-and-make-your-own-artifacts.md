@@ -2,7 +2,7 @@
 
 This article explains how to use Explore to get ideas from artifacts that people made with Claude, make your own versions of them, and share your work with others in your organization.
 
-Explore is in beta on the web and Claude Desktop. It isn't available in Claude Mobile or for HIPAA-ready organizations. In some regions, it's limited or unavailable. On the web, anyone can browse the Everyone collection, with or without signing in. On Team and Enterprise plans, you can also browse your organization's artifacts if Explore is turned on.
+Explore is in beta on the web, Claude Desktop, and the latest versions of Claude for iOS and Android, where it's in the Artifacts tab. It isn't available for HIPAA-ready organizations. In some regions, it's limited or unavailable. On the web, anyone can browse the Everyone collection, with or without signing in. On Team and Enterprise plans, you can also browse your organization's artifacts if Explore is turned on.
 
 ---
 

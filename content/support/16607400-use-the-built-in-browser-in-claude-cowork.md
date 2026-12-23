@@ -64,6 +64,10 @@ When a site has a CAPTCHA or another check that you're human, Claude can ask you
 
 "Let Claude try" isn't available in every task or on some sites, and there's a daily limit. On Team and Enterprise plans, it's off unless an owner turns it on. You're responsible for following each site's terms, including any limits on automated access.
 
+## Upload files to a site
+
+On Mac, Claude can upload a file to a website, including files you attach, files Claude makes, and files in folders you've connected. Uploads are rolling out gradually on Pro, Max, and Ultra plans. Claude asks before each upload and shows the site and file name. An uploaded file goes to the website, and that site's terms apply.
+
 ## Built-in browser or Claude in Chrome
 
 Cowork can use the web in two ways:

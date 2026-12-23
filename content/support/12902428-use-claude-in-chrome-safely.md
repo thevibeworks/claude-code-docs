@@ -84,7 +84,7 @@ For your safety, Claude cannot access sensitive, high-risk sites such as:
 
 - Known pirated content sites
 
-Claude asks for permission before accessing financial sites.
+Don't rely on Claude to ask before it opens other sensitive sites. To review every action, switch to "Manually approve."
 
 It’s unlikely that we’ve captured all sites in these categories, so please report any omissions to <usersafety@anthropic.com>.
 

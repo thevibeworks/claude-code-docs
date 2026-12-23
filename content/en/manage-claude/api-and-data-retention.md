@@ -107,27 +107,15 @@ Protected health information (PHI) includes any individually identifiable health
 
 When using [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) or tools with `strict: true`, the API compiles JSON schemas into grammars that are cached separately from message content. These cached schemas do not receive the same PHI protections as prompts and responses. **Do not include PHI in JSON schema definitions.** This restriction applies to schema property names, `enum` values, `const` values, and `pattern` regular expressions. Patient-specific information should appear only in message content, where it is protected under HIPAA safeguards.
 
-### HIPAA error handling
-
-Your signed BAA is the official source of truth for which features are covered. The API also enforces these restrictions automatically. When a HIPAA-enabled organization sends a request that includes a non-eligible feature, the API returns a `400` error to prevent accidental use of features not covered by your BAA:
-
-```json
-{
-  "type": "error",
-  "error": {
-    "type": "invalid_request_error",
-    "message": "The requested features are not available for HIPAA-regulated organizations without Zero Data Retention: code_execution."
-  }
-}
-```
-
-The error message lists the non-eligible features detected in the request; remove them and retry. The phrase “without Zero Data Retention” is the API’s own wording and does not change the resolution. Client-side tools whose Details column in the [feature eligibility table](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#feature-eligibility) says they are not blocked are accepted but remain outside HIPAA readiness.
-
 ### Getting started with HIPAA readiness
 
 There are two ways to set up HIPAA-ready API access. Eligible organizations can enable it directly in the Claude Console with Anthropic’s standard BAA; organizations that require a negotiated BAA should work with their account team.
 
 An organization can’t turn on HIPAA readiness either way if Anthropic has a [record that it doesn’t process PHI](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/setup-console#phi). Anthropic adds the record when your company makes that confirmation to get EFS for the organization.
+
+<Warning>
+  HIPAA readiness is enforced at the organization level. If you need both HIPAA-ready and general-purpose API access, use separate organizations for each.
+</Warning>
 
 #### Enable in the Console (standard BAA)
 
@@ -149,7 +137,7 @@ For more requirements on cloud platforms, see [HIPAA readiness on Claude Models 
   </Step>
 
   <Step title="Wait for HIPAA readiness to apply">
-    HIPAA readiness controls can take up to an hour to apply after you accept the agreement. The API automatically enforces feature restrictions, returning an error for requests that use non-eligible features. See [HIPAA error handling](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#hipaa-error-handling) for the error and the client-side tool exception.
+    HIPAA readiness controls can take up to an hour to apply after you accept the agreement.
   </Step>
 </Steps>
 
@@ -167,11 +155,30 @@ If your organization requires a negotiated or custom BAA, contact the [Anthropic
 
 #### Build with eligible features
 
-Whichever path you use, confirm which features are supported in the [feature eligibility table](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#feature-eligibility) and review the [PHI handling guidelines](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#phi-handling-guidelines) for features that restrict where PHI can appear. For detailed configuration and compliance requirements, refer to the [HIPAA Implementation Guide](https://trust.anthropic.com/resources).
+Your signed BAA is the official source of truth for which features are covered. Whichever path you use, check your BAA and these sources before you send PHI through a feature:
 
-<Warning>
-  HIPAA readiness is enforced at the organization level. If you need both HIPAA-ready and general-purpose API access, use separate organizations for each.
-</Warning>
+* The [HIPAA Implementation Guide](https://trust.anthropic.com/resources), which shows what features are covered and gives detailed configuration and compliance requirements
+* The [feature eligibility table](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#feature-eligibility), which shows whether each feature in it is eligible for HIPAA readiness
+
+Also, review the [PHI handling guidelines](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#phi-handling-guidelines) for features that restrict where PHI can appear.
+
+### HIPAA error handling
+
+For a HIPAA-enabled organization, a `400` error with a message like the following means the request includes features that aren’t eligible under HIPAA readiness:
+
+```json wrap
+{
+  "type": "error",
+  "error": {
+    "type": "invalid_request_error",
+    "message": "The requested features are not available for HIPAA-configured organizations: code_execution."
+  }
+}
+```
+
+The message names the features that the API refused. Remove them from the request and retry. If a workload that doesn’t require HIPAA readiness needs those features, use a separate organization for it.
+
+A request that succeeds isn’t proof of coverage, so don’t rely on this error to catch features that aren’t covered. To check what your BAA covers before you send PHI, see [Build with eligible features](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#build-with-eligible-features).
 
 ## Model-specific data retention requirements
 
@@ -269,9 +276,9 @@ Each eligibility column uses three values:
 
 * **Yes (qualified):** Your prompts and Claude’s outputs are not stored, but a bounded technical artifact (named in the Details column) is retained briefly for the feature to function. See [How Anthropic approaches data retention](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#how-anthropic-approaches-data-retention) for the commitments that govern these features.
 
-* **No:** The feature is not eligible. These rules apply unless the Details column says otherwise:
+* **No:** The feature is not eligible. If your organization has HIPAA readiness enabled, don’t send PHI through a feature marked “No” for HIPAA. The following rules apply unless the Details column says otherwise:
 
-  * Under HIPAA readiness, the API blocks requests that include the feature and returns a `400` error.
+  * Under HIPAA readiness, don’t rely on the API to block the feature. If a request returns a `400` error, see [HIPAA error handling](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#hipaa-error-handling).
   * Under Legacy ZDR and EFS ZDR, don’t rely on the API to block the feature. Any data that the feature handles falls outside your arrangement and follows the feature’s documented retention policy.
 
 For EFS ZDR, the tables cover `api.anthropic.com` only. Under EFS ZDR, “not stored” means not stored by Anthropic: [Sealed Safety Data](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/customer-owned-storage#what-is-stored) goes to your own storage. EFS ZDR applies once your setup takes effect. See [How long changes take](https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/faq#how-long-changes-take).
@@ -374,11 +381,11 @@ Even with ZDR or HIPAA arrangements in place, Anthropic may retain data where re
   </Accordion>
 
   <Accordion title="What happens if I use a non-eligible feature under HIPAA?">
-    The API returns a `400` error with an `invalid_request_error` type, except for the client-side tools whose Details column in the [feature eligibility table](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#feature-eligibility) says they are not blocked (those are accepted but remain outside HIPAA readiness). The error message identifies which features are not available. Remove those features from your request and retry. See [HIPAA error handling](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#hipaa-error-handling).
+    The feature remains outside HIPAA readiness, even if the request succeeds, so don’t send PHI through it. If the request returns a `400` error, see [HIPAA error handling](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#hipaa-error-handling).
   </Accordion>
 
   <Accordion title="Can I use the same organization for HIPAA and non-HIPAA workloads?">
-    No. HIPAA readiness is enforced at the organization level and automatically blocks non-eligible features (client-side tools noted in the table’s Details column are the exception: they are not blocked, but they are still outside HIPAA readiness). Use a separate organization for workloads that do not require HIPAA readiness.
+    No. HIPAA readiness is enforced at the organization level, so your non-HIPAA workloads might get the `400` error that [HIPAA error handling](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#hipaa-error-handling) describes. Use a separate organization for workloads that do not require HIPAA readiness.
   </Accordion>
 
   <Accordion title="How do I request HIPAA-ready API access?">

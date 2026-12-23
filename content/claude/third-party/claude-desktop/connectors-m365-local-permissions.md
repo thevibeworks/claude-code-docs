@@ -128,7 +128,7 @@ An `allow` that you set earlier takes effect when a device updates. To keep the 
 
 ### Let Auto mode decide on sends and calendar changes
 
-You can leave the eleven tools that otherwise ask at each call to Auto mode's safety classifier, by setting them to `allow`. What an `allow` does depends on where Claude calls the tool:
+By default, Claude asks the user before each call to a [send tool](#approvals-for-send-tools), `outlook_delete_event`, `outlook_respond_to_event`, or `outlook_set_vacation`. To let Auto mode's safety classifier decide instead, set those tools to `allow`. What an `allow` does depends on where Claude calls the tool:
 
 * **A task in Auto mode**: the classifier checks each of Claude's calls. A call that passes runs without a prompt, so Claude can send an email that nobody has read. A call that doesn't pass is refused. After the classifier refuses several calls in a row, Claude asks the user.
 * **A task in Manual or Accept edits, and every [Chat](https://claude.com/docs/third-party/claude-desktop/chat.md) conversation**: Claude calls the tool with no prompt and no check by the classifier. This applies to every user who gets the entry.

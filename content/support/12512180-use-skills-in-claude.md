@@ -82,7 +82,7 @@ To share a skill:
 
 4. Choose who to share with:
 
-  - **Specific people:** Enter names or emails to share directly. Sharing creates a link that opens the item for anyone it's shared with. The skill appears in each recipient's skills list, grayed out until they enable it, and shows your name as the owner.
+  - **Specific people:** Enter names or emails to share directly. Sharing creates a link that opens the item for anyone it's shared with. The skill appears in each recipient's skills list and shows your name as the owner. It's grayed out until they enable it, unless it arrives already turned on (Enterprise plans only).
 
   - **A group (Enterprise plans only):** Share with a group your organization has already set up. The skill appears in every group member's skills list, grayed out until they enable it. Requires the **Share with groups** toggle.
 
@@ -118,7 +118,7 @@ On Team and Enterprise plans, **[your skills list](https://claude.ai/customize/s
 
 - **Personal skills:** Skills you've created or uploaded yourself.
 
-- **Shared with you:** Skills colleagues have shared with you directly. These stay off until you turn them on.
+- **Shared with you:** Skills colleagues have shared with you. These stay off until you turn them on, but on Enterprise plans, some arrive already turned on.
 
 - **Organization skills:** Skills published to your organization and skills your owner has provisioned. You install these from the directory rather than enabling them from the list.
 
@@ -129,6 +129,8 @@ On Team and Enterprise plans, **[your skills list](https://claude.ai/customize/s
 2. Toggle it on.
 
 You can toggle the skill off again at any time, or delete it from your list entirely if you don't want it.
+
+On Enterprise plans, a skill that a colleague shares directly with you can arrive already turned on if it passes our automated checks. You'll see a notice, where you can click "Turn off" or "View." If the skill changes later, it may turn off until you review it and turn it back on.
 
 ### Install a skill from your organization's directory
 

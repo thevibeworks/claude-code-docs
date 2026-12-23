@@ -41,6 +41,8 @@ You can also ask for an interactive page with viewers for your results, such as 
 
 ## Edit a LaTeX document
 
+On Pro, Max, and most Team plans, a `.tex` file that Claude sends in a chat opens directly in an editor. On Enterprise plans, or if your file opens with an **Edit** button, follow these steps.
+
 Open a `.tex` file that Claude sent you to see its **Source**, and its **PDF** if Claude compiled one. For a file made in the cloud, select **Make PDF** if there's no PDF, or **Recompile** if the PDF is out of date.
 
 To change the document, select **Edit**, make your changes, then select **Done**. Claude saves the file and compiles a new PDF. If Claude made the file on [your own compute](https://claude.com/docs/claude-science-in-claude/your-own-compute.md), **Done** saves your changes without compiling them, so ask Claude for a new PDF.

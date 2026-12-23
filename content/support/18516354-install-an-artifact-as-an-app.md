@@ -36,7 +36,7 @@ To install an artifact as an app:
 
 4. Select "Install" to confirm.
 
-You can also find **Install as app** under **Share**. Artifacts can also build their own install button, if asked to do so. Claude asks you to confirm installation no matter which path you take.
+Artifacts can also build their own install button, if asked to do so. Claude asks you to confirm installation no matter which path you take.
 
 If you don't see "Install as app," update Claude Desktop. On macOS, go to **Claude > Check for Updates**. On Windows, go to **Help > Check for Updates** under the menu button (☰). On Team and Enterprise plans, ask an owner if it's turned on. Some kinds of artifacts can't be installed. See **Current limitations** below.
 

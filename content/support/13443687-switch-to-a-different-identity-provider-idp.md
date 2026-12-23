@@ -26,7 +26,7 @@ This guide walks you through the process of migrating your Claude or Console org
 
   1. For more information about SCIM, see **[Setting up JIT or SCIM provisioning](https://support.claude.com/en/articles/13133195-setting-up-jit-or-scim-provisioning)**.
 
-2. **Switch provisioning mode to "Invite only"** (if applicable): Wait approximately one hour after disabling SCIM pushes, then navigate to the "Organization and access" page on **all** connected Claude organizations (claude.ai/admin-settings/organization) and the "Security" page on **all** connected Console organizations (platform.claude.com/settings/security). Under **Global SSO Configuration**, set the provisioning mode to "Invite only."
+2. **Switch provisioning mode to "Invite only"** (if applicable): Wait approximately one hour after disabling SCIM pushes, then navigate to the "Organization and access" page on **all** connected Claude organizations (claude.ai/admin-settings/organization) and the "Security" page on **all** connected Console organizations (platform.claude.com/settings/security). Under **User provisioning**, set the provisioning mode to "Invite only."
 
   1. This stops SCIM from automatically managing users—users remain in the organization but are no longer subject to SCIM events.
 

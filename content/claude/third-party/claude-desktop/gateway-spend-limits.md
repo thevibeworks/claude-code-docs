@@ -14,7 +14,7 @@ agent:
 
 > Show Claude Desktop users your own message when your LLM gateway blocks them at a budget or spend limit, and warn them before they reach it
 
-If your [LLM gateway](https://claude.com/docs/third-party/claude-desktop/gateway.md) enforces a budget or spend limit, you can have Claude Desktop show your own message when a user reaches it, and warn users before that.
+If your [LLM gateway](https://claude.com/docs/third-party/claude-desktop/gateway.md) enforces a budget or spend limit, you can have Claude Desktop show your own message when a user reaches it. Before that, you can [show users their limits](#show-users-their-limits) or [warn them in your own words](#warn-users-before-the-spend-limit).
 
 ## Block requests at a spend limit
 
@@ -60,15 +60,17 @@ With these status codes, users can see a general error or a card about a differe
 
 ## Show users their limits
 
-Users can see their own limits under **Settings > Usage**: the share used, the reset time, and the spend. From 75%, and again from 95%, they see a notice above the message box about the limit that they're closest to. A [Claude apps gateway](https://code.claude.com/docs/en/claude-apps-gateway) that sets a spend limit already sends what this needs. To show limits from another gateway, answer one request.
+Users can see their own limits under **Settings > Usage**: the share used, the reset time, and the spend. From 75%, and again from 95%, they see a notice above the message box about the limit that they're closest to.
 
-Claude Desktop sends `GET /api/oauth/usage` under your gateway's base URL, with the user's credential as `Authorization: Bearer`. For a base URL of `https://llm-gateway.example.corp/claude`, the address is `https://llm-gateway.example.corp/claude/api/oauth/usage`. Whether it asks depends on how the user authenticates:
+A [Claude apps gateway](https://code.claude.com/docs/en/claude-apps-gateway) that sets a spend limit needs no further setup. On another gateway, [answer the usage request](#answer-the-usage-request). Support depends on how users authenticate:
 
-* **Sign-in that your gateway runs itself**: asks. Earlier releases show the limits under **Settings > Usage** too.
-* **[Single sign-on](https://claude.com/docs/third-party/claude-desktop/gateway-sso.md) with your identity provider, or a [credential helper](https://claude.com/docs/third-party/claude-desktop/credential-helper.md)**: asks in Claude Desktop 19.56994.0 or later.
-* **A static API key, or the `x-api-key` auth scheme**: never asks.
+* **[Single sign-on](https://claude.com/docs/third-party/claude-desktop/gateway-sso.md) with your identity provider, or a [credential helper](https://claude.com/docs/third-party/claude-desktop/credential-helper.md)**: requires Claude Desktop 19.56994.0 or later.
+* **Sign-in that your gateway runs itself**: the notice requires Claude Desktop 19.56994.0 or later. Earlier versions show the limits under **Settings > Usage**.
+* **A static API key, or the `x-api-key` auth scheme**: Claude Desktop doesn't request the limits.
 
-The notice, and your configured headers on this request, also need Claude Desktop 19.56994.0 or later.
+### Answer the usage request
+
+Serve `GET /api/oauth/usage` under your gateway's base URL. For a base URL of `https://llm-gateway.example.corp/claude`, the address is `https://llm-gateway.example.corp/claude/api/oauth/usage`. Claude Desktop sends the user's credential as `Authorization: Bearer`. Version 19.56994.0 or later also sends your configured headers.
 
 Answer `200` with that user's limits:
 
@@ -77,9 +79,21 @@ Answer `200` with that user's limits:
   "limits": [
     {"kind": "session", "percent": 42, "resets_at": "2027-01-05T15:00:00Z"},
     {"kind": "weekly_all", "percent": 18, "resets_at": "2027-01-11T00:00:00Z"},
-    {"kind": "spend", "group": "monthly", "percent": 54, "resets_at": "2027-02-01T00:00:00Z", "is_active": true}
+    {
+      "kind": "spend",
+      "group": "monthly",
+      "percent": 54,
+      "resets_at": "2027-02-01T00:00:00Z",
+      "is_active": true
+    }
   ],
-  "extra_usage": {"is_enabled": true, "monthly_limit": 50000, "used_credits": 27140, "utilization": 54, "currency": "USD"}
+  "extra_usage": {
+    "is_enabled": true,
+    "monthly_limit": 50000,
+    "used_credits": 27140,
+    "utilization": 54,
+    "currency": "USD"
+  }
 }
 ```
 
@@ -89,9 +103,14 @@ Answer `200` with that user's limits:
 * **`group`** gives the period of a spend limit: `daily`, `weekly`, or `monthly`. Claude Desktop shows one spend limit, the one with `"is_active": true`.
 * **`extra_usage`** holds the amounts of that spend limit. All five fields are required. `monthly_limit` and `used_credits` are the amounts times 100, whatever the period, so `50000` is \$500.00. `is_enabled` must be `true`, and `currency` is a three-letter code in capitals. If a field is missing or malformed, users don't see the spend limit.
 
-If your gateway doesn't offer this, answer `404`, and users see no limits. Also answer `404` if a credential helper prints one key for several users, because each of them would see the key's limits as their own. Don't forward the request to a model provider, because its answer isn't about the user.
+To show no limits, answer `404`. Also answer `404` if a credential helper prints one key for several users, because each of them would see the key's limits as their own. Don't forward the request to a model provider, because its answer isn't about the user.
 
-Claude Desktop asks when it starts, when a user opens **Settings > Usage** or returns to the app, after Claude's replies, and after a limit resets. After replies, it asks at most once a minute when the user is at 75% or more of a limit, and at most once every five minutes otherwise. While **Settings > Usage** is open in the active window, it also asks every five minutes.
+### When Claude Desktop requests usage
+
+Expect a request when Claude Desktop starts, when the user returns to the app, after a limit resets, and at these times:
+
+* **After Claude's replies**: at most once a minute when the user is at 75% or more of a limit, and at most once every five minutes otherwise
+* **When the user opens Settings > Usage**: right away, then every five minutes while the page is open in the active window
 
 ## Warn users before the spend limit
 

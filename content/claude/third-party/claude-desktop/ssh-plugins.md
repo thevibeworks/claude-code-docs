@@ -93,13 +93,17 @@ Before you deploy a key, check the following:
 * **Your Claude Desktop policy**: in a [device's](https://claude.com/docs/third-party/claude-desktop/ssh-access.md#add-a-key-to-claude-code-managed-settings) or a host's first Claude Code managed settings, also set `parentSettingsBehavior` to `"merge"`, or they replace the [policy that Claude Desktop supplies](https://claude.com/docs/third-party/claude-desktop/ssh-policy.md#managed-configuration-on-the-remote-host). Where managed settings exist already, add the key to them and leave `parentSettingsBehavior` as it is.
 * **Running sessions**: a change to one of these keys on a device, or to `disableSideloadFlags` on a host, applies only to sessions that start after it. To stop the hooks of a session that is already running, [end its engine on the host](https://claude.com/docs/third-party/claude-desktop/ssh-disconnects.md#when-an-idle-engine-ends).
 
+> [!WARNING]
+>
+> If you rely on a key such as `pluginConfigs`, `blockedMarketplaces`, or `disableSideloadFlags` on devices to keep all plugin hooks off SSH hosts, set `allowManagedHooksOnly` or `disableAllHooks` before devices update to Claude Desktop 19.56994.0 or later. In earlier versions, such a key stops Claude Desktop from copying any plugin's hooks. From 19.56994.0, Claude Desktop can copy the hooks that Claude Code runs on the device, even with such a key set.
+
 ### When plugin hooks stay on the device
 
 A plugin runs on the host without its hooks in cases such as these:
 
 * The device gets its configuration from the [Enterprise Admin Console](https://claude.com/docs/third-party/claude-desktop/admin-console.md).
 * The inference provider is the [Claude API](https://claude.com/docs/third-party/claude-desktop/claude-api.md), or Code sessions get [`code` (not `cli`) settings from a Claude apps gateway](https://code.claude.com/docs/en/claude-apps-gateway-config#apply-code-settings-in-the-code-tab).
-* The device's Claude Code managed settings keep Claude Code from running the plugin's hooks on the device, for example with `allowManagedHooksOnly` or a [`strictKnownMarketplaces`](https://code.claude.com/docs/en/settings-reference#strictknownmarketplaces) list that doesn't allow the plugin's marketplace. Before Claude Desktop 19.56994.0, keys such as `pluginConfigs`, `blockedMarketplaces`, and `disableSideloadFlags` also stop Claude Desktop from copying any plugin's hooks to an SSH host. From that release, Claude Desktop copies the hooks of a plugin if Claude Code runs those hooks on the device, even if one of these keys is set. If you rely on one of these keys to keep all plugin hooks off SSH hosts, [set `allowManagedHooksOnly` or `disableAllHooks`](#keep-plugin-hooks-off-a-host) before devices update.
+* The device's Claude Code managed settings keep Claude Code from running the plugin's hooks on the device, for example with `allowManagedHooksOnly` or a [`strictKnownMarketplaces`](https://code.claude.com/docs/en/settings-reference#strictknownmarketplaces) list that doesn't allow the plugin's marketplace.
 * The plugin has a [mod](https://claude.com/docs/third-party/claude-desktop/code-mods.md#claude-code-mods). Claude Desktop leaves out the whole `hooks` directory, so the mod doesn't run on the host either.
 * The plugin declares `userConfig` options or dependencies, or comes from a marketplace that the user added from a folder or file on the device.
 

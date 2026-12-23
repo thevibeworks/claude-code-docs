@@ -20,7 +20,7 @@ For the full response schema, see the [Messages API reference](https://platform.
 | [`refusal`](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons#refusal) | Claude declined to respond. | Read `stop_details` and [retry on a fallback model](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback). |
 | [`model_context_window_exceeded`](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons#model-context-window-exceeded) | The response filled the model’s context window. | Treat the response as truncated. |
 | [`server_timeout`](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons#server-timeout) (beta) | The API ended a request with Resumable Messages enabled at or before its [server timeout](https://platform.claude.com/docs/en/build-with-claude/resumption-requests#server-timeout). | Treat the response as truncated. [Resume the turn](https://platform.claude.com/docs/en/build-with-claude/resumption#resume-a-turn) if `stop_details.resumption` has the type `available`. |
-| [`schema_enforcement_failed`](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons#schema-enforcement-failed) | On [models later than Claude 5.5](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/later-models), the output never matched your schema. | Discard the response, and don’t run its tool calls. |
+| [`schema_enforcement_failed`](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons#schema-enforcement-failed) | In rare cases, the output doesn’t match your schema. | Discard the response, and don’t run its tool calls. |
 
 With Resumable Messages, which are in beta, one turn can span several requests. If a request enables them, follow [Resumable Messages](https://platform.claude.com/docs/en/build-with-claude/resumption) instead of this page’s steps and samples for `max_tokens`, `tool_use`, `pause_turn`, `refusal`, and `model_context_window_exceeded`.
 
@@ -989,7 +989,7 @@ Claude stopped because it reached the [`max_tokens`](https://platform.claude.com
 <Accordion title="Incomplete tool use blocks">
   If Claude’s response is cut off because it hit the `max_tokens` limit, and the truncated response contains an incomplete tool use block, you’ll need to retry the request with a higher `max_tokens` value to get the full tool use.
 
-  Without streaming, on models later than Claude 5.5, the response leaves out a [strict tool call](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use) that is cut off and doesn’t match its schema. `content` can then be empty or hold only thinking. For these requests, retry with a higher limit after any `max_tokens` stop. The following example is for tools that aren’t strict.
+  With [strict tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use), retry with a higher limit after any `max_tokens` stop, because the response can leave out the cut-off call. The following example is for requests without strict tools.
 
   <CodeGroup exclude="shell:cURL, shell:CLI">
     <CodeGroupItem language="cURL">
@@ -2356,9 +2356,7 @@ The API ended the request at or before its [server timeout](https://platform.cla
 
 ### schema\_enforcement\_failed
 
-Claude’s output never matched your schema. On models later than Claude 5.5, a request with [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) or [strict tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use) can return this stop reason as an HTTP 200 response.
-
-`content` can be empty or cut short. Discard the response, and don’t run its tool calls. You’re billed for the response. For the next steps, an example, and the requests that return an error instead, see [Handling output that never matches a schema](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/output-that-never-matches).
+In rare cases, a response with [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) or [strict tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use) might not match your schema. On models later than Claude 5.5, this stop reason can tell you when. Discard the response, and don’t run its tool calls. To learn more, see [Troubleshooting structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting#schema-enforcement-failed).
 
 ## Best practices for handling stop reasons
 
@@ -2519,7 +2517,7 @@ Make it a habit to check the `stop_reason` in your response handling logic:
   ```
 </CodeGroup>
 
-These examples treat any other value as a complete response. On models later than Claude 5.5, add a case for [`schema_enforcement_failed`](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons#schema-enforcement-failed) if you use structured outputs or strict tools.
+These examples treat any other value as a complete response. Add a case for [`schema_enforcement_failed`](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons#schema-enforcement-failed) if you use structured outputs or strict tools.
 
 ### Handle truncated responses gracefully
 
@@ -3076,7 +3074,7 @@ It’s important to distinguish between `stop_reason` values and actual errors:
 
 * Part of the response body
 * Indicate why generation stopped normally
-* Response contains valid content, unless the stop reason is [`schema_enforcement_failed`](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons#schema-enforcement-failed)
+* Response contains a message
 
 ### Errors (failed requests)
 

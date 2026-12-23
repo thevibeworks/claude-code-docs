@@ -133,13 +133,22 @@ On these deployments, Claude Desktop turns off tool search together with Claude 
 
 * Microsoft Foundry
 * A [Claude apps gateway](https://code.claude.com/docs/en/claude-apps-gateway) whose policy has `code` settings
-* Any provider other than **Gateway** that is configured with a custom base URL. In Claude Desktop 19.56994.0 or later, this leaves out a base URL at the provider's own host: Amazon's for Amazon Bedrock and Amazon Bedrock Mantle, and Google's for Google Cloud's Agent Platform. A VPC endpoint and a Private Service Connect name count as the provider's own host. There, tool search is on unless you set [`toolSearchEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#toolsearchenabled) to `false`.
+* Any provider other than **Gateway** that is configured with a custom base URL, unless the URL is [at Amazon's or Google's own host](#tool-search-with-an-amazon-or-google-base-url)
 
 To turn tool search on for these deployments, set [`toolSearchEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#toolsearchenabled) to `true`. Setting the `ENABLE_TOOL_SEARCH` environment variable to `true` doesn't turn it on.
 
 > [!WARNING]
 >
 > On these deployments, setting the key to `true` lifts the experimental-beta suppression for the sessions, so requests also carry Claude Code's other experimental beta headers and fields for that provider. Set it to `true` only if your proxy or provider forwards and accepts what it will receive. When it doesn't, requests can fail with HTTP 400.
+
+### Tool search with an Amazon or Google base URL
+
+Tool search and Claude Code's experimental beta features are on by default when the base URL is at the provider's own host:
+
+* **Amazon Bedrock and Amazon Bedrock Mantle**: Amazon's host, including a VPC endpoint
+* **Google Cloud's Agent Platform**: Google's host, including a Private Service Connect name
+
+To turn off tool search and the beta features, apart from the provider's [Auto mode review](https://claude.com/docs/third-party/claude-desktop/gateway-auto-mode.md), set [`toolSearchEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#toolsearchenabled) to `false`. Before Claude Desktop 19.56994.0, both are [off by default](#deployments-with-tool-search-off-by-default) with these URLs.
 
 ### Tool search on providers with no custom base URL
 

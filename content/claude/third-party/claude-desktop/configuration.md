@@ -4719,7 +4719,7 @@ Before Claude Desktop 19.28495.0, use the earlier names of these six keys. Later
 | `workspaceVmEdrVendorId` | `coworkEDRIntegrationVendor` |
 
 * **Devices on an earlier version**: update every device before you change to a newer name. An earlier version leaves the setting unset, and [can turn off other settings too](https://claude.com/docs/third-party/claude-desktop/mdm.md#keys-that-an-earlier-version-does-not-recognize).
-* **Both names in one source**: Claude Desktop uses the newer name's value, unless that value is blank.
+* **Both names in one source**: Claude Desktop uses the newer name's value, unless that value is blank. A macOS or Windows export from the [in-app configuration window](https://claude.com/docs/third-party/claude-desktop/in-app-configuration.md) can hold a setting under both names. If you edit the exported file, keep both values the same.
 * **Claude apps gateway**: if a [Claude apps gateway](https://code.claude.com/docs/en/claude-apps-gateway) serves your Claude Desktop settings, use the earlier names there, because the gateway passes a newer name on without checking its value.
 
 ### Recommended security profiles

@@ -795,7 +795,7 @@ Once batch processing has ended, each Messages request in the batch has a result
 | `canceled` | User canceled the batch before this request could be sent to the model. You aren’t billed for these requests. |
 | `expired` | Batch reached its 24-hour expiration before this request could be sent to the model. You aren’t billed for these requests. |
 
-On [models later than Claude 5.5](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/later-models), a request whose [output never matches its schema](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/output-that-never-matches) has the result type `succeeded`, with `stop_reason: "schema_enforcement_failed"`. Check the stop reason before you use a result. You’re billed for the request. You can send it again, but it can fail the same way.
+If you use [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs), check the stop reason before you use a `succeeded` result. In rare cases, the result might not match your schema. On models later than Claude 5.5, a stop reason can tell you when. To learn more, see [Troubleshooting structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting#schema-enforcement-failed).
 
 The batch’s `request_counts` object counts the requests still processing and the requests with each result type.
 

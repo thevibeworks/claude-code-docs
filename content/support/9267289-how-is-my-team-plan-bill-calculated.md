@@ -2,7 +2,7 @@
 
 Prices shown are for US customers and exclude applicable taxes. Pricing, currency, and tax handling vary by region. Visit **[claude.ai/upgrade](https://claude.ai/upgrade)** to see current pricing for your location.
 
-For current pricing by seat type and billing interval, see **[What is the Team plan?](https://support.claude.com/en/articles/9266767-what-is-the-team-plan)**
+For current pricing by seat type and billing interval, see **[What is the Team plan?](https://support.claude.com/en/articles/9266767-what-is-the-team-plan)** or our **[pricing page](https://claude.com/pricing)**.
 
 For information on seat types and what's included, see **[Purchasing and managing seats on Team plans](https://support.claude.com/en/articles/12004354-purchasing-and-managing-seats)**.
 
@@ -32,17 +32,7 @@ The pool follows your seat count. It’s calculated from the seats on your plan 
 
 ## Billing examples
 
-### Annual plan example
-
-On January 1 (the start date of your annual subscription), your annual plan has 10 standard seats. The amount charged would be $2,400 ($20 × 10 seats × 12 months) due on January 1st.
-
-On April 1st, you decide to upgrade five of the existing standard seats to premium seats. Since there are 275 days remaining in your subscription year, the prorated cost for the seat upgrades would be: ($80 × 5 seats × 12 months) × (275 days ÷ 365 days in the year) = $3,616.44. Your payment method will be charged $3,616.44 on April 1st for the seat upgrades for the remainder of the subscription year.
-
-If you remove members during your subscription year, their seats will become available to assign to other team members.
-
-Taxes are not included in this example.
-
-### Monthly plan example
+### Monthly plans
 
 On January 1 (the first day of your billing cycle), your Team plan has 10 standard seats. The amount charged would be $250 ($25 × 10 seats) due on January 1st.
 
@@ -50,7 +40,11 @@ On January 15th, you decide to upgrade five standard seats to premium seats. Sin
 
 You will be charged for the number of seats on your plan at the beginning of each billing cycle. If you remove members in the middle of a billing cycle, their seats will become available to assign to other team members.
 
-Taxes are not included in this example.
+Taxes are not included in this example. This example uses current monthly prices, which are subject to change.
+
+### Annual plans
+
+Annual plans work the same way: you're charged for the year up front, and seat upgrades are prorated for the days left in your subscription year. If you remove members during your subscription year, their seats will become available to assign to other team members.
 
 **Note:** The "Projected total" displayed on **[your organization’s Billing page](https://claude.ai/admin-settings/billing)** is not inclusive of taxes.
 

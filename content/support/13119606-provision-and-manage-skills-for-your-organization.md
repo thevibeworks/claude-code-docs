@@ -166,7 +166,9 @@ When the Primary Owner applies the **[HIPAA configuration to Claude Code (local 
 
 With **Skills** on, the skills a member turns on in Claude are also available in their Cowork and Code tab sessions. Your BAA covers the storage of skill files (description and content), but not actions driven by skills, such as commands and outbound data. Don't include PHI in skill names.
 
-**Note:** Shared skills and plugins are view-only, and stay off until the recipient chooses to enable them. Recipients can enable and use a shared skill or plugin but can't edit its contents. When the owner saves a new version, everyone it's shared with gets the update automatically at next use. The owner can revoke someone's access at any time, and access is removed automatically if the recipient leaves the organization.
+**Note:** Shared skills and plugins are view-only. They stay off until the recipient chooses to enable them, except for some skills on Enterprise plans. Recipients can enable and use a shared skill or plugin but can't edit its contents. When the owner saves a new version, everyone it's shared with gets the update automatically at next use. The owner can revoke someone's access at any time, and access is removed automatically if the recipient leaves the organization.
+
+On Enterprise plans, a skill that's shared directly with someone can arrive already turned on if **Plugin security scanning** (previously **Skill and plugin security scanning**) is on and the skill passes our automated checks. The recipient gets a notice and can turn the skill off. There's no separate setting for this. Skills shared only with a group and shared plugins still arrive off. So does everything shared in organizations with HIPAA readiness, zero data retention, customer-managed keys, or other regulated configurations.
 
 ### Share skills with a group
 
@@ -201,7 +203,7 @@ Skills appear in each user's skills list, organized into three sections:
 
 - **Personal skills:** Skills the user has created or uploaded.
 
-- **Shared with you:** Skills colleagues have shared directly with a user. These appear grayed out until enabled.
+- **Shared with you:** Skills colleagues have shared directly with a user. These appear grayed out until enabled, except for skills that arrive already turned on (Enterprise plans only).
 
 - **Organization skills:** Skills an owner has provisioned and skills published to the organization. Users install these from the directory.
 

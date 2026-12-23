@@ -82,7 +82,7 @@ To use PubMed, UniProt, and other research sites in Cowork, an Owner turns on **
 
 You can also use a server or cluster from Cowork. Go to **Settings > Capabilities** in the desktop app and select **Add compute**. Pick or add a machine to [connect over SSH](https://claude.com/docs/claude-science-in-claude/your-own-compute.md#connect-over-ssh), select **Start new task**, then send the message.
 
-The Reviewer isn't available in Cowork. [Interactive viewers](https://claude.com/docs/claude-science-in-claude/interactive-viewers.md) work there.
+To use the Reviewer, start a new Cowork task in the Claude desktop app, version 19.56994.0 or later. After Claude has used Claude Science, select **Review** in the task's side panel. Auto-review doesn't run in Cowork. [Interactive viewers](https://claude.com/docs/claude-science-in-claude/interactive-viewers.md) work there.
 
 ## Organizations without Chat and Cowork unified
 
@@ -94,7 +94,7 @@ If your Team or Enterprise organization keeps **Chat and Cowork unified** off, y
 4. Members add **Claude Science** from **Plugins** or **Customize** in the sidebar, unless an Owner installed it for them.
 5. Members start a Cowork task on their computer in the Claude desktop app, version 19.28495.1 or later.
 
-Research sites, SSH, and interactive viewers work as they do for [organizations with zero data retention](#organizations-with-zero-data-retention).
+Research sites, SSH, the Reviewer, and interactive viewers work as they do for [organizations with zero data retention](#organizations-with-zero-data-retention).
 
 ## Compliance API coverage
 

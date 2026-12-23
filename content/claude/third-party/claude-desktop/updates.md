@@ -14,7 +14,7 @@ agent:
 
 > Control when Claude Desktop on 3P installs updates, switch to a slower release channel, or disable auto-update and distribute each version yourself.
 
-By default, on macOS and Windows, Claude Desktop downloads updates from Anthropic's update server automatically. On Linux, new versions arrive [through apt](https://claude.com/docs/third-party/claude-desktop/telemetry.md#auto-updates), whatever the value of `disableAutoUpdates`.
+By default, on macOS and Windows, Claude Desktop downloads updates from Anthropic's update server automatically. On Linux, new versions of the standard package arrive [through apt](https://claude.com/docs/third-party/claude-desktop/telemetry.md#auto-updates), whatever the value of `disableAutoUpdates`.
 
 In third-party (3P) deployments you can:
 
@@ -52,7 +52,9 @@ To switch, set [`releaseChannel`](https://claude.com/docs/third-party/claude-des
 
 ### See which release is next
 
-You can usually tell a week ahead which release devices on `staggered` get next, so you have time to tell your users. Anthropic aims to move `staggered` every Thursday, to the newest `stable` release that has been out for at least a week. That's usually the release that the [changelog](https://claude.com/docs/cowork/changelog.md) dates to the Thursday before. If Anthropic has fixed something in that release since, `staggered` gets the fixed version, and only the last part of the version number differs. For example, v19.9903.0 and its fix v19.9903.1 came out on a Thursday, and Anthropic moved `staggered` to v19.9903.1 on the next Thursday.
+You can usually tell a week ahead which release devices on `staggered` get next, so you have time to tell your users. Anthropic aims to move `staggered` every Thursday, to the newest `stable` release that has been out for at least a week. That's usually the release that the [changelog](https://claude.com/docs/cowork/changelog.md) dates to the Thursday before.
+
+If Anthropic has fixed something in that release since, `staggered` gets the fixed version, and only the last part of the version number differs. For example, v19.9903.0 and its fix v19.9903.1 came out on a Thursday, and Anthropic moved `staggered` to v19.9903.1 on the next Thursday.
 
 Use this weekly pattern as a guide. Anthropic may choose another day or another release, for example because of a critical security fix. To hear about each release when it comes out, subscribe to the changelog's [RSS feed](https://claude.com/docs/cowork/changelog/rss.xml).
 
@@ -69,7 +71,7 @@ Set `releaseChannel` in:
 
 ## Disable auto-update
 
-To stop automatic updates, set [`disableAutoUpdates`](https://claude.com/docs/third-party/claude-desktop/configuration#disableautoupdates) to `true` where you would set [`releaseChannel`](#where-to-set-the-release-channel). In the admin console, turn on the **Block auto-updates** switch on the **Telemetry & updates** page. On Linux, `disableAutoUpdates` doesn't stop updates, so [turn off Anthropic's apt repository](https://claude.com/docs/third-party/claude-desktop/telemetry.md#auto-updates).
+To stop automatic updates, set [`disableAutoUpdates`](https://claude.com/docs/third-party/claude-desktop/configuration#disableautoupdates) to `true` where you would set [`releaseChannel`](#where-to-set-the-release-channel). In the admin console, turn on the **Block auto-updates** switch on the **Telemetry & updates** page. On Linux, `disableAutoUpdates` doesn't stop updates of the standard package, so [turn off Anthropic's apt repository](https://claude.com/docs/third-party/claude-desktop/telemetry.md#auto-updates).
 
 Your IT team then distributes each new version. Disabling auto-update is required for [air-gapped environments](https://claude.com/docs/third-party/claude-desktop/offline-installation.md).
 
@@ -79,6 +81,7 @@ When you install new versions with your own tools, an install can land while Cla
 
 * **macOS**: install while Claude Desktop isn't running. Otherwise have people quit and reopen Claude Desktop, or click **Relaunch to update** where it shows, soon after the install. Until they do, new windows and some features may fail even while the open window still works.
 * **Windows**: with `disableAutoUpdates` set, the app shows **Relaunch to update** for installs from the `.msix` package. Clicking it closes Claude Desktop, and Windows may then open the newer version. If Claude Desktop stays closed, open it again to get the newer version. Quitting and reopening Claude Desktop without the click can start the earlier version again, while signing out of Windows and back in moves the person to the newer version.
+* **Linux**: the open app shows **Relaunch to update** after `apt` installs the newer version.
 
 ### Restart open apps automatically
 

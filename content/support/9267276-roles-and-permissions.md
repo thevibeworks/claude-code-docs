@@ -60,12 +60,6 @@ To learn more, refer to the following articles:
 | Invite/remove new Admins/Owners   |      |       | ✅     | ✅             |
 | Modify roles                      |      |       | ✅     | ✅             |
 
-## Prioritized support routing (Enterprise plan only)
-
-|                             | User | Admin | Owner | Primary Owner |
-| --------------------------- | ---- | ----- | ----- | ------------- |
-| Prioritized Support routing |      |       | ✅     | ✅             |
-
 ## Security and data controls (Team and Enterprise plans)
 
 |                                                         | User | Admin | Owner | Primary Owner |
