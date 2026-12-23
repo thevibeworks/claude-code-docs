@@ -44,6 +44,14 @@ Choose one of these options:
 
 "Let Claude try" isn't available in every task or on some sites, and there's a daily limit. Claude can't complete every check. You're responsible for following each site's terms, including any limits on automated access.
 
+## Upload files to a site
+
+Claude can upload files from your chat or task to a website, including files you attach and files Claude makes. Uploads are rolling out gradually and aren't available in every chat or task.
+
+In Auto mode, an automated check usually decides without asking you. It can miss risky uploads. In Manual mode, or if your chat or task is linked to your computer, Claude asks before each upload.
+
+An uploaded file goes to the website, and that site's terms apply. To prevent an upload, decline the request or stop Claude.
+
 ## Take control of the cloud browser
 
 You can take control of the cloud browser to complete a step yourself, and then hand it back to Claude. If Claude only needs you to sign in and a sign-in card appears, use the card instead. To take control, follow these steps:

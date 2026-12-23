@@ -29,7 +29,7 @@ Legacy artifacts show "Publish" or "Share & copy link" instead of "Share." To sh
 
 2. On Team and Enterprise plans, add people from your organization, and choose each one's access level. Enterprise plans can also add groups.
 
-3. Under **Who has access**, choose who else can open the artifact.
+3. Under the list of people, open the menu that shows who can open the artifact (such as "Only you"), and choose who else can open it.
 
 4. Copy the link and send it.
 
@@ -37,9 +37,9 @@ Legacy artifacts show "Publish" or "Share & copy link" instead of "Share." To sh
 
 ### Choose who has access
 
-- **Free plan:** "Only you" or "Anyone with the link," for docs, slides, and sheets.
+- **Free plan:** "Only people invited" or "Anyone with the link," for docs, slides, and sheets. The menu reads "Only you" until you share the artifact.
 
-- **Pro, Max, and Ultra plans:** "Only you" or "Anyone with the link." To give specific people access, invite them by email.
+- **Pro, Max, and Ultra plans:** "Only people invited" or "Anyone with the link." The menu reads "Only you" until you share the artifact. To give specific people access, invite them by email.
 
 - **Team and Enterprise plans:** "Only people invited," "Anyone at [your organization's name]," or "Anyone with the link." "Only you" shows when you haven't added anyone. "Anyone with the link" is available only when External sharing is on or an Owner has allowed that artifact individually. If it's grayed out, ask an Owner or Primary Owner. If your organization has a HIPAA-ready configuration, Owners and Primary Owners can't turn this on.
 
@@ -110,13 +110,13 @@ Your colleague counts as someone invited from outside your organization in every
 
 ### What people you invite can do
 
-People you invite from outside your organization with "Editor" access can invite others, the same as people in your organization who can edit the artifact. The artifact’s owner is notified when someone else invites a person or changes an invited person's access. Parts of the artifact that use Claude or your connectors don't work for them. Docs and sheets are different: people you invite to a doc or sheet can ask their own Claude to work on it, within the access you gave them. Learn more about **[how people you invite can use Claude in a doc](https://support.claude.com/en/articles/16923645)**. People with "Editor" access can't delete the artifact, and they can upload only images and videos to it.
+People you invite from outside your organization with "Editor" access can invite others, the same as people in your organization who can edit the artifact. The artifact’s owner is notified when someone else invites a person or changes an invited person's access. Parts of the artifact that use Claude may not work for them, and parts that use your connectors don't. Docs and sheets are different: people you invite to a doc or sheet can ask their own Claude to work on it, within the access you gave them. Learn more about **[how people you invite can use Claude in a doc](https://support.claude.com/en/articles/16923645)**. People with "Editor" access can't delete the artifact, and they can upload only images and videos to it.
 
 People you invite with “Commenter” or "Editor" access can comment, but they can't mention people, and they don’t get email notifications about comments. They can’t ask Claude in a comment, except in a doc, where people with "Editor" access can. They can't comment on a sheet, or on any artifact that's also shared with "Anyone with the link."
 
 ### Manage people you've invited
 
-In the artifact's **Share** menu, people you've invited appear under **Invited from outside your organization**, and pending invitations show when they expire. From there, you can change someone's access or remove them. Removing someone takes away their access right away.
+In the artifact's **Share** menu, people you've invited appear under **Guests** on Team and Enterprise plans. On Pro, Max, and Ultra plans, they're usually listed right after you. Invitations that haven't been accepted yet appear under **Pending invites**. To see when one expires, point at it or move to it with the keyboard. In the same menu, you can change someone's access or remove them. Removing someone takes away their access right away.
 
 People don't need a Claude account to get an invitation email. If someone didn't get one, they may have unsubscribed, an earlier email to their address may have bounced, or a daily sending limit may have been reached.
 
@@ -124,7 +124,7 @@ People don't need a Claude account to get an invitation email. If someone didn't
 
 - **Pending invitations expire after 30 days.** Accepted invitations don't expire.
 
-- **If you change who can open the artifact to "Only you":** On Team and Enterprise plans, everyone you invited from outside your organization loses access, and their invitations are removed. On Pro, Max, and Ultra plans, people you invited keep their access.
+- **If you change who can open the artifact to "Only people invited":** People you invited keep their access until you remove them.
 
 - **If you delete the artifact:** Everyone you invited loses access.
 
@@ -168,7 +168,9 @@ People don't need a Claude account to get an invitation email. If someone didn't
 
 ## Stop sharing an artifact
 
-To stop sharing an artifact, open it, click "Share," and under **Who has access**, choose "Only you" (Pro, Max, and Ultra) or "Only people invited" (Team and Enterprise). To remove someone you added, open their access level and select "Remove." Deleting the chat where you made the artifact may not stop sharing it. To be sure, delete the artifact.
+To stop sharing an artifact, open it and click "Shared" (once an artifact is shared, its "Share" button reads "Shared"). Next to "Copy link," open the menu that shows who can open the artifact, and choose "Only people invited." If you haven't invited anyone, it then reads "Only you."
+
+People you've added or invited keep their access until you remove them. To remove someone, open their access level and select "Remove." With a keyboard, press Tab to reach "Remove." Deleting the chat where you made the artifact may not stop sharing it. To be sure, delete the artifact.
 
 On Team and Enterprise plans, owners can also remove outside access to individual artifacts. Learn more in the **[Artifacts admin guide for Team and Enterprise plans](https://support.claude.com/en/articles/16994751-artifacts-admin-guide-for-team-and-enterprise-plans#h_929aa51571)**.
 

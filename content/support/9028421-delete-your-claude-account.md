@@ -2,7 +2,7 @@
 
 This article shows you how to permanently delete your account on the web and in the Claude mobile apps, and explains what happens to your data when you do.
 
-**Important:** Deleting your account is permanent. You'll lose access to your conversations, projects, and other saved data, and you can't recover the account afterward. If you want to keep your data, export it on web or desktop before you delete. Exports list artifacts as links, so save a separate copy of any artifact you want to keep. A download or export may not include the artifact's saved data. Learn more about **[exporting your Claude data](https://support.claude.com/en/articles/9450526-how-can-i-export-my-claude-data)**.
+**Important:** Deleting your account is permanent. You'll lose access to your conversations, projects, and other saved data, and you can't recover the account afterward. If you want to keep your data, export it on web or desktop before you delete. Download every file in your export first, because the links may not work after your account is deleted. Save any files you uploaded too, because your export doesn't include the original files. Exports list artifacts as links, so save a separate copy of any artifact you want to keep. A download or export may not include the artifact's saved data. Learn more about **[exporting your Claude data](https://support.claude.com/en/articles/9450526-how-can-i-export-my-claude-data)**.
 
 If you use your Claude account to sign in to other apps, add another way to log in to each app before you delete your account. Learn more about **[using your Claude account to sign in to other apps](https://support.claude.com/en/articles/19079089)**.
 
@@ -14,7 +14,7 @@ If you're on a Pro, Max, or Ultra plan:
 
 1. Cancel your subscription from your **[Billing settings](https://claude.ai/settings/billing)**.
 
-2. Wait until the end of your current subscription period.
+2. Wait until the end of your current subscription period. If you're on a gifted plan, wait until the gift's end date, even if you've already canceled. If you want your data deleted before then, our **[Privacy Policy](https://www.anthropic.com/legal/privacy)** explains how to send us a request.
 
 3. Once the subscription lapses, delete your account using the steps below.
 

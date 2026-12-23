@@ -697,7 +697,6 @@ A continue request returns a 404 error with `error.details.error_code` set to `t
 
 * The thread expired.
 * The API served the previous turn but did not store it. For example, the API does not store a response that ends in a tool call cut off by `max_tokens`.
-* On [models later than Claude 5.5](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/later-models), the previous response stopped with [`schema_enforcement_failed`](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/output-that-never-matches) and the API didn’t store it. See [After output that never matches](https://platform.claude.com/docs/en/build-with-claude/message-threads#after-output-that-never-matches).
 * A fallback model wrote the previous response. See [Use fallbacks with a thread](https://platform.claude.com/docs/en/build-with-claude/message-threads#fallbacks).
 * The previous response is still generating.
 * The request comes from a different organization or workspace.
@@ -712,7 +711,7 @@ To recover, follow these steps:
 2. Send the full conversation from your copy in a new create request with `system` and `tools`. Leave out a response that stopped with `schema_enforcement_failed`.
 3. Continue from the new response `id`.
 
-The SDK thread helper sends this create request once by itself. When it does, it leaves out the `cache_control` breakpoints of earlier turns. After `schema_enforcement_failed`, this request can include that response, so see [After output that never matches](https://platform.claude.com/docs/en/build-with-claude/message-threads#after-output-that-never-matches) first.
+The SDK thread helper sends this create request once by itself. When it does, it leaves out the `cache_control` breakpoints of earlier turns. This request can include a response that stopped with `schema_enforcement_failed`, so see [After output that doesn’t match](https://platform.claude.com/docs/en/build-with-claude/message-threads#after-output-that-does-not-match) first.
 
 If a fallback model wrote the previous response, see [Use fallbacks with a thread](https://platform.claude.com/docs/en/build-with-claude/message-threads#fallbacks).
 
@@ -730,9 +729,9 @@ When a response has `stop_reason: "refusal"`, do not continue the thread. The AP
 
 If the response contains a `compaction` block, the summary was refused and the API stored nothing, so this section doesn’t apply. See [When a thread gets no summary](https://platform.claude.com/docs/en/build-with-claude/compaction-threshold#when-a-thread-gets-no-summary).
 
-### After output that never matches
+### After output that doesn’t match
 
-On models later than Claude 5.5, a response can stop with [`schema_enforcement_failed`](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/output-that-never-matches). A stream that has already sent part of a strict tool call ends with an `error` event instead. In both cases, don’t run the response’s tool calls and don’t continue the thread. Do the same after a dropped stream with a strict tool or a JSON output format. The API can store a response with this stop reason. Then, a continue request succeeds and keeps the output that doesn’t match.
+In rare cases, a response might not match your schema. On models later than Claude 5.5, it can stop with [`schema_enforcement_failed`](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting#schema-enforcement-failed), or with an `error` event if a stream has already sent part of a strict tool call. Don’t run the response’s tool calls, and don’t continue the thread, even if the API stored the response. Do the same after a dropped stream with a strict tool or a JSON output format.
 
 Start a new thread with a create request that leaves out the response and ends with your last message. The SDK thread helper can keep the response. If its params end with that `assistant` message, remove it from `messages` before you create the new thread. See [Other helper methods](https://platform.claude.com/docs/en/build-with-claude/message-threads#sdk-helper-more).
 
@@ -742,7 +741,7 @@ Start a new thread with a create request that leaves out the response and ends w
 
 A thread keeps one model, so the API doesn’t store a turn that a fallback model wrote. You get the response as usual, but you can’t continue from its `id`. After each response, follow these steps:
 
-1. If `stop_reason` is `"refusal"`, follow [After a refusal](https://platform.claude.com/docs/en/build-with-claude/message-threads#after-a-refusal).
+1. If `stop_reason` is `"refusal"`, follow [After a refusal](https://platform.claude.com/docs/en/build-with-claude/message-threads#after-a-refusal). If it’s `"schema_enforcement_failed"`, follow [After output that doesn’t match](https://platform.claude.com/docs/en/build-with-claude/message-threads#after-output-that-does-not-match).
 
 2. Otherwise, look for a `fallback_message` entry in `usage.iterations`. On a stream, read it from the final `message_delta` event. If there is none, continue the thread as usual.
 
@@ -752,8 +751,6 @@ A thread keeps one model, so the API doesn’t store a turn that a fallback mode
    * **A new thread on the fallback model.** Set `model` to the `model` in that `fallback_message` entry, leave `fallbacks` out, and use parameters that this model accepts. The API stores this thread at once, and it stays on the fallback model. The fallback attempt might have run with different settings from the ones you sent, so the API might reject values copied from your first request.
 
 4. Go back to step 1 with the response to that request. When it has no `fallback_message` entry, continue the new thread from its `id`.
-
-These steps don’t apply when a response from a model later than Claude 5.5 stops with `schema_enforcement_failed`. See [After output that never matches](https://platform.claude.com/docs/en/build-with-claude/message-threads#after-output-that-never-matches).
 
 [Sticky routing](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback/responses#sticky-routing) starts after a request falls back (a create request or a request without `thread`). For about an hour, it might send later create requests for the same conversation that include `fallbacks` straight to the fallback model without trying the model you requested. The API stores none of those turns, and each answered one restarts the hour. A continue request never starts this routing and never uses it. Sticky routing doesn’t apply if your organization or workspace uses zero data retention or customer-managed encryption keys.
 
@@ -783,7 +780,7 @@ What the helper does for you:
 What you handle yourself:
 
 * **Fallbacks.** While the API keeps answering from a fallback model, the helper sends the full conversation in a new create request on every turn because the API stores none of those turns. The helper goes back to continue requests after a response from the model that you requested. To move the conversation to the fallback model instead, start a new thread from the params with that `model` and without `fallbacks` as in [Use fallbacks with a thread](https://platform.claude.com/docs/en/build-with-claude/message-threads#fallbacks).
-* **Dropped streams.** If a stream ends partway through a response, the helper keeps the finished blocks and any text that arrived, and the next turn sends the full conversation in a new create request. The helper doesn’t retry by itself: to resend the interrupted turn instead, call `send()` (go, csharp: `Send()`; ruby: `send_message()`) with no messages. If the kept part ends in tool calls, answer them in your next message. With a strict tool or a JSON output format on a model later than Claude 5.5, don’t run those calls. Follow [After output that never matches](https://platform.claude.com/docs/en/build-with-claude/message-threads#after-output-that-never-matches) instead. If you stop reading a stream after it shows `stop_reason: "refusal"`, the helper treats that turn as a refusal.
+* **Dropped streams.** If a stream ends partway through a response, the helper keeps the finished blocks and any text that arrived, and the next turn sends the full conversation in a new create request. The helper doesn’t retry by itself: to resend the interrupted turn instead, call `send()` (go, csharp: `Send()`; ruby: `send_message()`) with no messages. If the kept part ends in tool calls, answer them in your next message. With a strict tool or a JSON output format, don’t run those calls. Follow [After output that doesn’t match](https://platform.claude.com/docs/en/build-with-claude/message-threads#after-output-that-does-not-match) instead. If you stop reading a stream after it shows `stop_reason: "refusal"`, the helper treats that turn as a refusal.
 * **Compaction at a token threshold.** After a response with `stop_reason: "compaction"`, the helper’s next turn gets a 404 error. It then replays the full conversation, including the block, in a new create request, or stops using `thread` (see **Other errors**). A replay has messages before the block, so the API might not store it. If it doesn’t, the helper replays on every turn or stops using `thread`. To send only the summary, start a new thread from the params, with `messages` set to an `assistant` message that contains only the block. First, check that the block’s `content` is not `null`. If `stop_reason` is `"refusal"`, the helper takes back the messages that you gave to that call, so include them in your next request. See [Message threads in Compaction at a token threshold](https://platform.claude.com/docs/en/build-with-claude/compaction-threshold#message-threads).
 * **Other errors.** `thread_fingerprint_mismatch` and `thread_unsupported_request` errors reach your code. To carry on without `thread` after a `thread_unsupported_request` error, create the helper with `unsupported_request_behavior` (typescript, java, php: `unsupportedRequestBehavior`; go, csharp: `UnsupportedRequestBehavior`) set to `continue_unthreaded` (ruby: `:continue_unthreaded`; java: `CONTINUE_UNTHREADED`; csharp: `ContinueUnthreaded`; go: `BetaMessageThreadUnsupportedRequestBehaviorContinueUnthreaded`). With that setting, the helper also stops using `thread` when the first continue request after a replay returns `thread_not_found` again. The API might be unable to store that conversation. Without that setting, the helper replays on every turn. A tool runner that creates its own thread uses that setting by default.
 * **Async tools.** The helper’s replay resends two kinds of block as you sent them: a `tool_result` block with `status: "running"` and a later block for such a call. A call to the helper can fail before a response starts, for example, with an API error. The helper then drops the messages you gave to that call, so send them again.

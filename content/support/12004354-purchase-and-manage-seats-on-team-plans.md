@@ -109,9 +109,9 @@ Members moved from Premium to Standard will have lower usage limits, and vice ve
 
 To move several members from Premium to Standard, do not use the per-member **Tier** dropdown. Instead, open **Organization and access**, click "Manage" under **Total seats**, then "Add or change seats," and set the Premium and Standard totals in one submission. You can set Premium below the number of members currently assigned to it: those members are moved onto Standard seats automatically at renewal. The Premium and Standard totals together cannot be lower than your current billable members.
 
-Only one scheduled seat change can be pending at a time. Submitting a new one, adding seats, or accepting a new invite replaces the pending change.
+Only one scheduled seat change can be pending at a time. Submitting a new one replaces it. After you add seats or members, check that your scheduled change is still there, and schedule it again if it isn't.
 
-Moving a member from Premium to Standard takes effect at your next renewal (on the annual renewal date for annual plans). There is no prorated refund at the time you submit this change.
+Moving a member from Premium to Standard may take effect right away or at your next renewal (on the annual renewal date for annual plans). If you don't have an available Standard seat, you may be charged for one. There's no prorated refund for the Premium seat. Before your next renewal, check that your Premium seat total is going down, and reduce it if it isn't. Otherwise, you'll keep paying for the empty Premium seat. If you have more Premium members than Premium seats at renewal, the ones who joined most recently move to Standard, even if you chose someone else.
 
 ---
 
@@ -119,7 +119,7 @@ Moving a member from Premium to Standard takes effect at your next renewal (on t
 
 Upgrading a member from Standard to Premium is a reassignment, not a new purchase. You don't need to buy an additional seat unless your Premium allocation is already full.
 
-**Note:** The **Tier** dropdown only shows seat types your plan already owns. If your plan has zero Premium seats, Premium won't appear as an option yet. First add at least one Premium seat by following the steps in **[Purchase new seats](#h_f05a756e78)** above. Once your plan includes a Premium seat, you can select "Premium" from the dropdown.
+**Note:** The **Tier** dropdown only shows seat types your plan already owns. If your plan has zero Premium seats, Premium won't appear as an option yet. First add at least one Premium seat by following the steps in **[Purchase new seats](#h_f05a756e78)** above. If you only add a Premium seat, you may keep paying for the member's Standard seat too, so check both seat totals before you confirm. Once your plan includes a Premium seat, you can select "Premium" from the dropdown.
 
 1. Go to **[Organization settings > Members](https://claude.ai/admin-settings/members)**.
 

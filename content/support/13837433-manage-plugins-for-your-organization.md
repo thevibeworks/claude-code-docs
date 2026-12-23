@@ -4,7 +4,7 @@ Plugin marketplaces let Team and Enterprise plan owners distribute curated plugi
 
 Owners and Primary Owners of Team and Enterprise plans can manage organization plugins in **[Organization settings > Plugins & skills](https://claude.ai/admin-settings/skills)**. On Enterprise plans, members with a custom role that includes managing the organization's libraries can too.
 
-**Requirements:** Cowork and Skills must both be enabled for your organization before you can use plugin marketplaces.
+**Requirements:** To use plugin marketplaces, turn on **Plugins and skills** (previously **Skills**) for your organization. To use plugins in chat, also turn on **Cloud code execution and file creation**. Cowork doesn't need to be on, including in organizations that use **Chat and Cowork unified**. It's only needed to use plugins in separate Cowork tasks.
 
 For a reference version of these controls, see **[Manage plugins for your organization](https://code.claude.com/docs/en/plugins/org)** in the Claude Code docs.
 
@@ -126,11 +126,7 @@ Additional resources:
 
 **Connect the repository**
 
-1. Make sure both Cowork and Skills are enabled for your organization.
-
-  1. **[Enable Cowork](https://support.claude.com/en/articles/13455879-use-cowork-on-team-and-enterprise-plans#h_71cdc52dfc)**
-
-  2. **[Enable Skills](https://support.claude.com/en/articles/13119606-provision-and-manage-skills-for-your-organization#h_7673241237)**
+1. Make sure **Plugins and skills** (previously **Skills**) is on for your organization. To use plugins in chat, **Cloud code execution and file creation** must be on too.
 
 2. Go to **[Organization settings > Plugins & skills](https://claude.ai/admin-settings/skills)** and click the “Marketplaces” tab.
 
@@ -457,7 +453,7 @@ Common causes: the file exceeds 200 MB, it isn't a valid ZIP file, or the market
 
 ### Plugin not appearing for members
 
-Check the plugin's installation preference in your marketplace settings. If it's set to **Not available**, members won't see it. Also confirm that Cowork and Skills are both enabled for your organization.
+Check the plugin's installation preference in your marketplace settings. If it's set to **Not available**, members won't see it. Also confirm that **Plugins and skills** (previously **Skills**) is on for your organization. If the plugin is missing only in chat, check that **Cloud code execution and file creation** is on too.
 
 ### Updated plugin not reflecting for members
 

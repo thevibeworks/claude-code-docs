@@ -133,25 +133,28 @@ Set these keys in your managed configuration, outside any server's entry. Each k
 
 If a server keeps its files at an `https` address on another host, add that host by its full name to your [egress allowlist](https://claude.com/docs/third-party/claude-desktop/web-tools.md#set-the-egress-allowlist). Claude's shell commands and Web Fetch can then reach that host too.
 
-In Claude Desktop 19.56994.0 or later, these rules apply to the files:
+### Approvals and size limits for files
+
+In Claude Desktop 19.56994.0 or later, these rules apply to the files that Claude exchanges with a managed server:
 
 * **Approval**: Claude asks the user once before Claude sends the first file to a server, and once before Claude saves the first file from that server, even in **Auto mode** and bypass permissions mode. After the user approves, the tool's policy and the permission mode decide whether Claude asks before a call.
 * **Duration of an approval**: an approval lasts until the user disconnects the server, or you remove the server's entry or change its `url`. With [`mcpPersistentAlwaysAllowEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#mcppersistentalwaysallowenabled) set to `false`, an approval lasts only for the session.
-* **Scheduled tasks**: when a scheduled task runs on its own, Claude sends files to a server only if the user has approved that before, and the same goes for saving files from it. [`mcpScheduledTaskApprovalLifetimeDays`](https://claude.com/docs/third-party/claude-desktop/configuration#mcpscheduledtaskapprovallifetimedays) decides which approvals count:
-  * **Not set**: any approval for that server that still lasts. With `mcpPersistentAlwaysAllowEnabled` set to `false`, none lasts, so a scheduled task exchanges no files
-  * **`1` or more**: only an approval that the user gave in a run of that same task, for that many days, even where `mcpPersistentAlwaysAllowEnabled` is `false`. The key isn't limited to files: in scheduled tasks, users can then also save approvals [for other connector tools and for deleting files in a folder](https://claude.com/docs/third-party/claude-desktop/configuration.md#tool-approvals-on-scheduled-tasks)
-  * **`0`**: none, so a scheduled task exchanges no files
 * **File size**: each file that Claude sends can be up to 499 MB, and each file that Claude saves can be up to 500 MB
 * **Refused hosts**: if Claude Desktop refuses a file's host, `main.log` in the [logs directory](https://claude.com/docs/third-party/claude-desktop/data-storage.md#where-data-lives) names that host
 
-Before you update, tell users whose scheduled tasks exchange files with a server. After the update, such a task exchanges no files until its user approves, and sending and saving each need their own approval. What the user does depends on `mcpScheduledTaskApprovalLifetimeDays`:
-
-* **Not set**: the user asks Claude, in a task or Code session, to exchange a file with that server, and approves
-* **`1` or more**: the user starts a run of the scheduled task themselves and approves in that run, and does so again once that many days have passed
-
-If you set `mcpPersistentAlwaysAllowEnabled` to `false` or `mcpScheduledTaskApprovalLifetimeDays` to `0`, decide whether these tasks should go on exchanging files. If they should, and you accept the other approvals that `mcpScheduledTaskApprovalLifetimeDays` lets users save, set that key to `1` or more.
-
 Before that release, Claude asks no separate question about files. In those versions, the files of one call can total up to 100 MB to send and 25 MB to save.
+
+### Let a scheduled task exchange files
+
+In Claude Desktop 19.56994.0 or later, a scheduled task that runs on its own exchanges no files with a server until its user approves. Sending and saving each need their own approval. This includes existing tasks, so tell their users before you update.
+
+Find your value of [`mcpScheduledTaskApprovalLifetimeDays`](https://claude.com/docs/third-party/claude-desktop/configuration#mcpscheduledtaskapprovallifetimedays) to see what the user does:
+
+* **Not set**: the user asks Claude, in a task or a local Code session, to exchange a file with that server, and approves. With `mcpPersistentAlwaysAllowEnabled` set to `false`, that approval ends with the session, so scheduled tasks exchange no files.
+* **`1` or more**: the user starts a run of the scheduled task and approves in that run. The approval covers only that scheduled task and lasts for that many days, even where `mcpPersistentAlwaysAllowEnabled` is `false`. Approvals from other sessions don't count.
+* **`0`**: no approval counts, so scheduled tasks exchange no files.
+
+A value of `1` or more also lets users save approvals in scheduled tasks [for other connector tools and for deleting files in a folder](https://claude.com/docs/third-party/claude-desktop/configuration.md#tool-approvals-on-scheduled-tasks).
 
 ## Background jobs in Code sessions
 

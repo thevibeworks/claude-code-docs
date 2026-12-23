@@ -51,15 +51,11 @@ Strict tool use validates tool parameters, so your functions get correctly typed
 
 Building reliable agentic systems requires guaranteed schema conformance. Without strict mode, Claude might return incompatible types (`"2"` instead of `2`) or omit required fields, breaking your functions and causing runtime errors.
 
-On Claude 5.5 and earlier models, strict tool use guarantees type-safe parameters:
-
-* Correctly typed function arguments every time
-* No need to validate and retry tool calls
-* Production-ready agents that work consistently at scale
+Strict tool use guarantees type-safe parameters when the stop reason is `tool_use`.
 
 For example, suppose a booking system needs `passengers: int`. Without strict mode, Claude might provide `passengers: "two"` or `passengers: "2"`. With `strict: true`, the response contains `passengers: 2`.
 
-For models later than Claude 5.5, see [When a call doesn’t match](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use#when-a-call-does-not-match).
+See also [When a call doesn’t match](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use#when-a-call-does-not-match) and [Structured outputs considerations](https://platform.claude.com/docs/en/build-with-claude/structured-outputs#important-considerations). If you use Claude 5.5 or an earlier model, see [Structured outputs on Claude 5.5 and earlier](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/earlier-models).
 
 ## Quick start
 
@@ -464,14 +460,11 @@ The [computer use](https://platform.claude.com/docs/en/agents-and-tools/tool-use
 
 ### When a call doesn’t match
 
-On [models later than Claude 5.5](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/later-models), Claude might not produce a strict tool call that matches its schema. In a request with a strict tool, a call to a client tool that isn’t in the request also counts as a call that doesn’t match. Plan for these outcomes:
+A strict tool call might not match its schema or might name a client tool that isn’t in the request. On models later than Claude 5.5, the response can then hold fewer tool calls than you expect, with no error. In rare cases, it stops with `schema_enforcement_failed`. Discard such a response, and don’t run its calls. To learn more, see [Troubleshooting structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting#schema-enforcement-failed).
 
-* **The response succeeds.** It can hold fewer tool calls than you expect, with no error.
-* **The output never matches.** The response can stop with `stop_reason: "schema_enforcement_failed"`. Discard it, and don’t run its calls. For the next steps and the requests that get an error instead, see [Handling output that never matches a schema](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/output-that-never-matches).
+Such a call can change the rest of the request:
 
-A call that doesn’t match can change the rest of the request:
-
-* Thinking that the response doesn’t return can count toward your output token limit, and the response might include no more thinking blocks. See [Billing on later models](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/later-models#billing).
+* Thinking that the response doesn’t return can count toward your output token limit, and the response might include no more thinking blocks.
 * [Compaction at a token threshold](https://platform.claude.com/docs/en/build-with-claude/compaction-threshold) and [tool result clearing](https://platform.claude.com/docs/en/build-with-claude/context-editing) might not run again until your next request.
 * In requests that [Inference hooks](https://platform.claude.com/docs/en/manage-claude/inference-hooks) govern, the response can stop with `schema_enforcement_failed` instead of running server tools or MCP tools.
 
@@ -479,7 +472,7 @@ A strict server tool runs only on a call that matches. Code execution is the exc
 
 ### Streaming strict tool calls
 
-On models later than Claude 5.5, a strict tool’s input can arrive all at once when the call ends or one parameter at a time. For example, the whole call arrives at the end in requests with a [JSON output format](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) and in requests that Inference hooks govern. Plan for both. The `tool_use` block starts when its first input is ready.
+A strict tool’s input can arrive all at once when the call ends or one parameter at a time. For example, the whole call arrives at the end in requests with a [JSON output format](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) and in requests that Inference hooks govern. Plan for both. The `tool_use` block starts when its first input is ready.
 
 A call can end unfinished after you’ve received part of it. Then, the block stays open: it gets no `content_block_stop` event, its input is cut short, and no block follows it. The stream ends with `stop_reason: "schema_enforcement_failed"`, an early stop such as `max_tokens`, or an `error` event. Don’t send the open block back in your next request.
 

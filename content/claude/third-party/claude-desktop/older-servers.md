@@ -39,13 +39,18 @@ In Claude for Government, each user dismisses the notice, because the admin port
 Run the checks from your users' network. Check the servers that your plugins' command-line tools connect to, and the servers on your list of allowed hosts. To find that list, follow the steps for your deployment:
 
 * **Claude for Government**: in the admin portal, go to **Settings > Config > Sessions and access > Allowed network hosts**. [**Allowed network hosts**](https://claude.com/docs/government/config/settings.md#allowed-network-hosts) can differ by organization and directory group.
-* **3P**: find [`coworkEgressAllowedHosts`](https://claude.com/docs/third-party/claude-desktop/configuration#coworkegressallowedhosts) in your configuration. In the Enterprise Admin Console, go to **Organization settings > Desktop 3P > Capabilities > Allowed egress hosts**.
+* **3P**: find [`allowedEgressHosts`](https://claude.com/docs/third-party/claude-desktop/configuration#allowedegresshosts), or its earlier name `coworkEgressAllowedHosts`, in your configuration. In the Enterprise Admin Console, go to **Organization settings > Desktop 3P > Capabilities > Allowed egress hosts**.
 
 For a wildcard entry, such as `*` or `*.example.com`, check the servers that your users have Claude connect to.
 
 ### Check an HTTPS server
 
-In a Bash terminal with OpenSSL 3 or later, run this command with your server's name and port. On Windows, use Git Bash or Windows Subsystem for Linux (WSL). On macOS, install OpenSSL first, because the built-in `openssl` is LibreSSL, which can give wrong results. Before you run the check, make sure that the output of `openssl version` starts with `OpenSSL` and shows version 3 or later. If your users reach the server through a proxy, add the proxy after `s_client`, as in `-proxy proxy.example.com:8080`.
+You need a Bash terminal in which the output of `openssl version` starts with `OpenSSL` and shows version 3 or later:
+
+* **Windows**: use Git Bash or Windows Subsystem for Linux (WSL).
+* **macOS**: install OpenSSL first, because the built-in `openssl` is LibreSSL, which can give wrong results.
+
+In that terminal, run this command with your server's name and port. If your users reach the server through a proxy, add the proxy after `s_client`, as in `-proxy proxy.example.com:8080`.
 
 ```bash theme={null}
 openssl s_client -connect git.example.com:443 \

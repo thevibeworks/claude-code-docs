@@ -189,3 +189,5 @@ On seat-based plans, usage credits are available to allow team members to contin
 ### Transitioning to usage-based Enterprise
 
 At your next contract renewal, your plan will transition to the usage-based single Enterprise seat model described in this article. If you'd like to migrate before your renewal, reach out to your Anthropic Contact or **[our Sales team](https://claude.com/contact-sales)**.
+
+**Important:** Before you move to the single Enterprise seat, review your organization, group, and individual spend limits in **[Organization settings > Usage](https://claude.ai/admin-settings/usage)**. After the move, they count all usage, not just usage credits, so a low limit can quickly block your users. To learn more, see **[Claude Enterprise seat type migration guide](https://support.claude.com/en/articles/14128681)**.

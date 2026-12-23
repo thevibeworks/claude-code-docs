@@ -215,19 +215,15 @@ If you want to explore a different direction without losing your current work, t
 
 ## Export and share
 
-Once your design is ready, you can share it with colleagues or export it for use elsewhere. The right format depends on your use case—whether you’re getting stakeholder feedback, handing off to engineering, or presenting to a group.
+Once your design is ready, you can share it with colleagues or export it for use elsewhere. The right format depends on your use case—whether you’re getting stakeholder feedback, handing off to engineering, or presenting to a group. Click "Share," then "Export," and choose an option:
 
-Use the “Export” button in the upper right corner when viewing your project to choose from the following export formats.
+- HTML
 
-- Download as .zip
+- PDF
 
-- Export as PDF
+- PNG
 
-- Export as PPTX
-
-- Export to Google Slides
-
-- Export as standalone HTML
+- ZIP, under "More formats"
 
 - Send to the tools you already use: Adobe Experience Manager, Adobe for Creativity, Adobe Journey Optimizer, Base44, Canva, Gamma, HubSpot, Hyperframes, Lovable, Miro, Netlify, Replit, v0, Vercel, and Wix
 

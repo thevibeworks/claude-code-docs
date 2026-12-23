@@ -103,7 +103,7 @@ Download the installer for your platform:
 
 > [!NOTE]
 >
-> If your devices can't reach `downloads.claude.ai`, see [Offline installation](https://claude.com/docs/third-party/claude-desktop/offline-installation.md).
+> If your devices can't reach `downloads.claude.ai`, see [Offline installation](https://claude.com/docs/third-party/claude-desktop/offline-installation.md). To update that package on Linux, see [Update the offline package on Linux](https://claude.com/docs/third-party/claude-desktop/offline-installation.md#update-the-offline-package-on-linux).
 
 If your devices run binary-authorization or EDR software, see [Endpoint security software](https://claude.com/docs/third-party/claude-desktop/installation-troubleshooting.md#endpoint-security-software) for the programs to allow.
 

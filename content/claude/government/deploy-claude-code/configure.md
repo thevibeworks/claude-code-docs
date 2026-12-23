@@ -28,7 +28,7 @@ Each device needs managed settings that send users to your agency's Claude for G
 
 * **Claude Code is turned on for the organization.** A tenant administrator or organization owner turns on the **Claude Code** switch under [Product availability](https://claude.com/docs/government/config/settings.md#product-availability) on the **Config** page. It is off by default, and while it is off, Claude Code exits right after the user signs in.
 * **User accounts exist.** Claude Code signs users in to the same accounts as this portal. Each user needs a [routing rule](https://claude.com/docs/government/tenant-admin/identity-and-access.md) that covers them and a [seat tier](https://claude.com/docs/government/org-admin/seat-tiers.md) with at least one model enabled.
-* **Claude Code is current.** This setup requires Claude Code 2.1.308 or later (`claude --version` in a terminal).
+* **Claude Code is current.** This setup requires Claude Code 2.1.336 or later (`claude --version` in a terminal).
 * **Devices can reach Claude for Government.** Claude Code must reach the gateway address over HTTPS on port 443, and the user's browser must reach the same sign-in hosts that [Claude Desktop needs](https://claude.com/docs/government/deploy-desktop/configure.md#network-access).
 * **You can place a system-level file or policy.** The settings are enforced only from a system file, a macOS configuration profile, or a machine-level Windows policy, and values for the same keys in a user's own settings cannot override them.
 

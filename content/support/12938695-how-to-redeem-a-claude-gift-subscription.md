@@ -24,11 +24,11 @@ Your experience depends on your current subscription status:
 
 **If you're a Pro subscriber (web) and receive a Pro gift:** The gift's value is added to your account as credit and applied automatically to your next invoices. Your plan's renewal date doesn't change. If you're on annual billing, the credit is applied to your next annual renewal.
 
-**If you're a Pro subscriber (web) and receive a Max or Ultra gift:** Your gift starts right away, and your Pro subscription ends. Any unused time from your Pro billing cycle is added as account credit, usually within three days.
+**If you're a Pro subscriber (web) and receive a Max or Ultra gift:** Your gift starts right away and replaces your Pro subscription. Any unused time from your Pro billing cycle is added as account credit, usually within three days. When the gift ends, your Pro plan usually restarts and you're billed for it, less any account credit. Yearly plans are billed for a full year. To stop that, cancel in **Settings > Billing** on claude.ai in a web browser at least 24 hours before the gift ends. You'll keep the gift until its end date.
 
 **If you're a Max or Ultra subscriber (web) and receive a gift for the same tier or a lower one:** The gift's value is added to your account as credit and applied automatically to your next invoices. Your plan's renewal date doesn't change.
 
-**If you're a Max subscriber (web) and receive a higher-tier gift:** Your gift starts right away, and your current subscription ends. Any unused time from your billing cycle is added as account credit, usually within three days.
+**If you're a Max subscriber (web) and receive a higher-tier gift:** Your gift starts right away and replaces your Max subscription. Any unused time from your billing cycle is added as account credit, usually within three days. When the gift ends, your Max plan usually restarts and you're billed for it, less any account credit. Yearly plans are billed for a full year. To stop that, cancel in **Settings > Billing** on claude.ai in a web browser at least 24 hours before the gift ends. You'll keep the gift until its end date.
 
 **If your plan is already set to end:** Any gift starts a new subscription instead of adding credit.
 
@@ -36,9 +36,7 @@ Account credit can also pay for other purchases, such as usage credits, so it ma
 
 ## Mobile subscribers
 
-If you have an active subscription through the iOS App Store or Google Play Store, you'll need to wait until that subscription ends before you can redeem a gift subscription. Gift subscriptions can only be redeemed on the web.
-
-Your gift won't expire while you wait—you can redeem it once your mobile subscription ends.
+If you have an active subscription through the iOS App Store or Google Play Store, you'll need to wait until that subscription ends before you can redeem a gift subscription. Gift subscriptions can only be redeemed on the web. Your gift can still expire while you wait, so make sure your mobile subscription ends before the gift's expiration date.
 
 ## Troubleshooting
 

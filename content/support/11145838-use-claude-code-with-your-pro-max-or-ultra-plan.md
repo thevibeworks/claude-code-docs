@@ -146,7 +146,7 @@ If you prefer to prevent the API credit option from appearing entirely:
 
 - Avoid adding any Claude Console credentials during the login process.
 
-This ensures Claude Code will only use your plan allocation and you won't be prompted to use API credits when you reach your limits.
+After this, Claude Code uses your plan instead of API credits, and you won't be prompted to use API credits when you reach your limits. If you have usage credits turned on, Claude Code can still use them. To use only your plan allocation, turn off usage credits in **[Settings > Usage](https://claude.ai/settings/usage)**.
 
 ### Managing auto-reload settings
 

@@ -68,17 +68,11 @@ Refer to this article for more information about Premium seats: **[Purchase and 
 
 Team plans require a minimum of two members. Pricing varies by seat type and billing interval:
 
-**Standard seats**
+- **Standard seats:** $25 per member per month, billed monthly
 
-- $25 per member per month, billed monthly
+- **Premium seats:** $125 per member per month, billed monthly
 
-- $20 per member per month, billed annually
-
-**Premium seats**
-
-- $125 per member per month, billed monthly
-
-- $100 per member per month, billed annually
+Monthly prices are subject to change at Anthropic's discretion. Annual billing is also available, currently $20 per member per month for standard seats and $100 per member per month for premium seats. Annual prices are also subject to change.
 
 Prices shown are for US customers and exclude applicable taxes. Pricing, currency, and tax handling vary by region. Visit **[claude.ai/upgrade](https://claude.ai/upgrade)** to see current pricing for your location.
 

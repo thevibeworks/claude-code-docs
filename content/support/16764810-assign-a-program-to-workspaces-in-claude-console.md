@@ -20,7 +20,7 @@ Follow these steps:
 
 1. **[Sign in to the Console](https://platform.claude.com/)** as an organization Admin.
 
-2. Go to **[Organization settings > Programs](https://platform.claude.com/settings/programs)**. If you don't see your program or grant there, go to the **[Grants](https://platform.claude.com/settings/grants)** page instead.
+2. Go to the **[Programs](https://platform.claude.com/settings/programs)** page. If you don't see your program or grant there, go to the **[Grants](https://platform.claude.com/settings/grants)** page instead.
 
 3. Select the card for your program or grant to open its page. The **Workspaces** table lists your workspaces.
 

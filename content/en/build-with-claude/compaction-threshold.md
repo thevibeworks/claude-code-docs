@@ -2537,8 +2537,6 @@ The `iterations` array shows usage for each sampling iteration. When compaction 
 
 When using server tools (such as web search), the compaction trigger is checked at the start of each sampling iteration. Compaction might occur multiple times within a single request depending on your trigger threshold and the amount of output generated.
 
-On [models later than Claude 5.5](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/later-models), compaction might not run again in a request after a [strict tool call](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use#when-a-call-does-not-match) doesn’t match its schema.
-
 ### Message threads
 
 A [message thread](https://platform.claude.com/docs/en/build-with-claude/message-threads) accepts the `compact_20260112` edit in one form: `pause_after_compaction` set to `true` and no `instructions`. You can set `trigger`. This form is available on the Claude API, Claude Platform on AWS, and Claude in Microsoft Foundry. Any other form returns a 400 error.

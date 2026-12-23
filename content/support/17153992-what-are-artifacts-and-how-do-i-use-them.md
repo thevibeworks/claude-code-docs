@@ -128,7 +128,7 @@ Keep in mind:
 
 ## View and export
 
-- **Artifacts made from a template:** Click "Export." Docs export to Word, PDF, Markdown, HTML, plain text, and Google Docs. Decks export to PowerPoint and PDF, or go straight to Google Slides as editable files. Designs export as a .zip, PDF, PowerPoint, or standalone HTML, or go straight to another tool. Animations export as MP4 video or GIF.
+- **Artifacts made from a template:** Click "Share," then "Export," or open "Artifact options" (the three dots next to the artifact's name) and choose "Export." Docs export to Word, PDF, Markdown, HTML, plain text, and Google Docs. Decks export to PowerPoint and PDF, or go straight to Google Slides as editable files. Designs export as a .zip, PDF, PNG, or standalone HTML, or go straight to another tool. Animations export as MP4 video or GIF.
 
 - **Legacy artifacts:** Use the controls at the top of the artifact panel to view the code, copy the content, or download it.
 

@@ -54,6 +54,8 @@ Claude Desktop downloads the VM workspace bundle and the Claude CLI binary (the 
 * **Claude CLI binary, no earlier version on the device**: sessions in the Claude tab fail to start with **Couldn't download Claude Code** or **Couldn't install Claude Code**, or with "Host Claude Code binary not available. Check that the download completed."
 * **Claude CLI binary, earlier version on the device**: sessions in the Claude tab still run on that version. The first sign of the failure can be a message in the [claude.ai import wizard](https://claude.com/docs/third-party/claude-desktop/import.md#troubleshoot-an-import-or-export). Don't remove that version. Conversations and tasks need it until the download succeeds. In Claude Desktop 19.28495.1 or later, they run on an earlier version only if it is Claude Code 2.1.308 or later, which a successful download in Claude Desktop 3.1623.4 or later puts on the device. With only an older version on the device, they fail to start as they do with none.
 
+On a Linux device with the offline package, these messages can mean that a file in the package is damaged. See [Repair the offline package on Linux](https://claude.com/docs/third-party/claude-desktop/offline-installation.md#repair-the-offline-package-on-linux).
+
 ### Retry the download
 
 If an earlier attempt was only interrupted, another attempt is enough. To start another attempt, have the user do one of these for the download that failed:
@@ -71,7 +73,7 @@ Make the change that fits your network:
 
 * Allow Claude Desktop itself, not only browsers, to reach `downloads.claude.ai`, as listed under [Always required hosts](https://claude.com/docs/third-party/claude-desktop/firewall.md#always-required-hosts). The download follows the app's proxy settings, described under [Network proxy](https://claude.com/docs/third-party/claude-desktop/network-proxy.md).
 * If a proxy or secure web gateway inspects this traffic, make sure files from `downloads.claude.ai` reach the device complete and unchanged.
-* On a network that cannot allow these downloads, deploy the [offline installer](https://claude.com/docs/third-party/claude-desktop/offline-installation.md), which includes both components. On a Windows device that already has the standard package, follow [Replace the standard package with the offline package on Windows](https://claude.com/docs/third-party/claude-desktop/offline-installation.md#replace-the-standard-package-with-the-offline-package-on-windows).
+* On a network that cannot allow these downloads, deploy the [offline installer](https://claude.com/docs/third-party/claude-desktop/offline-installation.md), which includes both components. On a Windows device that already has the standard package, follow [Replace the standard package with the offline package on Windows](https://claude.com/docs/third-party/claude-desktop/offline-installation.md#replace-the-standard-package-with-the-offline-package-on-windows). On a Linux device that already has the standard package, follow [Switch between the standard and offline packages on Linux](https://claude.com/docs/third-party/claude-desktop/offline-installation.md#switch-between-the-standard-and-offline-packages-on-linux).
 
 Once the device can download from `downloads.claude.ai`, have the user restart Claude Desktop and then [retry each download that failed](#retry-the-download). If the messages persist, generate a [diagnostic report](#generate-a-diagnostic-report) and send it to your Anthropic representative. It includes the errors the app logged for these downloads.
 

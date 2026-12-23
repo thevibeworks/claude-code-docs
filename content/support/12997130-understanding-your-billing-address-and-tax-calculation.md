@@ -18,9 +18,9 @@ Your billing address is tied to your payment method. Update your payment method 
 
 ### Paid API contracts
 
-You can update your billing address directly in the Claude Console under Settings → Billing → Billing Addresses.
+You can update your billing address directly in the Claude Console, in the **Billing address** section of the **[Billing page](https://platform.claude.com/spending/billing)**.
 
-## Requesting a different billing address
+## Request a different billing address
 
 If your billing address doesn't match your payment method's address—for example, you're on a self-serve plan and need it to reflect a different business location for VAT purposes—you have two options:
 
@@ -33,3 +33,27 @@ If your billing address doesn't match your payment method's address—for exampl
   - **US customers:** State of incorporation, business license, or tax ID documentation
 
 Once verified, your billing address won't automatically update when you change payment methods.
+
+## California sales tax
+
+Starting January 1, 2027, we'll add California sales tax, where it applies, to invoices for Claude subscriptions and API usage for customers with a California billing address. If you buy Claude through an app store, a cloud provider, or another marketplace that bills you, contact them about tax and certificates.
+
+### Send a certificate
+
+If you qualify for an exemption or will pay the tax directly to the state, send us your certificate and organization ID:
+
+- **Enterprise plans and sales-assisted accounts:** Follow the instructions in the California sales tax notice we emailed to your billing or primary contact. If you don't have the notice, email your certificate and organization ID to <ar@anthropic.com>.
+
+- **All other plans and API accounts:** Log in (as an owner or admin, if you're part of an organization), click your initials or name in the lower left corner, and select "Get help." Then select "Send us a message" and attach your certificate.
+
+Make sure your certificate:
+
+- Matches the legal name and address on your Anthropic billing account
+
+- Is signed and dated, and includes your name, address, and phone number
+
+- Includes your California permit or account number or, where allowed, the reason you don't have one
+
+We asked for certificates by December 18, 2026. If yours arrives later, it will apply to invoices dated on or after the day we receive it, once it's accepted. Until it's accepted, your invoices may include sales tax.
+
+This is general information, not tax advice. Consult your tax advisor about your situation.

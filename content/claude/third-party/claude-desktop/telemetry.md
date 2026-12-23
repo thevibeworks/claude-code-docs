@@ -139,10 +139,12 @@ The app checks Anthropic's update feed and downloads new builds. With `disableAu
 
 #### Updates through apt on Linux
 
-On Linux, installing the `claude-desktop` package adds Anthropic's apt repository. `apt upgrade` then installs new versions from `downloads.claude.ai`, and so do unattended upgrades on devices that have them turned on, whatever the value of `disableAutoUpdates`. To keep Linux devices on the versions you distribute:
+On Linux, installing the standard `claude-desktop` package adds Anthropic's apt repository. `apt upgrade` then installs new versions from `downloads.claude.ai`, and so do unattended upgrades on devices that have them turned on, whatever the value of `disableAutoUpdates`. To keep Linux devices on the versions you distribute:
 
 * **Before you install the package**: add the line `CLAUDE_DESKTOP_ADD_REPO=false` to `/etc/default/claude-desktop`, creating the file if it doesn't exist
 * **On a device that already has the package**: add the same line, and also delete `/etc/apt/sources.list.d/claude-desktop.list`
+
+The [offline package for Linux](https://claude.com/docs/third-party/claude-desktop/offline-installation.md#install-the-offline-package-on-linux) doesn't add the repository. If the device had the standard package before, [remove the repository](https://claude.com/docs/third-party/claude-desktop/offline-installation.md#from-the-standard-package-to-the-offline-package) that it added.
 
 ### Model catalog
 

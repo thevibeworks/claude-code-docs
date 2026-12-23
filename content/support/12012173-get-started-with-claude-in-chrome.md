@@ -126,7 +126,9 @@ Refer to the **[Google Chrome Permissions documentation](https://developer.chrom
 
 ### Record a workflow (classic side panel)
 
-In the classic side panel, you can teach Claude a workflow by recording the steps yourself, and Claude learns to repeat them. This is useful for repetitive browser tasks that follow the same pattern each time. Recording isn't available when the side panel runs as a Cowork session. To record a workflow in the classic side panel:
+Recording a workflow is only available in the classic side panel, which some Enterprise organizations still have. If your side panel runs as a Cowork session, you can't switch back to the classic one. On Pro, Max, Ultra, and Team plans, you can **[record a skill](https://support.claude.com/en/articles/12512198)** in Claude for Mac instead.
+
+In the classic side panel, you can teach Claude a workflow by recording the steps yourself, and Claude learns to repeat them. This is useful for repetitive browser tasks that follow the same pattern each time. To record a workflow:
 
 1. Click the record icon in the extension panel.
 

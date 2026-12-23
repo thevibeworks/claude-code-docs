@@ -853,9 +853,9 @@ sequenceDiagram
   end
 ```
 
-### When output never matches its schema
+### When output doesn’t match its schema
 
-On [models later than Claude 5.5](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/later-models), a request with a strict tool or a JSON output format can stop with [`schema_enforcement_failed`](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/output-that-never-matches). Unless your code changes the messages in that turn, the runner exits the loop, so check the stop reason of the final message. With a JSON output format, the runner can raise a parse error instead. To retry, start a new runner without that turn.
+In rare cases, a response might not match your schema. On models later than Claude 5.5, a stop reason can tell you when. At that stop reason, the runner exits the loop, unless your code changes the messages in that turn. With a JSON output format, it can raise a parse error instead. Check the final message for the stop reason `schema_enforcement_failed`. To retry, start a new runner without that turn. To learn more, see [Troubleshooting structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting#schema-enforcement-failed).
 
 The runner doesn’t run the tool calls of the failed turn, except in these cases:
 
@@ -866,7 +866,7 @@ The runner doesn’t run the tool calls of the failed turn, except in these case
 
 If you run a call in your own code, first check that the stop reason is `tool_use`.
 
-Where [message threads](https://platform.claude.com/docs/en/build-with-claude/message-threads) are available, the runner uses one by default. Some streams there end with an API error instead of this stop reason. See [After output that never matches](https://platform.claude.com/docs/en/build-with-claude/message-threads#after-output-that-never-matches) in Message threads. To run without a thread, see [Other helper methods](https://platform.claude.com/docs/en/build-with-claude/message-threads#sdk-helper-more) on the same page.
+Where [message threads](https://platform.claude.com/docs/en/build-with-claude/message-threads) are available, the runner uses one by default. In this rare case, some streams there end with an API error. See [After output that doesn’t match](https://platform.claude.com/docs/en/build-with-claude/message-threads#after-output-that-does-not-match) in Message threads. To run without a thread, see [Other helper methods](https://platform.claude.com/docs/en/build-with-claude/message-threads#sdk-helper-more) on the same page.
 
 ### Taking over message history
 

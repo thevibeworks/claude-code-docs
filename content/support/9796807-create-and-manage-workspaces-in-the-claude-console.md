@@ -114,11 +114,11 @@ Your new Workspace will now appear in the list of Workspaces.
 
 3. Choose one of the following:
 
-  - Select "Change limit" under **Monthly limit** to set a specific spend limit for this Workspace.
+  - Select "Adjust limit" or "Set limit" next to **Monthly spend limit** to set a specific spend limit for this Workspace.
 
-    - **Note:** You can only set a spend limit that is lower than your organization’s limit. If unset, your spend limit defaults to the organization’s limit. You can’t set a spend limit for the default Workspace.
+    - **Note:** You can only set a spend limit that is lower than your organization’s limit. If unset, your spend limit defaults to the organization’s limit. You can't set a spend limit for the default Workspace on Claude Platform on AWS or Claude Models on Google Cloud (Anthropic managed). On other organizations, a limit on the default Workspace might not count or stop some usage, such as the playground, Claude Managed Agents, or Claude Code and Claude Desktop when signed in with a Console account. Your organization's spend limit still applies to all of it.
 
-  - Select "+ Add notification" under **Email notification** to set up an email notification when the Workspace spend reaches a specific amount.
+  - Select "Add notification" next to **Email notifications** to set up an email notification when the Workspace spend reaches a specific amount.
 
 ## View Workspace usage and costs
 

@@ -194,7 +194,7 @@ Only the owner can rename or delete a doc.
 
 ## Export a doc
 
-To export a doc, click "Export" and choose a format:
+To export a doc, click "Share," then "Export," and choose a format:
 
 - Word (.docx)
 

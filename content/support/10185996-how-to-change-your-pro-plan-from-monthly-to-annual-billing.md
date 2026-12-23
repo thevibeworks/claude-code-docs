@@ -4,11 +4,11 @@ Save on your Pro plan subscription by switching from monthly to annual billing. 
 
 ## To switch from monthly to annual billing
 
-1. Navigate to [Settings > Billing](https://claude.ai/settings/billing).
+1. Navigate to **[Settings > Billing](https://claude.ai/settings/billing)**.
 
 2. Click "Adjust plan" next to your Pro subscription details.
 
-3. From [the upgrade page](https://claude.ai/upgrade), select "Get Pro annual plan"
+3. From **[the upgrade page](https://claude.ai/upgrade)**, select "Get Pro annual plan"
 
 4. Review the annual price on the next screen.
 
@@ -22,4 +22,6 @@ Save on your Pro plan subscription by switching from monthly to annual billing. 
 
 - Your next billing date will be set to one year from the date you switch.
 
-- You can cancel your subscription at any time from your billing settings. See [How do I cancel my paid Claude subscription?](https://support.anthropic.com/en/articles/8325617-how-do-i-cancel-my-paid-claude-subscription) for more information.
+- You can cancel your subscription at any time from your billing settings. For more information, see **[Cancel your Pro, Max, or Ultra subscription](https://support.claude.com/en/articles/8325617)**.
+
+Annual prices may change. A change won't affect the year you've already paid for, and we'll tell you at least 30 days before an increase.

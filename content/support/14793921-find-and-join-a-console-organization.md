@@ -20,7 +20,7 @@ Admins can manage organization discovery from the **Security** page.
 
 4. Find the domain you want people to search for and click the toggle under **Discoverable**.
 
-5. Find **New member approval** under **Authentication** and choose either “Approve automatically” or “Require admin approval.”
+5. Find **New member approval** under **User provisioning** and choose either "Approve automatically" or "Require admin approval."
 
 ### Configure allowed domains
 

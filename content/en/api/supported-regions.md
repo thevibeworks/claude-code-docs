@@ -1,8 +1,10 @@
 ---
 title: Supported regions
 url: https://platform.claude.com/docs/en/api/supported-regions
-description: "Here are the countries, regions, and territories Anthropic can support access from:"
+description: Check where Anthropic supports access to the Claude API.
 ---
+
+The Claude API is available in the following countries and regions, subject to the [Supported Regions Policy](https://www.anthropic.com/legal/supported-regions). See the policy for its rules on territories, dependencies, and where users are physically located. It also has rules on where an organization is incorporated or headquartered and who owns or controls it.
 
 * Albania
 * Algeria
@@ -34,11 +36,13 @@ description: "Here are the countries, regions, and territories Anthropic can sup
 * Cambodia
 * Cameroon
 * Canada
+* Central African Republic
 * Chad
 * Chile
 * Colombia
 * Comoros
-* Congo, Republic of the
+* Congo (Brazzaville)
+* Congo, Democratic Republic of (DRC)
 * Costa Rica
 * Côte d’Ivoire
 * Croatia
@@ -52,8 +56,10 @@ description: "Here are the countries, regions, and territories Anthropic can sup
 * Egypt
 * El Salvador
 * Equatorial Guinea
+* Eritrea
 * Estonia
 * Eswatini
+* Ethiopia
 * Fiji
 * Finland
 * France
@@ -69,7 +75,6 @@ description: "Here are the countries, regions, and territories Anthropic can sup
 * Guinea-Bissau
 * Guyana
 * Haiti
-* Holy See (Vatican City)
 * Honduras
 * Hungary
 * Iceland
@@ -92,6 +97,7 @@ description: "Here are the countries, regions, and territories Anthropic can sup
 * Lebanon
 * Lesotho
 * Liberia
+* Libya
 * Liechtenstein
 * Lithuania
 * Luxembourg
@@ -99,6 +105,7 @@ description: "Here are the countries, regions, and territories Anthropic can sup
 * Malawi
 * Malaysia
 * Maldives
+* Mali
 * Malta
 * Marshall Islands
 * Mauritania
@@ -116,6 +123,7 @@ description: "Here are the countries, regions, and territories Anthropic can sup
 * Nepal
 * Netherlands
 * New Zealand
+* Nicaragua
 * Niger
 * Nigeria
 * North Macedonia
@@ -139,7 +147,7 @@ description: "Here are the countries, regions, and territories Anthropic can sup
 * Saint Vincent and the Grenadines
 * Samoa
 * San Marino
-* Sao Tome and Principe
+* São Tomé and Príncipe
 * Saudi Arabia
 * Senegal
 * Serbia
@@ -149,10 +157,13 @@ description: "Here are the countries, regions, and territories Anthropic can sup
 * Slovakia
 * Slovenia
 * Solomon Islands
+* Somalia
 * South Africa
 * South Korea
+* South Sudan
 * Spain
 * Sri Lanka
+* Sudan
 * Suriname
 * Sweden
 * Switzerland
@@ -160,22 +171,23 @@ description: "Here are the countries, regions, and territories Anthropic can sup
 * Tajikistan
 * Tanzania
 * Thailand
-* Timor-Leste, Democratic Republic of
+* Timor-Leste
 * Togo
 * Tonga
 * Trinidad and Tobago
 * Tunisia
-* Turkey
+* Türkiye (Turkey)
 * Turkmenistan
 * Tuvalu
 * Uganda
-* Ukraine (except Crimea, Donetsk, and Luhansk regions)
+* Ukraine (except Crimea, Donetsk, Kherson, Luhansk, and Zaporizhzhia regions)
 * United Arab Emirates
 * United Kingdom
 * United States of America
 * Uruguay
 * Uzbekistan
 * Vanuatu
+* Vatican City
 * Vietnam
 * Zambia
 * Zimbabwe

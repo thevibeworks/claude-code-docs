@@ -40,7 +40,7 @@ You can verify multiple domains for a single organization, but all domains must 
 
 1. Navigate to your **Organization and access** settings in Claude (**[claude.ai/admin-settings/organization](https://claude.ai/admin-settings/organization)**) or your **Security** settings in Console (**[platform.claude.com/settings/security](https://platform.claude.com/settings/security)**). SSO is only available in Console if you've worked with Sales to enable it or completed a merge proposal.
 
-2. In the **Domains** section, click “Add or edit domains.”
+2. In the **Domains** section, click "Add or edit domains." In Console, the button is "Add domain," and it opens the domain setup page directly, so skip to step 6.
 
 3. Enter the domain(s) you want to verify in the **Update organization email domains** modal and click the “+” button:
 
