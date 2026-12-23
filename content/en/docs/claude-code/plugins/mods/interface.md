@@ -671,6 +671,21 @@ To use your own colors, replace the hex values with other six-digit hex colors.
 
 Start a new local session in the Code tab. With the example's values, the background is cream in light mode and dark brown in dark mode. If nothing changes, see [Fix missing mod colors](#fix-missing-mod-colors-in-the-desktop-app).
 
+#### Color the title bar of a session window
+
+To tint the title bar of a session [in its own window](https://code.claude.com/docs/en/desktop.md#work-in-parallel-with-sessions), add a six-digit hex color named `bg-title-bar` to the light and dark colors that [`makeColors`](#write-a-colors-mod-yourself) returns. This requires [Claude Desktop v19.28495.1 or later](https://code.claude.com/docs/en/desktop.md#check-your-version). With a [third-party provider](https://code.claude.com/docs/en/third-party-integrations.md), the title bar color requires v19.56994.1 or later.
+
+This example tints the title bar blue in the `paper` mod from [Write a colors mod yourself](#write-a-colors-mod-yourself). In that mod's `register.js`, add these lines right after the `makeColors` call:
+
+```javascript theme={null}
+Object.assign(theme.inputs.light, { 'bg-title-bar': '#1d5fd1' })
+Object.assign(theme.inputs.dark, { 'bg-title-bar': '#7fb0ff' })
+```
+
+Start a new local session, then open it in its own window. The title bar is a faint blue, because the app uses only a little of the color. If it stays gray, see [Fix missing mod colors](#fix-missing-mod-colors-in-the-desktop-app).
+
+To override the mod's tint, choose a color or no color with the **Window options** button in the window's title bar.
+
 ### Fix missing mod colors in the Desktop app
 
 If you use a [third-party provider](https://code.claude.com/docs/en/third-party-integrations.md) instead of a Claude account in [Claude Desktop v5.11492.5 or earlier](https://code.claude.com/docs/en/desktop.md#check-your-version), the Code tab keeps its own colors, so skip these checks. Otherwise, if a mod's colors don't appear in the Code tab, or if they disappear, check for these causes:
