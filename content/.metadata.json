@@ -1,7 +1,7 @@
 {
   "metadata": {
     "version": "2.0",
-    "fetch_date": "2026-12-23T12:47:35.565452Z",
+    "fetch_date": "2026-12-23T17:40:48.620590Z",
     "section": "all"
   },
   "items": [
@@ -10201,8 +10201,8 @@
       "url": "https://code.claude.com/docs/en/plugins/mods/interface",
       "status": "success",
       "path": "en/docs/claude-code/plugins/mods/interface.md",
-      "sha256": "c195b1ac3ea965b7cb51d8392557abd2a683b5c20ea737a04c8d4641be1d7c80",
-      "size": 92552
+      "sha256": "33c91b4cd71914f969c2be3b40880ccded707deb2766edc7996eb85e6ebe1f79",
+      "size": 93839
     },
     {
       "url": "https://code.claude.com/docs/en/plugins/mods/gallery",
@@ -10348,8 +10348,8 @@
       "url": "https://code.claude.com/docs/en/managed-mcp",
       "status": "success",
       "path": "en/docs/claude-code/managed-mcp.md",
-      "sha256": "ff927ad51ca35bfe01056280f0864f18f1d546ad7035ab77c8b66962e8c42c4a",
-      "size": 49314
+      "sha256": "3eee72342c72a53186a73622ba43e1949c7ba0e9fbdd7ced614445e1455100ba",
+      "size": 49317
     },
     {
       "url": "https://code.claude.com/docs/en/auto-mode-config",
@@ -10831,8 +10831,8 @@
       "url": "https://code.claude.com/docs/en/cli-reference",
       "status": "success",
       "path": "en/docs/claude-code/cli-reference.md",
-      "sha256": "6a30acb386d87d3374980af58f16ba177aea352676f43d2c89b90cc148e68fb4",
-      "size": 54510
+      "sha256": "1cd8995f16ff952780c47050d20a242683023ea50a1714f8a871d2901f31ab16",
+      "size": 54778
     },
     {
       "url": "https://code.claude.com/docs/en/commands",
@@ -15159,6 +15159,13 @@
       "path": "support/13145358-anthropic-software-directory-policy.md",
       "sha256": "afdf9df92e75d572bb1e9a2f799d7cc34574f7f43b0b28d24d99b353d897f05e",
       "size": 8898
+    },
+    {
+      "url": "https://support.claude.com/en/articles/13163631-configure-session-security-settings",
+      "status": "success",
+      "path": "support/13163631-configure-session-security-settings.md",
+      "sha256": "7dc9c142fd39f903f2220710971d0b98e06c1341882a2d5ab1967382ed33d70a",
+      "size": 2838
     },
     {
       "url": "https://support.claude.com/en/articles/13171706-crisis-helpline-support-in-claude",
@@ -36981,10 +36988,6 @@
       "reason": "moved -> https://claude.dev/champion-kit"
     },
     {
-      "url": "https://support.claude.com/en/articles/13163631-configuring-session-security-settings",
-      "reason": "moved -> https://support.claude.com/en/articles/13163631-configure-session-security-settings"
-    },
-    {
       "url": "https://platform.claude.com/docs/en/intro",
       "reason": "moved -> https://platform.claude.com/docs/en/home"
     },
@@ -38341,6 +38344,10 @@
       "reason": "moved -> https://support.claude.com/en/articles/9547008-share-artifacts"
     },
     {
+      "url": "https://support.claude.com/en/articles/13163631-configuring-session-security-settings",
+      "reason": "moved -> https://support.claude.com/en/articles/13163631-configure-session-security-settings"
+    },
+    {
       "url": "https://support.claude.com/en/articles/14503775-mcp-web-search",
       "reason": "moved -> https://claude.com/docs/government/overview"
     },
@@ -38502,8 +38509,8 @@
     }
   ],
   "summary": {
-    "total": 5663,
-    "downloaded": 5280,
+    "total": 5664,
+    "downloaded": 5281,
     "skipped": 0,
     "failed": 0,
     "dead": 383,
