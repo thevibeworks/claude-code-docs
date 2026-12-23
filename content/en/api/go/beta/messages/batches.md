@@ -3967,6 +3967,32 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
         Configuration options for the model's output, such as the output format.
 
+      - `Resumption BetaResumptionParamUnion Optional`
+
+        With `{"type": "enabled"}`, a response that stops at `max_tokens`, the server timeout, `pause_turn` or a refusal leaves any incomplete block out of `content`, and `stop_details.resumption` says whether a token continues the turn. After a refusal, the token is for another model. `{"type": "disabled"}`, the default, returns no token.
+
+        - `type BetaResumptionEnabledParam`
+
+          Pause the turn at a limit.
+
+          - `Type Enabled`
+
+          - `Token string Optional`
+
+            The token in `stop_details.resumption` of the response that this request continues.
+
+        - `type BetaResumptionDisabledParam`
+
+          End the response at a limit.
+
+          - `Type Disabled`
+
+      - `ServerTimeoutMinutes int64 Optional`
+
+        How many minutes the server works on the request: an integer from 15 to 60. The default is 60. The value is an upper bound and is not precise. A request that is still running at the timeout ends in a `timeout_error`. With `resumption` enabled, it ends with `stop_reason: "server_timeout"` instead, unless it has no new output or the server cannot stop it cleanly. A client that enables `resumption` can set its own timeout to the same value.
+
+        minimum: 15, maximum: 60
+
       - `ServiceTier string Optional`
 
         Determines whether to use priority capacity (if available) or standard capacity for this request.
@@ -4388,6 +4414,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
     - `const AnthropicBetaMCPClient2026_11_21 AnthropicBeta = "mcp-client-2026-11-21"`
 
     - `const AnthropicBetaPlatformEFSAttestation2026_11_05 AnthropicBeta = "platform-efs-attestation-2026-11-05"`
+
+    - `const AnthropicBetaResumption2026_10_08 AnthropicBeta = "resumption-2026-10-08"`
 
     - `const AnthropicBetaThinkingDisplayTitles2026_12_01 AnthropicBeta = "thinking-display-titles-2026-12-01"`
 
@@ -4822,6 +4850,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
     - `const AnthropicBetaPlatformEFSAttestation2026_11_05 AnthropicBeta = "platform-efs-attestation-2026-11-05"`
 
+    - `const AnthropicBetaResumption2026_10_08 AnthropicBeta = "resumption-2026-10-08"`
+
     - `const AnthropicBetaThinkingDisplayTitles2026_12_01 AnthropicBeta = "thinking-display-titles-2026-12-01"`
 
     - `const AnthropicBetaUserProfilesBilling2026_10_01 AnthropicBeta = "user-profiles-billing-2026-10-01"`
@@ -5208,6 +5238,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
     - `const AnthropicBetaPlatformEFSAttestation2026_11_05 AnthropicBeta = "platform-efs-attestation-2026-11-05"`
 
+    - `const AnthropicBetaResumption2026_10_08 AnthropicBeta = "resumption-2026-10-08"`
+
     - `const AnthropicBetaThinkingDisplayTitles2026_12_01 AnthropicBeta = "thinking-display-titles-2026-12-01"`
 
     - `const AnthropicBetaUserProfilesBilling2026_10_01 AnthropicBeta = "user-profiles-billing-2026-10-01"`
@@ -5578,6 +5610,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
     - `const AnthropicBetaMCPClient2026_11_21 AnthropicBeta = "mcp-client-2026-11-21"`
 
     - `const AnthropicBetaPlatformEFSAttestation2026_11_05 AnthropicBeta = "platform-efs-attestation-2026-11-05"`
+
+    - `const AnthropicBetaResumption2026_10_08 AnthropicBeta = "resumption-2026-10-08"`
 
     - `const AnthropicBetaThinkingDisplayTitles2026_12_01 AnthropicBeta = "thinking-display-titles-2026-12-01"`
 
@@ -5955,6 +5989,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
     - `const AnthropicBetaPlatformEFSAttestation2026_11_05 AnthropicBeta = "platform-efs-attestation-2026-11-05"`
 
+    - `const AnthropicBetaResumption2026_10_08 AnthropicBeta = "resumption-2026-10-08"`
+
     - `const AnthropicBetaThinkingDisplayTitles2026_12_01 AnthropicBeta = "thinking-display-titles-2026-12-01"`
 
     - `const AnthropicBetaUserProfilesBilling2026_10_01 AnthropicBeta = "user-profiles-billing-2026-10-01"`
@@ -6229,6 +6265,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
     - `const AnthropicBetaMCPClient2026_11_21 AnthropicBeta = "mcp-client-2026-11-21"`
 
     - `const AnthropicBetaPlatformEFSAttestation2026_11_05 AnthropicBeta = "platform-efs-attestation-2026-11-05"`
+
+    - `const AnthropicBetaResumption2026_10_08 AnthropicBeta = "resumption-2026-10-08"`
 
     - `const AnthropicBetaThinkingDisplayTitles2026_12_01 AnthropicBeta = "thinking-display-titles-2026-12-01"`
 
@@ -9584,100 +9622,230 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
 
           default: assistant
 
-        - `StopDetails BetaRefusalStopDetails`
+        - `StopDetails BetaStopDetailsUnion`
 
           Structured information about why model output stopped.
 
           This is `null` when the `stop_reason` has no additional detail to report.
 
-          - `Type Refusal`
+          - `type BetaRefusalStopDetails`
 
-            default: refusal
+            Structured information about a refusal.
 
-          - `Category BetaRefusalStopDetailsCategory`
+            - `Type Refusal`
 
-            The policy category that triggered the refusal.
+              default: refusal
 
-            `null` when the refusal doesn't map to a named category.
+            - `Category BetaRefusalStopDetailsCategory`
 
-            - `const BetaRefusalStopDetailsCategoryCyber BetaRefusalStopDetailsCategory = "cyber"`
+              The policy category that triggered the refusal.
 
-              The request could enable cyber harm, such as malware or exploit development. Benign cybersecurity work can also trigger this category.
+              `null` when the refusal doesn't map to a named category.
 
-            - `const BetaRefusalStopDetailsCategoryBio BetaRefusalStopDetailsCategory = "bio"`
+              - `const BetaRefusalStopDetailsCategoryCyber BetaRefusalStopDetailsCategory = "cyber"`
 
-              The request could enable biological harm, such as dangerous lab methods. Beneficial life sciences work can also trigger this category.
+                The request could enable cyber harm, such as malware or exploit development. Benign cybersecurity work can also trigger this category.
 
-            - `const BetaRefusalStopDetailsCategoryFrontierLLM BetaRefusalStopDetailsCategory = "frontier_llm"`
+              - `const BetaRefusalStopDetailsCategoryBio BetaRefusalStopDetailsCategory = "bio"`
 
-              The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
+                The request could enable biological harm, such as dangerous lab methods. Beneficial life sciences work can also trigger this category.
 
-            - `const BetaRefusalStopDetailsCategoryReasoningExtraction BetaRefusalStopDetailsCategory = "reasoning_extraction"`
+              - `const BetaRefusalStopDetailsCategoryFrontierLLM BetaRefusalStopDetailsCategory = "frontier_llm"`
 
-              The request asks the model to reproduce its internal reasoning in the response text. To get reasoning in a structured form instead, use [adaptive thinking](https://platform.claude.com/docs/en/build-with-claude/adaptive-thinking?sdk_languages=go).
+                The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
 
-            - `const BetaRefusalStopDetailsCategoryGeneralHarms BetaRefusalStopDetailsCategory = "general_harms"`
+              - `const BetaRefusalStopDetailsCategoryReasoningExtraction BetaRefusalStopDetailsCategory = "reasoning_extraction"`
 
-              The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
+                The request asks the model to reproduce its internal reasoning in the response text. To get reasoning in a structured form instead, use [adaptive thinking](https://platform.claude.com/docs/en/build-with-claude/adaptive-thinking?sdk_languages=go).
 
-            - `const BetaRefusalStopDetailsCategoryCryptanalysis BetaRefusalStopDetailsCategory = "cryptanalysis"`
+              - `const BetaRefusalStopDetailsCategoryGeneralHarms BetaRefusalStopDetailsCategory = "general_harms"`
 
-              The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
+                The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
 
-          - `Explanation string`
+              - `const BetaRefusalStopDetailsCategoryCryptanalysis BetaRefusalStopDetailsCategory = "cryptanalysis"`
 
-            Human-readable explanation of the refusal.
+                The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
 
-            This text is not guaranteed to be stable. `null` when no explanation is available for the category.
+            - `Explanation string`
 
-          - `FallbackCreditToken string`
+              Human-readable explanation of the refusal.
 
-            Opaque code that refunds the cache-miss cost when retrying this refused
-            request on the fallback model. Pass it as `fallback_credit_token` on the
-            retry request. Expires 5 minutes after the refusal.
+              This text is not guaranteed to be stable. `null` when no explanation is available for the category.
 
-            The retry is sent either with the same request body (`system`, `messages`,
-            `tools`, and other render-shaping fields), or with the same body plus one
-            appended `assistant` message whose content is the partial text (with any
-            trailing whitespace stripped from the final text block) and paired
-            server-tool blocks from this refusal — which also authorizes that
-            appended turn as an assistant-prefill continuation on models that otherwise
-            disallow prefill. A token minted mid-server-tool-loop whose partial content
-            was continuable may only be redeemed the second way — if a same-body retry
-            is rejected with a 400 saying the token must be redeemed by continuing the
-            partial response, retry the second way instead. Either way: same workspace,
-            same platform; a mismatch is a 400. Resending a token for an already-warm
-            prefix is permitted but yields no additional credit.
+            - `FallbackCreditToken string`
 
-            `null` when the refused model isn't eligible for a fallback credit.
+              Opaque code that refunds the cache-miss cost when retrying this refused
+              request on the fallback model. Pass it as `fallback_credit_token` on the
+              retry request. Expires 5 minutes after the refusal.
 
-          - `FallbackHasPrefillClaim bool`
+              The retry is sent either with the same request body (`system`, `messages`,
+              `tools`, and other render-shaping fields), or with the same body plus one
+              appended `assistant` message whose content is the partial text (with any
+              trailing whitespace stripped from the final text block) and paired
+              server-tool blocks from this refusal — which also authorizes that
+              appended turn as an assistant-prefill continuation on models that otherwise
+              disallow prefill. A token minted mid-server-tool-loop whose partial content
+              was continuable may only be redeemed the second way — if a same-body retry
+              is rejected with a 400 saying the token must be redeemed by continuing the
+              partial response, retry the second way instead. Either way: same workspace,
+              same platform; a mismatch is a 400. Resending a token for an already-warm
+              prefix is permitted but yields no additional credit.
 
-            Whether the accompanying `fallback_credit_token` may be redeemed with the
-            appended-assistant retry form. Only set when `fallback_credit_token` is
-            present.
+              `null` when the refused model isn't eligible for a fallback credit.
 
-            `true`: retry by resending the same request body plus one appended
-            `assistant` message whose content is this response's `content` with any
-            trailing whitespace stripped from the final text block and unpaired
-            `tool_use` blocks omitted (the same appended-turn shape described on
-            `fallback_credit_token`), with the token attached. `false`: retry by
-            resending the original request body unchanged, with the token attached —
-            the appended-assistant form is not available for this refusal (no
-            continuable partial content, or the request uses `output_format` or a
-            `tool_choice` that forces tool use). One exception: when the request used
-            `output_format` or a forced `tool_choice` and the refusal arrived after
-            server tools (including MCP connector tools) had already executed, the
-            token may not be redeemable by either retry form; if the exact-body retry
-            is then rejected with a 400 saying the token must be redeemed by
-            continuing the partial response, discard the token and retry without it.
+            - `FallbackHasPrefillClaim bool`
 
-            Advisory: if an appended-assistant retry is rejected with a 400 despite
-            `true`, fall back to resending the original request body with the token.
+              Whether the accompanying `fallback_credit_token` may be redeemed with the
+              appended-assistant retry form. Only set when `fallback_credit_token` is
+              present.
 
-          - `RecommendedModel string`
+              `true`: retry by resending the same request body plus one appended
+              `assistant` message whose content is this response's `content` with any
+              trailing whitespace stripped from the final text block and unpaired
+              `tool_use` blocks omitted (the same appended-turn shape described on
+              `fallback_credit_token`), with the token attached. `false`: retry by
+              resending the original request body unchanged, with the token attached —
+              the appended-assistant form is not available for this refusal (no
+              continuable partial content, or the request uses `output_format` or a
+              `tool_choice` that forces tool use). One exception: when the request used
+              `output_format` or a forced `tool_choice` and the refusal arrived after
+              server tools (including MCP connector tools) had already executed, the
+              token may not be redeemable by either retry form; if the exact-body retry
+              is then rejected with a 400 saying the token must be redeemed by
+              continuing the partial response, discard the token and retry without it.
 
-            The server's suggested retry target for this refusal. Populated when a fallback attempt could not be made (the fallback model's rate limit was exhausted, or it was overloaded); names the fallback model the caller can retry directly. Null otherwise.
+              Advisory: if an appended-assistant retry is rejected with a 400 despite
+              `true`, fall back to resending the original request body with the token.
+
+            - `RecommendedModel string`
+
+              The server's suggested retry target for this refusal. Populated when a fallback attempt could not be made (the fallback model's rate limit was exhausted, or it was overloaded); names the fallback model the caller can retry directly. Null otherwise.
+
+            - `Resumption BetaRefusalStopDetailsResumptionUnion`
+
+              Whether another model can take over the turn with a token. `null` when the request does not enable `resumption`. When it is set, `fallback_credit_token` and `fallback_has_prefill_claim` are `null`.
+
+              - `type BetaResumptionAvailableOnOtherModel`
+
+                This refusal has a token for another model.
+
+                - `Type AvailableOnOtherModel`
+
+                  default: available_on_other_model
+
+                - `Token string`
+
+                  Opaque token that lets another model take over the turn. Send the request again with `model` set to a permitted fallback target of the model that refused, without `fallbacks`, and with `resumption` set to `{"type": "enabled", "token": "..."}`, using this value as the token. To continue the turn, end `messages` in all of the complete blocks of the turn. To start again, send none of them. The token expires 5 minutes after the refusal.
+
+              - `type BetaResumptionUnavailable`
+
+                This stop has no token.
+
+                - `Type Unavailable`
+
+                  default: unavailable
+
+          - `type BetaPauseStopDetails`
+
+            The server paused the turn. The caller continues it by sending the request again with the response's content at the end of `messages` in an `assistant` message. That request also sends the token, or disables `resumption`.
+
+            - `Type PauseTurn`
+
+              default: pause_turn
+
+            - `Resumption BetaStopDetailsResumptionUnion`
+
+              Whether this stop has a token.
+
+              - `type BetaResumptionAvailable`
+
+                This stop has a token.
+
+                - `Type Available`
+
+                  default: available
+
+                - `Token string`
+
+                  Opaque token that continues the turn. Send the request again with the response's content at the end of `messages` in an `assistant` message, and `resumption` set to `{"type": "enabled", "token": "..."}`, using this value as the token.
+
+                  Store the token and send it back unchanged, within 24 hours. It can be far larger than the rest of the response, and its size and encoding can change.
+
+              - `type BetaResumptionUnavailable`
+
+                This stop has no token.
+
+          - `type BetaMaxTokensStopDetails`
+
+            The response reached `max_tokens`.
+
+            - `Type MaxTokens`
+
+              default: max_tokens
+
+            - `Resumption BetaStopDetailsResumptionUnion`
+
+              Whether this stop has a token.
+
+          - `type BetaServerTimeoutStopDetails`
+
+            The response reached the server timeout.
+
+            - `Type ServerTimeout`
+
+              default: server_timeout
+
+            - `Resumption BetaStopDetailsResumptionUnion`
+
+              Whether this stop has a token.
+
+          - `type BetaEndTurnStopDetails`
+
+            The model reached a natural stopping point.
+
+            - `Type EndTurn`
+
+              default: end_turn
+
+          - `type BetaToolUseStopDetails`
+
+            The model called one or more tools.
+
+            - `Type ToolUse`
+
+              default: tool_use
+
+          - `type BetaStopSequenceStopDetails`
+
+            The model wrote a stop sequence.
+
+            - `Type StopSequence`
+
+              default: stop_sequence
+
+          - `type BetaCompactionStopDetails`
+
+            The server compacted the conversation.
+
+            - `Type Compaction`
+
+              default: compaction
+
+          - `type BetaModelContextWindowExceededStopDetails`
+
+            The turn filled the model's context window.
+
+            - `Type ModelContextWindowExceeded`
+
+              default: model_context_window_exceeded
+
+          - `type BetaSchemaEnforcementFailedStopDetails`
+
+            The model's output didn't match your schema.
+
+            - `Type SchemaEnforcementFailed`
+
+              default: schema_enforcement_failed
 
         - `StopReason BetaStopReason`
 
@@ -9705,6 +9873,8 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
           - `const BetaStopReasonToolUse BetaStopReason = "tool_use"`
 
           - `const BetaStopReasonPauseTurn BetaStopReason = "pause_turn"`
+
+          - `const BetaStopReasonServerTimeout BetaStopReason = "server_timeout"`
 
           - `const BetaStopReasonCompaction BetaStopReason = "compaction"`
 
@@ -10094,6 +10264,102 @@ Learn more about the Message Batches API in our [user guide](https://platform.cl
             - `const BetaUsageSpeedStandard BetaUsageSpeed = "standard"`
 
             - `const BetaUsageSpeedFast BetaUsageSpeed = "fast"`
+
+        - `IncompleteContent []BetaIncompleteContentBlockUnion Optional`
+
+          The block that was left out of `content` because the response stopped before the block finished. `[]` when no block was left out or the block is not shown, and in `message_start`: a streaming client builds the list from the block that closes with `incomplete: true`. Do not send an item back in a request.
+
+          - `type BetaIncompleteTextBlock`
+
+            - `Type IncompleteText`
+
+              default: incomplete_text
+
+            - `Citations []BetaTextCitationUnion`
+
+              - `type BetaCitationCharLocation`
+
+              - `type BetaCitationPageLocation`
+
+              - `type BetaCitationContentBlockLocation`
+
+              - `type BetaCitationsWebSearchResultLocation`
+
+              - `type BetaCitationSearchResultLocation`
+
+            - `Text string`
+
+          - `type BetaIncompleteThinkingBlock`
+
+            - `Type IncompleteThinking`
+
+              default: incomplete_thinking
+
+            - `Thinking string`
+
+          - `type BetaIncompleteToolUseBlock`
+
+            - `Type IncompleteToolUse`
+
+              default: incomplete_tool_use
+
+            - `Name string`
+
+            - `PartialJSON string`
+
+              The input so far. It can be empty, and it can be invalid JSON.
+
+            - `ToolUseID string`
+
+            - `ToolsetName string`
+
+            - `Caller BetaToolUseCallerUnion Optional`
+
+              Which party invoked the tool call: the model directly, or a server tool on its behalf.
+
+              - `type BetaDirectCaller`
+
+                Tool invocation directly from the model.
+
+              - `type BetaServerToolCaller`
+
+                Tool invocation generated by a server-side tool.
+
+              - `type BetaServerToolCaller20260120`
+
+          - `type BetaIncompleteServerToolUseBlock`
+
+            - `Type IncompleteServerToolUse`
+
+              default: incomplete_server_tool_use
+
+            - `Name string`
+
+            - `PartialJSON string`
+
+              The input so far. It can be empty, and it can be invalid JSON.
+
+            - `ToolUseID string`
+
+            - `Caller BetaToolUseCallerUnion Optional`
+
+              Which party invoked the tool call: the model directly, or a server tool on its behalf.
+
+          - `type BetaIncompleteMCPToolUseBlock`
+
+            - `Type IncompleteMCPToolUse`
+
+              default: incomplete_mcp_tool_use
+
+            - `Name string`
+
+            - `PartialJSON string`
+
+              The input so far. It can be empty, and it can be invalid JSON.
+
+            - `ServerName string`
+
+            - `ToolUseID string`
 
         - `InputTransformations []BetaInputTransformationUnion Optional`
 
@@ -14097,100 +14363,230 @@ func main() {
 
           default: assistant
 
-        - `StopDetails BetaRefusalStopDetails`
+        - `StopDetails BetaStopDetailsUnion`
 
           Structured information about why model output stopped.
 
           This is `null` when the `stop_reason` has no additional detail to report.
 
-          - `Type Refusal`
+          - `type BetaRefusalStopDetails`
 
-            default: refusal
+            Structured information about a refusal.
 
-          - `Category BetaRefusalStopDetailsCategory`
+            - `Type Refusal`
 
-            The policy category that triggered the refusal.
+              default: refusal
 
-            `null` when the refusal doesn't map to a named category.
+            - `Category BetaRefusalStopDetailsCategory`
 
-            - `const BetaRefusalStopDetailsCategoryCyber BetaRefusalStopDetailsCategory = "cyber"`
+              The policy category that triggered the refusal.
 
-              The request could enable cyber harm, such as malware or exploit development. Benign cybersecurity work can also trigger this category.
+              `null` when the refusal doesn't map to a named category.
 
-            - `const BetaRefusalStopDetailsCategoryBio BetaRefusalStopDetailsCategory = "bio"`
+              - `const BetaRefusalStopDetailsCategoryCyber BetaRefusalStopDetailsCategory = "cyber"`
 
-              The request could enable biological harm, such as dangerous lab methods. Beneficial life sciences work can also trigger this category.
+                The request could enable cyber harm, such as malware or exploit development. Benign cybersecurity work can also trigger this category.
 
-            - `const BetaRefusalStopDetailsCategoryFrontierLLM BetaRefusalStopDetailsCategory = "frontier_llm"`
+              - `const BetaRefusalStopDetailsCategoryBio BetaRefusalStopDetailsCategory = "bio"`
 
-              The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
+                The request could enable biological harm, such as dangerous lab methods. Beneficial life sciences work can also trigger this category.
 
-            - `const BetaRefusalStopDetailsCategoryReasoningExtraction BetaRefusalStopDetailsCategory = "reasoning_extraction"`
+              - `const BetaRefusalStopDetailsCategoryFrontierLLM BetaRefusalStopDetailsCategory = "frontier_llm"`
 
-              The request asks the model to reproduce its internal reasoning in the response text. To get reasoning in a structured form instead, use [adaptive thinking](https://platform.claude.com/docs/en/build-with-claude/adaptive-thinking?sdk_languages=go).
+                The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
 
-            - `const BetaRefusalStopDetailsCategoryGeneralHarms BetaRefusalStopDetailsCategory = "general_harms"`
+              - `const BetaRefusalStopDetailsCategoryReasoningExtraction BetaRefusalStopDetailsCategory = "reasoning_extraction"`
 
-              The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
+                The request asks the model to reproduce its internal reasoning in the response text. To get reasoning in a structured form instead, use [adaptive thinking](https://platform.claude.com/docs/en/build-with-claude/adaptive-thinking?sdk_languages=go).
 
-            - `const BetaRefusalStopDetailsCategoryCryptanalysis BetaRefusalStopDetailsCategory = "cryptanalysis"`
+              - `const BetaRefusalStopDetailsCategoryGeneralHarms BetaRefusalStopDetailsCategory = "general_harms"`
 
-              The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
+                The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
 
-          - `Explanation string`
+              - `const BetaRefusalStopDetailsCategoryCryptanalysis BetaRefusalStopDetailsCategory = "cryptanalysis"`
 
-            Human-readable explanation of the refusal.
+                The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
 
-            This text is not guaranteed to be stable. `null` when no explanation is available for the category.
+            - `Explanation string`
 
-          - `FallbackCreditToken string`
+              Human-readable explanation of the refusal.
 
-            Opaque code that refunds the cache-miss cost when retrying this refused
-            request on the fallback model. Pass it as `fallback_credit_token` on the
-            retry request. Expires 5 minutes after the refusal.
+              This text is not guaranteed to be stable. `null` when no explanation is available for the category.
 
-            The retry is sent either with the same request body (`system`, `messages`,
-            `tools`, and other render-shaping fields), or with the same body plus one
-            appended `assistant` message whose content is the partial text (with any
-            trailing whitespace stripped from the final text block) and paired
-            server-tool blocks from this refusal — which also authorizes that
-            appended turn as an assistant-prefill continuation on models that otherwise
-            disallow prefill. A token minted mid-server-tool-loop whose partial content
-            was continuable may only be redeemed the second way — if a same-body retry
-            is rejected with a 400 saying the token must be redeemed by continuing the
-            partial response, retry the second way instead. Either way: same workspace,
-            same platform; a mismatch is a 400. Resending a token for an already-warm
-            prefix is permitted but yields no additional credit.
+            - `FallbackCreditToken string`
 
-            `null` when the refused model isn't eligible for a fallback credit.
+              Opaque code that refunds the cache-miss cost when retrying this refused
+              request on the fallback model. Pass it as `fallback_credit_token` on the
+              retry request. Expires 5 minutes after the refusal.
 
-          - `FallbackHasPrefillClaim bool`
+              The retry is sent either with the same request body (`system`, `messages`,
+              `tools`, and other render-shaping fields), or with the same body plus one
+              appended `assistant` message whose content is the partial text (with any
+              trailing whitespace stripped from the final text block) and paired
+              server-tool blocks from this refusal — which also authorizes that
+              appended turn as an assistant-prefill continuation on models that otherwise
+              disallow prefill. A token minted mid-server-tool-loop whose partial content
+              was continuable may only be redeemed the second way — if a same-body retry
+              is rejected with a 400 saying the token must be redeemed by continuing the
+              partial response, retry the second way instead. Either way: same workspace,
+              same platform; a mismatch is a 400. Resending a token for an already-warm
+              prefix is permitted but yields no additional credit.
 
-            Whether the accompanying `fallback_credit_token` may be redeemed with the
-            appended-assistant retry form. Only set when `fallback_credit_token` is
-            present.
+              `null` when the refused model isn't eligible for a fallback credit.
 
-            `true`: retry by resending the same request body plus one appended
-            `assistant` message whose content is this response's `content` with any
-            trailing whitespace stripped from the final text block and unpaired
-            `tool_use` blocks omitted (the same appended-turn shape described on
-            `fallback_credit_token`), with the token attached. `false`: retry by
-            resending the original request body unchanged, with the token attached —
-            the appended-assistant form is not available for this refusal (no
-            continuable partial content, or the request uses `output_format` or a
-            `tool_choice` that forces tool use). One exception: when the request used
-            `output_format` or a forced `tool_choice` and the refusal arrived after
-            server tools (including MCP connector tools) had already executed, the
-            token may not be redeemable by either retry form; if the exact-body retry
-            is then rejected with a 400 saying the token must be redeemed by
-            continuing the partial response, discard the token and retry without it.
+            - `FallbackHasPrefillClaim bool`
 
-            Advisory: if an appended-assistant retry is rejected with a 400 despite
-            `true`, fall back to resending the original request body with the token.
+              Whether the accompanying `fallback_credit_token` may be redeemed with the
+              appended-assistant retry form. Only set when `fallback_credit_token` is
+              present.
 
-          - `RecommendedModel string`
+              `true`: retry by resending the same request body plus one appended
+              `assistant` message whose content is this response's `content` with any
+              trailing whitespace stripped from the final text block and unpaired
+              `tool_use` blocks omitted (the same appended-turn shape described on
+              `fallback_credit_token`), with the token attached. `false`: retry by
+              resending the original request body unchanged, with the token attached —
+              the appended-assistant form is not available for this refusal (no
+              continuable partial content, or the request uses `output_format` or a
+              `tool_choice` that forces tool use). One exception: when the request used
+              `output_format` or a forced `tool_choice` and the refusal arrived after
+              server tools (including MCP connector tools) had already executed, the
+              token may not be redeemable by either retry form; if the exact-body retry
+              is then rejected with a 400 saying the token must be redeemed by
+              continuing the partial response, discard the token and retry without it.
 
-            The server's suggested retry target for this refusal. Populated when a fallback attempt could not be made (the fallback model's rate limit was exhausted, or it was overloaded); names the fallback model the caller can retry directly. Null otherwise.
+              Advisory: if an appended-assistant retry is rejected with a 400 despite
+              `true`, fall back to resending the original request body with the token.
+
+            - `RecommendedModel string`
+
+              The server's suggested retry target for this refusal. Populated when a fallback attempt could not be made (the fallback model's rate limit was exhausted, or it was overloaded); names the fallback model the caller can retry directly. Null otherwise.
+
+            - `Resumption BetaRefusalStopDetailsResumptionUnion`
+
+              Whether another model can take over the turn with a token. `null` when the request does not enable `resumption`. When it is set, `fallback_credit_token` and `fallback_has_prefill_claim` are `null`.
+
+              - `type BetaResumptionAvailableOnOtherModel`
+
+                This refusal has a token for another model.
+
+                - `Type AvailableOnOtherModel`
+
+                  default: available_on_other_model
+
+                - `Token string`
+
+                  Opaque token that lets another model take over the turn. Send the request again with `model` set to a permitted fallback target of the model that refused, without `fallbacks`, and with `resumption` set to `{"type": "enabled", "token": "..."}`, using this value as the token. To continue the turn, end `messages` in all of the complete blocks of the turn. To start again, send none of them. The token expires 5 minutes after the refusal.
+
+              - `type BetaResumptionUnavailable`
+
+                This stop has no token.
+
+                - `Type Unavailable`
+
+                  default: unavailable
+
+          - `type BetaPauseStopDetails`
+
+            The server paused the turn. The caller continues it by sending the request again with the response's content at the end of `messages` in an `assistant` message. That request also sends the token, or disables `resumption`.
+
+            - `Type PauseTurn`
+
+              default: pause_turn
+
+            - `Resumption BetaStopDetailsResumptionUnion`
+
+              Whether this stop has a token.
+
+              - `type BetaResumptionAvailable`
+
+                This stop has a token.
+
+                - `Type Available`
+
+                  default: available
+
+                - `Token string`
+
+                  Opaque token that continues the turn. Send the request again with the response's content at the end of `messages` in an `assistant` message, and `resumption` set to `{"type": "enabled", "token": "..."}`, using this value as the token.
+
+                  Store the token and send it back unchanged, within 24 hours. It can be far larger than the rest of the response, and its size and encoding can change.
+
+              - `type BetaResumptionUnavailable`
+
+                This stop has no token.
+
+          - `type BetaMaxTokensStopDetails`
+
+            The response reached `max_tokens`.
+
+            - `Type MaxTokens`
+
+              default: max_tokens
+
+            - `Resumption BetaStopDetailsResumptionUnion`
+
+              Whether this stop has a token.
+
+          - `type BetaServerTimeoutStopDetails`
+
+            The response reached the server timeout.
+
+            - `Type ServerTimeout`
+
+              default: server_timeout
+
+            - `Resumption BetaStopDetailsResumptionUnion`
+
+              Whether this stop has a token.
+
+          - `type BetaEndTurnStopDetails`
+
+            The model reached a natural stopping point.
+
+            - `Type EndTurn`
+
+              default: end_turn
+
+          - `type BetaToolUseStopDetails`
+
+            The model called one or more tools.
+
+            - `Type ToolUse`
+
+              default: tool_use
+
+          - `type BetaStopSequenceStopDetails`
+
+            The model wrote a stop sequence.
+
+            - `Type StopSequence`
+
+              default: stop_sequence
+
+          - `type BetaCompactionStopDetails`
+
+            The server compacted the conversation.
+
+            - `Type Compaction`
+
+              default: compaction
+
+          - `type BetaModelContextWindowExceededStopDetails`
+
+            The turn filled the model's context window.
+
+            - `Type ModelContextWindowExceeded`
+
+              default: model_context_window_exceeded
+
+          - `type BetaSchemaEnforcementFailedStopDetails`
+
+            The model's output didn't match your schema.
+
+            - `Type SchemaEnforcementFailed`
+
+              default: schema_enforcement_failed
 
         - `StopReason BetaStopReason`
 
@@ -14218,6 +14614,8 @@ func main() {
           - `const BetaStopReasonToolUse BetaStopReason = "tool_use"`
 
           - `const BetaStopReasonPauseTurn BetaStopReason = "pause_turn"`
+
+          - `const BetaStopReasonServerTimeout BetaStopReason = "server_timeout"`
 
           - `const BetaStopReasonCompaction BetaStopReason = "compaction"`
 
@@ -14607,6 +15005,102 @@ func main() {
             - `const BetaUsageSpeedStandard BetaUsageSpeed = "standard"`
 
             - `const BetaUsageSpeedFast BetaUsageSpeed = "fast"`
+
+        - `IncompleteContent []BetaIncompleteContentBlockUnion Optional`
+
+          The block that was left out of `content` because the response stopped before the block finished. `[]` when no block was left out or the block is not shown, and in `message_start`: a streaming client builds the list from the block that closes with `incomplete: true`. Do not send an item back in a request.
+
+          - `type BetaIncompleteTextBlock`
+
+            - `Type IncompleteText`
+
+              default: incomplete_text
+
+            - `Citations []BetaTextCitationUnion`
+
+              - `type BetaCitationCharLocation`
+
+              - `type BetaCitationPageLocation`
+
+              - `type BetaCitationContentBlockLocation`
+
+              - `type BetaCitationsWebSearchResultLocation`
+
+              - `type BetaCitationSearchResultLocation`
+
+            - `Text string`
+
+          - `type BetaIncompleteThinkingBlock`
+
+            - `Type IncompleteThinking`
+
+              default: incomplete_thinking
+
+            - `Thinking string`
+
+          - `type BetaIncompleteToolUseBlock`
+
+            - `Type IncompleteToolUse`
+
+              default: incomplete_tool_use
+
+            - `Name string`
+
+            - `PartialJSON string`
+
+              The input so far. It can be empty, and it can be invalid JSON.
+
+            - `ToolUseID string`
+
+            - `ToolsetName string`
+
+            - `Caller BetaToolUseCallerUnion Optional`
+
+              Which party invoked the tool call: the model directly, or a server tool on its behalf.
+
+              - `type BetaDirectCaller`
+
+                Tool invocation directly from the model.
+
+              - `type BetaServerToolCaller`
+
+                Tool invocation generated by a server-side tool.
+
+              - `type BetaServerToolCaller20260120`
+
+          - `type BetaIncompleteServerToolUseBlock`
+
+            - `Type IncompleteServerToolUse`
+
+              default: incomplete_server_tool_use
+
+            - `Name string`
+
+            - `PartialJSON string`
+
+              The input so far. It can be empty, and it can be invalid JSON.
+
+            - `ToolUseID string`
+
+            - `Caller BetaToolUseCallerUnion Optional`
+
+              Which party invoked the tool call: the model directly, or a server tool on its behalf.
+
+          - `type BetaIncompleteMCPToolUseBlock`
+
+            - `Type IncompleteMCPToolUse`
+
+              default: incomplete_mcp_tool_use
+
+            - `Name string`
+
+            - `PartialJSON string`
+
+              The input so far. It can be empty, and it can be invalid JSON.
+
+            - `ServerName string`
+
+            - `ToolUseID string`
 
         - `InputTransformations []BetaInputTransformationUnion Optional`
 
@@ -18234,100 +18728,230 @@ func main() {
 
         default: assistant
 
-      - `StopDetails BetaRefusalStopDetails`
+      - `StopDetails BetaStopDetailsUnion`
 
         Structured information about why model output stopped.
 
         This is `null` when the `stop_reason` has no additional detail to report.
 
-        - `Type Refusal`
+        - `type BetaRefusalStopDetails`
 
-          default: refusal
+          Structured information about a refusal.
 
-        - `Category BetaRefusalStopDetailsCategory`
+          - `Type Refusal`
 
-          The policy category that triggered the refusal.
+            default: refusal
 
-          `null` when the refusal doesn't map to a named category.
+          - `Category BetaRefusalStopDetailsCategory`
 
-          - `const BetaRefusalStopDetailsCategoryCyber BetaRefusalStopDetailsCategory = "cyber"`
+            The policy category that triggered the refusal.
 
-            The request could enable cyber harm, such as malware or exploit development. Benign cybersecurity work can also trigger this category.
+            `null` when the refusal doesn't map to a named category.
 
-          - `const BetaRefusalStopDetailsCategoryBio BetaRefusalStopDetailsCategory = "bio"`
+            - `const BetaRefusalStopDetailsCategoryCyber BetaRefusalStopDetailsCategory = "cyber"`
 
-            The request could enable biological harm, such as dangerous lab methods. Beneficial life sciences work can also trigger this category.
+              The request could enable cyber harm, such as malware or exploit development. Benign cybersecurity work can also trigger this category.
 
-          - `const BetaRefusalStopDetailsCategoryFrontierLLM BetaRefusalStopDetailsCategory = "frontier_llm"`
+            - `const BetaRefusalStopDetailsCategoryBio BetaRefusalStopDetailsCategory = "bio"`
 
-            The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
+              The request could enable biological harm, such as dangerous lab methods. Beneficial life sciences work can also trigger this category.
 
-          - `const BetaRefusalStopDetailsCategoryReasoningExtraction BetaRefusalStopDetailsCategory = "reasoning_extraction"`
+            - `const BetaRefusalStopDetailsCategoryFrontierLLM BetaRefusalStopDetailsCategory = "frontier_llm"`
 
-            The request asks the model to reproduce its internal reasoning in the response text. To get reasoning in a structured form instead, use [adaptive thinking](https://platform.claude.com/docs/en/build-with-claude/adaptive-thinking?sdk_languages=go).
+              The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
 
-          - `const BetaRefusalStopDetailsCategoryGeneralHarms BetaRefusalStopDetailsCategory = "general_harms"`
+            - `const BetaRefusalStopDetailsCategoryReasoningExtraction BetaRefusalStopDetailsCategory = "reasoning_extraction"`
 
-            The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
+              The request asks the model to reproduce its internal reasoning in the response text. To get reasoning in a structured form instead, use [adaptive thinking](https://platform.claude.com/docs/en/build-with-claude/adaptive-thinking?sdk_languages=go).
 
-          - `const BetaRefusalStopDetailsCategoryCryptanalysis BetaRefusalStopDetailsCategory = "cryptanalysis"`
+            - `const BetaRefusalStopDetailsCategoryGeneralHarms BetaRefusalStopDetailsCategory = "general_harms"`
 
-            The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
+              The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
 
-        - `Explanation string`
+            - `const BetaRefusalStopDetailsCategoryCryptanalysis BetaRefusalStopDetailsCategory = "cryptanalysis"`
 
-          Human-readable explanation of the refusal.
+              The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
 
-          This text is not guaranteed to be stable. `null` when no explanation is available for the category.
+          - `Explanation string`
 
-        - `FallbackCreditToken string`
+            Human-readable explanation of the refusal.
 
-          Opaque code that refunds the cache-miss cost when retrying this refused
-          request on the fallback model. Pass it as `fallback_credit_token` on the
-          retry request. Expires 5 minutes after the refusal.
+            This text is not guaranteed to be stable. `null` when no explanation is available for the category.
 
-          The retry is sent either with the same request body (`system`, `messages`,
-          `tools`, and other render-shaping fields), or with the same body plus one
-          appended `assistant` message whose content is the partial text (with any
-          trailing whitespace stripped from the final text block) and paired
-          server-tool blocks from this refusal — which also authorizes that
-          appended turn as an assistant-prefill continuation on models that otherwise
-          disallow prefill. A token minted mid-server-tool-loop whose partial content
-          was continuable may only be redeemed the second way — if a same-body retry
-          is rejected with a 400 saying the token must be redeemed by continuing the
-          partial response, retry the second way instead. Either way: same workspace,
-          same platform; a mismatch is a 400. Resending a token for an already-warm
-          prefix is permitted but yields no additional credit.
+          - `FallbackCreditToken string`
 
-          `null` when the refused model isn't eligible for a fallback credit.
+            Opaque code that refunds the cache-miss cost when retrying this refused
+            request on the fallback model. Pass it as `fallback_credit_token` on the
+            retry request. Expires 5 minutes after the refusal.
 
-        - `FallbackHasPrefillClaim bool`
+            The retry is sent either with the same request body (`system`, `messages`,
+            `tools`, and other render-shaping fields), or with the same body plus one
+            appended `assistant` message whose content is the partial text (with any
+            trailing whitespace stripped from the final text block) and paired
+            server-tool blocks from this refusal — which also authorizes that
+            appended turn as an assistant-prefill continuation on models that otherwise
+            disallow prefill. A token minted mid-server-tool-loop whose partial content
+            was continuable may only be redeemed the second way — if a same-body retry
+            is rejected with a 400 saying the token must be redeemed by continuing the
+            partial response, retry the second way instead. Either way: same workspace,
+            same platform; a mismatch is a 400. Resending a token for an already-warm
+            prefix is permitted but yields no additional credit.
 
-          Whether the accompanying `fallback_credit_token` may be redeemed with the
-          appended-assistant retry form. Only set when `fallback_credit_token` is
-          present.
+            `null` when the refused model isn't eligible for a fallback credit.
 
-          `true`: retry by resending the same request body plus one appended
-          `assistant` message whose content is this response's `content` with any
-          trailing whitespace stripped from the final text block and unpaired
-          `tool_use` blocks omitted (the same appended-turn shape described on
-          `fallback_credit_token`), with the token attached. `false`: retry by
-          resending the original request body unchanged, with the token attached —
-          the appended-assistant form is not available for this refusal (no
-          continuable partial content, or the request uses `output_format` or a
-          `tool_choice` that forces tool use). One exception: when the request used
-          `output_format` or a forced `tool_choice` and the refusal arrived after
-          server tools (including MCP connector tools) had already executed, the
-          token may not be redeemable by either retry form; if the exact-body retry
-          is then rejected with a 400 saying the token must be redeemed by
-          continuing the partial response, discard the token and retry without it.
+          - `FallbackHasPrefillClaim bool`
 
-          Advisory: if an appended-assistant retry is rejected with a 400 despite
-          `true`, fall back to resending the original request body with the token.
+            Whether the accompanying `fallback_credit_token` may be redeemed with the
+            appended-assistant retry form. Only set when `fallback_credit_token` is
+            present.
 
-        - `RecommendedModel string`
+            `true`: retry by resending the same request body plus one appended
+            `assistant` message whose content is this response's `content` with any
+            trailing whitespace stripped from the final text block and unpaired
+            `tool_use` blocks omitted (the same appended-turn shape described on
+            `fallback_credit_token`), with the token attached. `false`: retry by
+            resending the original request body unchanged, with the token attached —
+            the appended-assistant form is not available for this refusal (no
+            continuable partial content, or the request uses `output_format` or a
+            `tool_choice` that forces tool use). One exception: when the request used
+            `output_format` or a forced `tool_choice` and the refusal arrived after
+            server tools (including MCP connector tools) had already executed, the
+            token may not be redeemable by either retry form; if the exact-body retry
+            is then rejected with a 400 saying the token must be redeemed by
+            continuing the partial response, discard the token and retry without it.
 
-          The server's suggested retry target for this refusal. Populated when a fallback attempt could not be made (the fallback model's rate limit was exhausted, or it was overloaded); names the fallback model the caller can retry directly. Null otherwise.
+            Advisory: if an appended-assistant retry is rejected with a 400 despite
+            `true`, fall back to resending the original request body with the token.
+
+          - `RecommendedModel string`
+
+            The server's suggested retry target for this refusal. Populated when a fallback attempt could not be made (the fallback model's rate limit was exhausted, or it was overloaded); names the fallback model the caller can retry directly. Null otherwise.
+
+          - `Resumption BetaRefusalStopDetailsResumptionUnion`
+
+            Whether another model can take over the turn with a token. `null` when the request does not enable `resumption`. When it is set, `fallback_credit_token` and `fallback_has_prefill_claim` are `null`.
+
+            - `type BetaResumptionAvailableOnOtherModel`
+
+              This refusal has a token for another model.
+
+              - `Type AvailableOnOtherModel`
+
+                default: available_on_other_model
+
+              - `Token string`
+
+                Opaque token that lets another model take over the turn. Send the request again with `model` set to a permitted fallback target of the model that refused, without `fallbacks`, and with `resumption` set to `{"type": "enabled", "token": "..."}`, using this value as the token. To continue the turn, end `messages` in all of the complete blocks of the turn. To start again, send none of them. The token expires 5 minutes after the refusal.
+
+            - `type BetaResumptionUnavailable`
+
+              This stop has no token.
+
+              - `Type Unavailable`
+
+                default: unavailable
+
+        - `type BetaPauseStopDetails`
+
+          The server paused the turn. The caller continues it by sending the request again with the response's content at the end of `messages` in an `assistant` message. That request also sends the token, or disables `resumption`.
+
+          - `Type PauseTurn`
+
+            default: pause_turn
+
+          - `Resumption BetaStopDetailsResumptionUnion`
+
+            Whether this stop has a token.
+
+            - `type BetaResumptionAvailable`
+
+              This stop has a token.
+
+              - `Type Available`
+
+                default: available
+
+              - `Token string`
+
+                Opaque token that continues the turn. Send the request again with the response's content at the end of `messages` in an `assistant` message, and `resumption` set to `{"type": "enabled", "token": "..."}`, using this value as the token.
+
+                Store the token and send it back unchanged, within 24 hours. It can be far larger than the rest of the response, and its size and encoding can change.
+
+            - `type BetaResumptionUnavailable`
+
+              This stop has no token.
+
+        - `type BetaMaxTokensStopDetails`
+
+          The response reached `max_tokens`.
+
+          - `Type MaxTokens`
+
+            default: max_tokens
+
+          - `Resumption BetaStopDetailsResumptionUnion`
+
+            Whether this stop has a token.
+
+        - `type BetaServerTimeoutStopDetails`
+
+          The response reached the server timeout.
+
+          - `Type ServerTimeout`
+
+            default: server_timeout
+
+          - `Resumption BetaStopDetailsResumptionUnion`
+
+            Whether this stop has a token.
+
+        - `type BetaEndTurnStopDetails`
+
+          The model reached a natural stopping point.
+
+          - `Type EndTurn`
+
+            default: end_turn
+
+        - `type BetaToolUseStopDetails`
+
+          The model called one or more tools.
+
+          - `Type ToolUse`
+
+            default: tool_use
+
+        - `type BetaStopSequenceStopDetails`
+
+          The model wrote a stop sequence.
+
+          - `Type StopSequence`
+
+            default: stop_sequence
+
+        - `type BetaCompactionStopDetails`
+
+          The server compacted the conversation.
+
+          - `Type Compaction`
+
+            default: compaction
+
+        - `type BetaModelContextWindowExceededStopDetails`
+
+          The turn filled the model's context window.
+
+          - `Type ModelContextWindowExceeded`
+
+            default: model_context_window_exceeded
+
+        - `type BetaSchemaEnforcementFailedStopDetails`
+
+          The model's output didn't match your schema.
+
+          - `Type SchemaEnforcementFailed`
+
+            default: schema_enforcement_failed
 
       - `StopReason BetaStopReason`
 
@@ -18355,6 +18979,8 @@ func main() {
         - `const BetaStopReasonToolUse BetaStopReason = "tool_use"`
 
         - `const BetaStopReasonPauseTurn BetaStopReason = "pause_turn"`
+
+        - `const BetaStopReasonServerTimeout BetaStopReason = "server_timeout"`
 
         - `const BetaStopReasonCompaction BetaStopReason = "compaction"`
 
@@ -18744,6 +19370,102 @@ func main() {
           - `const BetaUsageSpeedStandard BetaUsageSpeed = "standard"`
 
           - `const BetaUsageSpeedFast BetaUsageSpeed = "fast"`
+
+      - `IncompleteContent []BetaIncompleteContentBlockUnion Optional`
+
+        The block that was left out of `content` because the response stopped before the block finished. `[]` when no block was left out or the block is not shown, and in `message_start`: a streaming client builds the list from the block that closes with `incomplete: true`. Do not send an item back in a request.
+
+        - `type BetaIncompleteTextBlock`
+
+          - `Type IncompleteText`
+
+            default: incomplete_text
+
+          - `Citations []BetaTextCitationUnion`
+
+            - `type BetaCitationCharLocation`
+
+            - `type BetaCitationPageLocation`
+
+            - `type BetaCitationContentBlockLocation`
+
+            - `type BetaCitationsWebSearchResultLocation`
+
+            - `type BetaCitationSearchResultLocation`
+
+          - `Text string`
+
+        - `type BetaIncompleteThinkingBlock`
+
+          - `Type IncompleteThinking`
+
+            default: incomplete_thinking
+
+          - `Thinking string`
+
+        - `type BetaIncompleteToolUseBlock`
+
+          - `Type IncompleteToolUse`
+
+            default: incomplete_tool_use
+
+          - `Name string`
+
+          - `PartialJSON string`
+
+            The input so far. It can be empty, and it can be invalid JSON.
+
+          - `ToolUseID string`
+
+          - `ToolsetName string`
+
+          - `Caller BetaToolUseCallerUnion Optional`
+
+            Which party invoked the tool call: the model directly, or a server tool on its behalf.
+
+            - `type BetaDirectCaller`
+
+              Tool invocation directly from the model.
+
+            - `type BetaServerToolCaller`
+
+              Tool invocation generated by a server-side tool.
+
+            - `type BetaServerToolCaller20260120`
+
+        - `type BetaIncompleteServerToolUseBlock`
+
+          - `Type IncompleteServerToolUse`
+
+            default: incomplete_server_tool_use
+
+          - `Name string`
+
+          - `PartialJSON string`
+
+            The input so far. It can be empty, and it can be invalid JSON.
+
+          - `ToolUseID string`
+
+          - `Caller BetaToolUseCallerUnion Optional`
+
+            Which party invoked the tool call: the model directly, or a server tool on its behalf.
+
+        - `type BetaIncompleteMCPToolUseBlock`
+
+          - `Type IncompleteMCPToolUse`
+
+            default: incomplete_mcp_tool_use
+
+          - `Name string`
+
+          - `PartialJSON string`
+
+            The input so far. It can be empty, and it can be invalid JSON.
+
+          - `ServerName string`
+
+          - `ToolUseID string`
 
       - `InputTransformations []BetaInputTransformationUnion Optional`
 
@@ -22323,100 +23045,230 @@ func main() {
 
       default: assistant
 
-    - `StopDetails BetaRefusalStopDetails`
+    - `StopDetails BetaStopDetailsUnion`
 
       Structured information about why model output stopped.
 
       This is `null` when the `stop_reason` has no additional detail to report.
 
-      - `Type Refusal`
+      - `type BetaRefusalStopDetails`
 
-        default: refusal
+        Structured information about a refusal.
 
-      - `Category BetaRefusalStopDetailsCategory`
+        - `Type Refusal`
 
-        The policy category that triggered the refusal.
+          default: refusal
 
-        `null` when the refusal doesn't map to a named category.
+        - `Category BetaRefusalStopDetailsCategory`
 
-        - `const BetaRefusalStopDetailsCategoryCyber BetaRefusalStopDetailsCategory = "cyber"`
+          The policy category that triggered the refusal.
 
-          The request could enable cyber harm, such as malware or exploit development. Benign cybersecurity work can also trigger this category.
+          `null` when the refusal doesn't map to a named category.
 
-        - `const BetaRefusalStopDetailsCategoryBio BetaRefusalStopDetailsCategory = "bio"`
+          - `const BetaRefusalStopDetailsCategoryCyber BetaRefusalStopDetailsCategory = "cyber"`
 
-          The request could enable biological harm, such as dangerous lab methods. Beneficial life sciences work can also trigger this category.
+            The request could enable cyber harm, such as malware or exploit development. Benign cybersecurity work can also trigger this category.
 
-        - `const BetaRefusalStopDetailsCategoryFrontierLLM BetaRefusalStopDetailsCategory = "frontier_llm"`
+          - `const BetaRefusalStopDetailsCategoryBio BetaRefusalStopDetailsCategory = "bio"`
 
-          The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
+            The request could enable biological harm, such as dangerous lab methods. Beneficial life sciences work can also trigger this category.
 
-        - `const BetaRefusalStopDetailsCategoryReasoningExtraction BetaRefusalStopDetailsCategory = "reasoning_extraction"`
+          - `const BetaRefusalStopDetailsCategoryFrontierLLM BetaRefusalStopDetailsCategory = "frontier_llm"`
 
-          The request asks the model to reproduce its internal reasoning in the response text. To get reasoning in a structured form instead, use [adaptive thinking](https://platform.claude.com/docs/en/build-with-claude/adaptive-thinking?sdk_languages=go).
+            The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
 
-        - `const BetaRefusalStopDetailsCategoryGeneralHarms BetaRefusalStopDetailsCategory = "general_harms"`
+          - `const BetaRefusalStopDetailsCategoryReasoningExtraction BetaRefusalStopDetailsCategory = "reasoning_extraction"`
 
-          The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
+            The request asks the model to reproduce its internal reasoning in the response text. To get reasoning in a structured form instead, use [adaptive thinking](https://platform.claude.com/docs/en/build-with-claude/adaptive-thinking?sdk_languages=go).
 
-        - `const BetaRefusalStopDetailsCategoryCryptanalysis BetaRefusalStopDetailsCategory = "cryptanalysis"`
+          - `const BetaRefusalStopDetailsCategoryGeneralHarms BetaRefusalStopDetailsCategory = "general_harms"`
 
-          The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
+            The request could be related to an area that was determined as harmful. Benign work might sometimes trigger this category.
 
-      - `Explanation string`
+          - `const BetaRefusalStopDetailsCategoryCryptanalysis BetaRefusalStopDetailsCategory = "cryptanalysis"`
 
-        Human-readable explanation of the refusal.
+            The request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes, or at solving the math problems that this cryptography relies on. Benign math and cybersecurity work can also trigger this category.
 
-        This text is not guaranteed to be stable. `null` when no explanation is available for the category.
+        - `Explanation string`
 
-      - `FallbackCreditToken string`
+          Human-readable explanation of the refusal.
 
-        Opaque code that refunds the cache-miss cost when retrying this refused
-        request on the fallback model. Pass it as `fallback_credit_token` on the
-        retry request. Expires 5 minutes after the refusal.
+          This text is not guaranteed to be stable. `null` when no explanation is available for the category.
 
-        The retry is sent either with the same request body (`system`, `messages`,
-        `tools`, and other render-shaping fields), or with the same body plus one
-        appended `assistant` message whose content is the partial text (with any
-        trailing whitespace stripped from the final text block) and paired
-        server-tool blocks from this refusal — which also authorizes that
-        appended turn as an assistant-prefill continuation on models that otherwise
-        disallow prefill. A token minted mid-server-tool-loop whose partial content
-        was continuable may only be redeemed the second way — if a same-body retry
-        is rejected with a 400 saying the token must be redeemed by continuing the
-        partial response, retry the second way instead. Either way: same workspace,
-        same platform; a mismatch is a 400. Resending a token for an already-warm
-        prefix is permitted but yields no additional credit.
+        - `FallbackCreditToken string`
 
-        `null` when the refused model isn't eligible for a fallback credit.
+          Opaque code that refunds the cache-miss cost when retrying this refused
+          request on the fallback model. Pass it as `fallback_credit_token` on the
+          retry request. Expires 5 minutes after the refusal.
 
-      - `FallbackHasPrefillClaim bool`
+          The retry is sent either with the same request body (`system`, `messages`,
+          `tools`, and other render-shaping fields), or with the same body plus one
+          appended `assistant` message whose content is the partial text (with any
+          trailing whitespace stripped from the final text block) and paired
+          server-tool blocks from this refusal — which also authorizes that
+          appended turn as an assistant-prefill continuation on models that otherwise
+          disallow prefill. A token minted mid-server-tool-loop whose partial content
+          was continuable may only be redeemed the second way — if a same-body retry
+          is rejected with a 400 saying the token must be redeemed by continuing the
+          partial response, retry the second way instead. Either way: same workspace,
+          same platform; a mismatch is a 400. Resending a token for an already-warm
+          prefix is permitted but yields no additional credit.
 
-        Whether the accompanying `fallback_credit_token` may be redeemed with the
-        appended-assistant retry form. Only set when `fallback_credit_token` is
-        present.
+          `null` when the refused model isn't eligible for a fallback credit.
 
-        `true`: retry by resending the same request body plus one appended
-        `assistant` message whose content is this response's `content` with any
-        trailing whitespace stripped from the final text block and unpaired
-        `tool_use` blocks omitted (the same appended-turn shape described on
-        `fallback_credit_token`), with the token attached. `false`: retry by
-        resending the original request body unchanged, with the token attached —
-        the appended-assistant form is not available for this refusal (no
-        continuable partial content, or the request uses `output_format` or a
-        `tool_choice` that forces tool use). One exception: when the request used
-        `output_format` or a forced `tool_choice` and the refusal arrived after
-        server tools (including MCP connector tools) had already executed, the
-        token may not be redeemable by either retry form; if the exact-body retry
-        is then rejected with a 400 saying the token must be redeemed by
-        continuing the partial response, discard the token and retry without it.
+        - `FallbackHasPrefillClaim bool`
 
-        Advisory: if an appended-assistant retry is rejected with a 400 despite
-        `true`, fall back to resending the original request body with the token.
+          Whether the accompanying `fallback_credit_token` may be redeemed with the
+          appended-assistant retry form. Only set when `fallback_credit_token` is
+          present.
 
-      - `RecommendedModel string`
+          `true`: retry by resending the same request body plus one appended
+          `assistant` message whose content is this response's `content` with any
+          trailing whitespace stripped from the final text block and unpaired
+          `tool_use` blocks omitted (the same appended-turn shape described on
+          `fallback_credit_token`), with the token attached. `false`: retry by
+          resending the original request body unchanged, with the token attached —
+          the appended-assistant form is not available for this refusal (no
+          continuable partial content, or the request uses `output_format` or a
+          `tool_choice` that forces tool use). One exception: when the request used
+          `output_format` or a forced `tool_choice` and the refusal arrived after
+          server tools (including MCP connector tools) had already executed, the
+          token may not be redeemable by either retry form; if the exact-body retry
+          is then rejected with a 400 saying the token must be redeemed by
+          continuing the partial response, discard the token and retry without it.
 
-        The server's suggested retry target for this refusal. Populated when a fallback attempt could not be made (the fallback model's rate limit was exhausted, or it was overloaded); names the fallback model the caller can retry directly. Null otherwise.
+          Advisory: if an appended-assistant retry is rejected with a 400 despite
+          `true`, fall back to resending the original request body with the token.
+
+        - `RecommendedModel string`
+
+          The server's suggested retry target for this refusal. Populated when a fallback attempt could not be made (the fallback model's rate limit was exhausted, or it was overloaded); names the fallback model the caller can retry directly. Null otherwise.
+
+        - `Resumption BetaRefusalStopDetailsResumptionUnion`
+
+          Whether another model can take over the turn with a token. `null` when the request does not enable `resumption`. When it is set, `fallback_credit_token` and `fallback_has_prefill_claim` are `null`.
+
+          - `type BetaResumptionAvailableOnOtherModel`
+
+            This refusal has a token for another model.
+
+            - `Type AvailableOnOtherModel`
+
+              default: available_on_other_model
+
+            - `Token string`
+
+              Opaque token that lets another model take over the turn. Send the request again with `model` set to a permitted fallback target of the model that refused, without `fallbacks`, and with `resumption` set to `{"type": "enabled", "token": "..."}`, using this value as the token. To continue the turn, end `messages` in all of the complete blocks of the turn. To start again, send none of them. The token expires 5 minutes after the refusal.
+
+          - `type BetaResumptionUnavailable`
+
+            This stop has no token.
+
+            - `Type Unavailable`
+
+              default: unavailable
+
+      - `type BetaPauseStopDetails`
+
+        The server paused the turn. The caller continues it by sending the request again with the response's content at the end of `messages` in an `assistant` message. That request also sends the token, or disables `resumption`.
+
+        - `Type PauseTurn`
+
+          default: pause_turn
+
+        - `Resumption BetaStopDetailsResumptionUnion`
+
+          Whether this stop has a token.
+
+          - `type BetaResumptionAvailable`
+
+            This stop has a token.
+
+            - `Type Available`
+
+              default: available
+
+            - `Token string`
+
+              Opaque token that continues the turn. Send the request again with the response's content at the end of `messages` in an `assistant` message, and `resumption` set to `{"type": "enabled", "token": "..."}`, using this value as the token.
+
+              Store the token and send it back unchanged, within 24 hours. It can be far larger than the rest of the response, and its size and encoding can change.
+
+          - `type BetaResumptionUnavailable`
+
+            This stop has no token.
+
+      - `type BetaMaxTokensStopDetails`
+
+        The response reached `max_tokens`.
+
+        - `Type MaxTokens`
+
+          default: max_tokens
+
+        - `Resumption BetaStopDetailsResumptionUnion`
+
+          Whether this stop has a token.
+
+      - `type BetaServerTimeoutStopDetails`
+
+        The response reached the server timeout.
+
+        - `Type ServerTimeout`
+
+          default: server_timeout
+
+        - `Resumption BetaStopDetailsResumptionUnion`
+
+          Whether this stop has a token.
+
+      - `type BetaEndTurnStopDetails`
+
+        The model reached a natural stopping point.
+
+        - `Type EndTurn`
+
+          default: end_turn
+
+      - `type BetaToolUseStopDetails`
+
+        The model called one or more tools.
+
+        - `Type ToolUse`
+
+          default: tool_use
+
+      - `type BetaStopSequenceStopDetails`
+
+        The model wrote a stop sequence.
+
+        - `Type StopSequence`
+
+          default: stop_sequence
+
+      - `type BetaCompactionStopDetails`
+
+        The server compacted the conversation.
+
+        - `Type Compaction`
+
+          default: compaction
+
+      - `type BetaModelContextWindowExceededStopDetails`
+
+        The turn filled the model's context window.
+
+        - `Type ModelContextWindowExceeded`
+
+          default: model_context_window_exceeded
+
+      - `type BetaSchemaEnforcementFailedStopDetails`
+
+        The model's output didn't match your schema.
+
+        - `Type SchemaEnforcementFailed`
+
+          default: schema_enforcement_failed
 
     - `StopReason BetaStopReason`
 
@@ -22444,6 +23296,8 @@ func main() {
       - `const BetaStopReasonToolUse BetaStopReason = "tool_use"`
 
       - `const BetaStopReasonPauseTurn BetaStopReason = "pause_turn"`
+
+      - `const BetaStopReasonServerTimeout BetaStopReason = "server_timeout"`
 
       - `const BetaStopReasonCompaction BetaStopReason = "compaction"`
 
@@ -22833,6 +23687,102 @@ func main() {
         - `const BetaUsageSpeedStandard BetaUsageSpeed = "standard"`
 
         - `const BetaUsageSpeedFast BetaUsageSpeed = "fast"`
+
+    - `IncompleteContent []BetaIncompleteContentBlockUnion Optional`
+
+      The block that was left out of `content` because the response stopped before the block finished. `[]` when no block was left out or the block is not shown, and in `message_start`: a streaming client builds the list from the block that closes with `incomplete: true`. Do not send an item back in a request.
+
+      - `type BetaIncompleteTextBlock`
+
+        - `Type IncompleteText`
+
+          default: incomplete_text
+
+        - `Citations []BetaTextCitationUnion`
+
+          - `type BetaCitationCharLocation`
+
+          - `type BetaCitationPageLocation`
+
+          - `type BetaCitationContentBlockLocation`
+
+          - `type BetaCitationsWebSearchResultLocation`
+
+          - `type BetaCitationSearchResultLocation`
+
+        - `Text string`
+
+      - `type BetaIncompleteThinkingBlock`
+
+        - `Type IncompleteThinking`
+
+          default: incomplete_thinking
+
+        - `Thinking string`
+
+      - `type BetaIncompleteToolUseBlock`
+
+        - `Type IncompleteToolUse`
+
+          default: incomplete_tool_use
+
+        - `Name string`
+
+        - `PartialJSON string`
+
+          The input so far. It can be empty, and it can be invalid JSON.
+
+        - `ToolUseID string`
+
+        - `ToolsetName string`
+
+        - `Caller BetaToolUseCallerUnion Optional`
+
+          Which party invoked the tool call: the model directly, or a server tool on its behalf.
+
+          - `type BetaDirectCaller`
+
+            Tool invocation directly from the model.
+
+          - `type BetaServerToolCaller`
+
+            Tool invocation generated by a server-side tool.
+
+          - `type BetaServerToolCaller20260120`
+
+      - `type BetaIncompleteServerToolUseBlock`
+
+        - `Type IncompleteServerToolUse`
+
+          default: incomplete_server_tool_use
+
+        - `Name string`
+
+        - `PartialJSON string`
+
+          The input so far. It can be empty, and it can be invalid JSON.
+
+        - `ToolUseID string`
+
+        - `Caller BetaToolUseCallerUnion Optional`
+
+          Which party invoked the tool call: the model directly, or a server tool on its behalf.
+
+      - `type BetaIncompleteMCPToolUseBlock`
+
+        - `Type IncompleteMCPToolUse`
+
+          default: incomplete_mcp_tool_use
+
+        - `Name string`
+
+        - `PartialJSON string`
+
+          The input so far. It can be empty, and it can be invalid JSON.
+
+        - `ServerName string`
+
+        - `ToolUseID string`
 
     - `InputTransformations []BetaInputTransformationUnion Optional`
 

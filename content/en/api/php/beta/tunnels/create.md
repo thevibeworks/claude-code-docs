@@ -49,7 +49,7 @@ Creates a tunnel. Creation allocates a fresh hostname and provisions the tunnel;
 
   - `?string displayName`
 
-    Human-readable name for the tunnel (1-255 characters). Null if unset.
+    Human-readable name for the tunnel (1-255 characters). Null if unset or withheld.
 
   - `string domain`
 

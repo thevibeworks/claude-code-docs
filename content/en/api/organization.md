@@ -2174,7 +2174,7 @@ matched as the JWT's `iss` claim and is not fetched.
 
   - `jwks_polling_disabled_at: string or null`
 
-    If set, Anthropic's JWKS poller has paused polling for this issuer after repeated fetch failures. Re-enable by sending `jwks_polling_disabled: false` via the issuer update endpoint (POST) once the upstream JWKS endpoint is fixed. An OAuth caller cannot send this when the issuer backs a rule with any scope other than `workspace:developer` or `workspace:inference`; use a Console session.
+    If set, Anthropic's JWKS poller has paused polling for this issuer after repeated fetch failures. Re-enable by sending `jwks_polling_disabled: false` via the issuer update endpoint (POST) once the upstream JWKS endpoint is fixed. You may need a Console session for this if the issuer backs a rule with any scope other than `workspace:developer` or `workspace:inference`. See [Permissions and constraints](https://platform.claude.com/docs/en/manage-claude/wif-admin-api?sdk_languages=http#permissions-and-constraints).
 
     format: date-time
 
@@ -2397,7 +2397,7 @@ Archived issuers are excluded unless `include_archived=true`.
 
   - `jwks_polling_disabled_at: string or null`
 
-    If set, Anthropic's JWKS poller has paused polling for this issuer after repeated fetch failures. Re-enable by sending `jwks_polling_disabled: false` via the issuer update endpoint (POST) once the upstream JWKS endpoint is fixed. An OAuth caller cannot send this when the issuer backs a rule with any scope other than `workspace:developer` or `workspace:inference`; use a Console session.
+    If set, Anthropic's JWKS poller has paused polling for this issuer after repeated fetch failures. Re-enable by sending `jwks_polling_disabled: false` via the issuer update endpoint (POST) once the upstream JWKS endpoint is fixed. You may need a Console session for this if the issuer backs a rule with any scope other than `workspace:developer` or `workspace:inference`. See [Permissions and constraints](https://platform.claude.com/docs/en/manage-claude/wif-admin-api?sdk_languages=http#permissions-and-constraints).
 
     format: date-time
 
@@ -2605,7 +2605,7 @@ Retrieve a federation issuer by its ID (`fdis_...`).
 
   - `jwks_polling_disabled_at: string or null`
 
-    If set, Anthropic's JWKS poller has paused polling for this issuer after repeated fetch failures. Re-enable by sending `jwks_polling_disabled: false` via the issuer update endpoint (POST) once the upstream JWKS endpoint is fixed. An OAuth caller cannot send this when the issuer backs a rule with any scope other than `workspace:developer` or `workspace:inference`; use a Console session.
+    If set, Anthropic's JWKS poller has paused polling for this issuer after repeated fetch failures. Re-enable by sending `jwks_polling_disabled: false` via the issuer update endpoint (POST) once the upstream JWKS endpoint is fixed. You may need a Console session for this if the issuer backs a rule with any scope other than `workspace:developer` or `workspace:inference`. See [Permissions and constraints](https://platform.claude.com/docs/en/manage-claude/wif-admin-api?sdk_languages=http#permissions-and-constraints).
 
     format: date-time
 
@@ -2696,9 +2696,10 @@ Partially update a federation issuer.
 Setting `jwks` replaces the full JWKS shape at once. Archived issuers
 cannot be updated; this returns 400. Create a new issuer instead.
 
-Updating an issuer that backs a rule with a scope outside
-`workspace:developer` or `workspace:inference` requires a Console
-session.
+To update an issuer that backs a rule with a scope other than
+`workspace:developer` or `workspace:inference`, you may need a Console
+session. See [Permissions and
+constraints](https://platform.claude.com/docs/en/manage-claude/wif-admin-api?sdk_languages=http#permissions-and-constraints).
 
 #### Path parameters
 
@@ -2889,7 +2890,7 @@ session.
 
   - `jwks_polling_disabled_at: string or null`
 
-    If set, Anthropic's JWKS poller has paused polling for this issuer after repeated fetch failures. Re-enable by sending `jwks_polling_disabled: false` via the issuer update endpoint (POST) once the upstream JWKS endpoint is fixed. An OAuth caller cannot send this when the issuer backs a rule with any scope other than `workspace:developer` or `workspace:inference`; use a Console session.
+    If set, Anthropic's JWKS poller has paused polling for this issuer after repeated fetch failures. Re-enable by sending `jwks_polling_disabled: false` via the issuer update endpoint (POST) once the upstream JWKS endpoint is fixed. You may need a Console session for this if the issuer backs a rule with any scope other than `workspace:developer` or `workspace:inference`. See [Permissions and constraints](https://platform.claude.com/docs/en/manage-claude/wif-admin-api?sdk_languages=http#permissions-and-constraints).
 
     format: date-time
 
@@ -3105,7 +3106,7 @@ issuer cannot be changed), or recreate them against another issuer.
 
   - `jwks_polling_disabled_at: string or null`
 
-    If set, Anthropic's JWKS poller has paused polling for this issuer after repeated fetch failures. Re-enable by sending `jwks_polling_disabled: false` via the issuer update endpoint (POST) once the upstream JWKS endpoint is fixed. An OAuth caller cannot send this when the issuer backs a rule with any scope other than `workspace:developer` or `workspace:inference`; use a Console session.
+    If set, Anthropic's JWKS poller has paused polling for this issuer after repeated fetch failures. Re-enable by sending `jwks_polling_disabled: false` via the issuer update endpoint (POST) once the upstream JWKS endpoint is fixed. You may need a Console session for this if the issuer backs a rule with any scope other than `workspace:developer` or `workspace:inference`. See [Permissions and constraints](https://platform.claude.com/docs/en/manage-claude/wif-admin-api?sdk_languages=http#permissions-and-constraints).
 
     format: date-time
 
@@ -3217,9 +3218,11 @@ Rules on well-known shared issuers (GitHub Actions, GitLab, Buildkite,
 Terraform Cloud, Google) must constrain tenant identity via an
 identity-bearing claim, a tenant-pinning subject prefix (such as
 `repo:YOUR_ORG/...`), or a CEL condition referencing one of those
-identity claims (e.g. `claims.repository_owner`). OAuth callers may only
+identity claims (e.g. `claims.repository_owner`). With an OAuth token, you can
 manage rules whose `oauth_scope` is `workspace:developer` or
-`workspace:inference`; other scopes require a Console session.
+`workspace:inference`. For other scopes, you may need a Console session. See
+[Permissions and
+constraints](https://platform.claude.com/docs/en/manage-claude/wif-admin-api?sdk_languages=http#permissions-and-constraints).
 
 #### Headers
 
@@ -3269,7 +3272,7 @@ manage rules whose `oauth_scope` is `workspace:developer` or
 
 - `oauth_scope: string`
 
-  Space-separated OAuth scopes. OAuth callers may only set `workspace:developer` or `workspace:inference`; other scopes (such as `org:admin`) require a Console session.
+  Space-separated OAuth scopes. With an OAuth token, you can set `workspace:developer` or `workspace:inference`. To set other scopes, such as `org:admin`, you may need a Console session. See [Permissions and constraints](https://platform.claude.com/docs/en/manage-claude/wif-admin-api?sdk_languages=http#permissions-and-constraints).
 
   minLength: 1
 
@@ -3970,9 +3973,11 @@ identity claims (e.g. `claims.repository_owner`). On these issuers the
 requirement is re-checked on every update; if an existing rule's stored
 match does not yet constrain tenant identity, any update (even a rename
 or description change) must also supply a conforming `match` in the same
-request. OAuth callers may only manage rules whose `oauth_scope` is
-`workspace:developer` or `workspace:inference`; other scopes require a
-Console session.
+request. With an OAuth token, you can
+manage rules whose `oauth_scope` is `workspace:developer` or
+`workspace:inference`. For other scopes, you may need a Console session. See
+[Permissions and
+constraints](https://platform.claude.com/docs/en/manage-claude/wif-admin-api?sdk_languages=http#permissions-and-constraints).
 
 #### Path parameters
 
@@ -4038,7 +4043,7 @@ Console session.
 
 - `oauth_scope: optional string or null`
 
-  Replaces the space-separated OAuth scopes granted on minted tokens. OAuth callers may only set `workspace:developer` or `workspace:inference`; other scopes (such as `org:admin`) require a Console session.
+  Replaces the space-separated OAuth scopes granted on minted tokens. With an OAuth token, you can set `workspace:developer` or `workspace:inference`. To set other scopes, such as `org:admin`, you may need a Console session. See [Permissions and constraints](https://platform.claude.com/docs/en/manage-claude/wif-admin-api?sdk_languages=http#permissions-and-constraints).
 
   minLength: 1
 
@@ -4273,9 +4278,11 @@ Token exchange through this rule stops immediately. Idempotent;
 re-archiving returns the rule with its original `archived_at`. Archiving
 clears the rule's workspace targeting (`workspace_id` and
 `workspace_ids` are emptied). Tokens already minted before archive
-remain valid until they expire. OAuth callers may only manage rules
-whose `oauth_scope` is `workspace:developer` or `workspace:inference`;
-other scopes require a Console session.
+remain valid until they expire. With an OAuth token, you can
+manage rules whose `oauth_scope` is `workspace:developer` or
+`workspace:inference`. For other scopes, you may need a Console session. See
+[Permissions and
+constraints](https://platform.claude.com/docs/en/manage-claude/wif-admin-api?sdk_languages=http#permissions-and-constraints).
 
 #### Path parameters
 
@@ -4501,9 +4508,11 @@ workspace must both belong to your organization. Membership of the
 rule's target service account in this workspace is not checked at
 enablement: token exchange into this workspace is rejected unless the
 target is a member (it is implicitly a member of the default workspace).
-Archived rules are rejected with 400. OAuth callers may only manage rules
-whose `oauth_scope` is `workspace:developer` or `workspace:inference`;
-other scopes require a Console session.
+Archived rules are rejected with 400. With an OAuth token, you can
+manage rules whose `oauth_scope` is `workspace:developer` or
+`workspace:inference`. For other scopes, you may need a Console session. See
+[Permissions and
+constraints](https://platform.claude.com/docs/en/manage-claude/wif-admin-api?sdk_languages=http#permissions-and-constraints).
 
 #### Path parameters
 
@@ -4698,10 +4707,11 @@ curl https://api.anthropic.com/v1/organizations/federation_rules/$FEDERATION_RUL
 
 Disable a federation rule for a workspace.
 
-Idempotent; succeeds even if the enablement was already removed. OAuth
-callers may only manage rules whose `oauth_scope` is
-`workspace:developer` or `workspace:inference`; other scopes require a
-Console session.
+Idempotent; succeeds even if the enablement was already removed. With an
+OAuth token, you can manage rules whose `oauth_scope` is
+`workspace:developer` or `workspace:inference`. For other scopes, you may
+need a Console session. See [Permissions and
+constraints](https://platform.claude.com/docs/en/manage-claude/wif-admin-api?sdk_languages=http#permissions-and-constraints).
 
 #### Path parameters
 
@@ -5336,9 +5346,9 @@ Create a service account.
 A service account is a named workload identity that federation rules
 target. `organization_role` is `developer` (default) or `admin`. A token
 with `org:admin` scope can do only what the service account's roles allow.
-Creating an `admin`-role service account requires an interactive
-credential (a user OAuth token or a Console session) — a workload may only
-create `developer`-role service accounts.
+To create an `admin`-role service account, you may need an interactive
+credential (a user OAuth token or a Console session). See [Permissions and
+constraints](https://platform.claude.com/docs/en/manage-claude/wif-admin-api?sdk_languages=http#permissions-and-constraints).
 
 #### Headers
 
@@ -5725,8 +5735,10 @@ Update a service account.
 
 Only `description` and `organization_role` are mutable; `name` cannot be
 changed. Archived service accounts cannot be updated; this returns 400.
-Setting `organization_role` to `admin` (even when unchanged) requires an
-interactive credential (a user OAuth token or a Console session).
+To set `organization_role` to `admin` (even when unchanged), you may need an
+interactive credential (a user OAuth token or a Console session). See
+[Permissions and
+constraints](https://platform.claude.com/docs/en/manage-claude/wif-admin-api?sdk_languages=http#permissions-and-constraints).
 
 #### Path parameters
 
@@ -7158,6 +7170,10 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
 Each code below is the value of `error.details.error_code` in the response body.
 
+- `access_transparency_required` (HTTP status 400)
+
+  The request needs Access Transparency, which is off, and can't turn it on. The error's `message` says what to do next.
+
 - `external_key_validation_failed` (HTTP status 400)
 
   The External Key failed Anthropic's validation, so the request was refused. The message gives the reason, if there is one.
@@ -7633,6 +7649,10 @@ Update Workspace
 Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=http).
 
 Each code below is the value of `error.details.error_code` in the response body.
+
+- `access_transparency_required` (HTTP status 400)
+
+  The request needs Access Transparency, which is off, and can't turn it on. The error's `message` says what to do next.
 
 - `baa_confirmation_required` (HTTP status 400)
 

@@ -57,7 +57,7 @@ Lists tunnels. Results are ordered by creation time, newest first; archived tunn
 
   - `?string displayName`
 
-    Human-readable name for the tunnel (1-255 characters). Null if unset.
+    Human-readable name for the tunnel (1-255 characters). Null if unset or withheld.
 
   - `string domain`
 

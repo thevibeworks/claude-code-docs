@@ -157,6 +157,8 @@ List Session Threads
 
     - `const AnthropicBetaPlatformEFSAttestation2026_11_05 AnthropicBeta = "platform-efs-attestation-2026-11-05"`
 
+    - `const AnthropicBetaResumption2026_10_08 AnthropicBeta = "resumption-2026-10-08"`
+
     - `const AnthropicBetaThinkingDisplayTitles2026_12_01 AnthropicBeta = "thinking-display-titles-2026-12-01"`
 
     - `const AnthropicBetaUserProfilesBilling2026_10_01 AnthropicBeta = "user-profiles-billing-2026-10-01"`
@@ -1320,6 +1322,8 @@ Get Session Thread
     - `const AnthropicBetaMCPClient2026_11_21 AnthropicBeta = "mcp-client-2026-11-21"`
 
     - `const AnthropicBetaPlatformEFSAttestation2026_11_05 AnthropicBeta = "platform-efs-attestation-2026-11-05"`
+
+    - `const AnthropicBetaResumption2026_10_08 AnthropicBeta = "resumption-2026-10-08"`
 
     - `const AnthropicBetaThinkingDisplayTitles2026_12_01 AnthropicBeta = "thinking-display-titles-2026-12-01"`
 
@@ -2485,6 +2489,8 @@ Archive Session Thread
     - `const AnthropicBetaMCPClient2026_11_21 AnthropicBeta = "mcp-client-2026-11-21"`
 
     - `const AnthropicBetaPlatformEFSAttestation2026_11_05 AnthropicBeta = "platform-efs-attestation-2026-11-05"`
+
+    - `const AnthropicBetaResumption2026_10_08 AnthropicBeta = "resumption-2026-10-08"`
 
     - `const AnthropicBetaThinkingDisplayTitles2026_12_01 AnthropicBeta = "thinking-display-titles-2026-12-01"`
 
@@ -8517,6 +8523,8 @@ List Session Thread Events
 
     - `const AnthropicBetaPlatformEFSAttestation2026_11_05 AnthropicBeta = "platform-efs-attestation-2026-11-05"`
 
+    - `const AnthropicBetaResumption2026_10_08 AnthropicBeta = "resumption-2026-10-08"`
+
     - `const AnthropicBetaThinkingDisplayTitles2026_12_01 AnthropicBeta = "thinking-display-titles-2026-12-01"`
 
     - `const AnthropicBetaUserProfilesBilling2026_10_01 AnthropicBeta = "user-profiles-billing-2026-10-01"`
@@ -11979,6 +11987,8 @@ Stream Session Thread Events
     - `const AnthropicBetaMCPClient2026_11_21 AnthropicBeta = "mcp-client-2026-11-21"`
 
     - `const AnthropicBetaPlatformEFSAttestation2026_11_05 AnthropicBeta = "platform-efs-attestation-2026-11-05"`
+
+    - `const AnthropicBetaResumption2026_10_08 AnthropicBeta = "resumption-2026-10-08"`
 
     - `const AnthropicBetaThinkingDisplayTitles2026_12_01 AnthropicBeta = "thinking-display-titles-2026-12-01"`
 

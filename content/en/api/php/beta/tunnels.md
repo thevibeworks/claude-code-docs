@@ -51,7 +51,7 @@ Creates a tunnel. Creation allocates a fresh hostname and provisions the tunnel;
 
   - `?string displayName`
 
-    Human-readable name for the tunnel (1-255 characters). Null if unset.
+    Human-readable name for the tunnel (1-255 characters). Null if unset or withheld.
 
   - `string domain`
 
@@ -137,7 +137,7 @@ Fetches a tunnel by ID.
 
   - `?string displayName`
 
-    Human-readable name for the tunnel (1-255 characters). Null if unset.
+    Human-readable name for the tunnel (1-255 characters). Null if unset or withheld.
 
   - `string domain`
 
@@ -231,7 +231,7 @@ Lists tunnels. Results are ordered by creation time, newest first; archived tunn
 
   - `?string displayName`
 
-    Human-readable name for the tunnel (1-255 characters). Null if unset.
+    Human-readable name for the tunnel (1-255 characters). Null if unset or withheld.
 
   - `string domain`
 
@@ -286,7 +286,7 @@ var_dump($page);
 
 The Tunnels API is in research preview. It requires the `anthropic-beta: mcp-tunnels-2026-06-22` header and may change without a deprecation period. It supersedes the Admin API endpoints at `/v1/organizations/tunnels`, which remain available during a migration window.
 
-Archives a tunnel. Archival is irreversible: every non-archived certificate on the tunnel is archived in the same operation, the hostname is retired and never re-allocated, and the tunnel token is invalidated. Retrying against an already-archived tunnel returns the existing record unchanged.
+Archives a tunnel. Archival is irreversible: every non-archived certificate on the tunnel is archived in the same operation, the hostname is retired and never re-allocated, and the tunnel token is invalidated. Retrying against an already-archived tunnel changes nothing and returns the tunnel.
 
 ### Parameters
 
@@ -324,7 +324,7 @@ Archives a tunnel. Archival is irreversible: every non-archived certificate on t
 
   - `?string displayName`
 
-    Human-readable name for the tunnel (1-255 characters). Null if unset.
+    Human-readable name for the tunnel (1-255 characters). Null if unset or withheld.
 
   - `string domain`
 
@@ -533,7 +533,7 @@ var_dump($betaTunnelToken);
 
   - `?string displayName`
 
-    Human-readable name for the tunnel (1-255 characters). Null if unset.
+    Human-readable name for the tunnel (1-255 characters). Null if unset or withheld.
 
   - `string domain`
 

@@ -16,7 +16,7 @@ Archive a tunnel. Archival is irreversible.
 Every non-archived certificate on the tunnel is archived in the same
 operation, the hostname is retired and never re-allocated, and the
 tunnel token is invalidated. Retrying against an already-archived
-tunnel returns the existing record unchanged.
+tunnel changes nothing and returns the tunnel.
 
 ## Path parameters
 
@@ -146,11 +146,11 @@ tunnel returns the existing record unchanged.
 
   - `"platform-efs-attestation-2026-11-05"`
 
+  - `"resumption-2026-10-08"`
+
   - `"thinking-display-titles-2026-12-01"`
 
   - `"user-profiles-billing-2026-10-01"`
-
-  - `"resumption-2026-10-08"`
 
 ## Returns
 
@@ -181,7 +181,8 @@ tunnel returns the existing record unchanged.
 
   - `display_name: string or null`
 
-    Human-readable name for the Tunnel (1–255 characters), or `null` if unset.
+    Human-readable name for the Tunnel (1–255 characters), or `null` if unset or
+    withheld.
 
   - `domain: string`
 

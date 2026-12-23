@@ -190,6 +190,23 @@ console.log(betaMessage.id);
     "service_tier": "standard",
     "speed": "standard"
   },
+  "incomplete_content": [
+    {
+      "citations": [
+        {
+          "cited_text": "The grass is green. The sky is blue.",
+          "document_index": 0,
+          "document_title": "My Document",
+          "end_char_index": 36,
+          "file_id": "file_011CNha8iCJcU1wXNR6q4V8w",
+          "start_char_index": 0,
+          "type": "char_location"
+        }
+      ],
+      "text": "text",
+      "type": "incomplete_text"
+    }
+  ],
   "input_transformations": []
 }
 ```
@@ -278,9 +295,9 @@ interface MessageCreateParams {
   /** Configuration options for the model's output, such as the output format. */
   output_config?: BetaOutputConfig;
   /** With `{"type": "enabled"}`, a response that stops at `max_tokens`, the server timeout, `pause_turn` or a refusal leaves any incomplete block out of `content`, and `stop_details.resumption` says whether a token continues the turn. After a refusal, the token is for another model. `{"type": "disabled"}`, the default, returns no token. */
-  resumption?: BetaResumptionParam | null;
+  resumption?: BetaResumptionParam | null; // beta header: resumption-2026-10-08
   /** How many minutes the server works on the request: an integer from 15 to 60. The default is 60. The value is an upper bound and is not precise. A request that is still running at the timeout ends in a `timeout_error`. With `resumption` enabled, it ends with `stop_reason: "server_timeout"` instead, unless it has no new output or the server cannot stop it cleanly. A client that enables `resumption` can set its own timeout to the same value. */
-  server_timeout_minutes?: number | null; // minimum: 15, maximum: 60
+  server_timeout_minutes?: number | null; // minimum: 15, maximum: 60, beta header: resumption-2026-10-08
   /** Determines whether to use priority capacity (if available) or standard capacity for this request. Anthropic offers different levels of service for your API requests. See [service-tiers](https://platform.claude.com/docs/en/api/service-tiers?sdk_languages=typescript) for details. */
   service_tier?: "auto" | "standard_only";
   /** The inference speed mode for this request. `"fast"` enables high output-tokens-per-second inference. Some models require the `fast-mode-2026-02-01` beta header when `speed` is `"fast"`. See [fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode?sdk_languages=typescript) for which models. */
@@ -449,7 +466,7 @@ interface BetaMessage {
   /** Billing and rate-limit usage. Anthropic's API bills and rate-limits by token counts, as tokens represent the underlying cost to our systems. Under the hood, the API transforms requests into a format suitable for the model. The model's output then goes through a parsing stage before becoming an API response. As a result, the token counts in `usage` will not match one-to-one with the exact visible content of an API request or response. For example, `output_tokens` will be non-zero, even for an empty string response from Claude. Total input tokens in a request is the summation of `input_tokens`, `cache_creation_input_tokens`, and `cache_read_input_tokens`. */
   usage: BetaUsage;
   /** The block that was left out of `content` because the response stopped before the block finished. `[]` when no block was left out or the block is not shown, and in `message_start`: a streaming client builds the list from the block that closes with `incomplete: true`. Do not send an item back in a request. */
-  incomplete_content?: Array<BetaIncompleteContentBlock>;
+  incomplete_content?: Array<BetaIncompleteContentBlock>; // beta header: resumption-2026-10-08
   /** Changes the API made to the request's input before showing it to the model, and blocks that failed a binding check but were left unchanged: one entry per block, in request order. Two entry types today. `thinking_dropped` — a `thinking`, `redacted_thinking` or `connector_text` block from the request's `messages` that was removed from the prompt instead of being shown to the model because it failed a binding check. `thinking_mismatch_allowed` — a `thinking` or `redacted_thinking` block that failed the conversation check (the conversation before it differs from the one it was created in, or it carries no record of one on a model that requires it) and was shown to the model all the same, because that check is not enforced for this request. More entry types may be added over time; ignore types you do not recognize. Requires `anthropic-beta: thinking-binding-controls-2026-08-01`. Present on every such response from a model that supports extended thinking, as `[]` when there is no entry to report; without the beta, blocks are removed or left in place all the same but nothing is reported. Removed blocks contribute nothing to `usage.input_tokens`; blocks left in place count as sent. When streaming, the array is final in `message_start`; the final `message_delta` event carries it only when a server-side model fallback happened mid-stream, in which case it holds the serving model's entries and replaces the one in `message_start`. */
   input_transformations?: Array<BetaInputTransformation> | null; // beta header: thinking-binding-controls-2026-08-01
 }
@@ -462,6 +479,10 @@ type BetaRawMessageStreamEvent = BetaRawMessageStartEvent | BetaRawMessageDeltaE
 Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=typescript).
 
 On a streaming call, the errors listed below apply when the API rejects the request before the stream starts. An error partway through the stream can arrive as a more general error type. To identify it, use its error code, if it has one, not its type.
+
+- `AccessTransparencyNotApprovedError` (HTTP status 400, error code `access_transparency_not_approved`)
+
+  Access Transparency applies to this request, and Anthropic has not approved Access Transparency for the request's user profile or, if there is none, for the organization. Use an approved user profile, use a workspace without Access Transparency if your organization has one, or contact Anthropic support.
 
 - `AvailableToolsLimitExceededError` (HTTP status 400, error code `available_tools_limit_exceeded`)
 
@@ -519,6 +540,10 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 
   The `compaction` block's `tool_changes` differs from what was returned with the block.
 
+- `HumanReviewExemptionNotApprovedError` (HTTP status 400, error code `human_review_exemption_not_approved`)
+
+  Human review is off for this request, and Anthropic has not approved that for the user profile the request names or, if none is named or attached to the workspace, for the organization. Name an approved user profile, use a workspace with human review on, or contact Anthropic support.
+
 - `ImageDimensionsTooLargeError` (HTTP status 400, error code `image_dimensions_too_large`)
 
   The longest side of one or more images in the request exceeds the image size limit. Scale each image in `paths` so that neither side exceeds `max_side_length_pixels`, or remove it, then retry.
@@ -558,6 +583,26 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 - `RequestJSONValuesLimitExceededError` (HTTP status 400, error code `request_json_values_limit_exceeded`)
 
   The request body holds more JSON values than the limit. Each string, number, boolean, null, array and object counts, at any depth; object keys do not. Send a request with fewer values.
+
+- `BetaResumptionRequestChangedError` (HTTP status 400, error code `resumption_request_changed`)
+
+  The request differs from the paused request in a field that it must keep, or the blocks you appended are not the complete blocks returned before the pause. The message names the first field that differs. Send the same value, or the complete blocks.
+
+- `BetaResumptionTokenInvalidError` (HTTP status 400, error code `resumption_token_invalid`)
+
+  `resumption.token` is malformed or was not issued by Anthropic. Send the token from the paused response, unchanged.
+
+- `BetaResumptionTokenRequiredError` (HTTP status 400, error code `resumption_token_required`)
+
+  With `resumption` enabled, only a token can continue this response. Send the token from the paused response. If it has no token, start a new turn or disable `resumption`.
+
+- `BetaResumptionTokenUnusableError` (HTTP status 400, error code `resumption_token_unusable`)
+
+  The request could not continue from `resumption.token`. To start a new turn, remove the token and the blocks you appended, or on a Thread, create a new Thread.
+
+- `StorageNotApprovedError` (HTTP status 400, error code `storage_not_approved`)
+
+  Anthropic has not approved keeping data in a customer-owned storage bucket for the organization, project or user profile this request applies to, or has paused or withdrawn its approval. If you did not expect this, contact Anthropic.
 
 - `ThreadAlreadyContinuedError` (HTTP status 400, error code `thread_already_continued`)
 
@@ -643,6 +688,14 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 
   The request's JSON schemas can't be compiled now, usually because the organization reached its schema compilation limit. Retry after the time in the `retry-after` header.
 
+- `AuthorizationCheckInconclusiveError` (HTTP status 503, error code `authorization_check_inconclusive`)
+
+  A required authorization check could not be completed for this request, and retrying will not help. Contact Anthropic support.
+
+- `AuthorizationCheckUnavailableError` (HTTP status 503, error code `authorization_check_unavailable`)
+
+  One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry, after the `Retry-After` delay if the response gives one.
+
 - `CMEKKeyUnreachableError` (HTTP status 503, error code `cmek_key_unreachable`)
 
   The workspace's customer-managed encryption key could not be reached. Retry the request; if this continues, check that the key is available in your key management service, or contact Anthropic support.
@@ -654,6 +707,10 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 - `CompactionUnavailableError` (HTTP status 529, error code `compaction_unavailable`)
 
   The compaction could not be completed for a transient server reason. Retry the request.
+
+- `BetaResumptionTokenCheckUnavailableError` (HTTP status 529, error code `resumption_token_check_unavailable`)
+
+  The server cannot check `resumption.token`, for a temporary reason. The token stays usable. Send the same request again.
 
 ## Types
 
@@ -837,7 +894,7 @@ type BetaToolUnion =
   | BetaMCPToolset // beta header: mcp-client-2025-11-20 or mcp-client-2026-09-15 or mcp-client-2026-11-21
   | BetaWaitTool20261101;
 
-type AnthropicBeta = (string & {}) | "computer-use-2024-10-22" | "computer-use-2025-01-24" | "output-128k-2025-02-19" | "mcp-client-2025-04-04" | "mcp-client-2025-11-20" | "dev-full-thinking-2025-05-14" | "interleaved-thinking-2025-05-14" | "code-execution-2025-05-22" | "context-1m-2025-08-07" | "context-management-2025-06-27" | "model-context-window-exceeded-2025-08-26" | "fast-mode-2026-02-01" | "output-300k-2026-03-24" | "user-profiles-2026-03-24" | "user-profiles-2026-08-18" | "user-profiles-2026-09-04" | "advisor-tool-2026-03-01" | "managed-agents-2026-04-01" | "dreaming-2026-04-21" | "thinking-token-count-2026-05-13" | "server-side-fallback-2026-06-01" | "server-side-fallback-2026-07-01" | "fallback-credit-2026-06-01" | "fallback-credit-2026-07-01" | "agent-memory-2026-07-22" | "mid-conversation-tool-changes-2026-07-01" | "compact-2026-01-12" | "computer-use-2025-11-24" | "mcp-tunnels-2026-06-22" | "structured-outputs-2025-11-13" | "task-budgets-2026-03-13" | "thinking-display-updates-2026-08-18" | "mid-conversation-output-config-2026-07-01" | "thinking-binding-controls-2026-08-01" | "mid-conversation-system-clear-at-2026-08-21" | "compact-2026-09-04" | "inline-tools-2026-09-15" | "mcp-client-2026-09-15" | "ce-plugins-2026-09-01" | "spend-limit-reads-2026-09-26" | "telemetry-destinations-2026-08-11" | "webhooks-2026-10-07" | "admin-user-sign-out-2026-10-08" | "message-threads-2026-08-12" | "analytics-usage-cost-2026-08-24" | "experimental-claude-tag-2026-10-21" | "admin-ip-allowlist-2026-10-22" | "ce-claude-code-managed-settings-2026-10-06" | "ce-connectors-2026-09-16" | "ce-project-tags-2026-10-09" | "efs-2026-10-01" | "google-managed-data-controls-2026-09-01" | "mcp-client-2026-11-21" | "platform-efs-attestation-2026-11-05" | "thinking-display-titles-2026-12-01" | "user-profiles-billing-2026-10-01" | "resumption-2026-10-08";
+type AnthropicBeta = (string & {}) | "computer-use-2024-10-22" | "computer-use-2025-01-24" | "output-128k-2025-02-19" | "mcp-client-2025-04-04" | "mcp-client-2025-11-20" | "dev-full-thinking-2025-05-14" | "interleaved-thinking-2025-05-14" | "code-execution-2025-05-22" | "context-1m-2025-08-07" | "context-management-2025-06-27" | "model-context-window-exceeded-2025-08-26" | "fast-mode-2026-02-01" | "output-300k-2026-03-24" | "user-profiles-2026-03-24" | "user-profiles-2026-08-18" | "user-profiles-2026-09-04" | "advisor-tool-2026-03-01" | "managed-agents-2026-04-01" | "dreaming-2026-04-21" | "thinking-token-count-2026-05-13" | "server-side-fallback-2026-06-01" | "server-side-fallback-2026-07-01" | "fallback-credit-2026-06-01" | "fallback-credit-2026-07-01" | "agent-memory-2026-07-22" | "mid-conversation-tool-changes-2026-07-01" | "compact-2026-01-12" | "computer-use-2025-11-24" | "mcp-tunnels-2026-06-22" | "structured-outputs-2025-11-13" | "task-budgets-2026-03-13" | "thinking-display-updates-2026-08-18" | "mid-conversation-output-config-2026-07-01" | "thinking-binding-controls-2026-08-01" | "mid-conversation-system-clear-at-2026-08-21" | "compact-2026-09-04" | "inline-tools-2026-09-15" | "mcp-client-2026-09-15" | "ce-plugins-2026-09-01" | "spend-limit-reads-2026-09-26" | "telemetry-destinations-2026-08-11" | "webhooks-2026-10-07" | "admin-user-sign-out-2026-10-08" | "message-threads-2026-08-12" | "analytics-usage-cost-2026-08-24" | "experimental-claude-tag-2026-10-21" | "admin-ip-allowlist-2026-10-22" | "ce-claude-code-managed-settings-2026-10-06" | "ce-connectors-2026-09-16" | "ce-project-tags-2026-10-09" | "efs-2026-10-01" | "google-managed-data-controls-2026-09-01" | "mcp-client-2026-11-21" | "platform-efs-attestation-2026-11-05" | "resumption-2026-10-08" | "thinking-display-titles-2026-12-01" | "user-profiles-billing-2026-10-01";
 
 interface BetaJSONOutputFormat {
   type: "json_schema";
@@ -887,7 +944,17 @@ interface BetaDiagnostics {
   cache_miss_reason: BetaCacheMissReason | null;
 }
 
-type BetaStopDetails = BetaRefusalStopDetails | BetaPauseStopDetails | BetaMaxTokensStopDetails | BetaServerTimeoutStopDetails | BetaEndTurnStopDetails | BetaToolUseStopDetails | BetaStopSequenceStopDetails | BetaCompactionStopDetails | BetaModelContextWindowExceededStopDetails;
+type BetaStopDetails =
+  | BetaRefusalStopDetails
+  | BetaPauseStopDetails // beta header: resumption-2026-10-08
+  | BetaMaxTokensStopDetails // beta header: resumption-2026-10-08
+  | BetaServerTimeoutStopDetails // beta header: resumption-2026-10-08
+  | BetaEndTurnStopDetails // beta header: resumption-2026-10-08
+  | BetaToolUseStopDetails // beta header: resumption-2026-10-08
+  | BetaStopSequenceStopDetails // beta header: resumption-2026-10-08
+  | BetaCompactionStopDetails // beta header: resumption-2026-10-08
+  | BetaModelContextWindowExceededStopDetails // beta header: resumption-2026-10-08
+  | BetaSchemaEnforcementFailedStopDetails; // beta header: resumption-2026-10-08
 
 type BetaStopReason = "end_turn" | "max_tokens" | "stop_sequence" | "tool_use" | "pause_turn" | "server_timeout" | "compaction" | "refusal" | "model_context_window_exceeded" | "schema_enforcement_failed";
 
@@ -975,14 +1042,14 @@ interface BetaRawContentBlockDeltaEvent {
   delta: BetaRawContentBlockDelta;
   index: number;
   /** `true` when the response that returned the token already showed this output. */
-  replayed?: boolean;
+  replayed?: boolean; // beta header: resumption-2026-10-08
 }
 
 interface BetaRawContentBlockStopEvent {
   type: "content_block_stop";
   index: number;
   /** `true` when the block is left out of `content`, because the response stopped or a fallback model took over before the block was complete. A `fallback` block that follows has the same `index`. Do not run an incomplete `tool_use` block, or parse the input of an incomplete `tool_use`, `server_tool_use` or `mcp_tool_use` block. `false` when the block is in `content`. */
-  incomplete?: boolean;
+  incomplete?: boolean; // beta header: resumption-2026-10-08
 }
 
 interface BetaUserMessageParam {
@@ -2426,7 +2493,7 @@ interface BetaRefusalStopDetails {
   /** The server's suggested retry target for this refusal. Populated when a fallback attempt could not be made (the fallback model's rate limit was exhausted, or it was overloaded); names the fallback model the caller can retry directly. Null otherwise. */
   recommended_model: string | null; // beta header: server-side-fallback-2026-06-01 or server-side-fallback-2026-07-01
   /** Whether another model can take over the turn with a token. `null` when the request does not enable `resumption`. When it is set, `fallback_credit_token` and `fallback_has_prefill_claim` are `null`. */
-  resumption: BetaRefusalStopDetailsResumption | null;
+  resumption: BetaRefusalStopDetailsResumption | null; // beta header: resumption-2026-10-08
 }
 
 /** The server paused the turn. The caller continues it by sending the request again with the response's content at the end of `messages` in an `assistant` message. That request also sends the token, or disables `resumption`. */
@@ -2473,6 +2540,11 @@ interface BetaCompactionStopDetails {
 /** The turn filled the model's context window. */
 interface BetaModelContextWindowExceededStopDetails {
   type: "model_context_window_exceeded";
+}
+
+/** The model's output didn't match your schema. */
+interface BetaSchemaEnforcementFailedStopDetails {
+  type: "schema_enforcement_failed";
 }
 
 type BetaStopDetailsResumption = BetaResumptionAvailable | BetaResumptionUnavailable;

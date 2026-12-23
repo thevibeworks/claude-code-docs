@@ -260,7 +260,9 @@ List the personal preferences of an organization's current members.
 
 Returns each member's "Instructions for Claude" and Cowork "Global
 instructions" text. Both are account-level settings: the same text is
-returned under every organization the member belongs to. Members are
+returned under every Enterprise organization the member belongs to.
+Any other organization, such as a Console organization or one on the
+Team plan, returns a 404. Members are
 listed in the order they joined the organization, oldest first; use
 `limit` and `page` to paginate. A page may hold fewer than `limit`
 rows, or none at all, without being the last page: the server bounds

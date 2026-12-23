@@ -1751,7 +1751,7 @@ List the versions of the eligibility list that `policy` names, newest first. To 
 
 Any method can also return the general [HTTP errors](https://platform.claude.com/docs/en/api/errors?sdk_languages=php).
 
-- `BetaAuthorizationCheckUnavailableException` (HTTP status 503, error code `authorization_check_unavailable`)
+- `AuthorizationCheckUnavailableException` (HTTP status 503, error code `authorization_check_unavailable`)
 
   One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry, after the `Retry-After` delay if the response gives one.
 
@@ -1902,7 +1902,7 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
   No version of an eligibility list that the organization can read has this ID.
 
-- `BetaAuthorizationCheckUnavailableException` (HTTP status 503, error code `authorization_check_unavailable`)
+- `AuthorizationCheckUnavailableException` (HTTP status 503, error code `authorization_check_unavailable`)
 
   One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry, after the `Retry-After` delay if the response gives one.
 
@@ -2026,7 +2026,7 @@ Any method can also return the general [HTTP errors](https://platform.claude.com
 
   No version of an eligibility list that the organization can read has this ID.
 
-- `BetaAuthorizationCheckUnavailableException` (HTTP status 503, error code `authorization_check_unavailable`)
+- `AuthorizationCheckUnavailableException` (HTTP status 503, error code `authorization_check_unavailable`)
 
   One of the organization's approvals from Anthropic could not be read right now, so nothing was done. Retry, after the `Retry-After` delay if the response gives one.
 
