@@ -83,7 +83,7 @@ When you chat in a project, Claude can copy files uploaded to that project to a 
 ### Connect with remote control
 
 1. Go to [claude.ai/science](https://claude.ai/science), select **Add compute** under **Remote compute**, and copy the command.
-2. Run the command in a terminal on the machine you're connecting. Sign in with the same Claude account and organization, and answer yes to the questions. Setup also asks where to save your results. Press Enter to use `~/claude-science-work`, or enter a new folder outside your data folders.
+2. Run the command in a terminal on the machine you're connecting. Sign in with the same Claude account and organization, and answer yes to the questions. On a Mac, answer no to the GPU question unless you [need the GPU](#use-the-gpu-on-a-mac). Setup also asks where to save your results. Press Enter to use `~/claude-science-work`, or enter a new folder outside your data folders.
 3. Back in the **Add compute** window, pick the machine and select **Start new chat**.
 4. Name the folder with your data when you ask for an analysis: "Plot the counts in /data/liver-rnaseq." By default, Claude reads your data folders without changing them, and saves results in the folder you chose. Reports and exports stay in `~/claude-science`, and on Linux, so do copies of finished files.
 
@@ -174,12 +174,16 @@ To turn the GPU on in the desktop app, select **Also let code use your GPU** whe
 
 If you don't see that option, use remote control:
 
-1. If Claude has run code on your Mac before, restart the Mac.
-2. In a terminal on the Mac, run `export CS_COMPUTE_MAC_GPU=on`.
-3. [Connect with remote control](#connect-with-remote-control) from the same terminal.
-4. In the new chat, ask Claude to check that its code can use the GPU.
+1. [Connect with remote control](#connect-with-remote-control).
+2. Answer yes when setup asks to let code use your Mac's GPU, and again if it asks to restart Claude Science. Restarting stops any running code. If you've answered the GPU question before, change your answer with the next set of steps.
+3. In the new chat, ask Claude to check that its code can use the GPU.
 
-To turn the GPU off for remote control, restart the Mac, then connect without running the `export` command.
+Setup asks only once. To change your answer and turn the GPU on or off:
+
+1. Press Ctrl+C in the terminal where you connected the Mac.
+2. Open a new terminal window and run `rm ~/.claude/state/only-plugins/state/claude-science-mac-gpu.json`.
+3. Connect again from that window and answer the GPU question. If setup asks to restart Claude Science, answer yes.
+4. In a new chat, ask Claude to check whether its code can use the GPU.
 
 For a Mac you [connect over SSH](#connect-over-ssh), ask Claude how to turn the GPU on.
 

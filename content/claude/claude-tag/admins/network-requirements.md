@@ -24,7 +24,7 @@ The addresses are shared across Anthropic services, and dedicated per-organizati
 
 > [!NOTE]
 >
-> If your Google Cloud project uses VPC Service Controls, an IP-based access level doesn't admit Claude's queries through the [BigQuery connection](https://claude.com/docs/claude-tag/admins/connections/bigquery.md). See [Allow the connection through a VPC Service Controls perimeter](https://claude.com/docs/claude-tag/admins/connections/bigquery.md#allow-the-connection-through-a-vpc-service-controls-perimeter) on the BigQuery page.
+> If your Google Cloud project uses VPC Service Controls, an IP-based access level doesn't admit Claude's requests through a BigQuery connection or a Google Cloud identity. Add ingress rules for the [BigQuery connection](https://claude.com/docs/claude-tag/admins/connections/bigquery.md#allow-the-connection-through-a-vpc-service-controls-perimeter) or the [Google Cloud identity](https://claude.com/docs/claude-tag/admins/federated-access/gcp.md#allow-the-connection-through-a-vpc-service-controls-perimeter) instead.
 
 ## Internet reachability
 
