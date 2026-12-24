@@ -1,7 +1,7 @@
 {
   "metadata": {
     "version": "2.0",
-    "fetch_date": "2026-12-23T21:09:16.355182Z",
+    "fetch_date": "2026-12-24T07:02:23.637970Z",
     "section": "all"
   },
   "items": [
@@ -9487,8 +9487,8 @@
       "url": "https://code.claude.com/docs/en/changelog",
       "status": "success",
       "path": "en/docs/claude-code/changelog.md",
-      "sha256": "3b74fcc23f95e0eec4e4601345366dd34cd1f35570ec4163223060bb43ef0a33",
-      "size": 1757266
+      "sha256": "c924e7dbcf209f76afb65c0f2cc897cf94aa529990abea13cdd6ca878aaf2a54",
+      "size": 1757450
     },
     {
       "url": "https://code.claude.com/docs/en/how-claude-code-works",
@@ -9697,8 +9697,8 @@
       "url": "https://code.claude.com/docs/en/desktop-ios-simulator",
       "status": "success",
       "path": "en/docs/claude-code/desktop-ios-simulator.md",
-      "sha256": "7f935b279051e91613a7028be6293f0749f3642f901ab24c0a863dc6f935f84a",
-      "size": 26691
+      "sha256": "0bdcb1e6e9dcacd612d22667d80d519c6a38fba30d0e052506b555e490f77627",
+      "size": 26842
     },
     {
       "url": "https://code.claude.com/docs/en/vs-code",
@@ -16711,8 +16711,8 @@
       "url": "https://claude.com/docs/claude-science-in-claude/your-own-compute",
       "status": "success",
       "path": "claude/claude-science-in-claude/your-own-compute.md",
-      "sha256": "7f726c300f3badd332fb05975efe8247efcf6fcf670837dd74ab977550ead65c",
-      "size": 25803
+      "sha256": "fd6f2a8920ad416a31c41d8ae29c5f328895386d0156a7d285de1120b5645993",
+      "size": 26299
     },
     {
       "url": "https://claude.com/docs/claude-science/admin-controls",
@@ -17138,8 +17138,8 @@
       "url": "https://claude.com/docs/claude-tag/admins/federated-access/gcp",
       "status": "success",
       "path": "claude/claude-tag/admins/federated-access/gcp.md",
-      "sha256": "7b64519616d9cc8a4c56c3665c494785516fde0fbb0f0ca6282f1d43d84a4736",
-      "size": 23243
+      "sha256": "880380dc928e53f0c551b6b503899f2f6b948b23c9299bba0bf4e57d6fd7bb0e",
+      "size": 27435
     },
     {
       "url": "https://claude.com/docs/claude-tag/admins/federated-access/limits",
@@ -17166,8 +17166,8 @@
       "url": "https://claude.com/docs/claude-tag/admins/federated-access/troubleshooting",
       "status": "success",
       "path": "claude/claude-tag/admins/federated-access/troubleshooting.md",
-      "sha256": "2c036511472c950fe1752bb48cb2e7b141254b8cb23bb58ce92176cf5881d7d5",
-      "size": 50246
+      "sha256": "3830fb931bcdcf0741fc4144b4ebe71bfef9392622847973412385749f5d7d19",
+      "size": 51399
     },
     {
       "url": "https://claude.com/docs/claude-tag/admins/for-slack-admins",
@@ -17208,8 +17208,8 @@
       "url": "https://claude.com/docs/claude-tag/admins/network-requirements",
       "status": "success",
       "path": "claude/claude-tag/admins/network-requirements.md",
-      "sha256": "87126d32f0f3e1bff78eaf3b3e4589cdf2f914dd6dddcc95a28423895f5859a7",
-      "size": 5832
+      "sha256": "9a045d94f64ad77bf3c2fa3086e86ef3c703211cd695b2055f5b47701d06e527",
+      "size": 5916
     },
     {
       "url": "https://claude.com/docs/claude-tag/admins/restrict-access",
@@ -19056,8 +19056,8 @@
       "url": "https://claude.com/docs/third-party/claude-desktop/ssh-hosts",
       "status": "success",
       "path": "claude/third-party/claude-desktop/ssh-hosts.md",
-      "sha256": "354a9270d2229bd034b472114bfeb1ea2b91a9152ca1e05206ea40c4f1e0ec96",
-      "size": 27724
+      "sha256": "809176bf60b4e142c431446f8804e1b07c671c431af8ef5ae8f6b3eb4bf4ef31",
+      "size": 28278
     },
     {
       "url": "https://claude.com/docs/third-party/claude-desktop/ssh-plugins",

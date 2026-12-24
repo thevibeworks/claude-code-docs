@@ -37,6 +37,7 @@ Set up the host's SSH server as follows:
 
 * **SFTP**: turn on the SFTP subsystem. If you can't on a Linux or macOS host, see [Hosts without SFTP](#hosts-without-sftp).
 * **Sessions per connection**: if devices use the [built-in SSH client](https://claude.com/docs/third-party/claude-desktop/ssh-clients.md#choose-the-ssh-client), allow several sessions on one connection. If `sshd_config` sets `MaxSessions 1`, raise the limit, for example to OpenSSH's default of 10, or [use the OpenSSH client](#hosts-that-allow-one-session-per-connection).
+* **Key exchange**: offer `ecdh-sha2-nistp521` on the host and on any jump host. To check, run `ssh -S none -o KexAlgorithms=ecdh-sha2-nistp521 <host>` in a terminal on a device, with the name of the host or the jump host, and with `-p <port>` if its port isn't 22. If you see `no matching key exchange method found`, add `ecdh-sha2-nistp521` to the server's `KexAlgorithms` setting and reload the SSH server. From January 4, 2027, Claude Desktop doesn't support servers that offer only `diffie-hellman-*` key exchanges, and can stop connecting to them.
 * **Forwarding**: the server doesn't need to allow TCP, Unix socket, agent, or X11 forwarding. A `ProxyJump` host must allow TCP forwarding to the SSH port of the session's host.
 * **Windows hosts**: use Microsoft's OpenSSH Server. With other SSH servers, the engine doesn't survive a dropped connection.
 

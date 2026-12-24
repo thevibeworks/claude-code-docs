@@ -229,7 +229,7 @@ Claude's request got HTTP 502 with a reason that begins `injection failed ("<con
 
 **What it means**
 
-Most often, the system Claude's identity token was presented to refused the exchange. AWS refused `AssumeRoleWithWebIdentity`, Google Cloud's token exchange refused the token, or your authorization server answered the grant with an error. Claude's reply doesn't say why; for a refused exchange, your own logs do.
+Most often, the system Claude's identity token was presented to refused the exchange. AWS refused `AssumeRoleWithWebIdentity`, Google Cloud's token exchange refused the token, or your authorization server answered the grant with an error. Claude's reply doesn't say why; for a refused exchange, your own logs can.
 
 **How to resolve**
 
@@ -238,10 +238,10 @@ Look up the refusal where it happened and fix the configuration it names.
 | Connection | Where to look | Entry |
 | :- | :- | :- |
 | AWS role | CloudTrail, the `AssumeRoleWithWebIdentity` event for the role | [AWS refuses AssumeRoleWithWebIdentity](#aws-refuses-assumerolewithwebidentity) if the event failed. [An AWS request fails after a successful sign-in](#an-aws-request-fails-after-a-successful-sign-in) if the event succeeded, or there is no new event. |
-| Google Cloud identity | Cloud Audit Logs, the Security Token Service API entry for the token exchange and, if you named a service account, the IAM Service Account Credentials API entry | [Google Cloud refuses the token exchange](#google-cloud-refuses-the-token-exchange) |
+| Google Cloud identity | Cloud Audit Logs, the Security Token Service API entry for the token exchange and, if you named a service account, the IAM Service Account Credentials API entry. If you use VPC Service Controls, also check the Policy Denied audit log. | [Google Cloud refuses the token exchange](#google-cloud-refuses-the-token-exchange) |
 | Authorization server | Your server's log for the `POST` to the token endpoint | [Your authorization server rejects the grant](#your-authorization-server-rejects-the-grant) |
 
-Allow for log delivery delay before concluding there was no attempt. For an AWS role, no new event can also mean Claude reused credentials from an earlier sign-in. See [An AWS request fails after a successful sign-in](#an-aws-request-fails-after-a-successful-sign-in). Otherwise, if your logs show no attempt at the time of the request, the token wasn't issued. [Contact Anthropic](#contact-anthropic) with the details listed there. If your gateway refuses the token, its own response reaches Claude, so Claude reports the status your gateway returned, usually 401 or 403; see [Your gateway rejects every token](#your-gateway-rejects-every-token).
+Allow for log delivery delay before concluding there was no attempt. For an AWS role, no new event can also mean Claude reused credentials from an earlier sign-in. See [An AWS request fails after a successful sign-in](#an-aws-request-fails-after-a-successful-sign-in). For a Google Cloud identity, no entry can also mean that Google refused the exchange without logging it. See [Google Cloud refuses the token exchange](#google-cloud-refuses-the-token-exchange). Otherwise, if your logs show no attempt at the time of the request, the token wasn't issued. [Contact Anthropic](#contact-anthropic) with the details listed there. If your gateway refuses the token, its own response reaches Claude, so Claude reports the status your gateway returned, usually 401 or 403; see [Your gateway rejects every token](#your-gateway-rejects-every-token).
 
 ### An AWS request fails after a successful sign-in
 
@@ -277,13 +277,15 @@ The token exchange worked and Claude called the API with the exchanged credentia
 
 * **A missing permission.** The role or identity lacks permission for that action.
 * **A Google API that needs an OAuth scope of its own.** For Google Cloud, the exchange always requests the `https://www.googleapis.com/auth/cloud-platform` scope, and there's no setting to change it. Google Cloud APIs accept that scope, and IAM decides what the credential can do on those APIs. APIs that need an OAuth scope of their own, such as the Google Drive, Calendar, and Gmail APIs, answer 403 for insufficient scopes whatever IAM allows.
+* **A VPC Service Controls perimeter.** Google's error says `Request is prohibited by organization's policy`.
 
-If the 403 comes from a Google Cloud API, such as Cloud Storage, the OAuth scope isn't the cause, so check the permission. If the 403 comes from an API that needs an OAuth scope of its own, such as the Google Drive, Calendar, or Gmail API, the cause is the OAuth scope.
+If the 403 comes from a Google Cloud API, such as Cloud Storage, the OAuth scope isn't the cause, so check the permission or the perimeter. If the 403 comes from an API that needs an OAuth scope of its own, such as the Google Drive, Calendar, or Gmail API, the cause is the OAuth scope.
 
 **How to resolve**
 
 * **A missing permission.** Grant the IAM permission to the AWS role, the Google Cloud service account, or the federated identity when no service account is named. For AWS, a 403 also makes Claude assume the role again on the next request, so a fix takes effect on the next try.
 * **A Google API that needs an OAuth scope of its own.** A federated connection can't reach that API. To connect Google Drive, Calendar, or Gmail another way, see [Choose OAuth or a service account](https://claude.com/docs/claude-tag/admins/connections/google.md#choose-oauth-or-a-service-account). If a channel gets both that connection and the federated connection, keep the two from covering the same host; see [Which credential wins](https://claude.com/docs/claude-tag/admins/attach-to-scope.md#which-credential-wins).
+* **A VPC Service Controls perimeter.** [Add an ingress rule](https://claude.com/docs/claude-tag/admins/federated-access/gcp.md#allow-the-connection-through-a-vpc-service-controls-perimeter) for the API.
 
 If the role or identity already has the permission, check whether [Claude's requests arrive with no token](#requests-from-claude-arrive-with-no-token).
 
@@ -350,7 +352,7 @@ Don't do per-request replay detection at a gateway. Rely on the signature, audie
 
 **What you see**
 
-One of two things. The connection check passed, but Claude's requests from a channel get 403 from your gateway. Or a gateway mapping, AWS trust policy condition, or Google Cloud IAM binding that matched a full subject ending in `/agent/cagt_...` stopped matching. That can happen after the Slack channel is deleted and recreated, or after it's shared with another workspace in your Enterprise Grid or stops being shared.
+One of two things. The connection check passed, but Claude's requests from a channel get 403 from your gateway. Or a gateway mapping, AWS trust policy condition, Google Cloud IAM binding, or VPC Service Controls rule that matched a full subject ending in `/agent/cagt_...` stopped matching. That can happen after the Slack channel is deleted and recreated, or after it's shared with another workspace in your Enterprise Grid or stops being shared.
 
 **What it means**
 
@@ -390,11 +392,15 @@ Claude reports `injection failed ("<connection name>")` with HTTP 502. Google's 
 
 **What it means**
 
-The workload identity pool's provider or attribute condition doesn't accept the token, or the federated identity can't act as the service account you named.
+The workload identity pool's provider or attribute condition doesn't accept the token, the federated identity can't act as the service account you named, or a VPC Service Controls perimeter refused the request.
 
 **How to resolve**
 
-Google records the reason in your Cloud Audit Logs. The Security Token Service API entry covers the token exchange, and, if you named a service account, the IAM Service Account Credentials API entry covers the impersonation. Both are Data Access audit logs, which Google keeps off by default, as described under [Verify the connection](https://claude.com/docs/claude-tag/admins/federated-access/gcp.md#verify-the-connection). If the logs were on and show no entry at the time of the request, the token wasn't issued; see [injection failed](#injection-failed). Otherwise, work through the checks in order.
+Google can record the reason in your Cloud Audit Logs. The Security Token Service API entry covers the token exchange, and, if you named a service account, the IAM Service Account Credentials API entry covers the impersonation. Both are Data Access audit logs, which Google keeps off by default, as described under [Verify the connection](https://claude.com/docs/claude-tag/admins/federated-access/gcp.md#verify-the-connection).
+
+If a VPC Service Controls perimeter refused the request, the refusal is in the Policy Denied audit log of the project that holds the pool or the service account. To fix it, [add an ingress rule](https://claude.com/docs/claude-tag/admins/federated-access/gcp.md#allow-the-connection-through-a-vpc-service-controls-perimeter).
+
+Google [doesn't log every refused exchange](https://docs.cloud.google.com/iam/docs/audit-logging/examples-workload-identity), so a missing entry doesn't mean that the token wasn't issued. If the logs don't show the reason, work through the checks in order. If every check passes, [contact Anthropic](#contact-anthropic).
 
 | Check | What to confirm |
 | :- | :- |
