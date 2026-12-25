@@ -1,7 +1,7 @@
 {
   "metadata": {
     "version": "2.0",
-    "fetch_date": "2026-12-24T21:09:39.752964Z",
+    "fetch_date": "2026-12-25T07:24:21.512993Z",
     "section": "all"
   },
   "items": [
@@ -11839,8 +11839,8 @@
       "url": "https://modelcontextprotocol.io/docs/2026-07-28/develop/build-server",
       "status": "success",
       "path": "mcp/docs/2026-07-28/develop/build-server.md",
-      "sha256": "5054b06a78b7a43530ea033b0063a34a2fb84b8910815f9811ddce81ba0608bb",
-      "size": 99045
+      "sha256": "2ab9d68b7710c49e9688a743fb9547d6a16f7e3a6b845f790a4756d1ff3f4229",
+      "size": 104833
     },
     {
       "url": "https://modelcontextprotocol.io/docs/2026-07-28/develop/build-with-agent-skills",
@@ -12028,8 +12028,8 @@
       "url": "https://modelcontextprotocol.io/docs/draft/develop/build-server",
       "status": "success",
       "path": "mcp/docs/draft/develop/build-server.md",
-      "sha256": "9bbbf121f11b82ae0d4d5414d07e614c7e066b7cbf8089ebaf87800801a248a8",
-      "size": 98980
+      "sha256": "db8e8a85dc8bffad5609f284401646c3f621f51ca79e32e2b7821ada0463abab",
+      "size": 104758
     },
     {
       "url": "https://modelcontextprotocol.io/docs/draft/develop/build-with-agent-skills",
