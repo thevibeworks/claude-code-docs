@@ -306,7 +306,11 @@ jobs:
             SENT=0
             IFS=',' read -ra DEVICES <<< "$BARK_DEVICES"
             for i in "${!DEVICES[@]}"; do
-              RESP=$(jq -n --arg k "${DEVICES[$i]}" --arg t "📦 Claude Code v${VERSION}" \
+              # The secret may name its devices ("iPhone:key1,iPad:key2"): that
+              # is barkme's format, and barkme sent these pings until 2026-07-15.
+              # Bark knows only the key.
+              KEY="${DEVICES[$i]##*:}"
+              RESP=$(jq -n --arg k "${KEY//[[:space:]]/}" --arg t "📦 Claude Code v${VERSION}" \
                 --arg b "$TITLE" --arg u "$PR_URL" \
                 '{device_key:$k, title:$t, body:$b, url:$u, group:"Claude YOLO",
                   icon:"https://avatars.githubusercontent.com/in/1452392"}' \
@@ -415,7 +419,8 @@ jobs:
           IFS=',' read -ra DEVICES <<< "$BARK_DEVICES"
           # Read the reply: a 400 from Bark is not a delivered alert (see Publish).
           for i in "${!DEVICES[@]}"; do
-            RESP=$(jq -n --arg k "${DEVICES[$i]}" --arg u "$RUN_URL" \
+            KEY="${DEVICES[$i]##*:}"   # drop the device name, see Publish
+            RESP=$(jq -n --arg k "${KEY//[[:space:]]/}" --arg u "$RUN_URL" \
               '{device_key:$k, title:"🚨 docs pipeline failed", body:"needs human", url:$u, group:"Claude YOLO"}' \
             | curl -sS -X POST "$BARK_SERVER/push" -H 'Content-Type: application/json' -d @-) || RESP=""
             [ "$(jq -r '.code // empty' <<< "$RESP" 2>/dev/null)" = "200" ] \
