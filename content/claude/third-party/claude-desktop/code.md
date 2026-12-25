@@ -72,7 +72,7 @@ You can also configure Claude Code directly, in any of these ways:
 
 If a Code session has any of these, Claude Code treats it as the administrator policy. By default, Claude Code then ignores the [managed policy](https://claude.com/docs/third-party/claude-desktop/code-keys.md#applied-as-managed-policy) values that Claude Desktop supplies, except in a Code session that gets [`code` settings from a Claude apps gateway](https://code.claude.com/docs/en/claude-apps-gateway-config#apply-code-settings-in-the-code-tab). The [Always applied](https://claude.com/docs/third-party/claude-desktop/code-keys.md#always-applied) keys are unaffected.
 
-Without any of those four sources, Claude Desktop's policy applies automatically and you don't need to set `parentSettingsBehavior`.
+Without any of those four sources, Claude Desktop's policy applies automatically and you don't need to set `parentSettingsBehavior`. When a guide has you set a key in Claude Code managed settings, follow [Add a key to Claude Code managed settings](https://claude.com/docs/third-party/claude-desktop/code-managed-settings.md).
 
 ### Merge the two policies
 

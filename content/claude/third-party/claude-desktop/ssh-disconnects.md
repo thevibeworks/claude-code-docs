@@ -175,12 +175,11 @@ The `Notification` hook doesn't run for a [tool call that is waiting for Claude 
 
 To cover every user, put the alert hooks in the host's [Claude Code managed settings](https://code.claude.com/docs/en/settings#settings-files) (`/etc/claude-code/managed-settings.json` on Linux).
 
-* **If the host already has managed settings**: add the hooks to them. Leave [`parentSettingsBehavior`](https://code.claude.com/docs/en/settings-reference#parentsettingsbehavior) as it is (set or unset).
-* **If the host has none yet**: also set `parentSettingsBehavior` to `"merge"` in the managed settings that you create.
+Follow [Add a key to Claude Code managed settings](https://claude.com/docs/third-party/claude-desktop/code-managed-settings.md) on the host.
 
 > [!WARNING]
 >
-> By default, Claude Code managed settings on the host replace [the policy that Claude Desktop supplies](https://claude.com/docs/third-party/claude-desktop/ssh-policy.md#managed-configuration-on-the-remote-host), even if they hold only hooks. With `"merge"`, Claude Desktop's policy still applies, layered under the host's own policy.
+> By default, Claude Code managed settings on the host replace [the policy that Claude Desktop supplies](https://claude.com/docs/third-party/claude-desktop/ssh-policy.md#managed-configuration-on-the-remote-host), even if they hold only hooks. With `parentSettingsBehavior` set to `"merge"`, Claude Desktop's policy still applies, layered under the host's own policy.
 
 ## Limit how long engines run with no connection
 
