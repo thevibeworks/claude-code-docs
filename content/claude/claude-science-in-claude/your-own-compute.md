@@ -120,6 +120,12 @@ Claude can export an analysis, and copy files between the machine and the chat. 
 
 With version 19.28495 or later, new chats that run sandboxed code on the same machine share package environments, unless the machine uses Slurm or a network home folder.
 
+> [!NOTE]
+>
+> When SSH chats don't share environments, starting a chat can delete inactive chats' Python and R packages to free disk space. Your work files stay. If you return to one of those chats, Claude reinstalls the packages, except any added with shell commands.
+>
+> The cleanup can break a program you left running with those packages, such as in `tmux`. Before you start a long-running program, ask Claude to create a separate environment for it.
+
 ### Connect to WSL on Windows
 
 To use Ubuntu in Windows Subsystem for Linux (WSL 2) on your own PC, [connect with remote control](#connect-with-remote-control) and run the command in the Ubuntu terminal. Code runs in a sandbox. Leave that terminal open to stay connected, and run the command again after a restart.

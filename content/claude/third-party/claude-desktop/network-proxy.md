@@ -189,10 +189,7 @@ See Claude Code's [network configuration](https://code.claude.com/docs/en/networ
 }
 ```
 
-The example also sets `parentSettingsBehavior` to `"merge"`. Without `"merge"`, Claude Code managed settings make Claude Code ignore Claude Desktop's policy (network and filesystem sandbox, allowed MCP servers), except in a Code session that gets [`code` settings from a Claude apps gateway](https://code.claude.com/docs/en/claude-apps-gateway-config#apply-code-settings-in-the-code-tab). [Claude Code in Claude Desktop on 3P](https://claude.com/docs/third-party/claude-desktop/code.md#interaction-with-claude-code%E2%80%99s-own-managed-settings) explains the exception and the merge behavior. Find the case that fits the device:
-
-* **No Claude Code managed settings on the device yet**: set `parentSettingsBehavior` to `"merge"` in the settings that you create, as the example does, even if they only set proxy variables.
-* **Claude Code managed settings already on the device**: add the variables to those settings and leave `parentSettingsBehavior` as it is, set or unset. Changing it changes how those settings combine with the policy that Claude Desktop supplies.
+In a device's first managed settings, include `parentSettingsBehavior`, or they can replace Claude Desktop's policy, including the sandbox. In existing settings, leave that key as it is. Follow [Add a key to Claude Code managed settings](https://claude.com/docs/third-party/claude-desktop/code-managed-settings.md).
 
 `NO_PROXY` matching in the agent follows these rules:
 
@@ -232,7 +229,7 @@ On macOS, if the agent's inference requests or remote MCP connections fail certi
 
 2. Put the file at a path that every user of the device can read and only administrators can change.
 
-3. Set `NODE_EXTRA_CA_CERTS` to that path in the `env` block of Claude Code [managed settings](#interaction-with-claude-code-managed-settings). If the device already has Claude Code managed settings, add the entry to them.
+3. Set `NODE_EXTRA_CA_CERTS` to that path in the `env` block of Claude Code [managed settings](#interaction-with-claude-code-managed-settings). Follow [Add a key to Claude Code managed settings](https://claude.com/docs/third-party/claude-desktop/code-managed-settings.md).
 
    ```json /Library/Application Support/ClaudeCode/managed-settings.json theme={null}
    {
@@ -251,7 +248,7 @@ On macOS, `curl` and `git` commands in a local Code session don't read `NODE_EXT
 
 1. Create a file that holds the contents of `/etc/ssl/cert.pem` followed by every private CA certificate that `curl`, `git`, `pip`, and Python's `requests` library need. After step 3, those tools use this file in place of a CA file named in git's `http.sslCAInfo` setting, in pip's own settings, or on a `requests` session.
 2. Store the file under `/Library/Application Support/ClaudeCode/`, where every user of the device can read it and only administrators can change it.
-3. In the `env` block of Claude Code [managed settings](#interaction-with-claude-code-managed-settings), set both `CURL_CA_BUNDLE` and `GIT_SSL_CAINFO` to the file's path. If the device has no such settings yet, also set `parentSettingsBehavior` to `"merge"` in the settings that you create, as in the example above. Without it, Claude Code ignores Claude Desktop's sandbox limits and list of allowed MCP servers. If the settings exist already, leave `parentSettingsBehavior` as it is.
+3. In the `env` block of Claude Code [managed settings](#interaction-with-claude-code-managed-settings), set both `CURL_CA_BUNDLE` and `GIT_SSL_CAINFO` to the file's path. New managed settings can replace Claude Desktop's policy, including the sandbox, so follow [Add a key to Claude Code managed settings](https://claude.com/docs/third-party/claude-desktop/code-managed-settings.md).
 4. Quit and reopen Claude Desktop.
 
 ## Troubleshoot

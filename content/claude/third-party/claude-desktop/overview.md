@@ -133,7 +133,7 @@ Anthropic's BAA doesn't cover Claude Desktop on Claude Platform on AWS or Claude
 
 > [card] [Configuration reference](https://claude.com/docs/third-party/claude-desktop/configuration.md)
 >
-> Every managed-configuration key, what it does, and recommended security profiles.
+> Every managed-configuration key and what it does.
 
 > [card] [Extensions](https://claude.com/docs/third-party/claude-desktop/extensions.md)
 >

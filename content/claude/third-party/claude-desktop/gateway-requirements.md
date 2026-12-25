@@ -154,9 +154,8 @@ To turn off tool search and the beta features, apart from the provider's [Auto m
 
 On Claude API, Google Cloud's Agent Platform, Amazon Bedrock, and Amazon Bedrock Mantle deployments with no custom base URL, tool search is on by default from Claude Desktop 1.49585.0 and `toolSearchEnabled` isn't needed. These versions leave Claude Code's experimental beta features on for those providers. On Google Cloud's Agent Platform, tool search applies to Claude 4.5 and later models. Tool search is also on by default on Claude Platform on AWS and Claude Models on Google Cloud (Anthropic managed).
 
-To turn tool search off on these deployments, set `ENABLE_TOOL_SEARCH` to `false` in the `env` block of [Claude Code managed settings](https://code.claude.com/docs/en/settings#settings-files) on the device:
+To turn tool search off on these deployments, set `ENABLE_TOOL_SEARCH` to `false` in the `env` block of [Claude Code managed settings](https://code.claude.com/docs/en/settings#settings-files) on the device.
 
-* **The device already has Claude Code managed settings**: add the variable to those settings, and leave [`parentSettingsBehavior`](https://claude.com/docs/third-party/claude-desktop/code#interaction-with-claude-code%E2%80%99s-own-managed-settings) as it is, set or unset.
-* **The device has no Claude Code managed settings yet**: also set `parentSettingsBehavior` to `"merge"` in the settings that you create, so that the policy from Claude Desktop still applies.
+New managed settings can replace Claude Desktop's policy, including the sandbox, so follow [Add a key to Claude Code managed settings](https://claude.com/docs/third-party/claude-desktop/code-managed-settings.md).
 
 On earlier app versions, these providers also have tool search off by default, and `toolSearchEnabled` turns it on.

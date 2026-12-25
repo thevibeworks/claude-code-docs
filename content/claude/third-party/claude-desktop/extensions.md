@@ -59,7 +59,7 @@ To restrict what users add, set any of these keys to `false` in your managed con
 * **[`userPluginUploadsEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#userpluginuploadsenabled)**: users can't upload plugins or create them with Claude. Your organization's plugins and earlier uploads stay in place. In Claude Desktop 19.39161.0 or later, users still see **Upload plugin** and **Create a plugin**, because they add skills with these menu items. To hide both items, also set `skillCreationEnabled` to `false`.
 * **[`userPluginMarketplacesEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#userpluginmarketplacesenabled)**: users can't add or use [their own marketplaces](#restrict-plugin-marketplaces) in the app
 
-Installed desktop extensions (`.mcpb`) don't load while [`isDesktopExtensionEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#isdesktopextensionenabled) is `false`, its default. For a complete example, see the [Locked down profile](https://claude.com/docs/third-party/claude-desktop/configuration.md#recommended-security-profiles).
+Installed desktop extensions (`.mcpb`) don't load while [`isDesktopExtensionEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#isdesktopextensionenabled) is `false`, its default. For a complete example, see the [Locked down profile](https://claude.com/docs/third-party/claude-desktop/security-profiles.md#locked-down-profile).
 
 ### Restrict MCP servers
 
@@ -107,11 +107,13 @@ To stop these updates, set one of the following keys. Each key also has another 
 * **[`disableNonessentialTelemetry`](https://claude.com/docs/third-party/claude-desktop/configuration#disablenonessentialtelemetry) set to `true`** also stops product analytics and Claude Code's other nonessential requests to Anthropic. With a bootstrap server, this key is `true` by default. With the Enterprise Admin Console, turn on the **Block nonessential telemetry** switch on the **Telemetry & updates** page.
 * **[`userPluginMarketplacesEnabled`](#controlling-user-extensions) set to `false`** also hides every marketplace that your organization didn't provision, and the app stops loading plugins from those marketplaces.
 
-The [Restricted and Locked down profiles](https://claude.com/docs/third-party/claude-desktop/configuration.md#recommended-security-profiles) each set at least one of these keys. A key applies to Code sessions that start after it reaches the device, and a Code session that started earlier can still update plugins. A user can turn the updates back on by setting [`FORCE_AUTOUPDATE_PLUGINS`](https://code.claude.com/docs/en/env-vars) in their own Claude Code settings.
+The [Restricted and Locked down profiles](https://claude.com/docs/third-party/claude-desktop/security-profiles.md) each set at least one of these keys. A key applies to Code sessions that start after it reaches the device, and a Code session that started earlier can still update plugins. A user can turn the updates back on by setting [`FORCE_AUTOUPDATE_PLUGINS`](https://code.claude.com/docs/en/env-vars) in their own Claude Code settings.
 
 > [accordion] Stop plugin updates without the other effects
 >
-> Set `DISABLE_AUTOUPDATER` to `1` in the `env` block of [Claude Code's managed settings](https://code.claude.com/docs/en/settings#settings-files). Where a user also runs Claude Code in a terminal on the device, this setting stops Claude Code's own updates and plugin updates in the terminal too. In the same managed settings, set `parentSettingsBehavior` to `"merge"`, because otherwise Claude Code [ignores the policy that Claude Desktop supplies](https://claude.com/docs/third-party/claude-desktop/code.md#interaction-with-claude-code%E2%80%99s-own-managed-settings). A user's `FORCE_AUTOUPDATE_PLUGINS` also overrides `DISABLE_AUTOUPDATER`.
+> Set `DISABLE_AUTOUPDATER` to `1` in the `env` block of [Claude Code's managed settings](https://code.claude.com/docs/en/settings#settings-files). Where a user also runs Claude Code in a terminal on the device, this setting stops Claude Code's own updates and plugin updates in the terminal too. A user's `FORCE_AUTOUPDATE_PLUGINS` also overrides `DISABLE_AUTOUPDATER`.
+>
+> New managed settings can replace Claude Desktop's policy, including the sandbox, so follow [Add a key to Claude Code managed settings](https://claude.com/docs/third-party/claude-desktop/code-managed-settings.md).
 >
 > If your organization uses the Enterprise Admin Console and lets developers sign in from Claude Code, these managed settings make Claude Code in the terminal and in VS Code ignore your console settings on the device. In that case, use one of the Claude Desktop keys instead, or follow [Keep managed settings beside the console](https://claude.com/docs/third-party/claude-desktop/admin-console-claude-code-reference.md#keep-managed-settings-beside-the-console).
 

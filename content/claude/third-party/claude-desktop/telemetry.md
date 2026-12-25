@@ -33,7 +33,7 @@ Data handling at the inference endpoint depends on the provider. For Google Clou
 
 ## Turn off connections to Anthropic
 
-Each of these connections has a managed-configuration key that turns it off, except `apt` updates on Linux, which you turn off on the device. Before you set the keys, check [where the telemetry keys apply](#where-the-telemetry-keys-apply) and the [effect on support](#essential-telemetry). For a complete configuration, see the [Locked down profile](https://claude.com/docs/third-party/claude-desktop/configuration.md#recommended-security-profiles).
+Each of these connections has a managed-configuration key that turns it off, except `apt` updates on Linux, which you turn off on the device. Before you set the keys, check [where the telemetry keys apply](#where-the-telemetry-keys-apply) and the [effect on support](#essential-telemetry). For a complete configuration, see the [Locked down profile](https://claude.com/docs/third-party/claude-desktop/security-profiles.md#locked-down-profile).
 
 | Connection | What it carries | Key that turns it off |
 | - | - | - |
@@ -71,7 +71,7 @@ An app that receives its configuration from the [Enterprise Admin Console](https
 * **Sign-in**: the app contacts `claude.ai` when the user signs in. For the other sign-in hosts, see [Required hosts](https://claude.com/docs/third-party/claude-desktop/admin-console.md#required-hosts).
 * **Usage analytics**: while the organization's **Report desktop usage to this organization** switch is on, the app also sends [usage analytics](https://claude.com/docs/third-party/claude-desktop/admin-console-analytics.md#usage-analytics) counts to `api.anthropic.com` every few minutes during use
 
-Some connections to other hosts also remain. The virtual machine of tasks [checks for its own updates](https://claude.com/docs/third-party/claude-desktop/firewall.md#updates-inside-the-virtual-machine) directly, and the [Locked down profile](https://claude.com/docs/third-party/claude-desktop/configuration.md#recommended-security-profiles) names the hosts that the app reaches for Code sessions.
+Some connections to other hosts also remain. The virtual machine of tasks [checks for its own updates](https://claude.com/docs/third-party/claude-desktop/firewall.md#updates-inside-the-virtual-machine) directly, and the [Locked down profile](https://claude.com/docs/third-party/claude-desktop/security-profiles.md#locked-down-profile) names the hosts that the app reaches for Code sessions.
 
 ### Connections that optional features add
 

@@ -160,7 +160,7 @@ A value of `1` or more also lets users save approvals in scheduled tasks [for ot
 
 In Claude Desktop 19.28495.1 or later, in a Code session, a tool of a remote server that Claude Desktop connects can run as a background job: Claude ends its turn, and starts a new turn by itself when the job ends.
 
-To turn these jobs off, set `CLAUDE_CODE_DISABLE_MCP_TASKS` to `1` under `env` in Claude Code [managed settings](https://claude.com/docs/third-party/claude-desktop/code.md#interaction-with-claude-code%E2%80%99s-own-managed-settings). If these are the device's first Claude Code managed settings, also set `parentSettingsBehavior` to `"merge"` in them, or Claude Code ignores the policy that Claude Desktop supplies.
+To turn these jobs off, set `CLAUDE_CODE_DISABLE_MCP_TASKS` to `1` under `env` in Claude Code [managed settings](https://claude.com/docs/third-party/claude-desktop/code.md#interaction-with-claude-code%E2%80%99s-own-managed-settings). New managed settings can replace Claude Desktop's policy, including the sandbox, so follow [Add a key to Claude Code managed settings](https://claude.com/docs/third-party/claude-desktop/code-managed-settings.md).
 
 ## MCP Apps
 
