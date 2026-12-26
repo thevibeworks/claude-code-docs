@@ -26,7 +26,7 @@ The Governance Working Group exists to refine, document, and steward MCP's gover
 
 ### In Scope
 
-* **Governance Documentation Stewardship**: Content under `docs/community/` covering governance, contributor-ladder, sep-guidelines, working-interest-groups, communication, antitrust, and project policies. Editorial revisions land autonomously; substantive revisions go through WG consensus and Core Maintainer approval (see Authority & Decision Rights below). Pages with an owner assigned outside this WG, and the WG and IG charter pages gated to Core Maintainers by CODEOWNERS, are subject to tighter collaboration with the owner: the WG proposes changes to those; it does not land them.
+* **Governance Documentation Stewardship**: Content under `docs/community/` covering governance, contributor-ladder, sep-guidelines, working-interest-groups, communication, antitrust, and project policies. Editorial revisions land autonomously; substantive revisions start with WG consensus and then follow the route in Authority & Decision Rights below. Pages with an owner assigned outside this WG, and the WG and IG charter pages gated to Core Maintainers by CODEOWNERS, are subject to tighter collaboration with the owner: the WG proposes changes to those; it does not land them.
 * **Decision Recording**: Defining what counts as a project decision, who ratifies it, and how it is recorded across meeting notes, GitHub Discussions, and the SEP record.
 * **Code of Conduct Stewardship**: Drafting, revising, and maintaining the Code of Conduct text and adjacent reporting/escalation documentation. Content revisions go through WG consensus → Core Maintainer approval.
 * **Community Values**: Stewardship of MCP's stated community values, including landing the in-progress values workshop as a public artefact under `docs/community/`.
@@ -45,7 +45,7 @@ The Governance Working Group exists to refine, document, and steward MCP's gover
 
 ### Related Groups
 
-* **Core Maintainers** — material governance changes, Code of Conduct content revisions, and contributor ladder structural changes require Core Maintainer approval. The Lead represents the WG at the monthly Core Maintainer plus WG/IG leads meeting and surfaces community concerns there in an advisory capacity.
+* **Core Maintainers** — material governance changes, Code of Conduct content revisions, and contributor ladder structural changes require Core Maintainer approval, by the route in Authority & Decision Rights below. The Lead represents the WG at the monthly Core Maintainer plus WG/IG leads meeting and surfaces community concerns there in an advisory capacity.
 * **All other Working Groups and Interest Groups** — the WG sets the governance framework that all groups inherit ([charter template](https://modelcontextprotocol.io/seps/2149-working-group-charter-template.md), decision rights, meeting requirements). Per-group operations remain with the groups themselves. Interest groups route governance questions here.
 * **SDK Working Group** — coordination on the boundary between project-wide governance and per-SDK governance, which lives there.
 * **Future Code of Conduct handling body** — once the CoC reporting/handling path is formalised, the body that handles individual incidents will share aggregated, anonymised trend reports with the WG to inform policy revision.
@@ -82,12 +82,14 @@ the WG agrees to add a seat — the WG selects future Leads as follows:
 | WG roadmap and review-queue submissions | WG Leads (autonomous) |
 | Proposal prioritisation within WG | WG Leads (autonomous) |
 | Editorial revisions to existing governance docs (typos, clarifications, link fixes) | WG Leads (autonomous, with documented rationale) |
-| Substantive revisions to existing governance docs | WG consensus → Core Maintainer approval |
-| New governance policy or new doc under `docs/community/` | WG consensus → Core Maintainer approval |
+| Amendments to [Governance](https://modelcontextprotocol.io/community/governance.md) | WG consensus to recommend → Lead Maintainer proposes → [amendment procedure](https://modelcontextprotocol.io/community/governance.md#amendments) |
+| Substantive revisions to other governance docs | WG consensus to sponsor → [Process SEP](https://modelcontextprotocol.io/community/sep-guidelines.md#sep-types) → Core Maintainer vote |
+| New governance policy | WG consensus to sponsor → [Process SEP](https://modelcontextprotocol.io/community/sep-guidelines.md#sep-types) → Core Maintainer vote |
+| New doc under `docs/community/` that sets no policy | WG consensus → Core Maintainer approval |
 | Changes to a page owned outside this WG | Proposed to that owner; owner decides |
 | Code of Conduct content revision | WG consensus → Core Maintainer approval |
 | Code of Conduct individual incident handling | Out of scope (handled elsewhere) |
-| Contributor ladder structural changes | WG consensus → Core Maintainer approval + community comment period |
+| Contributor ladder structural changes | WG consensus to sponsor → [Process SEP](https://modelcontextprotocol.io/community/sep-guidelines.md#sep-types) → Core Maintainer vote + community comment period |
 | Onboarding & mentorship culture and practice docs | WG consensus (autonomous) |
 | Surfacing community concerns to Core Maintainers | WG consensus (advisory; non-binding) |
 | Scope expansion | Core Maintainer approval required |
@@ -96,9 +98,10 @@ the WG agrees to add a seat — the WG selects future Leads as follows:
 
 The "editorial vs. substantive" line is intentionally narrow: typos, clarifications, broken-link fixes, and rewordings that do not change meaning are editorial. Anything that changes the meaning, scope, or applicability of an existing rule is substantive.
 
-Pull request creation on the specification repository is limited to maintainers. WG Members who are
-not maintainers draft governance doc changes from a fork or a WG-owned repository; a maintainer in
-the WG opens the pull request and names the author.
+Pull request creation on the specification repository is limited to
+[members](https://modelcontextprotocol.io/community/contributor-ladder.md#member) of the `modelcontextprotocol` GitHub organization.
+WG Members who are not organization members draft governance doc changes from a fork or a WG-owned
+repository; an organization member in the WG opens the pull request and names the author.
 
 ## Membership
 
@@ -180,8 +183,7 @@ This charter is a v0.1 document and is expected to be revised as the group coale
 follow the
 [charter amendment](https://modelcontextprotocol.io/community/working-interest-groups.md#amending-or-retiring-a-group) process defined for
 all groups: proposal by a Lead or Core Maintainer, approval by Core Maintainers. Within the WG,
-amendment proposals are treated like any other substantive governance change — WG consensus
-first, then Core Maintainer approval. Editorial fixes (typos, broken links, rewordings that do
+amendment proposals need WG consensus first, then Core Maintainer approval. Editorial fixes (typos, broken links, rewordings that do
 not change meaning) may land autonomously per the editorial/substantive distinction above. All
 amendments are recorded in the Changelog below.
 
@@ -191,7 +193,8 @@ amendments are recorded in the Changelog below.
 | - | - |
 | 2026-05-06 | Initial charter |
 | 2026-10-08 | Aligned with the WG/IG model from 2026-09 |
-| TBD | Charter approved by Core Maintainers |
+| 2026-10-11 | Charter approved by Core Maintainers |
+| 2026-12-17 | Matched change routes and PR access to current policy |
 
 
 This documentation is built and hosted on [Mintlify](https://mintlify.com), a developer documentation platform.

@@ -655,6 +655,11 @@ Validation failure conditions include:
 > version is older or the header is absent, the intermediary **SHOULD** reject
 > the request rather than trusting unvalidated header values.
 
+> [!NOTE]
+>
+> An \[MRTR]\[mrtr] retry has the same `Mcp-Method` and `Mcp-Name` as the original
+> request. Only `inputResponses` or `requestState` in the body identifies it as a retry.
+
 ## Backward Compatibility
 
 A client that supports both modern (per-request-metadata) MCP versions and a

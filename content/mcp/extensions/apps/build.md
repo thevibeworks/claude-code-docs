@@ -164,8 +164,8 @@ The server registers the tool and serves the UI resource. The UI resource will e
 **2. Install dependencies**
 
 ```bash theme={null}
-npm install @modelcontextprotocol/ext-apps @modelcontextprotocol/sdk
-npm install -D typescript vite vite-plugin-singlefile express cors @types/express @types/cors tsx
+npm install @modelcontextprotocol/ext-apps @modelcontextprotocol/server @modelcontextprotocol/node @modelcontextprotocol/express express cors
+npm install -D typescript vite vite-plugin-singlefile @types/express @types/cors tsx
 ```
 
 The `ext-apps` package provides helpers for both the server side (registering tools and resources) and the client side (the `App` class for UI-to-host communication). Vite with the `vite-plugin-singlefile` plugin is used here to bundle your UI and assets into a single HTML file for convenience, but this is optional — you can use any bundler or serve unbundled files if you [configure CSP](https://apps.extensions.modelcontextprotocol.io/api/documents/Patterns.html#configuring-csp-and-cors).
@@ -174,13 +174,13 @@ The `ext-apps` package provides helpers for both the server side (registering to
 
 > [tab] package.json
 >
-> The `"type": "module"` setting enables ES module syntax. The `build` script uses the `INPUT` environment variable to tell Vite which HTML file to bundle. The `serve` script runs your server using `tsx` for TypeScript execution.
+> The `"type": "module"` setting enables ES module syntax. The `serve` script runs your server using `tsx` for TypeScript execution.
 >
 > ```json theme={null}
 > {
 >   "type": "module",
 >   "scripts": {
->     "build": "INPUT=mcp-app.html vite build",
+>     "build": "vite build",
 >     "serve": "npx tsx server.ts"
 >   }
 > }
@@ -216,7 +216,7 @@ The `ext-apps` package provides helpers for both the server side (registering to
 >   build: {
 >     outDir: "dist",
 >     rollupOptions: {
->       input: process.env.INPUT,
+>       input: "mcp-app.html",
 >     },
 >   },
 > });
@@ -242,8 +242,9 @@ bundled HTML. Here's the complete server file:
 // server.ts
 console.log("Starting MCP App server...");
 
-import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
-import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
+import { originValidation } from "@modelcontextprotocol/express";
+import { toNodeHandler } from "@modelcontextprotocol/node";
+import { createMcpHandler, McpServer } from "@modelcontextprotocol/server";
 import {
   registerAppTool,
   registerAppResource,
@@ -254,66 +255,65 @@ import express from "express";
 import fs from "node:fs/promises";
 import path from "node:path";
 
-const server = new McpServer({
-  name: "My MCP App Server",
-  version: "1.0.0",
-});
-
 // The ui:// scheme tells hosts this is an MCP App resource.
 // The path structure is arbitrary; organize it however makes sense for your app.
 const resourceUri = "ui://get-time/mcp-app.html";
 
-// Register the tool that returns the current time
-registerAppTool(
-  server,
-  "get-time",
-  {
-    title: "Get Time",
-    description: "Returns the current server time.",
-    inputSchema: {},
-    _meta: { ui: { resourceUri } },
-  },
-  async () => {
-    const time = new Date().toISOString();
-    return {
-      content: [{ type: "text", text: time }],
-    };
-  },
-);
+// Called once per request, so concurrent requests don't share a server
+function createServer() {
+  const server = new McpServer({
+    name: "My MCP App Server",
+    version: "1.0.0",
+  });
 
-// Register the resource that serves the bundled HTML
-registerAppResource(
-  server,
-  resourceUri,
-  resourceUri,
-  { mimeType: RESOURCE_MIME_TYPE },
-  async () => {
-    const html = await fs.readFile(
-      path.join(import.meta.dirname, "dist", "mcp-app.html"),
-      "utf-8",
-    );
-    return {
-      contents: [
-        { uri: resourceUri, mimeType: RESOURCE_MIME_TYPE, text: html },
-      ],
-    };
-  },
-);
+  // Register the tool that returns the current time
+  registerAppTool(
+    server,
+    "get-time",
+    {
+      title: "Get Time",
+      description: "Returns the current server time.",
+      _meta: { ui: { resourceUri } },
+    },
+    async () => {
+      const time = new Date().toISOString();
+      return {
+        content: [{ type: "text", text: time }],
+      };
+    },
+  );
+
+  // Register the resource that serves the bundled HTML
+  registerAppResource(
+    server,
+    resourceUri,
+    resourceUri,
+    { mimeType: RESOURCE_MIME_TYPE },
+    async () => {
+      const html = await fs.readFile(
+        path.join(import.meta.dirname, "dist", "mcp-app.html"),
+        "utf-8",
+      );
+      return {
+        contents: [
+          { uri: resourceUri, mimeType: RESOURCE_MIME_TYPE, text: html },
+        ],
+      };
+    },
+  );
+
+  return server;
+}
 
 // Expose the MCP server over HTTP
 const expressApp = express();
 expressApp.use(cors());
+// Reject browser requests from any other site
+expressApp.use(originValidation(["localhost", "claude.ai"]));
 expressApp.use(express.json());
 
-expressApp.post("/mcp", async (req, res) => {
-  const transport = new StreamableHTTPServerTransport({
-    sessionIdGenerator: undefined,
-    enableJsonResponse: true,
-  });
-  res.on("close", () => transport.close());
-  await server.connect(transport);
-  await transport.handleRequest(req, res, req.body);
-});
+const handler = toNodeHandler(createMcpHandler(createServer));
+expressApp.all("/mcp", (req, res) => void handler(req, res, req.body));
 
 expressApp.listen(3001, (err) => {
   if (err) {
@@ -431,14 +431,14 @@ In a separate terminal, run:
 npx cloudflared tunnel --url http://localhost:3001
 ```
 
-Copy the generated URL (e.g., `https://random-name.trycloudflare.com`) and add it
+Copy the generated URL, append `/mcp` (e.g., `https://random-name.trycloudflare.com/mcp`), and add it
 as a [custom connector](https://support.anthropic.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp)
 in Claude - click on your profile, go to **Settings**, **Connectors**, and
 finally **Add custom connector**.
 
 > [!NOTE]
 >
-> Custom connectors are available on paid Claude plans (Pro, Max, or Team).
+> Custom connectors are available on all Claude plans. The Free plan allows one.
 
 ![Adding a custom connector in Claude](https://mintcdn.com/mcp/GU_E-622SLWFdCrP/images/quickstart-apps/add-custom-connector.gif?s=c4ec0750413ff7575c7f9492e2713212)
 
@@ -492,7 +492,7 @@ Testing the QR code MCP App with the basic host
 >
 > Source code, examples, and issue tracker
 
-> [card] [Specification](https://github.com/modelcontextprotocol/ext-apps/blob/main/specification/draft/apps.mdx)
+> [card] [Specification](https://github.com/modelcontextprotocol/ext-apps/blob/main/specification/2026-01-26/apps.mdx)
 >
 > Technical specification for implementers
 

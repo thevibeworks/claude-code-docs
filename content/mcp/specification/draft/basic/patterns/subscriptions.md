@@ -51,7 +51,7 @@ notification types the client has not explicitly requested.
 | - | - | - |
 | `toolsListChanged` | `boolean` | Receive `notifications/tools/list_changed` when tools change |
 | `promptsListChanged` | `boolean` | Receive `notifications/prompts/list_changed` when prompts change |
-| `resourcesListChanged` | `boolean` | Receive `notifications/resources/list_changed` when list changes |
+| `resourcesListChanged` | `boolean` | Receive `notifications/resources/list_changed` when the resource or resource template list changes |
 | `resourceSubscriptions` | `string[]` | Receive `notifications/resources/updated` for these resource URIs |
 
 All fields are optional. Omitting a field is equivalent to not subscribing to that
