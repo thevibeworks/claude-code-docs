@@ -233,7 +233,8 @@ jobs:
           # Read the reply: Bark answers an unknown device key with a 400 that
           # curl -sS treats as success (see fetch-claude-docs.yml, Publish).
           for i in "${!DEVICES[@]}"; do
-            RESP=$(jq -n --arg k "${DEVICES[$i]}" --arg u "$RUN_URL" \
+            KEY="${DEVICES[$i]##*:}"   # drop the device name, see fetch-claude-docs.yml, Publish
+            RESP=$(jq -n --arg k "${KEY//[[:space:]]/}" --arg u "$RUN_URL" \
               '{device_key:$k, title:"🚨 docs review failed", body:"PR left unreviewed", url:$u, group:"Claude YOLO"}' \
             | curl -sS -X POST "$BARK_SERVER/push" -H 'Content-Type: application/json' -d @-) || RESP=""
             [ "$(jq -r '.code // empty' <<< "$RESP" 2>/dev/null)" = "200" ] \
