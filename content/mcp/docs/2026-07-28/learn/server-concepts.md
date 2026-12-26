@@ -22,7 +22,7 @@ Servers provide functionality through three building blocks:
 
 | Feature | Explanation | Examples | Who controls it |
 | - | - | - | - |
-| **Tools** | Functions that your LLM can actively call, and decides when to use them based on user requests. Tools can write to databases, call external APIs, modify files, or trigger other logic. | Search flights Send messages Create calendar events | Model |
+| **Tools** | Functions that the model calls, based on the user's request, and the server runs. Tools can write to databases, call external APIs, modify files, or trigger other logic. | Search flights Send messages Create calendar events | Model |
 | **Resources** | Passive data sources that provide read-only access to information for context, such as file contents, database schemas, or API documentation. | Retrieve documents Access knowledge bases Read calendars | Application |
 | **Prompts** | Pre-built instruction templates that tell the model to work with specific tools and resources. | Plan a vacation Summarize my meetings Draft an email | User |
 
@@ -36,7 +36,7 @@ Tools enable AI models to perform actions. Each tool defines a specific operatio
 
 #### How Tools Work
 
-Tools are schema-defined interfaces that LLMs can invoke. MCP uses JSON Schema for validation. Each tool performs a single operation with clearly defined inputs and outputs. Tools may require user consent prior to execution, helping to ensure users maintain control over actions taken by a model.
+Tools are schema-defined interfaces that models can call. MCP uses JSON Schema for validation. Each tool performs a single operation with clearly defined inputs and outputs. Tools may require user consent prior to execution, helping to ensure users maintain control over actions taken by a model.
 
 **Protocol operations:**
 
@@ -178,7 +178,7 @@ Sends an automated out-of-office message to colleagues.
 
 #### User Interaction Model
 
-Tools are model-controlled, meaning AI models can discover and invoke them automatically. However, MCP emphasizes human oversight through several mechanisms.
+Tools are model-controlled: the model decides when to call them. The AI application sends the calls to the server. However, MCP emphasizes human oversight through several mechanisms.
 
 For trust and safety, applications can implement user control through various mechanisms, such as:
 
@@ -473,6 +473,18 @@ Applications typically expose prompts through various UI patterns such as:
 * Command palettes for searchable access
 * Dedicated UI buttons for frequently used prompts
 * Context menus that suggest relevant prompts
+
+## Server Instructions
+
+A server can return `instructions` in its [`server/discover`](https://modelcontextprotocol.io/specification/2026-07-28/server/discover) result to tell the model how to use the server as a whole, such as the order in which to call its tools. The AI application can add them to the model's context.
+
+```json theme={null}
+{
+  "instructions": "Call searchFlights and searchHotels before bookVacation. Search results expire after 10 minutes."
+}
+```
+
+The model might not see or follow the instructions, so enforce permissions and limits in the server's code. The `description` in `serverInfo` is for display and logging, not for the model.
 
 ## Bringing Servers Together
 

@@ -139,7 +139,7 @@ To accept client credentials tokens, your server must:
 
 **1. Validate the token**
 
-On each request, verify the JWT signature and claims against your authorization server's public keys (usually via a JWKS endpoint).
+On each request, validate the access token and its audience as described in [Token Handling](https://modelcontextprotocol.io/specification/latest/basic/authorization.md#token-handling).
 
 **2. Check scopes**
 

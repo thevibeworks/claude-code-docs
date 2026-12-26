@@ -218,11 +218,8 @@ macOS, Windows, and Linux.
 
 ### Checking server status
 
-Click the "Add files, connectors, and more" plus icon in the chat input, then
-hover over the **Connectors** menu to see connected servers and available
-tools.
-
-![Available MCP tools](https://mintcdn.com/mcp/zNouQwo2h8cbxlDS/images/available-mcp-tools.png?fit=max\&auto=format\&n=zNouQwo2h8cbxlDS\&q=85\&s=e2ace1ac88895a5fe30ebd8d01456bc3)
+Click the plus icon in the chat input, then find your server under
+**Connectors** or **Plugins**.
 
 ### Viewing logs
 
