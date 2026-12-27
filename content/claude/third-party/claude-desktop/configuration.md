@@ -1331,7 +1331,7 @@ object\[]Since 1.2581.0
 >
 > Each entry is a model ID or an object:
 >
-> ```json theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null} theme={null}
+> ```json theme={null}
 > [
 >   {"name": "claude-sonnet-5",
 >    "supports1m": true},
