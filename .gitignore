@@ -24,6 +24,8 @@ dist/
 content/github/**/.claude/
 # night-shift agent decision files, consumed by the Publish step in CI
 .decision/
-worktree/
-WIP/
-references/
+# local dev folders, root only: skills in the github mirrors keep docs in
+# references/, and an unanchored rule left all of them out of the archive
+/worktree/
+/WIP/
+/references/
