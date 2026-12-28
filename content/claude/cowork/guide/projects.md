@@ -53,11 +53,19 @@ standing instructions you want applied to every session.
 
 You can attach more folders, links, or projects from Chat at any time from the project's settings.
 
+If your organization deploys Claude Desktop with its own model provider, it can add ready-made projects to your list. Your copy is yours to change, archive, or delete, and a deleted one doesn't come back. Changes that your organization makes later reach your copy only while you haven't changed its name, description, or instructions.
+
 ## Work inside a project
 
 Select a project in the sidebar to start a new Cowork session with that project's folders mounted and instructions applied. Files Claude creates land in the project's folders; what Claude learns during the session is saved to the project's memory for next time.
 
-If your organization deploys Claude Desktop with its own model provider, a chat in a project can read the files in the project's folders. To view a file that Claude read, select it. It opens beside the chat.
+If your organization deploys Claude Desktop with its own model provider, Claude can read two more kinds of memory. In a project, it can read what it remembers about you, and in your tasks outside projects, it can read your projects' memory. It can't change either from there. To keep a project's memory apart, open **Memory** on the project's page and turn off **Use account memory**. If your organization has turned on the project coordinator, the switch is in the project's settings, under **Memory**.
+
+If your organization deploys Claude Desktop with its own model provider and has turned on the project coordinator, you can comment on a page of a PDF, Word document, or PowerPoint presentation that Claude made in a thread: open the file, click the page where you want a change, and describe the change. To see what Claude changed in the project's folders, type `/diff` in the thread.
+
+If your organization deploys Claude Desktop with its own model provider, a chat in a project can read the files in the project's folders. To view a file that Claude read, select it. It opens beside the chat. If your organization has turned on the project coordinator, Claude can also search the web and open web pages in the project's own chat, under the same settings as in a task. The project's list of scheduled tasks says whether a task's last run failed, is still running, or waits for you.
+
+In the same organizations, a task on your computer that you start from **New** with a project selected can use the project's files and its folders on your computer. It doesn't get a folder on a network drive (on a Mac, on any other disk), one that is reached through a symbolic link, one that came with an import until you add it again, or one that doesn't answer in a second or two. The app tells Claude which folders are missing, unless your first message is a command such as `/compact`. If a link or another app has opened New at a project's folder since you started Claude, if a link gave words of your message, or if the folder came with an import, the task gets that folder and the project's files alone. If two projects share a first folder, it gets the folder alone, and Claude isn't told. To use another folder, add it to the task, or start the task from the project's page. If you remove a folder from the project, scheduled tasks that Claude has set up in the project stop using it too. If it was the first folder of the task, the scheduled task goes on using it. In these organizations, a task that you move into a project can use the files you added to the project, but not the folders you connected to it. It keeps that access if you move it out again.
 
 A project folder that is reached through a symbolic link isn't mounted if the link sits inside another of the project's folders, or inside a folder that a Cowork task on your task list uses, and leads outside that folder. The session starts without it and the app tells you. Replace it in the project with the actual folder you want.
 
@@ -68,6 +76,16 @@ You can't make hard links in a folder connected to a Cowork session, so `ln` wit
 When you drag files or folders into a project, individual files are copied into the project's first folder and folders are mounted as additional project folders. A copied file never replaces a file that is already in that folder. A file or folder that is already inside one of the project's folders stays where it is and isn't copied or mounted. If the first folder already has a file with the same name, the copy is saved with a number added to its name, such as `notes (1).txt` for `notes.txt`. If that name and every numbered name up to `notes (19).txt` are already taken, the file isn't copied. If some files or folders can't be added, the app names up to three and counts the rest. If one is a `\\server\share` path, none are added. Claude reads individual files up to 50 MB.
 
 Cowork asks for your permission each time you open a Microsoft Office or OpenDocument file that can contain macros, such as a `.docm`, `.xls`, or `.odt` file. For other files, Cowork asks at most once per task, the first time you open the file in another app.
+
+## Let Claude ask and change settings
+
+If your organization deploys Claude Desktop with its own model provider and has turned on the project coordinator, Claude can put a choice to you as a card in the project. Select an option to answer, or reply in the chat. The first answer counts. Work that doesn't depend on your answer goes on meanwhile.
+
+You can also ask Claude in the project's chat to change the project's instructions or the model that new threads start with. Open threads that follow that model switch too. Unless Auto mode is on, Claude shows you each change and saves it once you allow it.
+
+## Delete a thread
+
+If your organization deploys Claude Desktop with its own model provider and has turned on the project coordinator, a project has threads. When you delete a thread, the files that Claude made in it stay with the project, in a folder named after the thread. A file that is already there with the same content isn't added twice, and any other file with a taken name gets a number, such as `costs 2.xlsx`. If the project can't keep the files, for example because one can't be read, the app asks you again before it deletes them with the thread.
 
 ## Pause a project
 
