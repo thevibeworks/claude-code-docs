@@ -357,6 +357,8 @@ class Fetcher:
         self.soft_404_paths: List[Path] = []
         # (repo, path) the tree lists at 0 bytes; written empty, never fetched
         self.empty_github_files: set = set()
+        # url -> (repo, branch, path) that answered 429 or 5xx; asked again
+        self.github_busy: Dict[str, tuple] = {}
 
         # Legal pages whose CMS data could not be read: url -> why. Written to
         # content/legal/.parse-errors.json, not just printed. A broken parser
@@ -633,8 +635,36 @@ class Fetcher:
                     "size": len(content),
                 }
             except Exception as e:
+                status = getattr(e, "status", 0)
+                if status == 429 or status >= 500:
+                    self.github_busy[url] = (repo, branch, filepath)
                 self.stats["failed"] += 1
                 return {"url": url, "status": "failed", "error": str(e)}
+
+    # raw.githubusercontent.com sheds load in bursts ("503 Backend.max_conn
+    # reached"). On 2026-12-27 and 28, 3 of 7 runs left 188 to 361 files
+    # unchecked that way, and the metadata-only PRs that followed each spent
+    # two agent sessions. So the refused files, and only those, are asked for
+    # again, slowly. The passes are few on purpose: when GitHub is really
+    # down the run still has to end and say so.
+    GITHUB_RETRY_PAUSES = (20, 60)
+    GITHUB_RETRY_JOBS = 8
+
+    async def _retry_github(self, session, results: List[Dict]) -> List[Dict]:
+        for pause in self.GITHUB_RETRY_PAUSES:
+            busy, self.github_busy = self.github_busy, {}
+            if not busy:
+                break
+            print(f"GitHub refused {len(busy)} files (429/5xx); again in {pause}s")
+            await asyncio.sleep(pause)
+            semaphore = asyncio.Semaphore(self.GITHUB_RETRY_JOBS)
+            self.stats["failed"] -= len(busy)
+            again = await asyncio.gather(*(
+                self.download_github_file(session, *args, semaphore)
+                for args in busy.values()))
+            fresh = {r["url"]: r for r in again}
+            results = [fresh.get(r["url"], r) for r in results]
+        return results
 
     # -- anthropic.com/legal ----------------------------------------------
 
@@ -1022,6 +1052,7 @@ class Fetcher:
 
             if tasks or legal_results:
                 results = await tqdm_asyncio.gather(*tasks, desc="Fetching", unit="file")
+                results = await self._retry_github(session, results)
                 results += legal_results
                 await self._save_metadata(results)
                 self._print_failures(results)
