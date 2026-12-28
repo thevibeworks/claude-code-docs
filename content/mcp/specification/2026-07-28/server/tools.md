@@ -177,6 +177,8 @@ To invoke a tool, clients send a `tools/call` request:
 }
 ```
 
+If the response to a `tools/call` request is lost, the tool may already have run, and calling it again can repeat its effects. For tools from trusted servers, the `readOnlyHint` and `idempotentHint` [annotations](https://modelcontextprotocol.io/specification/2026-07-28/schema.md#toolannotations) can help clients decide whether a retry is safe.
+
 ### Input Required Tool Results
 
 Servers **MAY** respond to `tools/call` with an [`InputRequiredResult`](https://modelcontextprotocol.io/specification/2026-07-28/basic/patterns/mrtr#inputrequiredresult) to indicate that additional input is needed before the tool call can be completed. This follows the [multi round-trip requests](https://modelcontextprotocol.io/specification/2026-07-28/basic/patterns/mrtr.md#multi-round-trip-requests) mechanism.
