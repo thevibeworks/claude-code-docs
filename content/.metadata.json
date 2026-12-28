@@ -1,7 +1,7 @@
 {
   "metadata": {
     "version": "2.0",
-    "fetch_date": "2026-12-28T07:43:58.144229Z",
+    "fetch_date": "2026-12-28T14:57:32.516429Z",
     "section": "all"
   },
   "items": [
@@ -28125,13 +28125,6 @@
       "size": 2468
     },
     {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/.claude/commands/link-review.md",
-      "status": "success",
-      "path": "github/claude-cookbooks/.claude/commands/link-review.md",
-      "sha256": "268e57ae11ce3d99624394d76c1ebdfcdbe9f99d76d2b7ebfaf1414be4e7116e",
-      "size": 1477
-    },
-    {
       "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/.claude/commands/model-check.md",
       "status": "success",
       "path": "github/claude-cookbooks/.claude/commands/model-check.md",
@@ -28158,13 +28151,6 @@
       "path": "github/claude-cookbooks/.claude/commands/review-pr-ci.md",
       "sha256": "e03a3e08f5ba826679a3124e90b71dda6dcf242fd984336b8accd6761b2fd6d0",
       "size": 2850
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/.claude/commands/review-pr.md",
-      "status": "success",
-      "path": "github/claude-cookbooks/.claude/commands/review-pr.md",
-      "sha256": "2e6578f10177baa50ffe80aafdb925d9cf2d8afb148933e14914872df879eb18",
-      "size": 2936
     },
     {
       "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/.claude/skills/cookbook-audit/SKILL.md",
@@ -28202,32 +28188,11 @@
       "size": 3733
     },
     {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/CONTRIBUTING.md",
-      "status": "success",
-      "path": "github/claude-cookbooks/CONTRIBUTING.md",
-      "sha256": "be031456fd39f9d4ecc0d5ba5777140628418c15c77e68d305617b04cd38abe2",
-      "size": 6923
-    },
-    {
       "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/README.md",
       "status": "success",
       "path": "github/claude-cookbooks/README.md",
       "sha256": "c163defae6a7d7d92b24d79f2817fdcf03c95a954d98305f28cd9dca87617bb0",
       "size": 6250
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/capabilities/README.md",
-      "status": "success",
-      "path": "github/claude-cookbooks/capabilities/README.md",
-      "sha256": "c87bec7b8fed7d3a552fac9cf36996d2a23ee8d9348b894ce7d7f8d733ce25ca",
-      "size": 3727
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/capabilities/classification/README.md",
-      "status": "success",
-      "path": "github/claude-cookbooks/capabilities/classification/README.md",
-      "sha256": "2dc1561089206d61daaef48d9dc852e249af5baf0c209a048f7047b6153f2422",
-      "size": 370
     },
     {
       "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/capabilities/classification/evaluation/README.md",
@@ -28258,32 +28223,11 @@
       "size": 2853
     },
     {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/capabilities/content_moderation/data/product_listings/policies.md",
-      "status": "success",
-      "path": "github/claude-cookbooks/capabilities/content_moderation/data/product_listings/policies.md",
-      "sha256": "aaf5ed7f2e16818cd800f17581c49ab8ceb69462575dd4f8c6788a7ac79d3c38",
-      "size": 896
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/capabilities/content_moderation/data/ugc/policies.md",
-      "status": "success",
-      "path": "github/claude-cookbooks/capabilities/content_moderation/data/ugc/policies.md",
-      "sha256": "b11260a54c1921e6e18f3324c5cd164ff805572fefe07acae4281addf87b6696",
-      "size": 651
-    },
-    {
       "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/capabilities/content_moderation/evaluation/README.md",
       "status": "success",
       "path": "github/claude-cookbooks/capabilities/content_moderation/evaluation/README.md",
       "sha256": "698a711fa45bc1cb24f8da590f28ce828e0d101476e329ca1733e99df272b854",
       "size": 657
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/capabilities/content_moderation/guide.ipynb",
-      "status": "success",
-      "path": "github/claude-cookbooks/capabilities/content_moderation/guide.ipynb",
-      "sha256": "4a932b6b64713afe769d7a81e897d03781102c655342f294f1f25a7548adb836",
-      "size": 240869
     },
     {
       "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/capabilities/contextual-embeddings/README.md",
@@ -28300,25 +28244,11 @@
       "size": 78915
     },
     {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/capabilities/knowledge_graph/README.md",
-      "status": "success",
-      "path": "github/claude-cookbooks/capabilities/knowledge_graph/README.md",
-      "sha256": "0f4f157f3f2848e56f21cf2b4e174cb02b495255378138c4a9dab783f6ed1be7",
-      "size": 459
-    },
-    {
       "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/capabilities/knowledge_graph/evaluation/README.md",
       "status": "success",
       "path": "github/claude-cookbooks/capabilities/knowledge_graph/evaluation/README.md",
       "sha256": "53cfafd5cec85387fd64abf1a3a10d6d1f772d6063bdfe5959c04a3b62164744",
       "size": 2027
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/capabilities/knowledge_graph/guide.ipynb",
-      "status": "success",
-      "path": "github/claude-cookbooks/capabilities/knowledge_graph/guide.ipynb",
-      "sha256": "7e6978a4561266303de038f100d34e38c285abbe8bf962971d5cd45ed8d13c82",
-      "size": 686089
     },
     {
       "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/capabilities/retrieval_augmented_generation/README.md",
@@ -28349,13 +28279,6 @@
       "size": 353
     },
     {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/capabilities/summarization/evaluation/README.md",
-      "status": "success",
-      "path": "github/claude-cookbooks/capabilities/summarization/evaluation/README.md",
-      "sha256": "1a7e09d422ecef3e0f0fa0cc604710dbe21a2d56be0ebbe03cce0228213d0962",
-      "size": 3399
-    },
-    {
       "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/capabilities/summarization/guide.ipynb",
       "status": "success",
       "path": "github/claude-cookbooks/capabilities/summarization/guide.ipynb",
@@ -28368,13 +28291,6 @@
       "path": "github/claude-cookbooks/capabilities/text_to_sql/README.md",
       "sha256": "598f825519024447f4862431f57905b61406eddb7f00db1ffb28b6a2277b9149",
       "size": 357
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/capabilities/text_to_sql/evaluation/README.md",
-      "status": "success",
-      "path": "github/claude-cookbooks/capabilities/text_to_sql/evaluation/README.md",
-      "sha256": "93b888642daaa7cf17434b9843afa9f3138c8e5cceeb25957f0e5d47e453ea73",
-      "size": 2423
     },
     {
       "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/capabilities/text_to_sql/guide.ipynb",
@@ -28410,13 +28326,6 @@
       "path": "github/claude-cookbooks/claude_agent_sdk/03_The_site_reliability_agent.ipynb",
       "sha256": "5c2096088fdbe2ed4cb245915e1d1737bb9a4163b141507a483ba5ac3efa740d",
       "size": 598011
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/claude_agent_sdk/04_migrating_from_openai_agents_sdk.ipynb",
-      "status": "success",
-      "path": "github/claude-cookbooks/claude_agent_sdk/04_migrating_from_openai_agents_sdk.ipynb",
-      "sha256": "6c7e798857a247c062a11942b10a8f8c789439e3915f65efd9a87a16a07c96a3",
-      "size": 39581
     },
     {
       "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/claude_agent_sdk/05_Building_a_session_browser.ipynb",
@@ -28566,13 +28475,6 @@
       "size": 2002
     },
     {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/claude_agent_sdk/observability_agent/architecture_diagram.md",
-      "status": "success",
-      "path": "github/claude-cookbooks/claude_agent_sdk/observability_agent/architecture_diagram.md",
-      "sha256": "41fd97116a107803bb9b6b44af960b7234deecf0d15e8808a592e7bc7d714a5b",
-      "size": 821
-    },
-    {
       "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/claude_agent_sdk/pr_review_crew/pr_review_crew.ipynb",
       "status": "success",
       "path": "github/claude-cookbooks/claude_agent_sdk/pr_review_crew/pr_review_crew.ipynb",
@@ -28608,13 +28510,6 @@
       "size": 29612
     },
     {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/cost_optimization/cost_optimization.ipynb",
-      "status": "success",
-      "path": "github/claude-cookbooks/cost_optimization/cost_optimization.ipynb",
-      "sha256": "e0a393b04645599642ba5c9b92eea9df48839907b789e4671cd20c585d5f19e8",
-      "size": 1288491
-    },
-    {
       "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/evals/agentic_search/reproduce_agentic_search_benchmarks.ipynb",
       "status": "success",
       "path": "github/claude-cookbooks/evals/agentic_search/reproduce_agentic_search_benchmarks.ipynb",
@@ -28627,13 +28522,6 @@
       "path": "github/claude-cookbooks/extended_thinking/extended_thinking.ipynb",
       "sha256": "990e23d9d38a8354320604d2e9cba174693e78165dd54fb89994b94d01c474ac",
       "size": 30733
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/extended_thinking/extended_thinking_with_tool_use.ipynb",
-      "status": "success",
-      "path": "github/claude-cookbooks/extended_thinking/extended_thinking_with_tool_use.ipynb",
-      "sha256": "99cc664f0684c2ea6e5e87cd8b4580c60b6dc31d3088f441c15ea4352c1cfb26",
-      "size": 48811
     },
     {
       "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/fable_5_fallback_billing/guide.ipynb",
@@ -28664,25 +28552,11 @@
       "size": 29612
     },
     {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/latency_optimization/desk_agent/_gen/section9_desk_settlement.md",
-      "status": "success",
-      "path": "github/claude-cookbooks/latency_optimization/desk_agent/_gen/section9_desk_settlement.md",
-      "sha256": "88e6d38fe9fffd876ab58180013f6dc6562b6f465ffcc8ea9f20fd72d70f35e8",
-      "size": 8680
-    },
-    {
       "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/latency_optimization/latency_optimization.ipynb",
       "status": "success",
       "path": "github/claude-cookbooks/latency_optimization/latency_optimization.ipynb",
       "sha256": "d785d1c58ee343e08ca5babe8c698a7cab1e2e4badd2d61ab58a4b0a23c784af",
       "size": 453655
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/latency_optimization/results/README.md",
-      "status": "success",
-      "path": "github/claude-cookbooks/latency_optimization/results/README.md",
-      "sha256": "12fc591258abe77775ae91da57806b2790fbe7b5377e25a7147a9fdeaf6509d4",
-      "size": 3295
     },
     {
       "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/managed_agents/CMA_agent_security_review.ipynb",
@@ -28832,13 +28706,6 @@
       "size": 1648
     },
     {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/managed_agents/data_analyst_agent.ipynb",
-      "status": "success",
-      "path": "github/claude-cookbooks/managed_agents/data_analyst_agent.ipynb",
-      "sha256": "58d9d058dafaf066c11d755ff4e6e5c56b25403c56044f3d35d60ff2278eba25",
-      "size": 15290
-    },
-    {
       "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/managed_agents/example_data/OVERVIEW.md",
       "status": "success",
       "path": "github/claude-cookbooks/managed_agents/example_data/OVERVIEW.md",
@@ -28937,13 +28804,6 @@
       "size": 2275
     },
     {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/managed_agents/example_data/pr_review/tinyshop/README.md",
-      "status": "success",
-      "path": "github/claude-cookbooks/managed_agents/example_data/pr_review/tinyshop/README.md",
-      "sha256": "0dab3f314ac1c2655a172604409a43b6a7367c25600f37a6b2160f3bbdbee122",
-      "size": 353
-    },
-    {
       "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/managed_agents/example_data/pr_review/tinyshop/RULES.md",
       "status": "success",
       "path": "github/claude-cookbooks/managed_agents/example_data/pr_review/tinyshop/RULES.md",
@@ -28965,13 +28825,6 @@
       "size": 1362
     },
     {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/managed_agents/mongodb_on_cma/README.md",
-      "status": "success",
-      "path": "github/claude-cookbooks/managed_agents/mongodb_on_cma/README.md",
-      "sha256": "ad7ca08174fe6a187b494135fca676ac259ecfb6e380d730e231b706f353d310",
-      "size": 1965
-    },
-    {
       "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/managed_agents/mongodb_on_cma/self_hosted_sandbox/README.md",
       "status": "success",
       "path": "github/claude-cookbooks/managed_agents/mongodb_on_cma/self_hosted_sandbox/README.md",
@@ -28984,13 +28837,6 @@
       "path": "github/claude-cookbooks/managed_agents/roadtrip_planner/README.md",
       "sha256": "446a07fd4aec910f20656c581f29a40b83ecf355e04d8e3d9addf4105c460f29",
       "size": 1487
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/managed_agents/self_hosted_sandboxes/README.md",
-      "status": "success",
-      "path": "github/claude-cookbooks/managed_agents/self_hosted_sandboxes/README.md",
-      "sha256": "e47287ff6c0cf5e8fef7eb9c3a320cefb2e8d9eccb7fbcf1d51ef9f1b963c40b",
-      "size": 2301
     },
     {
       "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/managed_agents/sentry/README.md",
@@ -29028,20 +28874,6 @@
       "size": 30008
     },
     {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/misc/batch_processing.ipynb",
-      "status": "success",
-      "path": "github/claude-cookbooks/misc/batch_processing.ipynb",
-      "sha256": "b3caca67bd85198702913127da2d461c5f8188cc77398f269a61d93ed7188a08",
-      "size": 21585
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/misc/building_evals.ipynb",
-      "status": "success",
-      "path": "github/claude-cookbooks/misc/building_evals.ipynb",
-      "sha256": "55404602407a112a1eaacf0abc527d30a009fd89d7b3c410add0ec7a34c6794e",
-      "size": 21209
-    },
-    {
       "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/misc/building_moderation_filter.ipynb",
       "status": "success",
       "path": "github/claude-cookbooks/misc/building_moderation_filter.ipynb",
@@ -29063,13 +28895,6 @@
       "size": 16646
     },
     {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/misc/how_to_make_sql_queries.ipynb",
-      "status": "success",
-      "path": "github/claude-cookbooks/misc/how_to_make_sql_queries.ipynb",
-      "sha256": "6531f095decfc8e81d2f821a6afd21ef7f1b44ae00175de7b3df8977a802fa10",
-      "size": 6703
-    },
-    {
       "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/misc/metaprompt.ipynb",
       "status": "success",
       "path": "github/claude-cookbooks/misc/metaprompt.ipynb",
@@ -29082,13 +28907,6 @@
       "path": "github/claude-cookbooks/misc/pdf_upload_summarization.ipynb",
       "sha256": "94da7e2a3b38448e71a0e6a28716bd9b08857868b654369432f629bad89450a5",
       "size": 8379
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/misc/prompt_caching.ipynb",
-      "status": "success",
-      "path": "github/claude-cookbooks/misc/prompt_caching.ipynb",
-      "sha256": "d431741414bd4f7b8aeed8b1bba73e371e819c5f75cdb5a35b7acd9a46becf8f",
-      "size": 23400
     },
     {
       "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/misc/read_web_pages_with_haiku.ipynb",
@@ -29112,20 +28930,6 @@
       "size": 91993
     },
     {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/misc/speculative_prompt_caching.ipynb",
-      "status": "success",
-      "path": "github/claude-cookbooks/misc/speculative_prompt_caching.ipynb",
-      "sha256": "ebcde38ee893349c6888ea34ab005ba62d11aefc685b58ac4337154021cbbb13",
-      "size": 16707
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/misc/using_citations.ipynb",
-      "status": "success",
-      "path": "github/claude-cookbooks/misc/using_citations.ipynb",
-      "sha256": "db2dfd23788536147c6d11ecf17421c379b18b1faee880fe14d39d24707abc77",
-      "size": 46012
-    },
-    {
       "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/multimodal/best_practices_for_vision.ipynb",
       "status": "success",
       "path": "github/claude-cookbooks/multimodal/best_practices_for_vision.ipynb",
@@ -29138,13 +28942,6 @@
       "path": "github/claude-cookbooks/multimodal/crop_tool.ipynb",
       "sha256": "a2e7bddee7a37229fc531e4cf43c81257dcb5d312e6be0b7f01f8f2ebcfabfe1",
       "size": 979036
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/multimodal/getting_started_with_vision.ipynb",
-      "status": "success",
-      "path": "github/claude-cookbooks/multimodal/getting_started_with_vision.ipynb",
-      "sha256": "8795c8612f23749e462c52b3b9d0fcb2a77339a6341e2e1d9973a9cc00bb524e",
-      "size": 1496173
     },
     {
       "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/multimodal/how_to_transcribe_text.ipynb",
@@ -29203,13 +29000,6 @@
       "size": 32982
     },
     {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/patterns/agents/evaluator_optimizer.ipynb",
-      "status": "success",
-      "path": "github/claude-cookbooks/patterns/agents/evaluator_optimizer.ipynb",
-      "sha256": "3d50881c3d7974ae30c27535f4ea0b344740c7b4c3efbd2acfa9e6e4a875493c",
-      "size": 10815
-    },
-    {
       "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/patterns/agents/latency_multi_agent.ipynb",
       "status": "success",
       "path": "github/claude-cookbooks/patterns/agents/latency_multi_agent.ipynb",
@@ -29238,13 +29028,6 @@
       "size": 23102
     },
     {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/patterns/agents/prompts/research_subagent.md",
-      "status": "success",
-      "path": "github/claude-cookbooks/patterns/agents/prompts/research_subagent.md",
-      "sha256": "34c18034905aa9c0128f340de7c189e1da98b5bfa1c1df0233612ee6af72cf35",
-      "size": 9109
-    },
-    {
       "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/skills/CLAUDE.md",
       "status": "success",
       "path": "github/claude-cookbooks/skills/CLAUDE.md",
@@ -29264,13 +29047,6 @@
       "path": "github/claude-cookbooks/skills/custom_skills/analyzing-financial-statements/SKILL.md",
       "sha256": "75b9aeac304a1578fea7f0c11642443d5ff248c208acf0c89c9ed2bdaf28ac52",
       "size": 2479
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/skills/custom_skills/applying-brand-guidelines/REFERENCE.md",
-      "status": "success",
-      "path": "github/claude-cookbooks/skills/custom_skills/applying-brand-guidelines/REFERENCE.md",
-      "sha256": "72078430b36e1c06baa08f9b7b7e80e02745b465e48477df96031af56c605182",
-      "size": 3569
     },
     {
       "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/skills/custom_skills/applying-brand-guidelines/SKILL.md",
@@ -29306,20 +29082,6 @@
       "path": "github/claude-cookbooks/skills/notebooks/03_skills_custom_development.ipynb",
       "sha256": "3ea9a698218da068a4a173e17672c8d3de605b36ef7389d6b8164a9afe910eb9",
       "size": 48543
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/third_party/Deepgram/README.md",
-      "status": "success",
-      "path": "github/claude-cookbooks/third_party/Deepgram/README.md",
-      "sha256": "8432962a13a783eb877caa48ef49e3ca15a67b0e03f1ebed46bdb5b11005d188",
-      "size": 1453
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/third_party/Deepgram/prerecorded_audio.ipynb",
-      "status": "success",
-      "path": "github/claude-cookbooks/third_party/Deepgram/prerecorded_audio.ipynb",
-      "sha256": "a486e17b36c9f6173baa796d351979ab52f436d10686cdc13340fdb5430f757e",
-      "size": 9823
     },
     {
       "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/third_party/ElevenLabs/README.md",
@@ -29369,13 +29131,6 @@
       "path": "github/claude-cookbooks/third_party/LlamaIndex/ReAct_Agent.ipynb",
       "sha256": "20167dc04f4c73885afd0c8cac425cf173fb5f4db37637682d80c7ba43cbb18a",
       "size": 86500
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/third_party/LlamaIndex/Router_Query_Engine.ipynb",
-      "status": "success",
-      "path": "github/claude-cookbooks/third_party/LlamaIndex/Router_Query_Engine.ipynb",
-      "sha256": "eb853c717049b77f5c451ade459c6555092f68126bfeb228cdde2bef46890173",
-      "size": 80049
     },
     {
       "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/third_party/LlamaIndex/SubQuestion_Query_Engine.ipynb",
@@ -29448,13 +29203,6 @@
       "size": 516951
     },
     {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/tool_use/customer_service_agent.ipynb",
-      "status": "success",
-      "path": "github/claude-cookbooks/tool_use/customer_service_agent.ipynb",
-      "sha256": "22a92757b6c8e7bb956f295def7c4720fbe14d93bd2ef79606e11dadd0447941",
-      "size": 15526
-    },
-    {
       "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/tool_use/extracting_structured_json.ipynb",
       "status": "success",
       "path": "github/claude-cookbooks/tool_use/extracting_structured_json.ipynb",
@@ -29516,13 +29264,6 @@
       "path": "github/claude-cookbooks/tool_use/tool_use_with_pydantic.ipynb",
       "sha256": "35e0ea9b6be492f1ae38ad6575cf9bdcc87d6ef4b7f8f08f1cdb789cbb73f668",
       "size": 13212
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/tool_use/vision_with_tools.ipynb",
-      "status": "success",
-      "path": "github/claude-cookbooks/tool_use/vision_with_tools.ipynb",
-      "sha256": "f3c95c1709dd1b8e7d68efe64e0ad0bdfb30771ee2476e116cee844df3420e84",
-      "size": 432061
     },
     {
       "url": "https://raw.githubusercontent.com/anthropics/skills/main/README.md",
@@ -29609,20 +29350,6 @@
       "size": 2537
     },
     {
-      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/csharp/claude-api/streaming.md",
-      "status": "success",
-      "path": "github/skills/skills/claude-api/csharp/claude-api/streaming.md",
-      "sha256": "7c32139d9ddd4130cb8bf6d13b7672ab7bb8ade38f0c745fd73a6e24a0b511a9",
-      "size": 1306
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/csharp/claude-api/tool-use.md",
-      "status": "success",
-      "path": "github/skills/skills/claude-api/csharp/claude-api/tool-use.md",
-      "sha256": "8dba5402afdfa250de06c04ef973a71bbc96544076d3f135a79e2c9441a86b6d",
-      "size": 19920
-    },
-    {
       "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/csharp/managed-agents/README.md",
       "status": "success",
       "path": "github/skills/skills/claude-api/csharp/managed-agents/README.md",
@@ -29644,20 +29371,6 @@
       "size": 11460
     },
     {
-      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/go/claude-api/README.md",
-      "status": "success",
-      "path": "github/skills/skills/claude-api/go/claude-api/README.md",
-      "sha256": "cbf7730d7a1e870dca90c01d9d0e4be2ef8710fc3ffbcf875c553ebffd57389a",
-      "size": 11033
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/go/claude-api/batches.md",
-      "status": "success",
-      "path": "github/skills/skills/claude-api/go/claude-api/batches.md",
-      "sha256": "68b2bba39a74def8ceeaf7193763aa7fd37cdbeef407521a7f1dde4b227541fb",
-      "size": 4018
-    },
-    {
       "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/go/claude-api/files-api.md",
       "status": "success",
       "path": "github/skills/skills/claude-api/go/claude-api/files-api.md",
@@ -29672,13 +29385,6 @@
       "size": 2129
     },
     {
-      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/go/claude-api/streaming.md",
-      "status": "success",
-      "path": "github/skills/skills/claude-api/go/claude-api/streaming.md",
-      "sha256": "c4cb03a599652ecb6ab031b471e4964cf7c4a0c045edd74183b8001ae409bfcc",
-      "size": 2021
-    },
-    {
       "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/go/claude-api/tool-use.md",
       "status": "success",
       "path": "github/skills/skills/claude-api/go/claude-api/tool-use.md",
@@ -29691,13 +29397,6 @@
       "path": "github/skills/skills/claude-api/go/managed-agents/README.md",
       "sha256": "5c372f58b4760a51e61f0cad4fabf98e4433e171684903dacb0c5f7701fdc555",
       "size": 24983
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/java/claude-api/README.md",
-      "status": "success",
-      "path": "github/skills/skills/claude-api/java/claude-api/README.md",
-      "sha256": "fa4c7a772f067653ebf76a1d499ea1992a9c42167a1d342bf3423db87b0d1bf9",
-      "size": 14067
     },
     {
       "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/java/claude-api/batches.md",
@@ -29784,13 +29483,6 @@
       "size": 1908
     },
     {
-      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/php/claude-api/tool-use.md",
-      "status": "success",
-      "path": "github/skills/skills/claude-api/php/claude-api/tool-use.md",
-      "sha256": "0ea951c36d57964d01f8b2f4776a7867aa081dee59fabec1c083380327ad5b14",
-      "size": 14228
-    },
-    {
       "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/php/managed-agents/README.md",
       "status": "success",
       "path": "github/skills/skills/claude-api/php/managed-agents/README.md",
@@ -29861,13 +29553,6 @@
       "size": 5944
     },
     {
-      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/ruby/claude-api/batches.md",
-      "status": "success",
-      "path": "github/skills/skills/claude-api/ruby/claude-api/batches.md",
-      "sha256": "58afbdaa45dba1b36bfc20296cbfb34073873f20b4be2258331c2150a59dfa7a",
-      "size": 1507
-    },
-    {
       "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/ruby/claude-api/files-api.md",
       "status": "success",
       "path": "github/skills/skills/claude-api/ruby/claude-api/files-api.md",
@@ -29880,13 +29565,6 @@
       "path": "github/skills/skills/claude-api/ruby/claude-api/opentelemetry.md",
       "sha256": "fd3e50833af491a8a815a8251e6ae081bdef8fb7d79cf43af41d748ff641b87e",
       "size": 1832
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/ruby/claude-api/streaming.md",
-      "status": "success",
-      "path": "github/skills/skills/claude-api/ruby/claude-api/streaming.md",
-      "sha256": "466c3a28035c64aa3d80ba55a80ec89b4476fce8190e32ed5328358e7c8ce581",
-      "size": 1107
     },
     {
       "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/ruby/claude-api/tool-use.md",
@@ -29945,13 +29623,6 @@
       "size": 8410
     },
     {
-      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/admin-api.md",
-      "status": "success",
-      "path": "github/skills/skills/claude-api/shared/admin-api.md",
-      "sha256": "432a6415755965a0bc77cb7f84de72a77ce3493ee3ebfe0878254d9c372bfa67",
-      "size": 25658
-    },
-    {
       "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/agent-design.md",
       "status": "success",
       "path": "github/skills/skills/claude-api/shared/agent-design.md",
@@ -29971,13 +29642,6 @@
       "path": "github/skills/skills/claude-api/shared/api-version-migration.md",
       "sha256": "203c79cb0e8d40e464e234757c9033fe4ab9e6c868d70858872c78f56446f505",
       "size": 37248
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/async-tools.md",
-      "status": "success",
-      "path": "github/skills/skills/claude-api/shared/async-tools.md",
-      "sha256": "29eac39af6ff3ddb7bdea68544a4db309d6a93a4fc7b5846617edd71daaca54f",
-      "size": 54331
     },
     {
       "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/beta-header-migration.md",
@@ -30020,13 +29684,6 @@
       "path": "github/skills/skills/claude-api/shared/evals/cost-hillclimb.md",
       "sha256": "ed930c960c16c3ff5719eda917cfc789eb00108d9c6024a90793e4340cfa2783",
       "size": 31933
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/evals/eval-audit.md",
-      "status": "success",
-      "path": "github/skills/skills/claude-api/shared/evals/eval-audit.md",
-      "sha256": "b117c610ff56fea078382ca441c01d1cc4804ce2437b5cd21597c059162db3c0",
-      "size": 28158
     },
     {
       "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/evals/eval-hillclimb.md",
@@ -30097,13 +29754,6 @@
       "path": "github/skills/skills/claude-api/shared/managed-agents-api-reference.md",
       "sha256": "99d65b96547945c29fe39ad72deb0588f828f204c5e5ba8c83c3d67de5046fc3",
       "size": 35503
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/managed-agents-async-tools.md",
-      "status": "success",
-      "path": "github/skills/skills/claude-api/shared/managed-agents-async-tools.md",
-      "sha256": "d342f54eff999eb638aa50d5b48f53e24972deee08ae35b08bc8d0337fbb02b6",
-      "size": 15967
     },
     {
       "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/managed-agents-client-patterns.md",
@@ -30204,13 +29854,6 @@
       "size": 1561
     },
     {
-      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/managed-agents-quickstarts/deep-researcher.md",
-      "status": "success",
-      "path": "github/skills/skills/claude-api/shared/managed-agents-quickstarts/deep-researcher.md",
-      "sha256": "963f14a86298ea5012947e527fe0b16b555353fb39c083aade1d6a3957c2d74b",
-      "size": 2430
-    },
-    {
       "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/managed-agents-quickstarts/field-monitor.md",
       "status": "success",
       "path": "github/skills/skills/claude-api/shared/managed-agents-quickstarts/field-monitor.md",
@@ -30244,20 +29887,6 @@
       "path": "github/skills/skills/claude-api/shared/managed-agents-quickstarts/structured-extractor.md",
       "sha256": "be8db563ebc21ec8e2d9d89c2f63b46257851fbaf0f7d74853a2fdf16c927d12",
       "size": 1649
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/managed-agents-quickstarts/support-agent.md",
-      "status": "success",
-      "path": "github/skills/skills/claude-api/shared/managed-agents-quickstarts/support-agent.md",
-      "sha256": "cbb3484ef46438847448b0d2542473de7f25cd550c8a1e826bfc7195ec8092dd",
-      "size": 1589
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/managed-agents-quickstarts/support-to-eng-escalator.md",
-      "status": "success",
-      "path": "github/skills/skills/claude-api/shared/managed-agents-quickstarts/support-to-eng-escalator.md",
-      "sha256": "c707a040c9b766e267146876a9a192c734399a9ac34df6c161cf90ec8325f62d",
-      "size": 1842
     },
     {
       "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/managed-agents-quickstarts/video-explainer-maker.md",
@@ -30335,13 +29964,6 @@
       "path": "github/skills/skills/claude-api/shared/preserved-thinking-migration.md",
       "sha256": "c691a99285ee77fb5db2b722992dca8fb35e6a464267cd781a26b86c06cd9324",
       "size": 64872
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/preserved-thinking-migration/causes.md",
-      "status": "success",
-      "path": "github/skills/skills/claude-api/shared/preserved-thinking-migration/causes.md",
-      "sha256": "a906cc9d51e5240e9f28ad170037407d95263001ca6f624b7c67377b5ff5184e",
-      "size": 58800
     },
     {
       "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/prompt-audit.md",
@@ -30428,13 +30050,6 @@
       "size": 10602
     },
     {
-      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/typescript/claude-api/tool-use.md",
-      "status": "success",
-      "path": "github/skills/skills/claude-api/typescript/claude-api/tool-use.md",
-      "sha256": "591683e86bb83c53f6721e4ffc05c115fb4212864c47b8702adafc21b63e3cc4",
-      "size": 27450
-    },
-    {
       "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/typescript/managed-agents/README.md",
       "status": "success",
       "path": "github/skills/skills/claude-api/typescript/managed-agents/README.md",
@@ -30484,13 +30099,6 @@
       "size": 3274
     },
     {
-      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/internal-comms/examples/company-newsletter.md",
-      "status": "success",
-      "path": "github/skills/skills/internal-comms/examples/company-newsletter.md",
-      "sha256": "30f81cfbdb03858a006169c72169024089c7c5d3d32611d337782da4f38c86b5",
-      "size": 3295
-    },
-    {
       "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/internal-comms/examples/faq-answers.md",
       "status": "success",
       "path": "github/skills/skills/internal-comms/examples/faq-answers.md",
@@ -30503,13 +30111,6 @@
       "path": "github/skills/skills/internal-comms/examples/general-comms.md",
       "sha256": "4d3a4bb198a77626bcf018e96b2b45a2dbabed172d4ade0fcd70d23ae8a47a47",
       "size": 602
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/mcp-builder/SKILL.md",
-      "status": "success",
-      "path": "github/skills/skills/mcp-builder/SKILL.md",
-      "sha256": "b483b56d6673134497e45489c317f26ae0f1429c194db0297e43073e17e6748c",
-      "size": 11129
     },
     {
       "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/mcp-builder/reference/evaluation.md",
@@ -30566,13 +30167,6 @@
       "path": "github/skills/skills/pdf/SKILL.md",
       "sha256": "d1c7caf5f35eb7d37877dd7fc33a095037be2b34fb5d2f7f4d43bde3165bb4ee",
       "size": 8058
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/SKILL.md",
-      "status": "success",
-      "path": "github/skills/skills/pptx/SKILL.md",
-      "sha256": "598c981d93f2173b251f86a4bc94e9fb4e4f5ddaa314ba2dd4eca24b7a07808e",
-      "size": 28365
     },
     {
       "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/skill-creator/SKILL.md",
@@ -30645,20 +30239,6 @@
       "size": 496
     },
     {
-      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/theme-factory/themes/forest-canopy.md",
-      "status": "success",
-      "path": "github/skills/skills/theme-factory/themes/forest-canopy.md",
-      "sha256": "ecb722efa24688e808b5bf323c334ca2349e989cfddd72ce8400ce5d4c4bd3e7",
-      "size": 506
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/theme-factory/themes/golden-hour.md",
-      "status": "success",
-      "path": "github/skills/skills/theme-factory/themes/golden-hour.md",
-      "sha256": "3444a00df971d3c2f06b665e21a2e9eb5d7d7d6f6281f2758773b8345776a139",
-      "size": 528
-    },
-    {
       "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/theme-factory/themes/midnight-galaxy.md",
       "status": "success",
       "path": "github/skills/skills/theme-factory/themes/midnight-galaxy.md",
@@ -30708,13 +30288,6 @@
       "size": 3913
     },
     {
-      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/xlsx/SKILL.md",
-      "status": "success",
-      "path": "github/skills/skills/xlsx/SKILL.md",
-      "sha256": "f32b1c2b5d5d31e02964df110d6489613d9345f86830c118cfe24159d8448ce6",
-      "size": 9770
-    },
-    {
       "url": "https://raw.githubusercontent.com/anthropics/skills/main/spec/agent-skills-spec.md",
       "status": "success",
       "path": "github/skills/spec/agent-skills-spec.md",
@@ -30734,13 +30307,6 @@
       "path": "github/claude-plugins-official/.claude-plugin/marketplace.json",
       "sha256": "623707ce898b78f2834baf0bd8f93ffbebe9619b876e883d0905dbd428a07c14",
       "size": 190849
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/.github/bump-tracking.json",
-      "status": "success",
-      "path": "github/claude-plugins-official/.github/bump-tracking.json",
-      "sha256": "6356d7f66d541ae68f06642a86a1baf034649820394e222e4892592406a3f4c8",
-      "size": 327
     },
     {
       "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/.github/policy/prompt.md",
@@ -30783,13 +30349,6 @@
       "path": "github/claude-plugins-official/external_plugins/asana/commands/asana-setup.md",
       "sha256": "3d4d6079c76c7ffcd5f66053641d858f84b6bd7feb1c81e9cdfb51ef6886b01b",
       "size": 1940
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/external_plugins/context7/.claude-plugin/plugin.json",
-      "status": "success",
-      "path": "github/claude-plugins-official/external_plugins/context7/.claude-plugin/plugin.json",
-      "sha256": "9c61f72909301338f08025cafa67a7055e55572ba1bb76ba68f74d4d21c9c682",
-      "size": 427
     },
     {
       "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/external_plugins/context7/.mcp.json",
@@ -31030,13 +30589,6 @@
       "size": 137
     },
     {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/external_plugins/telegram/.claude-plugin/plugin.json",
-      "status": "success",
-      "path": "github/claude-plugins-official/external_plugins/telegram/.claude-plugin/plugin.json",
-      "sha256": "6df50f47d8f57b50cedbf034e2a7a5ec5fe49295cd530ff4d351803490f2f0b0",
-      "size": 294
-    },
-    {
       "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/external_plugins/telegram/.mcp.json",
       "status": "success",
       "path": "github/claude-plugins-official/external_plugins/telegram/.mcp.json",
@@ -31049,13 +30601,6 @@
       "path": "github/claude-plugins-official/external_plugins/telegram/ACCESS.md",
       "sha256": "093616a1e8d23d84ab241c406ab6c183578f6c760d697d01976a6594fc901fc3",
       "size": 7075
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/external_plugins/telegram/README.md",
-      "status": "success",
-      "path": "github/claude-plugins-official/external_plugins/telegram/README.md",
-      "sha256": "dc0acf9f6d784e711ac3b239506b7b9239f9bec82961aabf3115ad2621f8e085",
-      "size": 4478
     },
     {
       "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/external_plugins/telegram/package.json",
@@ -31163,13 +30708,6 @@
       "size": 5810
     },
     {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/champion-kit/skills/hackathon/SKILL.md",
-      "status": "success",
-      "path": "github/claude-plugins-official/plugins/champion-kit/skills/hackathon/SKILL.md",
-      "sha256": "6f5998092d01056170c76946515f886f7d8d319a8ec7d7c6db73f1372a90dbc1",
-      "size": 10791
-    },
-    {
       "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/champion-kit/skills/maturity/SKILL.md",
       "status": "success",
       "path": "github/claude-plugins-official/plugins/champion-kit/skills/maturity/SKILL.md",
@@ -31226,13 +30764,6 @@
       "size": 1015
     },
     {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/claude-code-setup/skills/claude-automation-recommender/SKILL.md",
-      "status": "success",
-      "path": "github/claude-plugins-official/plugins/claude-code-setup/skills/claude-automation-recommender/SKILL.md",
-      "sha256": "38cf9bb33049aaaf543dc996851e5c3f0b4e7f3e297a88dad3501b180bbde57f",
-      "size": 11171
-    },
-    {
       "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/claude-code-setup/skills/claude-automation-recommender/references/hooks-patterns.md",
       "status": "success",
       "path": "github/claude-plugins-official/plugins/claude-code-setup/skills/claude-automation-recommender/references/hooks-patterns.md",
@@ -31268,20 +30799,6 @@
       "size": 5049
     },
     {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/claude-for-manufacturing/.claude-plugin/plugin.json",
-      "status": "success",
-      "path": "github/claude-plugins-official/plugins/claude-for-manufacturing/.claude-plugin/plugin.json",
-      "sha256": "69fa4698e32f8063e2ce880345ef499f26f963e615c77c1c2fd9bb7aeb14ee0c",
-      "size": 946
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/claude-for-manufacturing/.mcp.json",
-      "status": "success",
-      "path": "github/claude-plugins-official/plugins/claude-for-manufacturing/.mcp.json",
-      "sha256": "45ebc4190b1c24d621c2100cc74cb6a23b2ae143654a69470027d95a32309c06",
-      "size": 132
-    },
-    {
       "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/claude-for-manufacturing/README.md",
       "status": "success",
       "path": "github/claude-plugins-official/plugins/claude-for-manufacturing/README.md",
@@ -31308,13 +30825,6 @@
       "path": "github/claude-plugins-official/plugins/claude-for-manufacturing/shared/artifact-style.md",
       "sha256": "042dd8906e580d723b9edc9a9664f5410995cddc4e6880f828cd981a499985d5",
       "size": 12880
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/claude-for-manufacturing/shared/command-center.md",
-      "status": "success",
-      "path": "github/claude-plugins-official/plugins/claude-for-manufacturing/shared/command-center.md",
-      "sha256": "c18b9b952e41ab1a0faec38e3d26cf7ddc5efb068cfc593cb99c0cddfc58437e",
-      "size": 6617
     },
     {
       "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/claude-for-manufacturing/shared/computed-figures.md",
@@ -31371,20 +30881,6 @@
       "path": "github/claude-plugins-official/plugins/claude-for-manufacturing/shared/contracts/ncr.md",
       "sha256": "79510d5efa1082384bf22e3d7960c6ab64be84023554bc2be46fe285ac888cc6",
       "size": 15009
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/claude-for-manufacturing/shared/contracts/pulse-day-record.md",
-      "status": "success",
-      "path": "github/claude-plugins-official/plugins/claude-for-manufacturing/shared/contracts/pulse-day-record.md",
-      "sha256": "28adc3dc3abc411b5aef655ad02b26859495021355e223b9c1426fb528e3e343",
-      "size": 8900
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/claude-for-manufacturing/shared/contracts/quality-register-record.md",
-      "status": "success",
-      "path": "github/claude-plugins-official/plugins/claude-for-manufacturing/shared/contracts/quality-register-record.md",
-      "sha256": "2dde5a180aef544b4480d1717d69e1480d34f27697359bb0dcc7a5a029ac59b5",
-      "size": 8446
     },
     {
       "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/claude-for-manufacturing/shared/contracts/supplier-bid.md",
@@ -31534,27 +31030,6 @@
       "size": 29398
     },
     {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/claude-for-manufacturing/skills/daily-production-report/reference/floor-schematic.md",
-      "status": "success",
-      "path": "github/claude-plugins-official/plugins/claude-for-manufacturing/skills/daily-production-report/reference/floor-schematic.md",
-      "sha256": "df94af10a57044c28a22197d68d2fdd3982b758e69cb5cb517c15ce35c06bd3b",
-      "size": 13452
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/claude-for-manufacturing/skills/daily-production-report/reference/oee.md",
-      "status": "success",
-      "path": "github/claude-plugins-official/plugins/claude-for-manufacturing/skills/daily-production-report/reference/oee.md",
-      "sha256": "ef5b23f247f8da8a5d598dea5a3546ec8048dbb00e6bf7820e5c294298a357e8",
-      "size": 5965
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/claude-for-manufacturing/skills/daily-production-report/reference/reschedule-scope.md",
-      "status": "success",
-      "path": "github/claude-plugins-official/plugins/claude-for-manufacturing/skills/daily-production-report/reference/reschedule-scope.md",
-      "sha256": "cb0fa8a32b22deaf377d9d008121e185712f02fa76df31852e7e6fdcb7e8a86b",
-      "size": 4412
-    },
-    {
       "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/claude-for-manufacturing/skills/data-consolidate/SKILL.md",
       "status": "success",
       "path": "github/claude-plugins-official/plugins/claude-for-manufacturing/skills/data-consolidate/SKILL.md",
@@ -31597,13 +31072,6 @@
       "size": 10827
     },
     {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/claude-for-manufacturing/skills/design-space-explore/reference/parametric-check.md",
-      "status": "success",
-      "path": "github/claude-plugins-official/plugins/claude-for-manufacturing/skills/design-space-explore/reference/parametric-check.md",
-      "sha256": "d188d818741fbe695b7ce25e97f501e1b2d7c1b370fddd6ecf4977b6c006b386",
-      "size": 3651
-    },
-    {
       "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/claude-for-manufacturing/skills/design-space-explore/reference/variant-generation.md",
       "status": "success",
       "path": "github/claude-plugins-official/plugins/claude-for-manufacturing/skills/design-space-explore/reference/variant-generation.md",
@@ -31639,25 +31107,11 @@
       "size": 5079
     },
     {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/claude-for-manufacturing/skills/morning-plant-pulse/reference/short-page.md",
-      "status": "success",
-      "path": "github/claude-plugins-official/plugins/claude-for-manufacturing/skills/morning-plant-pulse/reference/short-page.md",
-      "sha256": "a55a3f0a213592bec98a2c1ba56c0ecfc71b2c28af2fc47df188cfbd00b3e27b",
-      "size": 3705
-    },
-    {
       "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/claude-for-manufacturing/skills/ncr-writeup/SKILL.md",
       "status": "success",
       "path": "github/claude-plugins-official/plugins/claude-for-manufacturing/skills/ncr-writeup/SKILL.md",
       "sha256": "a2e496f4d60ad441a829f38bdf2132f3f2c52fba0df9cbd3b26070ec82edf59c",
       "size": 21122
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/claude-for-manufacturing/skills/ncr-writeup/reference/recurrence-and-escape.md",
-      "status": "success",
-      "path": "github/claude-plugins-official/plugins/claude-for-manufacturing/skills/ncr-writeup/reference/recurrence-and-escape.md",
-      "sha256": "a0ce9752dc95fb85cd5ef8705cfd9897669886d3d24e363feebe2da2500e465c",
-      "size": 4131
     },
     {
       "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/claude-for-manufacturing/skills/ncr-writeup/reference/requirement-citation.md",
@@ -31681,13 +31135,6 @@
       "size": 27187
     },
     {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/claude-for-manufacturing/skills/onboarding/reference/config-profile.md",
-      "status": "success",
-      "path": "github/claude-plugins-official/plugins/claude-for-manufacturing/skills/onboarding/reference/config-profile.md",
-      "sha256": "9ecc00d9b9ce14cc5507f1e70c647e512a2dc77a5a405f4982912c4094425cbf",
-      "size": 21165
-    },
-    {
       "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/claude-for-manufacturing/skills/onboarding/reference/connector-options.md",
       "status": "success",
       "path": "github/claude-plugins-official/plugins/claude-for-manufacturing/skills/onboarding/reference/connector-options.md",
@@ -31700,13 +31147,6 @@
       "path": "github/claude-plugins-official/plugins/claude-for-manufacturing/skills/onboarding/reference/document-intake.md",
       "sha256": "7deb5dd01f9d1b5b2f2bb0eba3e042f2c91539ce3db3aa2841d9210837e4363f",
       "size": 5761
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/claude-for-manufacturing/skills/onboarding/reference/erp-scope.md",
-      "status": "success",
-      "path": "github/claude-plugins-official/plugins/claude-for-manufacturing/skills/onboarding/reference/erp-scope.md",
-      "sha256": "0b73445b9341fb5bf654937d42ea6fe5a595bdc73fa293d4a6fb6b10d7a804df",
-      "size": 7266
     },
     {
       "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/claude-for-manufacturing/skills/onboarding/reference/interview.md",
@@ -31763,13 +31203,6 @@
       "path": "github/claude-plugins-official/plugins/claude-for-manufacturing/skills/rfq-to-quote/SKILL.md",
       "sha256": "0cc8995e57ac493b8224dfb489bb92824a9b3899f15e14ed1ea97aa653af787c",
       "size": 20533
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/claude-for-manufacturing/skills/rfq-to-quote/reference/design-step.md",
-      "status": "success",
-      "path": "github/claude-plugins-official/plugins/claude-for-manufacturing/skills/rfq-to-quote/reference/design-step.md",
-      "sha256": "1308edb60c0db1baadad849a21c70b747884a5f4f3c7cfe42376944b8f2b5e44",
-      "size": 15327
     },
     {
       "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/claude-for-manufacturing/skills/root-cause-capa/SKILL.md",
@@ -31875,13 +31308,6 @@
       "path": "github/claude-plugins-official/plugins/claude-for-manufacturing/skills/trade-study-report/reference/matrix-and-scoring.md",
       "sha256": "0c5e80bc1a4ad37b705eb6e94588055d2c35416c99d1a1a571bb6a66768398aa",
       "size": 4519
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/claude-for-manufacturing/skills/trade-study-report/reference/sensitivity-analysis.md",
-      "status": "success",
-      "path": "github/claude-plugins-official/plugins/claude-for-manufacturing/skills/trade-study-report/reference/sensitivity-analysis.md",
-      "sha256": "bf7611ba825495550f39339dde478a2b765cfa50c9f8389ce5508c99a0243caa",
-      "size": 3668
     },
     {
       "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/claude-md-management/.claude-plugin/plugin.json",
@@ -32003,13 +31429,6 @@
       "size": 1547
     },
     {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/claude-security/agents/claude-security.md",
-      "status": "success",
-      "path": "github/claude-plugins-official/plugins/claude-security/agents/claude-security.md",
-      "sha256": "158b8aded79d2e0775b375c29950361a882a9cbafdd69619671601ff93e50ac0",
-      "size": 4603
-    },
-    {
       "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/claude-security/agents/explore.md",
       "status": "success",
       "path": "github/claude-plugins-official/plugins/claude-security/agents/explore.md",
@@ -32038,13 +31457,6 @@
       "size": 13242
     },
     {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/claude-security/agents/scan-component-researcher.md",
-      "status": "success",
-      "path": "github/claude-plugins-official/plugins/claude-security/agents/scan-component-researcher.md",
-      "sha256": "4cffa87bfc5da910944dd2e09b0723bcf7ec2b002b1ab1e2bf757a055be2d212",
-      "size": 8816
-    },
-    {
       "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/claude-security/agents/scan-context.md",
       "status": "success",
       "path": "github/claude-plugins-official/plugins/claude-security/agents/scan-context.md",
@@ -32071,13 +31483,6 @@
       "path": "github/claude-plugins-official/plugins/claude-security/agents/scan-path-checker.md",
       "sha256": "67a08b0346cea2f7c26dbd4a0a6265b028fd968c9752ea5c1b41490402244ea6",
       "size": 1131
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/claude-security/agents/scan-redactor.md",
-      "status": "success",
-      "path": "github/claude-plugins-official/plugins/claude-security/agents/scan-redactor.md",
-      "sha256": "0391e5fc1718d20319d3ff8997c09cdb354281fd85d0509ac63c900eb0ca2ff8",
-      "size": 3252
     },
     {
       "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/claude-security/agents/scan-researcher.md",
@@ -32171,20 +31576,6 @@
       "size": 4130
     },
     {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/claude-security/skills/claude-security/jobs/scan-changes.md",
-      "status": "success",
-      "path": "github/claude-plugins-official/plugins/claude-security/skills/claude-security/jobs/scan-changes.md",
-      "sha256": "3c009a51e5ea1735280add753cd1d4c1598f407e16fd174c836d9dbfb5ceb665",
-      "size": 32319
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/claude-security/skills/claude-security/jobs/scan-codebase.md",
-      "status": "success",
-      "path": "github/claude-plugins-official/plugins/claude-security/skills/claude-security/jobs/scan-codebase.md",
-      "sha256": "4aadc5a416f7ef17bf622b17808994d13eae71e45114341890455428bcb778eb",
-      "size": 33810
-    },
-    {
       "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/claude-security/skills/claude-security/jobs/suggest-patches.md",
       "status": "success",
       "path": "github/claude-plugins-official/plugins/claude-security/skills/claude-security/jobs/suggest-patches.md",
@@ -32204,20 +31595,6 @@
       "path": "github/claude-plugins-official/plugins/claude-security/skills/claude-security/role.md",
       "sha256": "cbffb8a1cfc767969f23e70ada5cbdf8283d6eb3ba4b2e7d5d15830bf0302b9d",
       "size": 16187
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/claude-security/skills/claude-security/specs/patch-review-brief.md",
-      "status": "success",
-      "path": "github/claude-plugins-official/plugins/claude-security/skills/claude-security/specs/patch-review-brief.md",
-      "sha256": "99d6b68777eded60644eeae346fe411e43ef0935a07147601a9fafc40cdcde7e",
-      "size": 1280
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/claude-security/skills/claude-security/specs/patch-spec.md",
-      "status": "success",
-      "path": "github/claude-plugins-official/plugins/claude-security/skills/claude-security/specs/patch-spec.md",
-      "sha256": "a01fe9837b7eccfcf84325ab21fd57947a3ccfdfa743c9582e6ad60f512d11ef",
-      "size": 11990
     },
     {
       "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/claude-security/skills/claude-security/specs/report-spec.md",
@@ -32246,13 +31623,6 @@
       "path": "github/claude-plugins-official/plugins/claude-security/skills/threat-model/SKILL.md",
       "sha256": "6dd429cff4a684c6d78ae1a569a3831a9c0b3cc299f9f59823cf287d043a835e",
       "size": 19695
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/code-modernization/.claude-plugin/plugin.json",
-      "status": "success",
-      "path": "github/claude-plugins-official/plugins/code-modernization/.claude-plugin/plugin.json",
-      "sha256": "3011c0c2f30077f62436deed12ca5fd3c214decafe5463c6f06bcf52ed0cd7e2",
-      "size": 2830
     },
     {
       "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/code-modernization/CHANGELOG.md",
@@ -32304,13 +31674,6 @@
       "size": 4916
     },
     {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/code-modernization/agents/test-engineer.md",
-      "status": "success",
-      "path": "github/claude-plugins-official/plugins/code-modernization/agents/test-engineer.md",
-      "sha256": "71e5fa3918ac2738836016e48d553828b5bd4f04b142e3a1d7e9bf277779b2cc",
-      "size": 4691
-    },
-    {
       "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/code-modernization/agents/uplift-migrator.md",
       "status": "success",
       "path": "github/claude-plugins-official/plugins/code-modernization/agents/uplift-migrator.md",
@@ -32344,13 +31707,6 @@
       "path": "github/claude-plugins-official/plugins/code-modernization/commands/modernize-extract-rules.md",
       "sha256": "ca235eef6a5517f2a897a54056e8ecab8af2fc55a40f40772b381c7604af5e25",
       "size": 14250
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/code-modernization/commands/modernize-harden.md",
-      "status": "success",
-      "path": "github/claude-plugins-official/plugins/code-modernization/commands/modernize-harden.md",
-      "sha256": "c295a7dee264f3780b22f9736f3164e8844670b15f1dc3005e19d8bbbc02ac2c",
-      "size": 9007
     },
     {
       "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/code-modernization/commands/modernize-map.md",
@@ -32561,13 +31917,6 @@
       "path": "github/claude-plugins-official/plugins/cwc-makers/skills/m5-onboard/SKILL.md",
       "sha256": "c6ba88fd06f59a3e902fead2bb863b6834f189672cfcc75248941c23ae39bd2d",
       "size": 23913
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/example-plugin/.claude-plugin/plugin.json",
-      "status": "success",
-      "path": "github/claude-plugins-official/plugins/example-plugin/.claude-plugin/plugin.json",
-      "sha256": "a206f70e6dfdc1c59a341a1789d6d26bb59fe4f0ea8c383d7d1d369de2fe52cd",
-      "size": 270
     },
     {
       "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/example-plugin/.mcp.json",
@@ -32808,13 +32157,6 @@
       "size": 811
     },
     {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/kotlin-lsp/.claude-plugin/plugin.json",
-      "status": "success",
-      "path": "github/claude-plugins-official/plugins/kotlin-lsp/.claude-plugin/plugin.json",
-      "sha256": "a8bc2a6cf60baf79bcf23caf5d9447467e129e509f2816a56d3b711187492527",
-      "size": 439
-    },
-    {
       "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/kotlin-lsp/README.md",
       "status": "success",
       "path": "github/claude-plugins-official/plugins/kotlin-lsp/README.md",
@@ -32827,13 +32169,6 @@
       "path": "github/claude-plugins-official/plugins/learning-output-style/.claude-plugin/plugin.json",
       "sha256": "4bba7c0b3584635927762a6887cf6ad44ba2599b257e4afcea78384aff56274b",
       "size": 295
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/learning-output-style/README.md",
-      "status": "success",
-      "path": "github/claude-plugins-official/plugins/learning-output-style/README.md",
-      "sha256": "3148b3552ce12e2e8fa73e00d914882ae60557b29ded502d22da633685e5bdbd",
-      "size": 4687
     },
     {
       "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/learning-output-style/hooks/hooks.json",
@@ -32862,13 +32197,6 @@
       "path": "github/claude-plugins-official/plugins/math-olympiad/.claude-plugin/plugin.json",
       "sha256": "8c74f63e67cb9cbea57752f12c8afe5dcab569ae978503f28b18b07416bcae73",
       "size": 356
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/math-olympiad/README.md",
-      "status": "success",
-      "path": "github/claude-plugins-official/plugins/math-olympiad/README.md",
-      "sha256": "c16490a5a7c6cb753e1f0d26457b832ad34e2693b745b8d49b5646d4e3070194",
-      "size": 1192
     },
     {
       "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/math-olympiad/skills/math-olympiad/SKILL.md",
@@ -32906,13 +32234,6 @@
       "size": 2024
     },
     {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/math-olympiad/skills/math-olympiad/references/model_tier_defaults.md",
-      "status": "success",
-      "path": "github/claude-plugins-official/plugins/math-olympiad/skills/math-olympiad/references/model_tier_defaults.md",
-      "sha256": "fa44e35b3c73c12c4098568df2d8fc6ff54dbed16b8d592e82272554c3eeaeb0",
-      "size": 2970
-    },
-    {
       "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/math-olympiad/skills/math-olympiad/references/presentation_prompts.md",
       "status": "success",
       "path": "github/claude-plugins-official/plugins/math-olympiad/skills/math-olympiad/references/presentation_prompts.md",
@@ -32941,20 +32262,6 @@
       "size": 423
     },
     {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/math-proof/README.md",
-      "status": "success",
-      "path": "github/claude-plugins-official/plugins/math-proof/README.md",
-      "sha256": "272f5a9e50f89d8267c59ee908736927958f97f67ef7d02d2242eb45b1963f2b",
-      "size": 4769
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/math-proof/agents/math-proof-judge.md",
-      "status": "success",
-      "path": "github/claude-plugins-official/plugins/math-proof/agents/math-proof-judge.md",
-      "sha256": "2d2bdae55381d1022e89e08e3b95b090f0f0279feebdfa24a56305ca20b9909d",
-      "size": 3664
-    },
-    {
       "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/math-proof/agents/math-proof-worker-deep.md",
       "status": "success",
       "path": "github/claude-plugins-official/plugins/math-proof/agents/math-proof-worker-deep.md",
@@ -32974,13 +32281,6 @@
       "path": "github/claude-plugins-official/plugins/math-proof/skills/siege/SKILL.md",
       "sha256": "f40134d3b418b256656777ad89d1cee93ad9b8a8a1aa84754262752e91d6b542",
       "size": 75513
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/math-proof/skills/solo/SKILL.md",
-      "status": "success",
-      "path": "github/claude-plugins-official/plugins/math-proof/skills/solo/SKILL.md",
-      "sha256": "2b6ecb93b01471142f928dd0fa4abd7e35782ed8f1058d498521039564387305",
-      "size": 6202
     },
     {
       "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/mcp-server-dev/.claude-plugin/plugin.json",
@@ -33081,13 +32381,6 @@
       "size": 7054
     },
     {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/mcp-server-dev/skills/build-mcp-server/references/resources-and-prompts.md",
-      "status": "success",
-      "path": "github/claude-plugins-official/plugins/mcp-server-dev/skills/build-mcp-server/references/resources-and-prompts.md",
-      "sha256": "90537efcaf329ead6cabe42ab197412d39eb8401b6d1d734bf329f8a78cf8a60",
-      "size": 4090
-    },
-    {
       "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/mcp-server-dev/skills/build-mcp-server/references/server-capabilities.md",
       "status": "success",
       "path": "github/claude-plugins-official/plugins/mcp-server-dev/skills/build-mcp-server/references/server-capabilities.md",
@@ -33144,13 +32437,6 @@
       "size": 4689
     },
     {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/mcp-tunnels/commands/create-docker-mcp-tunnel.md",
-      "status": "success",
-      "path": "github/claude-plugins-official/plugins/mcp-tunnels/commands/create-docker-mcp-tunnel.md",
-      "sha256": "ce8b8662e7c20b53012c3abd1b56422d96b5652158b0e3e418c71dfc23c41bd7",
-      "size": 15957
-    },
-    {
       "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/php-lsp/.claude-plugin/plugin.json",
       "status": "success",
       "path": "github/claude-plugins-official/plugins/php-lsp/.claude-plugin/plugin.json",
@@ -33163,13 +32449,6 @@
       "path": "github/claude-plugins-official/plugins/php-lsp/README.md",
       "sha256": "c8a0730143abdea4800b8a196dc681e3d9b38f47cc84c2ee01d3620f724ec4d3",
       "size": 600
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/playground/.claude-plugin/plugin.json",
-      "status": "success",
-      "path": "github/claude-plugins-official/plugins/playground/.claude-plugin/plugin.json",
-      "sha256": "2975f5ccac97a08db8a4f52f214057a0d784115dd55cbbd398ea2d871b3df0bb",
-      "size": 277
     },
     {
       "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/playground/README.md",
@@ -33340,13 +32619,6 @@
       "size": 8675
     },
     {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/plugin-dev/skills/command-development/references/advanced-workflows.md",
-      "status": "success",
-      "path": "github/claude-plugins-official/plugins/plugin-dev/skills/command-development/references/advanced-workflows.md",
-      "sha256": "eb258095b5a411b68377c96730effe597884a14b619cb0c1a7ab1c801d80a7d9",
-      "size": 13618
-    },
-    {
       "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/plugin-dev/skills/command-development/references/documentation-patterns.md",
       "status": "success",
       "path": "github/claude-plugins-official/plugins/plugin-dev/skills/command-development/references/documentation-patterns.md",
@@ -33494,13 +32766,6 @@
       "size": 2930
     },
     {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/plugin-dev/skills/plugin-settings/references/parsing-techniques.md",
-      "status": "success",
-      "path": "github/claude-plugins-official/plugins/plugin-dev/skills/plugin-settings/references/parsing-techniques.md",
-      "sha256": "bc90aa020aa5fcbb3483d7316754450dcc91d086ee96f9304fa655e878f7712e",
-      "size": 11513
-    },
-    {
       "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/plugin-dev/skills/plugin-settings/references/real-world-examples.md",
       "status": "success",
       "path": "github/claude-plugins-official/plugins/plugin-dev/skills/plugin-settings/references/real-world-examples.md",
@@ -33599,13 +32864,6 @@
       "size": 5292
     },
     {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/pr-review-toolkit/agents/comment-analyzer.md",
-      "status": "success",
-      "path": "github/claude-plugins-official/plugins/pr-review-toolkit/agents/comment-analyzer.md",
-      "sha256": "4a9c1f2eb8234a4b9231983e75739663d512e1aed242388964a165a719b84698",
-      "size": 4925
-    },
-    {
       "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/pr-review-toolkit/agents/pr-test-analyzer.md",
       "status": "success",
       "path": "github/claude-plugins-official/plugins/pr-review-toolkit/agents/pr-test-analyzer.md",
@@ -33625,13 +32883,6 @@
       "path": "github/claude-plugins-official/plugins/pr-review-toolkit/agents/type-design-analyzer.md",
       "sha256": "c1cf67843d3c4fd27ddf6b24aa92521414b16c01610e7f7e87212c7b8681198d",
       "size": 4999
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/pr-review-toolkit/commands/review-pr.md",
-      "status": "success",
-      "path": "github/claude-plugins-official/plugins/pr-review-toolkit/commands/review-pr.md",
-      "sha256": "5e70c17293a044e1bf9d092c80b5da8b4fd5802ebb07dc53993dec4ba7ce2fc4",
-      "size": 4997
     },
     {
       "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/project-artifact/.claude-plugin/plugin.json",
@@ -33662,25 +32913,11 @@
       "size": 5511
     },
     {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/pyright-lsp/.claude-plugin/plugin.json",
-      "status": "success",
-      "path": "github/claude-plugins-official/plugins/pyright-lsp/.claude-plugin/plugin.json",
-      "sha256": "2cf083ce0ec6aa27c25ba7dd3b1cc37868f899f1bd77a9431949703e888c4c1d",
-      "size": 441
-    },
-    {
       "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/pyright-lsp/README.md",
       "status": "success",
       "path": "github/claude-plugins-official/plugins/pyright-lsp/README.md",
       "sha256": "06831f5f4397506f295857d4de98bd0ceeeb23b2546168c3c0029c5e03782cf0",
       "size": 564
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/ralph-loop/.claude-plugin/plugin.json",
-      "status": "success",
-      "path": "github/claude-plugins-official/plugins/ralph-loop/.claude-plugin/plugin.json",
-      "sha256": "57d66d7f01fd65debae05d75733d8e6bf75d77a349224f340db27e40581cc4b7",
-      "size": 343
     },
     {
       "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/ralph-loop/README.md",
@@ -33795,13 +33032,6 @@
       "size": 427
     },
     {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/session-report/skills/session-report/SKILL.md",
-      "status": "success",
-      "path": "github/claude-plugins-official/plugins/session-report/skills/session-report/SKILL.md",
-      "sha256": "ef0fbc4259a41b7fd61b517fb1c9a95f02b83ea3c79ba0b3afbeee4942570397",
-      "size": 3149
-    },
-    {
       "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/skill-creator/.claude-plugin/plugin.json",
       "status": "success",
       "path": "github/claude-plugins-official/plugins/skill-creator/.claude-plugin/plugin.json",
@@ -33814,13 +33044,6 @@
       "path": "github/claude-plugins-official/plugins/skill-creator/README.md",
       "sha256": "6692d88192f72ac3b4a56d048b43f5f9751178a6b3d1716128927748a90d0924",
       "size": 264
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/skill-creator/skills/skill-creator/SKILL.md",
-      "status": "success",
-      "path": "github/claude-plugins-official/plugins/skill-creator/skills/skill-creator/SKILL.md",
-      "sha256": "dcd4803e61e913e6fc27294184cd3a71f09f5e924ff20c8a9a20173e7b3c2bcf",
-      "size": 33168
     },
     {
       "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/skill-creator/skills/skill-creator/agents/analyzer.md",
@@ -33914,13 +33137,6 @@
       "size": 201985
     },
     {
-      "url": "https://raw.githubusercontent.com/anthropics/courses/master/anthropic_api_fundamentals/02_messages_format.ipynb",
-      "status": "success",
-      "path": "github/courses/anthropic_api_fundamentals/02_messages_format.ipynb",
-      "sha256": "54cc2a9748b4e666e0b349730e982fadaeceb386cfe6936f3eaadecfec0da2c8",
-      "size": 543582
-    },
-    {
       "url": "https://raw.githubusercontent.com/anthropics/courses/master/anthropic_api_fundamentals/03_models.ipynb",
       "status": "success",
       "path": "github/courses/anthropic_api_fundamentals/03_models.ipynb",
@@ -33975,13 +33191,6 @@
       "path": "github/courses/prompt_engineering_interactive_tutorial/AmazonBedrock/anthropic/00_Tutorial_How-To.ipynb",
       "sha256": "dd340a18b401f1a5e98ce597534872a23ffdb4245e000c53a336f18a44546ed5",
       "size": 5357
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/courses/master/prompt_engineering_interactive_tutorial/AmazonBedrock/anthropic/01_Basic_Prompt_Structure.ipynb",
-      "status": "success",
-      "path": "github/courses/prompt_engineering_interactive_tutorial/AmazonBedrock/anthropic/01_Basic_Prompt_Structure.ipynb",
-      "sha256": "9b697efa222ef8694876665661e7e5ab3fd85829b1599071eac46881b05338e2",
-      "size": 15841
     },
     {
       "url": "https://raw.githubusercontent.com/anthropics/courses/master/prompt_engineering_interactive_tutorial/AmazonBedrock/anthropic/02_Being_Clear_and_Direct.ipynb",
@@ -34096,25 +33305,11 @@
       "size": 11164
     },
     {
-      "url": "https://raw.githubusercontent.com/anthropics/courses/master/prompt_engineering_interactive_tutorial/AmazonBedrock/boto3/04_Separating_Data_and_Instructions.ipynb",
-      "status": "success",
-      "path": "github/courses/prompt_engineering_interactive_tutorial/AmazonBedrock/boto3/04_Separating_Data_and_Instructions.ipynb",
-      "sha256": "8178259589c39565a8e2cbb19d833a37a7e76656747a8b237fdb986f0345c20c",
-      "size": 22565
-    },
-    {
       "url": "https://raw.githubusercontent.com/anthropics/courses/master/prompt_engineering_interactive_tutorial/AmazonBedrock/boto3/05_Formatting_Output_and_Speaking_for_Claude.ipynb",
       "status": "success",
       "path": "github/courses/prompt_engineering_interactive_tutorial/AmazonBedrock/boto3/05_Formatting_Output_and_Speaking_for_Claude.ipynb",
       "sha256": "e19e5d745353fa9091f0c9ac6c264fc1fe308076e78072383999636572d73d7f",
       "size": 18947
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/courses/master/prompt_engineering_interactive_tutorial/AmazonBedrock/boto3/06_Precognition_Thinking_Step_by_Step.ipynb",
-      "status": "success",
-      "path": "github/courses/prompt_engineering_interactive_tutorial/AmazonBedrock/boto3/06_Precognition_Thinking_Step_by_Step.ipynb",
-      "sha256": "ccc9fd83f4745b06a7bb4df087a1aaffda4b19b7648c5687b0aca166f34511ad",
-      "size": 18527
     },
     {
       "url": "https://raw.githubusercontent.com/anthropics/courses/master/prompt_engineering_interactive_tutorial/AmazonBedrock/boto3/07_Using_Examples_Few-Shot_Prompting.ipynb",
@@ -34157,13 +33352,6 @@
       "path": "github/courses/prompt_engineering_interactive_tutorial/AmazonBedrock/boto3/10_3_Appendix_Empirical_Performance_Eval.ipynb",
       "sha256": "2d0546544777daf154130a8a23130becb3c43c8089575faa45ab4fd03ad98ddc",
       "size": 14392
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/courses/master/prompt_engineering_interactive_tutorial/AmazonBedrock/boto3/10_4_Appendix_Search_and_Retrieval.ipynb",
-      "status": "success",
-      "path": "github/courses/prompt_engineering_interactive_tutorial/AmazonBedrock/boto3/10_4_Appendix_Search_and_Retrieval.ipynb",
-      "sha256": "424828e8c5c147cb210af7a18e3be7a75f7b927fdc83fb4f100cf9bf5288c61c",
-      "size": 1413
     },
     {
       "url": "https://raw.githubusercontent.com/anthropics/courses/master/prompt_engineering_interactive_tutorial/Anthropic 1P/00_Tutorial_How-To.ipynb",
@@ -34215,27 +33403,6 @@
       "size": 18021
     },
     {
-      "url": "https://raw.githubusercontent.com/anthropics/courses/master/prompt_engineering_interactive_tutorial/Anthropic 1P/07_Using_Examples_Few-Shot_Prompting.ipynb",
-      "status": "success",
-      "path": "github/courses/prompt_engineering_interactive_tutorial/Anthropic 1P/07_Using_Examples_Few-Shot_Prompting.ipynb",
-      "sha256": "9d4ec056fe8eff04c204075e82c56214789ce0544b68fad92717011363c91b3c",
-      "size": 18407
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/courses/master/prompt_engineering_interactive_tutorial/Anthropic 1P/08_Avoiding_Hallucinations.ipynb",
-      "status": "success",
-      "path": "github/courses/prompt_engineering_interactive_tutorial/Anthropic 1P/08_Avoiding_Hallucinations.ipynb",
-      "sha256": "5e6e9a5bc2976fd28a2b421b1a54c772e1d94d7404cd9177332dbb3f2fc3a606",
-      "size": 178004
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/courses/master/prompt_engineering_interactive_tutorial/Anthropic 1P/09_Complex_Prompts_from_Scratch.ipynb",
-      "status": "success",
-      "path": "github/courses/prompt_engineering_interactive_tutorial/Anthropic 1P/09_Complex_Prompts_from_Scratch.ipynb",
-      "sha256": "514900fa38969529771b6b6ced50f2b811028ddce5943c633f761439e9056559",
-      "size": 81736
-    },
-    {
       "url": "https://raw.githubusercontent.com/anthropics/courses/master/prompt_engineering_interactive_tutorial/Anthropic 1P/10.1_Appendix_Chaining Prompts.ipynb",
       "status": "success",
       "path": "github/courses/prompt_engineering_interactive_tutorial/Anthropic 1P/10.1_Appendix_Chaining Prompts.ipynb",
@@ -34264,13 +33431,6 @@
       "size": 2689
     },
     {
-      "url": "https://raw.githubusercontent.com/anthropics/courses/master/prompt_evaluations/01_intro_to_evals/01_intro_to_evals.ipynb",
-      "status": "success",
-      "path": "github/courses/prompt_evaluations/01_intro_to_evals/01_intro_to_evals.ipynb",
-      "sha256": "014910091c564d54c02e42a430e4b9abf41cc3cf2ef4d02d68623d4b014f36e0",
-      "size": 1410204
-    },
-    {
       "url": "https://raw.githubusercontent.com/anthropics/courses/master/prompt_evaluations/02_workbench_evals/02_workbench_evals.ipynb",
       "status": "success",
       "path": "github/courses/prompt_evaluations/02_workbench_evals/02_workbench_evals.ipynb",
@@ -34290,20 +33450,6 @@
       "path": "github/courses/prompt_evaluations/04_code_graded_classification_evals/04_code_graded_classification_evals.ipynb",
       "sha256": "79cd96dee842cd7e175fc719fc2c521e287c402117cddc0242992b50ef46f04b",
       "size": 246406
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/courses/master/prompt_evaluations/05_prompt_foo_code_graded_animals/README.md",
-      "status": "success",
-      "path": "github/courses/prompt_evaluations/05_prompt_foo_code_graded_animals/README.md",
-      "sha256": "3905e464edf69d2c5b451c00cb3d3e002de988446cdfb0a33766fb3d97e34c65",
-      "size": 164
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/courses/master/prompt_evaluations/05_prompt_foo_code_graded_animals/lesson.ipynb",
-      "status": "success",
-      "path": "github/courses/prompt_evaluations/05_prompt_foo_code_graded_animals/lesson.ipynb",
-      "sha256": "ee21e8b2014e5f84c432c24f1782bd8bbd964321fc2ed73dfe5b7e90ddf76cb6",
-      "size": 4566400
     },
     {
       "url": "https://raw.githubusercontent.com/anthropics/courses/master/prompt_evaluations/06_prompt_foo_code_graded_classification/README.md",
@@ -34334,13 +33480,6 @@
       "size": 3106331
     },
     {
-      "url": "https://raw.githubusercontent.com/anthropics/courses/master/prompt_evaluations/08_prompt_foo_model_graded/README.md",
-      "status": "success",
-      "path": "github/courses/prompt_evaluations/08_prompt_foo_model_graded/README.md",
-      "sha256": "3905e464edf69d2c5b451c00cb3d3e002de988446cdfb0a33766fb3d97e34c65",
-      "size": 164
-    },
-    {
       "url": "https://raw.githubusercontent.com/anthropics/courses/master/prompt_evaluations/08_prompt_foo_model_graded/lesson.ipynb",
       "status": "success",
       "path": "github/courses/prompt_evaluations/08_prompt_foo_model_graded/lesson.ipynb",
@@ -34353,13 +33492,6 @@
       "path": "github/courses/prompt_evaluations/09_custom_model_graded_prompt_foo/README.md",
       "sha256": "3905e464edf69d2c5b451c00cb3d3e002de988446cdfb0a33766fb3d97e34c65",
       "size": 164
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/courses/master/prompt_evaluations/09_custom_model_graded_prompt_foo/lesson.ipynb",
-      "status": "success",
-      "path": "github/courses/prompt_evaluations/09_custom_model_graded_prompt_foo/lesson.ipynb",
-      "sha256": "68c6b5390c8a04fb42c583102efa687487a54d0fb6518376664870c6a75d12ee",
-      "size": 2265426
     },
     {
       "url": "https://raw.githubusercontent.com/anthropics/courses/master/prompt_evaluations/README.md",
@@ -34383,13 +33515,6 @@
       "size": 84958
     },
     {
-      "url": "https://raw.githubusercontent.com/anthropics/courses/master/real_world_prompting/03_prompt_engineering.ipynb",
-      "status": "success",
-      "path": "github/courses/real_world_prompting/03_prompt_engineering.ipynb",
-      "sha256": "a133764b0551c56b46694b7f374d6290c7e5c22493176e0db76ac30de3be4c3e",
-      "size": 107456
-    },
-    {
       "url": "https://raw.githubusercontent.com/anthropics/courses/master/real_world_prompting/04_call_summarizer.ipynb",
       "status": "success",
       "path": "github/courses/real_world_prompting/04_call_summarizer.ipynb",
@@ -34402,13 +33527,6 @@
       "path": "github/courses/real_world_prompting/05_customer_support_ai.ipynb",
       "sha256": "a52b5d0843d733f60dcde5bc6716c4bc700cf405d2c7c949d6bd761e32e715a5",
       "size": 59515
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/courses/master/real_world_prompting/README.md",
-      "status": "success",
-      "path": "github/courses/real_world_prompting/README.md",
-      "sha256": "826c6b60135d2368774ee180b1224c85d6772a94716872ef614a79f48a3a3be3",
-      "size": 1189
     },
     {
       "url": "https://raw.githubusercontent.com/anthropics/courses/master/tool_use/01_tool_use_overview.ipynb",
@@ -34446,27 +33564,6 @@
       "size": 178065
     },
     {
-      "url": "https://raw.githubusercontent.com/anthropics/courses/master/tool_use/06_chatbot_with_multiple_tools.ipynb",
-      "status": "success",
-      "path": "github/courses/tool_use/06_chatbot_with_multiple_tools.ipynb",
-      "sha256": "e860c2801d7d0e9be6f988b6f900e87d33a13f843db108a2784dffc391e476a1",
-      "size": 3735816
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/courses/master/tool_use/README.md",
-      "status": "success",
-      "path": "github/courses/tool_use/README.md",
-      "sha256": "d900e56af065528079c73d006953f0dede0734ec65fd48bcd984527350ff69a1",
-      "size": 752
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/.github/pull_request_template.md",
-      "status": "success",
-      "path": "github/claude-quickstarts/.github/pull_request_template.md",
-      "sha256": "832eab2bc3b0d876339aaa5b6aa791ce25f41610539ddf50e16052b6e3c53810",
-      "size": 613
-    },
-    {
       "url": "https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/CLAUDE.md",
       "status": "success",
       "path": "github/claude-quickstarts/CLAUDE.md",
@@ -34481,25 +33578,11 @@
       "size": 11222
     },
     {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/agents/README.md",
-      "status": "success",
-      "path": "github/claude-quickstarts/agents/README.md",
-      "sha256": "0953ad3329686a61f776ab84fecbf9ba7637bfaa406027c5b555cf71cd58968a",
-      "size": 1935
-    },
-    {
       "url": "https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/autonomous-coding/README.md",
       "status": "success",
       "path": "github/claude-quickstarts/autonomous-coding/README.md",
       "sha256": "46886061c3558c864e6ce42d229038d220bc5dea10735f2a552ec5d50bb6ef83",
       "size": 5788
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/autonomous-coding/prompts/coding_prompt.md",
-      "status": "success",
-      "path": "github/claude-quickstarts/autonomous-coding/prompts/coding_prompt.md",
-      "sha256": "6f1fe5ef3c81a9aed7478ce0c51d8fd067f8c6b90183c5f921610fa4b35dfedc",
-      "size": 5571
     },
     {
       "url": "https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/autonomous-coding/prompts/initializer_prompt.md",
@@ -34514,13 +33597,6 @@
       "path": "github/claude-quickstarts/browser-toolset/README.md",
       "sha256": "e078548ae0060920b56d02e5934a23634171ef509ffaa7fa363b08a83c5fd32d",
       "size": 6114
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/browser-use-demo/CHANGELOG.md",
-      "status": "success",
-      "path": "github/claude-quickstarts/browser-use-demo/CHANGELOG.md",
-      "sha256": "216fc9ed68dbb1a64cf8b9475e4391fe8cf12b87236636c923c109eaec6038bf",
-      "size": 3388
     },
     {
       "url": "https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/browser-use-demo/README.md",
@@ -34551,74 +33627,11 @@
       "size": 3309
     },
     {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/computer-use-best-practices/README.md",
-      "status": "success",
-      "path": "github/claude-quickstarts/computer-use-best-practices/README.md",
-      "sha256": "6323c38bfe146c8a1b8d9d98c0300920887f694ed4a358b85ad6deb2151cca2b",
-      "size": 24412
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/computer-use-demo/.claude/skills/verify/SKILL.md",
-      "status": "success",
-      "path": "github/claude-quickstarts/computer-use-demo/.claude/skills/verify/SKILL.md",
-      "sha256": "6b03eb8068870d6352b371f94fd6693ebe9a3d0897e1b5e4ce4b3b870f0af144",
-      "size": 6216
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/computer-use-demo/CONTRIBUTING.md",
-      "status": "success",
-      "path": "github/claude-quickstarts/computer-use-demo/CONTRIBUTING.md",
-      "sha256": "849bcf870a0871bf394eeaab67e9e54785e73f674a76d5a4760f1e90169a4d7b",
-      "size": 4114
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/computer-use-demo/README.md",
-      "status": "success",
-      "path": "github/claude-quickstarts/computer-use-demo/README.md",
-      "sha256": "4dfc9574743baf822a41285b5171fa52b66305370fc3060e07c87f2c63bb3dbe",
-      "size": 11646
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/customer-support-agent/README.md",
-      "status": "success",
-      "path": "github/claude-quickstarts/customer-support-agent/README.md",
-      "sha256": "f64723cdff18f36d9387c2f78167c47bc2967cbe08d276426cb404ec7033c86f",
-      "size": 10683
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/financial-data-analyst/README.md",
-      "status": "success",
-      "path": "github/claude-quickstarts/financial-data-analyst/README.md",
-      "sha256": "f580157769c1a5e73e4f662bbd336462009a6ef3dfea5fe368e8317d5f9fc77e",
-      "size": 3511
-    },
-    {
       "url": "https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/managed-agents/README.md",
       "status": "success",
       "path": "github/claude-quickstarts/managed-agents/README.md",
       "sha256": "c2788fc438ab9e909e13a14495cd0a1a0a14791bf770fb790a85558282efe6b4",
       "size": 7900
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/managed-agents/assistant-ui/CLAUDE.md",
-      "status": "success",
-      "path": "github/claude-quickstarts/managed-agents/assistant-ui/CLAUDE.md",
-      "sha256": "f8dcccfa95f3e9f4118eb8f0ec597a3d311c657738ee19a8e44144ec8abeb53a",
-      "size": 3610
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/managed-agents/assistant-ui/README.md",
-      "status": "success",
-      "path": "github/claude-quickstarts/managed-agents/assistant-ui/README.md",
-      "sha256": "10789ea1e14fa699eaa51a0d28b193970fc3eed954a195557c63ee82373ef8fc",
-      "size": 13059
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/managed-agents/assistant-ui/agents/spreadsheet-analyst.md",
-      "status": "success",
-      "path": "github/claude-quickstarts/managed-agents/assistant-ui/agents/spreadsheet-analyst.md",
-      "sha256": "4809190749d089d52c380ee9196844fdf6951538e10d6a4afb3f5ba8c82d2529",
-      "size": 3739
     },
     {
       "url": "https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/managed-agents/assistant-ui/components/NOTICE.md",
@@ -34635,25 +33648,11 @@
       "size": 11067
     },
     {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/managed-agents/chat-sdk/CLAUDE.md",
-      "status": "success",
-      "path": "github/claude-quickstarts/managed-agents/chat-sdk/CLAUDE.md",
-      "sha256": "990b02c06e686fd1a646f71b1dde5f6c2b1b0840095acd1c08b743fa567205a6",
-      "size": 5054
-    },
-    {
       "url": "https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/managed-agents/chat-sdk/README.md",
       "status": "success",
       "path": "github/claude-quickstarts/managed-agents/chat-sdk/README.md",
       "sha256": "e3fb56db632c14f3798da70bb83c095b9479db2da70c0d7210ce9e24eb4b8c34",
       "size": 7230
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/managed-agents/chat-sdk/skill.md",
-      "status": "success",
-      "path": "github/claude-quickstarts/managed-agents/chat-sdk/skill.md",
-      "sha256": "9c8abd2d5eef41ca59b81e24ccbdbfcebb085d2da4dbe8cc19e88de4f7f9525a",
-      "size": 21548
     },
     {
       "url": "https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/managed-agents/copilot-kit-ag-ui/.claude/skills/verify/SKILL.md",
@@ -34668,13 +33667,6 @@
       "path": "github/claude-quickstarts/managed-agents/copilot-kit-ag-ui/CLAUDE.md",
       "sha256": "599b88f79fa86e1d9f67dc99381c2f01c75ac5004dcb8dfe335a583dd7746639",
       "size": 8814
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/managed-agents/copilot-kit-ag-ui/README.md",
-      "status": "success",
-      "path": "github/claude-quickstarts/managed-agents/copilot-kit-ag-ui/README.md",
-      "sha256": "30b9b15f305e360d1b68cfcc6251acba041b12ffe04e28fc0340d7d0569db531",
-      "size": 6833
     },
     {
       "url": "https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/managed-agents/copilot-kit-ag-ui/agents/financial-assistant.md",
@@ -34712,25 +33704,11 @@
       "size": 1366
     },
     {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/managed-agents/daily-brief/preferences.example.md",
-      "status": "success",
-      "path": "github/claude-quickstarts/managed-agents/daily-brief/preferences.example.md",
-      "sha256": "f106e0bbd537ddf771806b8458663775b5657a454a11977a465c5a4d9e74698b",
-      "size": 1379
-    },
-    {
       "url": "https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/managed-agents/knowledge-wiki/CLAUDE.md",
       "status": "success",
       "path": "github/claude-quickstarts/managed-agents/knowledge-wiki/CLAUDE.md",
       "sha256": "b836f566ad6b65ea4629af5ac91a0e3192db75fdd4426c7bbe2ab980a61ad5f0",
       "size": 1041
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/managed-agents/knowledge-wiki/README.md",
-      "status": "success",
-      "path": "github/claude-quickstarts/managed-agents/knowledge-wiki/README.md",
-      "sha256": "6260d83265b331416485dbc7d9ad8a971ccfb565320332fb29dd5a0e97305d32",
-      "size": 7747
     },
     {
       "url": "https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/managed-agents/knowledge-wiki/example_data/analyst_note_synthetic.md",
@@ -34768,32 +33746,11 @@
       "size": 5659
     },
     {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/managed-agents/knowledge-wiki/skill.md",
-      "status": "success",
-      "path": "github/claude-quickstarts/managed-agents/knowledge-wiki/skill.md",
-      "sha256": "528a3c1005f2e640f170dfcfd24a2c70d7ece29524d56bd4ebd54d1b316c40eb",
-      "size": 6697
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/managed-agents/linear/CLAUDE.md",
-      "status": "success",
-      "path": "github/claude-quickstarts/managed-agents/linear/CLAUDE.md",
-      "sha256": "7544cbb0473ae2457aa94d20aa2cc83afc9442d2171cdbfdf1ee493fe91145d4",
-      "size": 3246
-    },
-    {
       "url": "https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/managed-agents/linear/README.md",
       "status": "success",
       "path": "github/claude-quickstarts/managed-agents/linear/README.md",
       "sha256": "d5d3d53b1035067b6513947aff29e3b32b4e7cde1ba4b133a61eff2991d31b0c",
       "size": 3755
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/managed-agents/linear/agents/linear-assistant.md",
-      "status": "success",
-      "path": "github/claude-quickstarts/managed-agents/linear/agents/linear-assistant.md",
-      "sha256": "e086becc5dafbdf7c1c347cf9aec2587bafdbf9e593e7813773ea3d67bfce632",
-      "size": 1464
     },
     {
       "url": "https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/managed-agents/linear/skill.md",
@@ -34852,13 +33809,6 @@
       "size": 5499
     },
     {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/managed-agents/roadtrip-planner/skill.md",
-      "status": "success",
-      "path": "github/claude-quickstarts/managed-agents/roadtrip-planner/skill.md",
-      "sha256": "84898793cc83999c89d55587a73583aa5ff09f3eee861436901025530be03aaf",
-      "size": 8991
-    },
-    {
       "url": "https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/managed-agents/self-hosted-sandboxes/CLAUDE.md",
       "status": "success",
       "path": "github/claude-quickstarts/managed-agents/self-hosted-sandboxes/CLAUDE.md",
@@ -34908,13 +33858,6 @@
       "size": 5544
     },
     {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/managed-agents/self-hosted-sandboxes/docker-memory/README.md",
-      "status": "success",
-      "path": "github/claude-quickstarts/managed-agents/self-hosted-sandboxes/docker-memory/README.md",
-      "sha256": "0396205ae9f038005c6a4242abfe68c72964529f1a47ac5cab3a8068e5f951db",
-      "size": 7672
-    },
-    {
       "url": "https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/managed-agents/self-hosted-sandboxes/docker-memory/agents/memory-demo.md",
       "status": "success",
       "path": "github/claude-quickstarts/managed-agents/self-hosted-sandboxes/docker-memory/agents/memory-demo.md",
@@ -34957,20 +33900,6 @@
       "size": 10178
     },
     {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/managed-agents/self-hosted-sandboxes/openshell-policy/README.md",
-      "status": "success",
-      "path": "github/claude-quickstarts/managed-agents/self-hosted-sandboxes/openshell-policy/README.md",
-      "sha256": "d8e7188f292928534121b99e578af78571dc6047a9734980510ebe25e15c9cb5",
-      "size": 34988
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/managed-agents/self-hosted-sandboxes/openshell-policy/agents/hello.md",
-      "status": "success",
-      "path": "github/claude-quickstarts/managed-agents/self-hosted-sandboxes/openshell-policy/agents/hello.md",
-      "sha256": "1570e7ad06695fcafdc6f84ee5a8ae2336f6956c7cc384b5851d272402095c7a",
-      "size": 2018
-    },
-    {
       "url": "https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/managed-agents/self-hosted-sandboxes/openshell-policy/agents/reviewer.md",
       "status": "success",
       "path": "github/claude-quickstarts/managed-agents/self-hosted-sandboxes/openshell-policy/agents/reviewer.md",
@@ -34999,13 +33928,6 @@
       "size": 597
     },
     {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/managed-agents/self-hosted-sandboxes/openshell-policy/sandbox/openshell-skills/policy_advisor.md",
-      "status": "success",
-      "path": "github/claude-quickstarts/managed-agents/self-hosted-sandboxes/openshell-policy/sandbox/openshell-skills/policy_advisor.md",
-      "sha256": "3260a8f5b3418a09efece15a4a7558416a0102cd93638f92de713f786c4e9cd5",
-      "size": 10795
-    },
-    {
       "url": "https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/managed-agents/self-hosted-sandboxes/openshell-policy/third_party/openshell/README.md",
       "status": "success",
       "path": "github/claude-quickstarts/managed-agents/self-hosted-sandboxes/openshell-policy/third_party/openshell/README.md",
@@ -35020,27 +33942,6 @@
       "size": 20326
     },
     {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/managed-agents/self-hosted-sandboxes/openshell/agents/openshell-demo.md",
-      "status": "success",
-      "path": "github/claude-quickstarts/managed-agents/self-hosted-sandboxes/openshell/agents/openshell-demo.md",
-      "sha256": "2d0db10e04820f3b0f923e812fae1056a382d938ce561b26e797a150a921cb56",
-      "size": 1868
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/managed-agents/self-hosted-sandboxes/openshell/setup-skill.md",
-      "status": "success",
-      "path": "github/claude-quickstarts/managed-agents/self-hosted-sandboxes/openshell/setup-skill.md",
-      "sha256": "5b3ccb785f4277799ea5205405ed3f2fb2d94292bea027b291a0a308afc8d710",
-      "size": 18255
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/managed-agents/self-hosted-sandboxes/vercel/README.md",
-      "status": "success",
-      "path": "github/claude-quickstarts/managed-agents/self-hosted-sandboxes/vercel/README.md",
-      "sha256": "7d484cb9bbb813e3dfc77a085babe85ce52472101715330c19f01cea2843d209",
-      "size": 7983
-    },
-    {
       "url": "https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/managed-agents/self-hosted-sandboxes/webhook-demo/README.md",
       "status": "success",
       "path": "github/claude-quickstarts/managed-agents/self-hosted-sandboxes/webhook-demo/README.md",
@@ -35048,32 +33949,11 @@
       "size": 1865
     },
     {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/managed-agents/self-hosted-sandboxes/webhook-demo/agents/webhook-demo.md",
-      "status": "success",
-      "path": "github/claude-quickstarts/managed-agents/self-hosted-sandboxes/webhook-demo/agents/webhook-demo.md",
-      "sha256": "9c48873c3cb2f6227ea0e1e43e0f8c5eabdaeb32fc22b507646ff061119dc1da",
-      "size": 1404
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/managed-agents/sentry-autofix/CLAUDE.md",
-      "status": "success",
-      "path": "github/claude-quickstarts/managed-agents/sentry-autofix/CLAUDE.md",
-      "sha256": "9cbe897e77f5feb9673e366598c4e81fa20ab5d54478cfdb2033f7d683cf327d",
-      "size": 16292
-    },
-    {
       "url": "https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/managed-agents/sentry-autofix/README.md",
       "status": "success",
       "path": "github/claude-quickstarts/managed-agents/sentry-autofix/README.md",
       "sha256": "8ad0512be5551c208856731f4da80ad503fa7c7a947b293b0b0f3d0d9428b0c9",
       "size": 12525
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/managed-agents/sentry/CLAUDE.md",
-      "status": "success",
-      "path": "github/claude-quickstarts/managed-agents/sentry/CLAUDE.md",
-      "sha256": "ca9c7d65bb47d19ddb3fc57d653d286e2b573751ec16000b9bbd17d12e73d222",
-      "size": 3518
     },
     {
       "url": "https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/managed-agents/sentry/README.md",
@@ -35095,20 +33975,6 @@
       "path": "github/claude-quickstarts/managed-agents/sentry/skill.md",
       "sha256": "6f6d9bfef180d008f86df23e3f4e3f572312d3d66015762b0ee61a9a6ac48af4",
       "size": 12643
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/managed-agents/slack/CLAUDE.md",
-      "status": "success",
-      "path": "github/claude-quickstarts/managed-agents/slack/CLAUDE.md",
-      "sha256": "f4f0bd15bd97c7d2cda81ba828a443baa8eaa315fc0c136cb559e6be11562844",
-      "size": 3210
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/managed-agents/slack/README.md",
-      "status": "success",
-      "path": "github/claude-quickstarts/managed-agents/slack/README.md",
-      "sha256": "a2905905dbb3f0e5827c197380cd490a6c86834c431bd02211421d9e2aa1551e",
-      "size": 3249
     },
     {
       "url": "https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/managed-agents/slack/agents/slack-assistant.md",
@@ -35181,13 +34047,6 @@
       "size": 1564
     },
     {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/pr-review-crew/prompts/one_session.md",
-      "status": "success",
-      "path": "github/claude-quickstarts/pr-review-crew/prompts/one_session.md",
-      "sha256": "5793062a488b77c2d889e680907d56c4be4590448c6d57188fff597fc0e86c7e",
-      "size": 2698
-    },
-    {
       "url": "https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/pr-review-crew/prompts/patch.md",
       "status": "success",
       "path": "github/claude-quickstarts/pr-review-crew/prompts/patch.md",
@@ -35195,25 +34054,11 @@
       "size": 2435
     },
     {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/pr-review-crew/prompts/plain_session.md",
-      "status": "success",
-      "path": "github/claude-quickstarts/pr-review-crew/prompts/plain_session.md",
-      "sha256": "f89469dfa932a17265df0bde3ee140821d133c3eee340e7da79b9bd50eeb4164",
-      "size": 2340
-    },
-    {
       "url": "https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/pr-review-crew/prompts/prove.md",
       "status": "success",
       "path": "github/claude-quickstarts/pr-review-crew/prompts/prove.md",
       "sha256": "34e2296f349d10664299ec5f69b88c2186fdacd3ae92f5cd1ddb6656889a4cea",
       "size": 2140
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/pr-review-crew/prompts/review.md",
-      "status": "success",
-      "path": "github/claude-quickstarts/pr-review-crew/prompts/review.md",
-      "sha256": "03c5b1018e56d93fa94165ccc6f3ca3ce23c4345f785bc552c9dcea2a6ef28d6",
-      "size": 2513
     },
     {
       "url": "https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/pr-review-crew/prompts/skeptic.md",
@@ -35244,32 +34089,11 @@
       "size": 353
     },
     {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/pr-review-crew/tinyshop/RULES.md",
-      "status": "success",
-      "path": "github/claude-quickstarts/pr-review-crew/tinyshop/RULES.md",
-      "sha256": "f95f6a5ea55721a83274945beea206792c22f9a0b9fab435e18309a33c88594c",
-      "size": 3555
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-code-action/main/.claude/agents/code-quality-reviewer.md",
-      "status": "success",
-      "path": "github/claude-code-action/.claude/agents/code-quality-reviewer.md",
-      "sha256": "96d77dc41b511ddb33f44b6239869ca0cfd9afa0caf7ab6a873501092a347c68",
-      "size": 3786
-    },
-    {
       "url": "https://raw.githubusercontent.com/anthropics/claude-code-action/main/.claude/agents/documentation-accuracy-reviewer.md",
       "status": "success",
       "path": "github/claude-code-action/.claude/agents/documentation-accuracy-reviewer.md",
       "sha256": "06c8126da7cf3b5e7340e88b6021fe369280d14cb656c6f68be322a1db31169d",
       "size": 4004
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-code-action/main/.claude/agents/performance-reviewer.md",
-      "status": "success",
-      "path": "github/claude-code-action/.claude/agents/performance-reviewer.md",
-      "sha256": "a0f1cc183c9be8c53dc92c830e089f97a826dd3c31814ba62cf5983bea7216d9",
-      "size": 3096
     },
     {
       "url": "https://raw.githubusercontent.com/anthropics/claude-code-action/main/.claude/agents/security-code-reviewer.md",
@@ -35284,13 +34108,6 @@
       "path": "github/claude-code-action/.claude/agents/test-coverage-reviewer.md",
       "sha256": "1747fa00bc1cd3de9aec93d5a6181661393fd0df43202308132b5363a5aef192",
       "size": 2667
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-code-action/main/.claude/commands/commit-and-pr.md",
-      "status": "success",
-      "path": "github/claude-code-action/.claude/commands/commit-and-pr.md",
-      "sha256": "691165a33539a36a4e4277cdf0b303e701ad734748ed85c2ab55fd3fd085b53c",
-      "size": 114
     },
     {
       "url": "https://raw.githubusercontent.com/anthropics/claude-code-action/main/.claude/commands/label-issue.md",
@@ -35321,13 +34138,6 @@
       "size": 5817
     },
     {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-code-action/main/CODE_OF_CONDUCT.md",
-      "status": "success",
-      "path": "github/claude-code-action/CODE_OF_CONDUCT.md",
-      "sha256": "7e492f8a861ab269415f6199d5e97ef0bb4751a9a1665c83a04ff26fb4707b76",
-      "size": 5237
-    },
-    {
       "url": "https://raw.githubusercontent.com/anthropics/claude-code-action/main/CONTRIBUTING.md",
       "status": "success",
       "path": "github/claude-code-action/CONTRIBUTING.md",
@@ -35342,39 +34152,11 @@
       "size": 4896
     },
     {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-code-action/main/ROADMAP.md",
-      "status": "success",
-      "path": "github/claude-code-action/ROADMAP.md",
-      "sha256": "118f6bf85d10002cc3d77631d8b5cff82581ab02c3786efe55d049ebc12c43ae",
-      "size": 1852
-    },
-    {
       "url": "https://raw.githubusercontent.com/anthropics/claude-code-action/main/SECURITY.md",
       "status": "success",
       "path": "github/claude-code-action/SECURITY.md",
       "sha256": "b959c1556761e8428850b84aa7d79af8f5b892c0a2d7759d0bcacbbe2511f3ce",
       "size": 787
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-code-action/main/agent-approval-check/README.md",
-      "status": "success",
-      "path": "github/claude-code-action/agent-approval-check/README.md",
-      "sha256": "5c33724ea8a38dcb865ac2080d88a71f23a2a334a2b211ff239391dcc3122b7c",
-      "size": 7391
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-code-action/main/base-action/CLAUDE.md",
-      "status": "success",
-      "path": "github/claude-code-action/base-action/CLAUDE.md",
-      "sha256": "ce9cf4cb97bf988c46002e751bc34d5056f6f54fbeb47e02a84e35b37eeac513",
-      "size": 1807
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-code-action/main/base-action/CODE_OF_CONDUCT.md",
-      "status": "success",
-      "path": "github/claude-code-action/base-action/CODE_OF_CONDUCT.md",
-      "sha256": "7e492f8a861ab269415f6199d5e97ef0bb4751a9a1665c83a04ff26fb4707b76",
-      "size": 5237
     },
     {
       "url": "https://raw.githubusercontent.com/anthropics/claude-code-action/main/base-action/CONTRIBUTING.md",
@@ -35403,13 +34185,6 @@
       "path": "github/claude-code-action/docs/capabilities-and-limitations.md",
       "sha256": "45a63029bc7062d6beb28b21d0b5e06dca5297b8a139521f5220b45b25f48ee3",
       "size": 2992
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/claude-code-action/main/docs/cloud-providers.md",
-      "status": "success",
-      "path": "github/claude-code-action/docs/cloud-providers.md",
-      "sha256": "a0fd213b1a2c172c2653952f898103beaaca1c2f9582274d5d1303c47c85688b",
-      "size": 3942
     },
     {
       "url": "https://raw.githubusercontent.com/anthropics/claude-code-action/main/docs/configuration.md",
@@ -35482,25 +34257,11 @@
       "size": 2103
     },
     {
-      "url": "https://raw.githubusercontent.com/anthropics/cwc-workshops/main/README.md",
-      "status": "success",
-      "path": "github/cwc-workshops/README.md",
-      "sha256": "10dce0b6116f935d765e6534501bc370540932d21932f1b4ea74fe20a1587c7a",
-      "size": 4126
-    },
-    {
       "url": "https://raw.githubusercontent.com/anthropics/cwc-workshops/main/agent-battle/.claude/commands/cwc-fix.md",
       "status": "success",
       "path": "github/cwc-workshops/agent-battle/.claude/commands/cwc-fix.md",
       "sha256": "a3162e7266e2cb8e0bc8d9ab338447328c198b6e3e688c88e5e6d93464b5c911",
       "size": 3835
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/cwc-workshops/main/agent-battle/.claude/commands/cwc-setup.md",
-      "status": "success",
-      "path": "github/cwc-workshops/agent-battle/.claude/commands/cwc-setup.md",
-      "sha256": "83d6a4629412b853f717408f38b31492f83c1b551cf006ed71cbd9642c8a38c3",
-      "size": 4250
     },
     {
       "url": "https://raw.githubusercontent.com/anthropics/cwc-workshops/main/agent-battle/CLAUDE.md",
@@ -35685,13 +34446,6 @@
       "size": 4991
     },
     {
-      "url": "https://raw.githubusercontent.com/anthropics/cwc-workshops/main/research-desk/.claude/skills/workshop/SKILL.md",
-      "status": "success",
-      "path": "github/cwc-workshops/research-desk/.claude/skills/workshop/SKILL.md",
-      "sha256": "d1f24c51b7a342a8007bfe04a162d766278b9e3b1872f4256289b9068837f681",
-      "size": 15587
-    },
-    {
       "url": "https://raw.githubusercontent.com/anthropics/cwc-workshops/main/research-desk/README.md",
       "status": "success",
       "path": "github/cwc-workshops/research-desk/README.md",
@@ -35797,13 +34551,6 @@
       "size": 12170
     },
     {
-      "url": "https://raw.githubusercontent.com/anthropics/cwc-workshops/main/rightmodel/.claude/skills/eval-audit-and-sweep/references/tau2-bench.md",
-      "status": "success",
-      "path": "github/cwc-workshops/rightmodel/.claude/skills/eval-audit-and-sweep/references/tau2-bench.md",
-      "sha256": "24cf13d4109ed09c63cce947b97969b92da218dbf4587f86571f37f95bdcbf59",
-      "size": 7604
-    },
-    {
       "url": "https://raw.githubusercontent.com/anthropics/cwc-workshops/main/rightmodel/README.md",
       "status": "success",
       "path": "github/cwc-workshops/rightmodel/README.md",
@@ -35839,13 +34586,6 @@
       "size": 9310
     },
     {
-      "url": "https://raw.githubusercontent.com/anthropics/cwc-workshops/main/ship-your-first-managed-agent/memory-seed/incidents/2026-02-11-INC-2101-cart-n-plus-one.md",
-      "status": "success",
-      "path": "github/cwc-workshops/ship-your-first-managed-agent/memory-seed/incidents/2026-02-11-INC-2101-cart-n-plus-one.md",
-      "sha256": "14890d03f8ff0353d2df2e799fa73feaf8f33e5a56d70761a46bba90fdadac3d",
-      "size": 536
-    },
-    {
       "url": "https://raw.githubusercontent.com/anthropics/cwc-workshops/main/ship-your-first-managed-agent/memory-seed/incidents/2026-03-03-INC-2190-inventory-cold-cache.md",
       "status": "success",
       "path": "github/cwc-workshops/ship-your-first-managed-agent/memory-seed/incidents/2026-03-03-INC-2190-inventory-cold-cache.md",
@@ -35872,13 +34612,6 @@
       "path": "github/cwc-workshops/ship-your-first-managed-agent/memory-seed/service-map.md",
       "sha256": "60b5e924dc8fe6bea492748f6ae34014baa3d1aa7f5d6bd7a485bd24f635f453",
       "size": 604
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/cwc-workshops/main/ship-your-first-managed-agent/prompts/commander.md",
-      "status": "success",
-      "path": "github/cwc-workshops/ship-your-first-managed-agent/prompts/commander.md",
-      "sha256": "a318113d32399f53e8087b0f5dd92e6726361ea9cd998d463cae4c1ee88fb3db",
-      "size": 1258
     },
     {
       "url": "https://raw.githubusercontent.com/anthropics/cwc-workshops/main/ship-your-first-managed-agent/prompts/investigator.md",
@@ -35958,13 +34691,6 @@
       "size": 24771
     },
     {
-      "url": "https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/main/README.md",
-      "status": "success",
-      "path": "github/anthropic-sdk-python/README.md",
-      "sha256": "6b57bef6befc8084b24bbd553a882224cf9b8aeabff380cccf7f40bc96403a45",
-      "size": 1333
-    },
-    {
       "url": "https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/main/REVIEW.md",
       "status": "success",
       "path": "github/anthropic-sdk-python/REVIEW.md",
@@ -35977,13 +34703,6 @@
       "path": "github/anthropic-sdk-python/SECURITY.md",
       "sha256": "5b056a989d494d12a93ebf10f07b046e3a5d9ec31c1c21f79d41822896042400",
       "size": 773
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/main/api.md",
-      "status": "success",
-      "path": "github/anthropic-sdk-python/api.md",
-      "sha256": "431ef2adb2ad797b223fe15b571b64e333b34479b704cf33ac0f3c9937dcfd06",
-      "size": 296899
     },
     {
       "url": "https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/main/browser-toolset.md",
@@ -36007,13 +34726,6 @@
       "size": 156
     },
     {
-      "url": "https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/main/helpers.md",
-      "status": "success",
-      "path": "github/anthropic-sdk-python/helpers.md",
-      "sha256": "5311ed7c8c81827a24e9790d2fac6a6b952dcc4ff603a3b0d31d0cc0d888200c",
-      "size": 18271
-    },
-    {
       "url": "https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/main/src/anthropic/_vendor/httpx_aiohttp/NOTICE.md",
       "status": "success",
       "path": "github/anthropic-sdk-python/src/anthropic/_vendor/httpx_aiohttp/NOTICE.md",
@@ -36026,20 +34738,6 @@
       "path": "github/anthropic-sdk-python/src/anthropic/lib/foundry.md",
       "sha256": "d24cbf8471d9c7a58667332055303917fad3bf2b69c5bf4bf803ca6ff1e1444f",
       "size": 2870
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/main/src/anthropic/lib/google_cloud/README.md",
-      "status": "success",
-      "path": "github/anthropic-sdk-python/src/anthropic/lib/google_cloud/README.md",
-      "sha256": "e769384c3a27845b114ce217f6aa7f6c8a65887ec335b115c7d58c3b2fa0606f",
-      "size": 5337
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/main/tools.md",
-      "status": "success",
-      "path": "github/anthropic-sdk-python/tools.md",
-      "sha256": "8d763b870d9ca85935752c871c88cdf6115ca8e997eb988b29dac676eb3d3033",
-      "size": 14340
     },
     {
       "url": "https://raw.githubusercontent.com/anthropics/anthropic-sdk-typescript/main/CHANGELOG.md",
@@ -36091,13 +34789,6 @@
       "size": 773
     },
     {
-      "url": "https://raw.githubusercontent.com/anthropics/anthropic-sdk-typescript/main/api.md",
-      "status": "success",
-      "path": "github/anthropic-sdk-typescript/api.md",
-      "sha256": "c30437656e0d7bd41f622718075ae1254e48429e78bbd67d9f25148c8ced54d8",
-      "size": 411593
-    },
-    {
       "url": "https://raw.githubusercontent.com/anthropics/anthropic-sdk-typescript/main/browser-toolset.md",
       "status": "success",
       "path": "github/anthropic-sdk-typescript/browser-toolset.md",
@@ -36145,13 +34836,6 @@
       "path": "github/anthropic-sdk-typescript/packages/aws-sdk/README.md",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "size": 0
-    },
-    {
-      "url": "https://raw.githubusercontent.com/anthropics/anthropic-sdk-typescript/main/packages/bedrock-sdk/CHANGELOG.md",
-      "status": "success",
-      "path": "github/anthropic-sdk-typescript/packages/bedrock-sdk/CHANGELOG.md",
-      "sha256": "e29a7240d20511bb3b4c4d994c8ae39be1be20a266e4b07b7ff89abb175ed214",
-      "size": 57552
     },
     {
       "url": "https://raw.githubusercontent.com/anthropics/anthropic-sdk-typescript/main/packages/bedrock-sdk/README.md",
@@ -36994,7 +35678,760 @@
       "size": 2862
     }
   ],
-  "failures": [],
+  "failures": [
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/.claude/commands/link-review.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/.claude/commands/link-review.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/.claude/commands/review-pr.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/.claude/commands/review-pr.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/CONTRIBUTING.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/CONTRIBUTING.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/capabilities/README.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/capabilities/README.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/capabilities/classification/README.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/capabilities/classification/README.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/capabilities/content_moderation/data/product_listings/policies.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/capabilities/content_moderation/data/product_listings/policies.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/capabilities/content_moderation/data/ugc/policies.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/capabilities/content_moderation/data/ugc/policies.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/capabilities/content_moderation/guide.ipynb",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/capabilities/content_moderation/guide.ipynb'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/capabilities/knowledge_graph/README.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/capabilities/knowledge_graph/README.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/capabilities/knowledge_graph/guide.ipynb",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/capabilities/knowledge_graph/guide.ipynb'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/capabilities/summarization/evaluation/README.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/capabilities/summarization/evaluation/README.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/capabilities/text_to_sql/evaluation/README.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/capabilities/text_to_sql/evaluation/README.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/claude_agent_sdk/04_migrating_from_openai_agents_sdk.ipynb",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/claude_agent_sdk/04_migrating_from_openai_agents_sdk.ipynb'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/claude_agent_sdk/observability_agent/architecture_diagram.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/claude_agent_sdk/observability_agent/architecture_diagram.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/cost_optimization/cost_optimization.ipynb",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/cost_optimization/cost_optimization.ipynb'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/extended_thinking/extended_thinking_with_tool_use.ipynb",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/extended_thinking/extended_thinking_with_tool_use.ipynb'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/latency_optimization/desk_agent/_gen/section9_desk_settlement.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/latency_optimization/desk_agent/_gen/section9_desk_settlement.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/latency_optimization/results/README.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/latency_optimization/results/README.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/managed_agents/data_analyst_agent.ipynb",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/managed_agents/data_analyst_agent.ipynb'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/managed_agents/example_data/pr_review/tinyshop/README.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/managed_agents/example_data/pr_review/tinyshop/README.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/managed_agents/mongodb_on_cma/README.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/managed_agents/mongodb_on_cma/README.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/managed_agents/self_hosted_sandboxes/README.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/managed_agents/self_hosted_sandboxes/README.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/misc/batch_processing.ipynb",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/misc/batch_processing.ipynb'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/misc/building_evals.ipynb",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/misc/building_evals.ipynb'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/misc/how_to_make_sql_queries.ipynb",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/misc/how_to_make_sql_queries.ipynb'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/misc/prompt_caching.ipynb",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/misc/prompt_caching.ipynb'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/misc/speculative_prompt_caching.ipynb",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/misc/speculative_prompt_caching.ipynb'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/misc/using_citations.ipynb",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/misc/using_citations.ipynb'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/multimodal/getting_started_with_vision.ipynb",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/multimodal/getting_started_with_vision.ipynb'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/patterns/agents/evaluator_optimizer.ipynb",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/patterns/agents/evaluator_optimizer.ipynb'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/patterns/agents/prompts/research_subagent.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/patterns/agents/prompts/research_subagent.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/skills/custom_skills/applying-brand-guidelines/REFERENCE.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/skills/custom_skills/applying-brand-guidelines/REFERENCE.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/third_party/Deepgram/README.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/third_party/Deepgram/README.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/third_party/Deepgram/prerecorded_audio.ipynb",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/third_party/Deepgram/prerecorded_audio.ipynb'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/third_party/LlamaIndex/Router_Query_Engine.ipynb",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/third_party/LlamaIndex/Router_Query_Engine.ipynb'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/tool_use/customer_service_agent.ipynb",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/tool_use/customer_service_agent.ipynb'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/tool_use/vision_with_tools.ipynb",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-cookbooks/main/tool_use/vision_with_tools.ipynb'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/csharp/claude-api/streaming.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/csharp/claude-api/streaming.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/csharp/claude-api/tool-use.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/csharp/claude-api/tool-use.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/go/claude-api/README.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/go/claude-api/README.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/go/claude-api/batches.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/go/claude-api/batches.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/go/claude-api/streaming.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/go/claude-api/streaming.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/java/claude-api/README.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/java/claude-api/README.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/php/claude-api/tool-use.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/php/claude-api/tool-use.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/ruby/claude-api/batches.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/ruby/claude-api/batches.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/ruby/claude-api/streaming.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/ruby/claude-api/streaming.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/admin-api.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/admin-api.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/async-tools.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/async-tools.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/evals/eval-audit.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/evals/eval-audit.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/managed-agents-async-tools.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/managed-agents-async-tools.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/managed-agents-quickstarts/deep-researcher.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/managed-agents-quickstarts/deep-researcher.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/managed-agents-quickstarts/support-agent.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/managed-agents-quickstarts/support-agent.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/managed-agents-quickstarts/support-to-eng-escalator.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/managed-agents-quickstarts/support-to-eng-escalator.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/preserved-thinking-migration/causes.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/shared/preserved-thinking-migration/causes.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/typescript/claude-api/tool-use.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/skills/main/skills/claude-api/typescript/claude-api/tool-use.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/internal-comms/examples/company-newsletter.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/skills/main/skills/internal-comms/examples/company-newsletter.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/mcp-builder/SKILL.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/skills/main/skills/mcp-builder/SKILL.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/SKILL.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/skills/main/skills/pptx/SKILL.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/theme-factory/themes/forest-canopy.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/skills/main/skills/theme-factory/themes/forest-canopy.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/theme-factory/themes/golden-hour.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/skills/main/skills/theme-factory/themes/golden-hour.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/skills/main/skills/xlsx/SKILL.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/skills/main/skills/xlsx/SKILL.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/.github/bump-tracking.json",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/.github/bump-tracking.json'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/external_plugins/context7/.claude-plugin/plugin.json",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/external_plugins/context7/.claude-plugin/plugin.json'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/external_plugins/telegram/.claude-plugin/plugin.json",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/external_plugins/telegram/.claude-plugin/plugin.json'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/external_plugins/telegram/README.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/external_plugins/telegram/README.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/champion-kit/skills/hackathon/SKILL.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/champion-kit/skills/hackathon/SKILL.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/claude-code-setup/skills/claude-automation-recommender/SKILL.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/claude-code-setup/skills/claude-automation-recommender/SKILL.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/claude-for-manufacturing/.claude-plugin/plugin.json",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/claude-for-manufacturing/.claude-plugin/plugin.json'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/claude-for-manufacturing/.mcp.json",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/claude-for-manufacturing/.mcp.json'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/claude-for-manufacturing/shared/command-center.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/claude-for-manufacturing/shared/command-center.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/claude-for-manufacturing/shared/contracts/pulse-day-record.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/claude-for-manufacturing/shared/contracts/pulse-day-record.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/claude-for-manufacturing/shared/contracts/quality-register-record.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/claude-for-manufacturing/shared/contracts/quality-register-record.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/claude-for-manufacturing/skills/daily-production-report/reference/floor-schematic.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/claude-for-manufacturing/skills/daily-production-report/reference/floor-"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/claude-for-manufacturing/skills/daily-production-report/reference/oee.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/claude-for-manufacturing/skills/daily-production-report/reference/oee.md"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/claude-for-manufacturing/skills/daily-production-report/reference/reschedule-scope.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/claude-for-manufacturing/skills/daily-production-report/reference/resche"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/claude-for-manufacturing/skills/design-space-explore/reference/parametric-check.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/claude-for-manufacturing/skills/design-space-explore/reference/parametri"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/claude-for-manufacturing/skills/morning-plant-pulse/reference/short-page.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/claude-for-manufacturing/skills/morning-plant-pulse/reference/short-page"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/claude-for-manufacturing/skills/ncr-writeup/reference/recurrence-and-escape.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/claude-for-manufacturing/skills/ncr-writeup/reference/recurrence-and-esc"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/claude-for-manufacturing/skills/onboarding/reference/config-profile.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/claude-for-manufacturing/skills/onboarding/reference/config-profile.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/claude-for-manufacturing/skills/onboarding/reference/erp-scope.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/claude-for-manufacturing/skills/onboarding/reference/erp-scope.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/claude-for-manufacturing/skills/rfq-to-quote/reference/design-step.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/claude-for-manufacturing/skills/rfq-to-quote/reference/design-step.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/claude-for-manufacturing/skills/trade-study-report/reference/sensitivity-analysis.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/claude-for-manufacturing/skills/trade-study-report/reference/sensitivity"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/claude-security/agents/claude-security.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/claude-security/agents/claude-security.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/claude-security/agents/scan-component-researcher.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/claude-security/agents/scan-component-researcher.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/claude-security/agents/scan-redactor.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/claude-security/agents/scan-redactor.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/claude-security/skills/claude-security/jobs/scan-changes.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/claude-security/skills/claude-security/jobs/scan-changes.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/claude-security/skills/claude-security/jobs/scan-codebase.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/claude-security/skills/claude-security/jobs/scan-codebase.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/claude-security/skills/claude-security/specs/patch-review-brief.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/claude-security/skills/claude-security/specs/patch-review-brief.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/claude-security/skills/claude-security/specs/patch-spec.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/claude-security/skills/claude-security/specs/patch-spec.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/code-modernization/.claude-plugin/plugin.json",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/code-modernization/.claude-plugin/plugin.json'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/code-modernization/agents/test-engineer.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/code-modernization/agents/test-engineer.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/code-modernization/commands/modernize-harden.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/code-modernization/commands/modernize-harden.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/example-plugin/.claude-plugin/plugin.json",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/example-plugin/.claude-plugin/plugin.json'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/kotlin-lsp/.claude-plugin/plugin.json",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/kotlin-lsp/.claude-plugin/plugin.json'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/learning-output-style/README.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/learning-output-style/README.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/math-olympiad/README.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/math-olympiad/README.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/math-olympiad/skills/math-olympiad/references/model_tier_defaults.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/math-olympiad/skills/math-olympiad/references/model_tier_defaults.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/math-proof/README.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/math-proof/README.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/math-proof/agents/math-proof-judge.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/math-proof/agents/math-proof-judge.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/math-proof/skills/solo/SKILL.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/math-proof/skills/solo/SKILL.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/mcp-server-dev/skills/build-mcp-server/references/resources-and-prompts.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/mcp-server-dev/skills/build-mcp-server/references/resources-and-prompts."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/mcp-tunnels/commands/create-docker-mcp-tunnel.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/mcp-tunnels/commands/create-docker-mcp-tunnel.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/playground/.claude-plugin/plugin.json",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/playground/.claude-plugin/plugin.json'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/plugin-dev/skills/command-development/references/advanced-workflows.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/plugin-dev/skills/command-development/references/advanced-workflows.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/plugin-dev/skills/plugin-settings/references/parsing-techniques.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/plugin-dev/skills/plugin-settings/references/parsing-techniques.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/pr-review-toolkit/agents/comment-analyzer.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/pr-review-toolkit/agents/comment-analyzer.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/pr-review-toolkit/commands/review-pr.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/pr-review-toolkit/commands/review-pr.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/pyright-lsp/.claude-plugin/plugin.json",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/pyright-lsp/.claude-plugin/plugin.json'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/ralph-loop/.claude-plugin/plugin.json",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/ralph-loop/.claude-plugin/plugin.json'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/session-report/skills/session-report/SKILL.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/session-report/skills/session-report/SKILL.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/skill-creator/skills/skill-creator/SKILL.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/skill-creator/skills/skill-creator/SKILL.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/courses/master/anthropic_api_fundamentals/02_messages_format.ipynb",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/courses/master/anthropic_api_fundamentals/02_messages_format.ipynb'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/courses/master/prompt_engineering_interactive_tutorial/AmazonBedrock/anthropic/01_Basic_Prompt_Structure.ipynb",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/courses/master/prompt_engineering_interactive_tutorial/AmazonBedrock/anthropic/01_Basic_Prompt_Structure.ipyn"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/courses/master/prompt_engineering_interactive_tutorial/AmazonBedrock/boto3/04_Separating_Data_and_Instructions.ipynb",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/courses/master/prompt_engineering_interactive_tutorial/AmazonBedrock/boto3/04_Separating_Data_and_Instruction"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/courses/master/prompt_engineering_interactive_tutorial/AmazonBedrock/boto3/06_Precognition_Thinking_Step_by_Step.ipynb",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/courses/master/prompt_engineering_interactive_tutorial/AmazonBedrock/boto3/06_Precognition_Thinking_Step_by_S"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/courses/master/prompt_engineering_interactive_tutorial/AmazonBedrock/boto3/10_4_Appendix_Search_and_Retrieval.ipynb",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/courses/master/prompt_engineering_interactive_tutorial/AmazonBedrock/boto3/10_4_Appendix_Search_and_Retrieval"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/courses/master/prompt_engineering_interactive_tutorial/Anthropic 1P/07_Using_Examples_Few-Shot_Prompting.ipynb",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/courses/master/prompt_engineering_interactive_tutorial/Anthropic%201P/07_Using_Examples_Few-Shot_Prompting.ip"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/courses/master/prompt_engineering_interactive_tutorial/Anthropic 1P/08_Avoiding_Hallucinations.ipynb",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/courses/master/prompt_engineering_interactive_tutorial/Anthropic%201P/08_Avoiding_Hallucinations.ipynb'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/courses/master/prompt_engineering_interactive_tutorial/Anthropic 1P/09_Complex_Prompts_from_Scratch.ipynb",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/courses/master/prompt_engineering_interactive_tutorial/Anthropic%201P/09_Complex_Prompts_from_Scratch.ipynb'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/courses/master/prompt_evaluations/01_intro_to_evals/01_intro_to_evals.ipynb",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/courses/master/prompt_evaluations/01_intro_to_evals/01_intro_to_evals.ipynb'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/courses/master/prompt_evaluations/05_prompt_foo_code_graded_animals/README.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/courses/master/prompt_evaluations/05_prompt_foo_code_graded_animals/README.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/courses/master/prompt_evaluations/05_prompt_foo_code_graded_animals/lesson.ipynb",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/courses/master/prompt_evaluations/05_prompt_foo_code_graded_animals/lesson.ipynb'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/courses/master/prompt_evaluations/08_prompt_foo_model_graded/README.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/courses/master/prompt_evaluations/08_prompt_foo_model_graded/README.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/courses/master/prompt_evaluations/09_custom_model_graded_prompt_foo/lesson.ipynb",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/courses/master/prompt_evaluations/09_custom_model_graded_prompt_foo/lesson.ipynb'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/courses/master/real_world_prompting/03_prompt_engineering.ipynb",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/courses/master/real_world_prompting/03_prompt_engineering.ipynb'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/courses/master/real_world_prompting/README.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/courses/master/real_world_prompting/README.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/courses/master/tool_use/06_chatbot_with_multiple_tools.ipynb",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/courses/master/tool_use/06_chatbot_with_multiple_tools.ipynb'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/courses/master/tool_use/README.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/courses/master/tool_use/README.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/.github/pull_request_template.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/.github/pull_request_template.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/agents/README.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/agents/README.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/autonomous-coding/prompts/coding_prompt.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/autonomous-coding/prompts/coding_prompt.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/browser-use-demo/CHANGELOG.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/browser-use-demo/CHANGELOG.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/computer-use-best-practices/README.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/computer-use-best-practices/README.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/computer-use-demo/.claude/skills/verify/SKILL.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/computer-use-demo/.claude/skills/verify/SKILL.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/computer-use-demo/CONTRIBUTING.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/computer-use-demo/CONTRIBUTING.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/computer-use-demo/README.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/computer-use-demo/README.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/customer-support-agent/README.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/customer-support-agent/README.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/financial-data-analyst/README.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/financial-data-analyst/README.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/managed-agents/assistant-ui/CLAUDE.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/managed-agents/assistant-ui/CLAUDE.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/managed-agents/assistant-ui/README.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/managed-agents/assistant-ui/README.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/managed-agents/assistant-ui/agents/spreadsheet-analyst.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/managed-agents/assistant-ui/agents/spreadsheet-analyst.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/managed-agents/chat-sdk/CLAUDE.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/managed-agents/chat-sdk/CLAUDE.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/managed-agents/chat-sdk/skill.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/managed-agents/chat-sdk/skill.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/managed-agents/copilot-kit-ag-ui/README.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/managed-agents/copilot-kit-ag-ui/README.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/managed-agents/daily-brief/preferences.example.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/managed-agents/daily-brief/preferences.example.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/managed-agents/knowledge-wiki/README.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/managed-agents/knowledge-wiki/README.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/managed-agents/knowledge-wiki/skill.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/managed-agents/knowledge-wiki/skill.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/managed-agents/linear/CLAUDE.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/managed-agents/linear/CLAUDE.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/managed-agents/linear/agents/linear-assistant.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/managed-agents/linear/agents/linear-assistant.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/managed-agents/roadtrip-planner/skill.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/managed-agents/roadtrip-planner/skill.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/managed-agents/self-hosted-sandboxes/docker-memory/README.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/managed-agents/self-hosted-sandboxes/docker-memory/README.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/managed-agents/self-hosted-sandboxes/openshell-policy/README.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/managed-agents/self-hosted-sandboxes/openshell-policy/README.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/managed-agents/self-hosted-sandboxes/openshell-policy/agents/hello.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/managed-agents/self-hosted-sandboxes/openshell-policy/agents/hello.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/managed-agents/self-hosted-sandboxes/openshell-policy/sandbox/openshell-skills/policy_advisor.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/managed-agents/self-hosted-sandboxes/openshell-policy/sandbox/openshell-skills/policy"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/managed-agents/self-hosted-sandboxes/openshell/agents/openshell-demo.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/managed-agents/self-hosted-sandboxes/openshell/agents/openshell-demo.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/managed-agents/self-hosted-sandboxes/openshell/setup-skill.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/managed-agents/self-hosted-sandboxes/openshell/setup-skill.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/managed-agents/self-hosted-sandboxes/vercel/README.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/managed-agents/self-hosted-sandboxes/vercel/README.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/managed-agents/self-hosted-sandboxes/webhook-demo/agents/webhook-demo.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/managed-agents/self-hosted-sandboxes/webhook-demo/agents/webhook-demo.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/managed-agents/sentry-autofix/CLAUDE.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/managed-agents/sentry-autofix/CLAUDE.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/managed-agents/sentry/CLAUDE.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/managed-agents/sentry/CLAUDE.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/managed-agents/slack/CLAUDE.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/managed-agents/slack/CLAUDE.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/managed-agents/slack/README.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/managed-agents/slack/README.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/pr-review-crew/prompts/one_session.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/pr-review-crew/prompts/one_session.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/pr-review-crew/prompts/plain_session.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/pr-review-crew/prompts/plain_session.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/pr-review-crew/prompts/review.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/pr-review-crew/prompts/review.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/pr-review-crew/tinyshop/RULES.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-quickstarts/main/pr-review-crew/tinyshop/RULES.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-code-action/main/.claude/agents/code-quality-reviewer.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-code-action/main/.claude/agents/code-quality-reviewer.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-code-action/main/.claude/agents/performance-reviewer.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-code-action/main/.claude/agents/performance-reviewer.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-code-action/main/.claude/commands/commit-and-pr.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-code-action/main/.claude/commands/commit-and-pr.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-code-action/main/CODE_OF_CONDUCT.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-code-action/main/CODE_OF_CONDUCT.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-code-action/main/ROADMAP.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-code-action/main/ROADMAP.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-code-action/main/agent-approval-check/README.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-code-action/main/agent-approval-check/README.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-code-action/main/base-action/CLAUDE.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-code-action/main/base-action/CLAUDE.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-code-action/main/base-action/CODE_OF_CONDUCT.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-code-action/main/base-action/CODE_OF_CONDUCT.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/claude-code-action/main/docs/cloud-providers.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/claude-code-action/main/docs/cloud-providers.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/cwc-workshops/main/README.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/cwc-workshops/main/README.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/cwc-workshops/main/agent-battle/.claude/commands/cwc-setup.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/cwc-workshops/main/agent-battle/.claude/commands/cwc-setup.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/cwc-workshops/main/research-desk/.claude/skills/workshop/SKILL.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/cwc-workshops/main/research-desk/.claude/skills/workshop/SKILL.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/cwc-workshops/main/rightmodel/.claude/skills/eval-audit-and-sweep/references/tau2-bench.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/cwc-workshops/main/rightmodel/.claude/skills/eval-audit-and-sweep/references/tau2-bench.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/cwc-workshops/main/ship-your-first-managed-agent/memory-seed/incidents/2026-02-11-INC-2101-cart-n-plus-one.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/cwc-workshops/main/ship-your-first-managed-agent/memory-seed/incidents/2026-02-11-INC-2101-cart-n-plus-one.md"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/cwc-workshops/main/ship-your-first-managed-agent/prompts/commander.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/cwc-workshops/main/ship-your-first-managed-agent/prompts/commander.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/main/README.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/main/README.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/main/api.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/main/api.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/main/helpers.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/main/helpers.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/main/src/anthropic/lib/google_cloud/README.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/main/src/anthropic/lib/google_cloud/README.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/main/tools.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/main/tools.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/anthropic-sdk-typescript/main/api.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/anthropic-sdk-typescript/main/api.md'"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/anthropic-sdk-typescript/main/packages/bedrock-sdk/CHANGELOG.md",
+      "error": "503, message='Backend.max_conn reached', url='https://raw.githubusercontent.com/anthropics/anthropic-sdk-typescript/main/packages/bedrock-sdk/CHANGELOG.md'"
+    }
+  ],
   "dead": [
     {
       "url": "https://platform.claude.com/docs/en/manage-claude/oauth-apps/sign-in-with-claude-button",
@@ -38531,10 +37968,10 @@
   ],
   "summary": {
     "total": 5667,
-    "downloaded": 5284,
+    "downloaded": 5096,
     "skipped": 0,
-    "failed": 0,
+    "failed": 188,
     "dead": 383,
-    "success_rate": 100.0
+    "success_rate": 96.4
   }
 }
