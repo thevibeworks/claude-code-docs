@@ -108,6 +108,7 @@ agent:
 | [`autoModeClassifierModel`](#automodeclassifiermodel) | Auto mode classifier model | Capabilities | Admin Console |
 | [`autoModeRules`](#automoderules) | Auto mode rules | Capabilities | Admin Console |
 | [`disableBypassPermissionsMode`](#disablebypasspermissionsmode) | Disable bypass permissions mode | Capabilities | Admin Console |
+| [`skipApprovalsEnabled`](#skipapprovalsenabled) | Allow “Skip all approvals” mode | Capabilities | Admin Console |
 | [`disableBundledSkills`](#disablebundledskills) | Disable bundled skills and workflows | Capabilities | Admin Console |
 | [`skillCreationEnabled`](#skillcreationenabled) | Allow user-created skills | Capabilities | Admin Console |
 | [`skillScanningEnabled`](#skillscanningenabled) | Scan user-created skills | Capabilities | Admin Console |
@@ -145,6 +146,8 @@ agent:
 | [`liveArtifactsEnabled`](#liveartifactsenabled) | Allow Live Artifacts | Capabilities | Admin Console |
 | [`artifactsClaudeEnabled`](#artifactsclaudeenabled) | Allow Claude in artifacts | Capabilities | Admin Console |
 | [`artifactsConnectorsEnabled`](#artifactsconnectorsenabled) | Allow artifact connectors | Capabilities | Admin Console |
+| [`artifactsDeviceAccessEnabled`](#artifactsdeviceaccessenabled) | Allow artifacts to use devices | Capabilities | Admin Console |
+| [`artifactsEmbeddedVideosEnabled`](#artifactsembeddedvideosenabled) | Allow embedded videos in artifacts | Capabilities | Admin Console |
 | [`managedMcpServers`](#managedmcpservers) | Managed MCP servers | Connectors | Admin Console |
 | [`mcpPersistentAlwaysAllowEnabled`](#mcppersistentalwaysallowenabled) | Allow persistent tool approvals | Connectors | Admin Console |
 | [`mcpWriteToolsAlwaysAllowEnabled`](#mcpwritetoolsalwaysallowenabled) | Allow persistent approvals for write tools | Connectors | Admin Console |
@@ -1843,7 +1846,7 @@ booleanSince 2.7032.0
 
 #### `allowedEgressHosts`
 
-string\[]Since 1.2581.0
+object\[]Since 1.2581.0
 
 Before Claude Desktop 19.28495.0, this key's name is `coworkEgressAllowedHosts`. Later versions read both names.
 
@@ -1853,13 +1856,41 @@ Before Claude Desktop 19.28495.0, this key's name is `coworkEgressAllowedHosts`.
 
 > [accordion] More detail
 >
-> Not covered: web search, model requests, MCP servers, and EDR sensors.
+> Not covered: web search, models, MCP servers, and EDR.
 >
-> * **Entries:** a hostname, a wildcard (`*.corp.com`, subdomains only) or `*` for all.
-> * **Ports:** all but `*` can end in `:port`. Only Code ignores it. Update all devices first: older versions then block every host in a task's shell.
-> * **Plugins:** command-line tools also reach hosts their plugin declares.
-> * **Built-in browser:** any list but `*`, even empty, limits Claude's browsing.
-> * **Code:** any list but `*` locks the sandbox on, for shell commands only, where it runs (see `allowedWorkspaceFolders`). So does an unset list, unless a local file is the only configuration and `blockReadsOutsideWorkingDirectories` is off. Claude Code managed settings usually win without `parentSettingsBehavior: merge`.
+> * **Entries:** a host, a wildcard (`*.corp.com`, subdomains only), `$packageManagers` or `*` for all.
+> * **Limited:** `{"host": "*", "tools": ["WebFetch"]}` opens public pages to web fetch. With no plain entry, the rest counts as unset, unless you add `none.invalid`. Older apps and terminal Claude Code read an empty list.
+> * **Built-in browser:** limited by any plain entry but `*`, or an empty list.
+> * **Charts:** can load from listed library sites.
+> * **Code:** any list but `*` locks the shell sandbox on. So does an unset one, unless a local file alone configures the app and `blockReadsOutsideWorkingDirectories` is off. Claude Code managed settings usually win without `parentSettingsBehavior: merge`.
+
+> [accordion] Child attributes (3)
+>
+> **host** `string` *required*
+>
+> Host, `*`, or `$packageManagers` for GitHub and common package sites such as npm and PyPI.
+>
+> > [accordion] More detail
+> >
+> > A host or a wildcard can end in `:port`, which Code ignores.
+> >
+> > `$packageManagers` includes `github.com`, so a command that can reach it can also send data there, with any account.
+>
+> **surfaces** `enum[]`
+>
+> Where it applies: `claude` or `code`, the two parts of the app. Left out, both.
+>
+> Any of: `claude`, `code`
+>
+> **tools** `enum[]`
+>
+> Set to `WebFetch` to open the host to web fetch alone. Left out, commands can reach it too.
+>
+> Any of: `WebFetch`
+>
+> > [accordion] More detail
+> >
+> > With `*`, web fetch in tasks and chats opens any public web page. It refuses private addresses, but behind a proxy, the proxy can decide. Claude asks before it opens a page that the user did not name, no search found, and no page of the same site linked to. In **Auto**, a safety check judges it, and in **Skip all approvals** nobody is asked. Pages of a host that another entry names open without a question. In Code, web fetch is not limited to this list.
 
 ***
 
@@ -2010,6 +2041,20 @@ booleanSince 1.46388.1
 
 ***
 
+#### `skipApprovalsEnabled`
+
+booleanSince 20.3155.0
+
+**Allow “Skip all approvals” mode.** Let Claude work in tasks without asking for approval. This can put organizational data at risk. Off by default.
+
+> [accordion] More detail
+>
+> In this mode, Claude uses tools, edits files, and fetches web pages in tasks without asking. Claude in Chrome still asks about websites, unless the user turns that off.
+>
+> Blocked tools stay blocked, and tools that you set to `ask` still ask. `disableBypassPermissionsMode`, or a ban on bypass mode in Claude Code's managed settings, turns this off. To end it in open tasks, write `false`. Code sessions do not use this key.
+
+***
+
 #### `disableBundledSkills`
 
 booleanSince 1.15962.0
@@ -2040,17 +2085,18 @@ booleanSince 3.1623.0
 
 > [accordion] More detail
 >
-> How well the scan catches unsafe skills depends on your model. A skill judged possibly unsafe becomes usable, with a caution. Scan tokens count toward the user's usage and token limit.
+> How well the scan catches unsafe skills depends on your model. A skill judged possibly unsafe becomes usable with a caution. Scan tokens count toward the user's usage and token limit.
 >
 > The app does not scan:
 >
 > * plugins
 > * skills saved before you turn this on
-> * skill files added or changed any other way, such as by a Code session
-> * skills a session loads from `.claude/skills` folders
-> * a skill's files named as PDFs or as some image, font, audio or video types, whatever they hold, and dependency lock files
+> * skill files changed any other way, such as by a Code session
+> * skills loaded from `.claude/skills` folders
+> * files named as PDFs, lock files, or some image, font, audio or video types, whatever they hold
+> * most programs and archives, and Office files, which bring a caution
 >
-> With `otlpEndpoint` set and `otlpDesktopLogLevel` not `off`, the app sends your OpenTelemetry collector one record for each finished scan, with no retry. It holds the skill's name, a scan id, the verdict and the model's short summary of why, which may quote the skill.
+> With `otlpEndpoint` set and `otlpDesktopLogLevel` not `off`, the app sends your collector one record for each finished scan. It holds the skill's name, a scan id, the verdict and the model's summary, which may quote the skill.
 
 ***
 
@@ -2418,7 +2464,7 @@ One of: `allow` (default), `block`
 >
 > An allowed egress hosts list other than `*` applies on top of either value: Claude cannot open sites outside it.
 >
-> Pages, even ones that a user opened, cannot load frames, scripts or images from other sites that the policy does not allow. Under `block`, or with an allowed egress hosts list, include the CDN and API hosts that your allowed sites depend on.
+> The policy limits what Claude opens, and the frames in a page, even in one that a user opened. A page can load images, styles and scripts from, and exchange data with, any site that neither `builtinBrowserBlockedDomains` nor such a list keeps out.
 
 ***
 
@@ -2432,12 +2478,12 @@ string\[]Since 2.2553.0
 
 > [accordion] More detail
 >
-> Entries use the same format as `allowedEgressHosts`, except:
+> Entries are as the plain ones of `allowedEgressHosts`, except:
 >
 > * `example.com` also covers `www.example.com`, but no other subdomain.
-> * `*` is ignored, and so is a wildcard on a public suffix, such as `*.co.uk`.
+> * `*`, `$packageManagers` and a wildcard on a public suffix, such as `*.co.uk`, are ignored.
 >
-> A site that `builtinBrowserBlockedDomains` or Anthropic's site safety list blocks stays blocked to Claude. Where the safety list only asks for confirmation, Claude works with a listed site without asking before each action.
+> A site that `builtinBrowserBlockedDomains` or Anthropic's site safety list blocks stays blocked to Claude. Where the safety list only asks for confirmation, Claude works with a listed site and does not ask each time.
 
 ***
 
@@ -2451,7 +2497,7 @@ string\[]Since 2.2553.0
 
 > [accordion] More detail
 >
-> Entries use the same format as `allowedEgressHosts`. `*` blocks every external site under the `allow` policy, and does nothing under `block`. `example.com` also covers `www.example.com`, but no other subdomain. An entry outside that format matches nothing.
+> Entries use the format of the plain ones in `allowedEgressHosts`, without `$packageManagers`. `*` blocks every external site under the `allow` policy, and does nothing under `block`. `example.com` also covers `www.example.com`, but no other subdomain.
 >
 > A blocked site is refused before the site safety check, so its address is never sent to Anthropic.
 
@@ -2606,7 +2652,7 @@ booleanSince 18.57950.0
 
 > [accordion] More detail
 >
-> Covers live artifacts made in chats and in tasks. While this is off, Claude cannot make or change one. Existing ones are not deleted, but they no longer open, so they cannot use connectors or ask Claude. `artifactsEnabled` does not govern live artifacts.
+> Covers live artifacts made in chats, in tasks, and in Code sessions. While this is off, Claude cannot make or change one. Existing ones are not deleted, but they no longer open, so they cannot use connectors or ask Claude. `artifactsEnabled` does not govern live artifacts.
 
 ***
 
@@ -2618,7 +2664,7 @@ booleanSince 19.9903.0
 
 > [accordion] More detail
 >
-> On a device, this covers every live artifact. To stop live artifacts altogether, use `liveArtifactsEnabled`.
+> On a device, this covers every live artifact, and every other artifact whose page asks Claude itself. To stop live artifacts altogether, use `liveArtifactsEnabled`.
 
 ***
 
@@ -2631,6 +2677,34 @@ booleanSince 19.9903.0
 > [accordion] More detail
 >
 > On a device, this covers every live artifact. To stop live artifacts altogether, use `liveArtifactsEnabled`.
+
+***
+
+#### `artifactsDeviceAccessEnabled`
+
+booleanSince 20.3155.0
+
+**Allow artifacts to use devices.** Let artifacts ask each person for camera, microphone, or motion access.
+
+> [accordion] More detail
+>
+> An artifact can save what it captures, or send it to Claude or to other people who have it open. Motion works in a browser only. On a device, this covers live artifacts, which can use the camera and microphone.
+
+***
+
+#### `artifactsEmbeddedVideosEnabled`
+
+booleanSince 20.3155.0
+
+**Allow embedded videos in artifacts.** Let artifacts play videos from YouTube, Vimeo, Loom, and Google Drive.
+
+> [accordion] More detail
+>
+> On unless set to `false` (in Claude for Government, off unless `true`). Each player loads straight from its site. When off, a slide links to the video instead.
+>
+> Where Claude runs on people’s computers, `disableNonessentialServices` turns videos off too, and an organization under HIPAA gets none.
+>
+> In a firewall, allow `www.youtube-nocookie.com`, `player.vimeo.com`, `www.loom.com`, and `drive.google.com`, and the hosts that serve their videos.
 
 ***
 
@@ -3308,9 +3382,9 @@ booleanDefault: trueSince 1.24012.9
 
 > [accordion] More detail
 >
-> When off, saved approvals in the Claude tab stop applying. Scheduled tasks stop offering and reusing them, unless `mcpScheduledTaskApprovalLifetimeDays` is 1 or more. Live artifacts ask at each call, unless you provide the server and `allow` the tool. In the built-in browser, Claude asks again to read or act on a saved private-network site, but opens it unasked.
+> When off, saved approvals in the Claude tab stop applying, and read-only tools of known connectors ask. Scheduled tasks reuse none, unless `mcpScheduledTaskApprovalLifetimeDays` is 1 or more. Live artifacts ask at each call, unless you provide the server and `allow` the tool. In the built-in browser, Claude opens a saved private-network site unasked, but asks to read or act there.
 >
-> In Code, allow rules in user or project Claude Code settings still apply. So do hooks there or in plugins.
+> In Code, hooks and user or project allow rules still apply.
 
 ***
 
@@ -3350,7 +3424,7 @@ booleanSince 19.28495.0
 
 > [accordion] More detail
 >
-> This covers the `http` entries of `managedMcpServers`. Files go only to the server's host, or to one that `allowedEgressHosts` names with no wildcard. Recent versions ask before they send the first file to each server. Then the tool's policy and the permission mode decide. Risk: The server can keep the files.
+> This covers the `http` entries of `managedMcpServers`. Files go only to the server's host, or to one that `allowedEgressHosts` names with no wildcard. Recent versions ask before the first file to each server. Then the tool's policy and the permission mode decide. Local Code sessions ask about each file from outside their folders, except in Bypass permissions. `blockReadsOutsideWorkingDirectories` blocks those. Risk: The server can keep the files.
 
 ***
 
@@ -3434,14 +3508,14 @@ object\[]Since 2.16120.0
 
 integerRange: 60–3,600Since 1.37937.0
 
-**MCP tool call timeout.** Per-call timeout for MCP tool calls, in seconds. Unset: 180 in the Claude tab, 3600 for servers that exchange files.
+**MCP tool call timeout.** Per-call timeout for MCP tool calls, in seconds. Unset: 180 in the Claude tab.
 
 > [accordion] More detail
 >
-> * **Unset:** the Claude tab uses 180 seconds, or an hour for servers that exchange files. The app sets no timeout in Code. Claude's calls to user-added local servers also end after 30 minutes without progress.
-> * **Set:** the value applies in Code too.
+> * **Unset:** the Claude tab uses 180 seconds, and the app sets none in Code. For servers that exchange files, approvals and transfers do not count, and a call can take up to an hour. Calls to user-added local servers also end after 30 minutes without progress.
+> * **Set:** applies in Code too.
 > * **One server:** `toolTimeoutSec` on its `managedMcpServers` entry replaces this value.
-> * **Shell tool in the Claude tab:** a command can run for up to 600 seconds, or this value if lower.
+> * **Shell tool in the Claude tab:** up to 600 seconds, or this value if lower.
 
 ***
 
@@ -3601,12 +3675,12 @@ booleanDefault: falseSince 1.2581.0
 >
 > With this on:
 >
-> * Artifacts still render locally.
+> * Artifacts still render locally, without online videos.
 > * Excel files in the Code tab preview only through Claude’s workspace (the local VM).
 > * Spellcheck underlines are off on Linux.
 > * The Code tab’s pull request bar stops updating or adding GitLab merge requests and Gerrit changes. GitHub pull requests still show. Claude Code may still check GitLab or Gerrit unless Block nonessential telemetry is on.
 >
-> Windows still downloads a dictionary for a language it cannot check natively. This key does not stop that download.
+> Windows still downloads a dictionary for a language it cannot check natively.
 
 ***
 
@@ -3748,7 +3822,9 @@ One of: `off`, `error` (default), `warn`, `info`, `debug`
 
 > [accordion] More detail
 >
-> Every level but `off` also sends one info record, `lam_vm_edr_extension_install_completed`, each time the workspace VM reports that an endpoint security (EDR) package installed. Filter on that name to leave it out of your collector.
+> Every level but `off` also sends `lam_vm_edr_extension_install_completed` each time the workspace VM reports that an endpoint security (EDR) package installed. It also lets users rate Claude's replies in the Claude tab. Each rating goes to your collector, as `custom3p_reply_rated`, and names the user as other events do. What the user typed is sent whatever `otlpContentCapture` says.
+>
+> Filter on a name to leave it out.
 
 ***
 
@@ -3765,12 +3841,14 @@ Any of: `userPrompts`, `assistantResponses`, `toolDetails`, `toolContent`, `rawA
 > * `userPrompts`: what users type, and Claude's responses
 > * `assistantResponses`: Claude's responses
 > * `toolDetails`: tool inputs, such as a web search query
-> * `toolContent`: tool outputs, such as fetched page text or command output
-> * `rawApiBodies`: model request and response bodies
+> * `toolContent`: tool outputs, such as page text
+> * `rawApiBodies`: request and response bodies
 >
 > To send prompts without responses, leave out `rawApiBodies`. Then set `OTEL_LOG_ASSISTANT_RESPONSES` to `0` in the `env` block of the highest-priority Claude Code managed settings, not a per-user Windows registry policy. Update all devices first: an older version still sends responses.
 >
-> Without `parentSettingsBehavior` set to `"merge"` in [those settings](https://claude.com/docs/third-party/claude-desktop/code.md#interaction-with-claude-code%E2%80%99s-own-managed-settings), Claude Code can drop the restrictions that Claude Desktop passes to it.
+> Without `parentSettingsBehavior` set to `"merge"` in [those settings](https://claude.com/docs/third-party/claude-desktop/code.md#interaction-with-claude-code%E2%80%99s-own-managed-settings), Claude Code can drop Claude Desktop's restrictions.
+>
+> What users type in a rating is always sent.
 
 ***
 
@@ -4158,7 +4236,7 @@ stringSince 1.24012.0
 
 stringSince 5.11492.0
 
-**Deployment logo.** A logo at the app’s bottom left, in place of the user’s initials, and in announcements. Paste a PNG as a base64 data: URI. Unset: no logo.
+**Deployment logo.** A logo at the app’s bottom left, in place of the user’s initials, and in announcements. In Setup, choose an image. Unset: no logo.
 
 [Admin Console](#the-works-with-column): Not available.
 
@@ -4346,15 +4424,28 @@ object\[]Since 1.17377.1
 >
 > Whether users install plugins themselves or get them automatically.
 >
-> One of: `available`, `auto_install`, `required`
+> One of: `available`, `auto_install`, `required`, `by_plugin`
 >
 > > [accordion] More detail
 > >
-> > * `available` (default): users add plugins in Claude Desktop.
-> > * `auto_install`: installs the marketplace’s plugins, also later ones. A plugin that a user removes stays removed.
-> > * `required`: reinstalls at every sync, so a plugin cannot stay removed.
+> > * `available` (default): users add plugins.
+> > * `auto_install`: installs the plugins, also later ones. One that a user removes stays removed.
+> > * `required`: reinstalls at every sync.
+> > * `by_plugin`: `plugins` sets each plugin.
 > >
-> > On a public host, both need a pin: a full commit SHA in `ref`, or `manifestSha256` for `url`. Private repositories with a credential need none, nor do four that Anthropic curates, with no `ref`.
+> > On a public host, `auto_install` and `required` need a pin: a full commit SHA in `ref`, or `manifestSha256` for `url`. Private repositories with a credential need none, nor do four that Anthropic curates, with no `ref`.
+>
+> **plugins** `object: name → value`
+>
+> Sets Installation for single plugins. Use \* as the name for all the others.
+>
+> > [accordion] More detail
+> >
+> > Works only with `installationPreference` at `by_plugin`. Otherwise the entry is dropped.
+> >
+> > Use the names in `marketplace.json`, capitals included. Values: `available`, `auto_install`, `required`, and `not_available`, which hides a plugin and stops it for users who have it. Plugins that no name or `*` covers are available, unless your own server marks them.
+> >
+> > Update all devices first: an older version adds no plugins and keeps those it has.
 >
 > **credentialHelper** `string`
 >
