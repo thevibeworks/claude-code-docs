@@ -1,7 +1,7 @@
 {
   "metadata": {
     "version": "2.0",
-    "fetch_date": "2026-12-27T20:28:56.233135Z",
+    "fetch_date": "2026-12-28T07:43:58.144229Z",
     "section": "all"
   },
   "items": [
@@ -9508,8 +9508,8 @@
       "url": "https://code.claude.com/docs/en/claude-directory",
       "status": "success",
       "path": "en/docs/claude-code/claude-directory.md",
-      "sha256": "1446ea1ec95ec9083535976e05a2f88aef18fd1c0b9e77374be59dced4b3e866",
-      "size": 47797
+      "sha256": "c845538d48f1260999d116a0dd950e99824fb8fdc4baf47be607c4f076320bfd",
+      "size": 47954
     },
     {
       "url": "https://code.claude.com/docs/en/context-window",
@@ -9536,8 +9536,8 @@
       "url": "https://code.claude.com/docs/en/sessions",
       "status": "success",
       "path": "en/docs/claude-code/sessions.md",
-      "sha256": "1ec35747015850f94a7361f2efb6bb5f5ce6a098359fe9e5b40c1dab5ad82181",
-      "size": 35459
+      "sha256": "461b7a855e8300f79c0b951d939d6e85f67a3e6f58b8b0cb0cec30a039eda537",
+      "size": 35502
     },
     {
       "url": "https://code.claude.com/docs/en/common-workflows",
@@ -9571,8 +9571,8 @@
       "url": "https://code.claude.com/docs/en/remote-control",
       "status": "success",
       "path": "en/docs/claude-code/remote-control.md",
-      "sha256": "94c130bf641aefdb86e8bbce341f754c5ceefb293a675406bd931678749ffc4e",
-      "size": 72160
+      "sha256": "165c9d1f012339ae029aa82bcb2d88b81aefea7c62911338ee2cd0e2f4e391e8",
+      "size": 72175
     },
     {
       "url": "https://code.claude.com/docs/en/claude-projects",
@@ -9949,8 +9949,8 @@
       "url": "https://code.claude.com/docs/en/sub-agents",
       "status": "success",
       "path": "en/docs/claude-code/sub-agents.md",
-      "sha256": "02a5dfd79e92ad89f6c24b9409ac5580075fe1861dcf4522565e7ee8419e03c5",
-      "size": 113899
+      "sha256": "1e8be2e212f2d347097eeceff6ead19dbca0e4b390939276a1bf35031bee3ad4",
+      "size": 113875
     },
     {
       "url": "https://code.claude.com/docs/en/agent-view",
@@ -9963,8 +9963,8 @@
       "url": "https://code.claude.com/docs/en/agent-teams",
       "status": "success",
       "path": "en/docs/claude-code/agent-teams.md",
-      "sha256": "caa0047d10a5a49611ed11df3842c863ec8fd6fe92fa17d2adb61f06d32d02e6",
-      "size": 45308
+      "sha256": "efc422b0055fb3b3353549f6da055ab956ecbcd52307faf17bc67065497627a4",
+      "size": 45353
     },
     {
       "url": "https://code.claude.com/docs/en/cross-session-messaging",
@@ -9998,8 +9998,8 @@
       "url": "https://code.claude.com/docs/en/mcp",
       "status": "success",
       "path": "en/docs/claude-code/mcp.md",
-      "sha256": "e869d13dce63974445ddff3eefee2d209be0fddb4ee67c5751669cd93d633af9",
-      "size": 196768
+      "sha256": "2f8d540f8a7874086495043dffa1c41f48f00a5565c92912fc9eb1d9c6b5878a",
+      "size": 196512
     },
     {
       "url": "https://code.claude.com/docs/en/skills",
@@ -10068,8 +10068,8 @@
       "url": "https://code.claude.com/docs/en/troubleshoot-install",
       "status": "success",
       "path": "en/docs/claude-code/troubleshoot-install.md",
-      "sha256": "4d5eab70637d7cf7a58815c4ef0ef812d4b7399909b6b405f1346b1da84fee0f",
-      "size": 85394
+      "sha256": "10f6c91ab1014f8607393a121d0ed8d229e96e706f0c102549eabd08aa03d7a8",
+      "size": 85402
     },
     {
       "url": "https://code.claude.com/docs/en/troubleshooting",
@@ -10124,8 +10124,8 @@
       "url": "https://code.claude.com/docs/en/plugins/security",
       "status": "success",
       "path": "en/docs/claude-code/plugins/security.md",
-      "sha256": "44d5dacbd0944b49136c0924524c5c6836ce82617871fff037c1bb52e0699bc7",
-      "size": 16028
+      "sha256": "0d40045d2a580e0b6e76c9cbaba07190342b225a01f56a4e6f4553460a4cabc1",
+      "size": 16241
     },
     {
       "url": "https://code.claude.com/docs/en/plugins/create",
@@ -10306,8 +10306,8 @@
       "url": "https://code.claude.com/docs/en/plugins/cli-reference",
       "status": "success",
       "path": "en/docs/claude-code/plugins/cli-reference.md",
-      "sha256": "142eafaff8514a39c938f81b214092c089cf3a034626287ea3f5a12fccca7d5e",
-      "size": 74548
+      "sha256": "13aa89c9a42a24bce709accbc0b588ba98a984612a3c914992336b175783d100",
+      "size": 74711
     },
     {
       "url": "https://code.claude.com/docs/en/admin-setup",
@@ -10761,8 +10761,8 @@
       "url": "https://code.claude.com/docs/en/fast-mode",
       "status": "success",
       "path": "en/docs/claude-code/fast-mode.md",
-      "sha256": "81c8d3e694142b4663c21b05e6aefc2060551b10c2cdaf5a7bf992e0e4430cd9",
-      "size": 26456
+      "sha256": "32c09825ac2d3acfdcd85a3e5095a05e21cd56ff4750308b85550d0072695798",
+      "size": 27037
     },
     {
       "url": "https://code.claude.com/docs/en/advisor",
@@ -10831,15 +10831,15 @@
       "url": "https://code.claude.com/docs/en/cli-reference",
       "status": "success",
       "path": "en/docs/claude-code/cli-reference.md",
-      "sha256": "1cd8995f16ff952780c47050d20a242683023ea50a1714f8a871d2901f31ab16",
-      "size": 54778
+      "sha256": "5c5f43c1d50d08eef4ee6cda3f4e3a5979ab95124d9834aed375257033b7af6e",
+      "size": 53361
     },
     {
       "url": "https://code.claude.com/docs/en/commands",
       "status": "success",
       "path": "en/docs/claude-code/commands.md",
-      "sha256": "6faede42dba22ea15e92641195f193e04591bbea08931893f86dc9afe5f7dfd6",
-      "size": 61876
+      "sha256": "f4678db273bc94fcd34b3c1f172f1d1c21f96dc712483891141784f8fe8305d6",
+      "size": 61527
     },
     {
       "url": "https://code.claude.com/docs/en/env-vars",
@@ -10859,15 +10859,15 @@
       "url": "https://code.claude.com/docs/en/interactive-mode",
       "status": "success",
       "path": "en/docs/claude-code/interactive-mode.md",
-      "sha256": "0c41097cc1b52bc911b0a4cee8b764276c72b6675966a36a157cffaea8e6803f",
-      "size": 79099
+      "sha256": "e8d0aa3a0bd562ac53331d85eebf61674fdd0f9c74b0c3d89fde4447a44e1c89",
+      "size": 79092
     },
     {
       "url": "https://code.claude.com/docs/en/checkpointing",
       "status": "success",
       "path": "en/docs/claude-code/checkpointing.md",
-      "sha256": "cb304f522cce1402a2c49e15e803095d01db0d93c98fda17d1a716ffc1b2ec97",
-      "size": 10453
+      "sha256": "b5ec84262cf60bbb8682eaec4794e3a04dc61a1e2808a722225d471cc03f8353",
+      "size": 11383
     },
     {
       "url": "https://code.claude.com/docs/en/hooks",
@@ -10950,8 +10950,8 @@
       "url": "https://code.claude.com/docs/en/agent-sdk/sessions",
       "status": "success",
       "path": "en/docs/claude-code/agent-sdk/sessions.md",
-      "sha256": "22b6f7de4f6d67d04006248e16f9a5fd7f9e1ba83a40c36d0c2b3222fd799a4a",
-      "size": 23183
+      "sha256": "94417a486e05dc6a6ed8cd7d252fc6eec857db98e09e961bdcfeecfdb998345f",
+      "size": 23036
     },
     {
       "url": "https://code.claude.com/docs/en/agent-sdk/session-storage",
@@ -11097,8 +11097,8 @@
       "url": "https://code.claude.com/docs/en/agent-sdk/typescript",
       "status": "success",
       "path": "en/docs/claude-code/agent-sdk/typescript.md",
-      "sha256": "0a2488c274a7c7950602fa9c5ae8f6424e203572e99bae8c58e4805ab810ad05",
-      "size": 350225
+      "sha256": "3ff5b23b561ef4ff36f400bee8087eca3a20d13ea175e2a278dbed03b43ba676",
+      "size": 350431
     },
     {
       "url": "https://code.claude.com/docs/en/agent-sdk/typescript-v2-preview",
@@ -11839,8 +11839,8 @@
       "url": "https://modelcontextprotocol.io/docs/2026-07-28/develop/build-client",
       "status": "success",
       "path": "mcp/docs/2026-07-28/develop/build-client.md",
-      "sha256": "595625d1ee7f9700e71363048c6c35de2a2223375732dd5e577efa3e024b5341",
-      "size": 111194
+      "sha256": "f1113e89b5c89ba6a7577960ec47dffe1ad5fb828c8e95daa7e1ab20f56d573d",
+      "size": 118474
     },
     {
       "url": "https://modelcontextprotocol.io/docs/2026-07-28/develop/build-server",
@@ -12007,8 +12007,8 @@
       "url": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/authorization",
       "status": "success",
       "path": "mcp/docs/2026-07-28/tutorials/security/authorization.md",
-      "sha256": "5fe085b7fe2a02c3af82247beb8abce3086ad3d4a70e2a5fbb1be4ee4b6fabe6",
-      "size": 49728
+      "sha256": "8a709a06f1b8e613fcda948dff47048b546efbf0a6e735e70d1fd9039ec0bf3b",
+      "size": 49760
     },
     {
       "url": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/local-server-security",
@@ -12028,8 +12028,8 @@
       "url": "https://modelcontextprotocol.io/docs/draft/develop/build-client",
       "status": "success",
       "path": "mcp/docs/draft/develop/build-client.md",
-      "sha256": "8db423109b41736be3af44ed42d702ebd15c3dd74fcb43e46d03514944072773",
-      "size": 111169
+      "sha256": "84054836c763461927a8cb0811b8cefb1bc95b7624d5c7b179b3b5b3e6091417",
+      "size": 118444
     },
     {
       "url": "https://modelcontextprotocol.io/docs/draft/develop/build-server",
@@ -12196,8 +12196,8 @@
       "url": "https://modelcontextprotocol.io/docs/draft/tutorials/security/authorization",
       "status": "success",
       "path": "mcp/docs/draft/tutorials/security/authorization.md",
-      "sha256": "aa5b5fafb6bb5efae41b69da10d5f04030df072a33f37dce6acde56394f90220",
-      "size": 49603
+      "sha256": "3ccfe5267c4e3d6a8fbb1d28ba390bf75955f5534df6d18ac3ddbd88bbb94ca6",
+      "size": 49635
     },
     {
       "url": "https://modelcontextprotocol.io/docs/draft/tutorials/security/local-server-security",
@@ -12259,8 +12259,8 @@
       "url": "https://modelcontextprotocol.io/extensions/client-matrix",
       "status": "success",
       "path": "mcp/extensions/client-matrix.md",
-      "sha256": "f7a1ea682c20421bcc94fcafeeab2c1c79fb19eb5412dd76682c5986f455a57b",
-      "size": 10875
+      "sha256": "7e5175c9b4dc73dcd24662617aa1f531ed5055f32e09385cff9276f4f585370b",
+      "size": 10932
     },
     {
       "url": "https://modelcontextprotocol.io/extensions/events/overview",
@@ -13274,8 +13274,8 @@
       "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/client-registration",
       "status": "success",
       "path": "mcp/specification/2026-07-28/basic/authorization/client-registration.md",
-      "sha256": "12f6d7e39d0c88e6ffa364914f84d4040dfbdbf8ab371462582f2653bc9926aa",
-      "size": 11271
+      "sha256": "c9f2cc9805e8c6806ae6e2cc27acb6d11b537e4089c904cc1431a2c9aa01b299",
+      "size": 11303
     },
     {
       "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization",
@@ -13365,15 +13365,15 @@
       "url": "https://modelcontextprotocol.io/specification/2026-07-28/changelog",
       "status": "success",
       "path": "mcp/specification/2026-07-28/changelog.md",
-      "sha256": "a41c59f828be9aab4540c36626a3e9d12b78e83e61c04ecc69a2da7735c876e9",
-      "size": 12929
+      "sha256": "18206ee5b150948b28f2e64223ace58e8c32f477b17264e33f581caa7a12d36d",
+      "size": 16207
     },
     {
       "url": "https://modelcontextprotocol.io/specification/2026-07-28/client/elicitation",
       "status": "success",
       "path": "mcp/specification/2026-07-28/client/elicitation.md",
-      "sha256": "402e080af229ed68d7e218770c0a9662c8246b3c81b6a9c4d36afa17baca45b8",
-      "size": 29467
+      "sha256": "8a024ed1f227552839b4e5a4057770bfb794aefc6efc91793128368aa424ed7e",
+      "size": 29507
     },
     {
       "url": "https://modelcontextprotocol.io/specification/2026-07-28/client/roots",
@@ -13393,8 +13393,8 @@
       "url": "https://modelcontextprotocol.io/specification/2026-07-28/deprecated",
       "status": "success",
       "path": "mcp/specification/2026-07-28/deprecated.md",
-      "sha256": "1e00f3f06f59a4d89bdf5ecd34ef26193dd21d97683fcf6074496b711a1d0d88",
-      "size": 4335
+      "sha256": "115170c5a1c06e0066e5949bd28044f71b3b2f7ed32fcf6ee49e3e07707254d4",
+      "size": 4372
     },
     {
       "url": "https://modelcontextprotocol.io/specification/2026-07-28",
@@ -13442,8 +13442,8 @@
       "url": "https://modelcontextprotocol.io/specification/2026-07-28/server/tools",
       "status": "success",
       "path": "mcp/specification/2026-07-28/server/tools.md",
-      "sha256": "a1a459e753bc50ad10742c5cccddddfc509ba86878f7a7fe2a5b8d8b85797af6",
-      "size": 25472
+      "sha256": "91353397efc94e7cad03f3381d2e2e4b0336d4f737775497749ced76840eec8d",
+      "size": 25819
     },
     {
       "url": "https://modelcontextprotocol.io/specification/2026-07-28/server/utilities/caching",
@@ -13491,8 +13491,8 @@
       "url": "https://modelcontextprotocol.io/specification/draft/basic/authorization/client-registration",
       "status": "success",
       "path": "mcp/specification/draft/basic/authorization/client-registration.md",
-      "sha256": "2fb415055c475a9a6b3486fc990ad49ec0a1c3e32de830a5e7abeb6729c6a0f0",
-      "size": 11250
+      "sha256": "4ba8d3038d71462a4249f43eab8fcff4080eea4ed0e0a8b78560e460d890c9f7",
+      "size": 11282
     },
     {
       "url": "https://modelcontextprotocol.io/specification/draft/basic/authorization",
@@ -13589,8 +13589,8 @@
       "url": "https://modelcontextprotocol.io/specification/draft/client/elicitation",
       "status": "success",
       "path": "mcp/specification/draft/client/elicitation.md",
-      "sha256": "74b5c9c84a2d8785953b4e2c1bdd82fcc7c6c62d2e004b2c53de6d76bb007641",
-      "size": 29407
+      "sha256": "4ed8f814e09147d85cbe924499f005536d4547c20615b7a36430a84ed7db7da8",
+      "size": 29447
     },
     {
       "url": "https://modelcontextprotocol.io/specification/draft/client/roots",
@@ -13610,8 +13610,8 @@
       "url": "https://modelcontextprotocol.io/specification/draft/deprecated",
       "status": "success",
       "path": "mcp/specification/draft/deprecated.md",
-      "sha256": "af14cb0bf6e5e1b286e9930fc3206ef23c1675f6a84f3155ebae6359589f7123",
-      "size": 4300
+      "sha256": "5961b8cc5232f7078fe3a23414d544fe916b65bd24b69d7f7260ba0d883df480",
+      "size": 4337
     },
     {
       "url": "https://modelcontextprotocol.io/specification/draft",
@@ -13659,8 +13659,8 @@
       "url": "https://modelcontextprotocol.io/specification/draft/server/tools",
       "status": "success",
       "path": "mcp/specification/draft/server/tools.md",
-      "sha256": "e00e79dde54fce5498fdfa17c75302116fc43a3920ebf398a615cc7a6e537a62",
-      "size": 25367
+      "sha256": "3ad928aa6211a875004215cf2ac0bc5c19dff5d0f7605bb73e706e2c6528a1ac",
+      "size": 25709
     },
     {
       "url": "https://modelcontextprotocol.io/specification/draft/server/utilities/caching",

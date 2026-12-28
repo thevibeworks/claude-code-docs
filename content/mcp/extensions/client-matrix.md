@@ -100,6 +100,7 @@ Platforms that manage or route connections between MCP clients and servers.
 | [Archestra.AI](https://www.archestra.ai/) | | | | | | |
 | [agentgateway](https://agentgateway.dev/) | | | | | | |
 | [ToolHive](https://github.com/stacklok/toolhive) | | | | | | |
+| [Kody](https://kody.codes) | | | | | | Poll, webhook |
 
 > [!NOTE]
 >
