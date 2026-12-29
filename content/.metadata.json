@@ -1,7 +1,7 @@
 {
   "metadata": {
     "version": "2.0",
-    "fetch_date": "2026-12-29T07:54:19.812766Z",
+    "fetch_date": "2026-12-29T18:26:33.359361Z",
     "section": "all"
   },
   "items": [
@@ -9697,8 +9697,8 @@
       "url": "https://code.claude.com/docs/en/desktop-ios-simulator",
       "status": "success",
       "path": "en/docs/claude-code/desktop-ios-simulator.md",
-      "sha256": "0bdcb1e6e9dcacd612d22667d80d519c6a38fba30d0e052506b555e490f77627",
-      "size": 26842
+      "sha256": "ff8b868b66ffe9946cab519c70b226fa3e3a6df7a09bf0dac756c1d357b44c86",
+      "size": 26641
     },
     {
       "url": "https://code.claude.com/docs/en/vs-code",
@@ -10362,8 +10362,8 @@
       "url": "https://code.claude.com/docs/en/sandbox-admin-config",
       "status": "success",
       "path": "en/docs/claude-code/sandbox-admin-config.md",
-      "sha256": "1b7bc98ea7da2c1a0347ac56efd9fd56e59aa471bf6b531f5f08ca6ee46b596a",
-      "size": 18172
+      "sha256": "8faa94ece801746f7f49a3e2cad540dad1b240b7434dfcfa71b13ac4c021c6fc",
+      "size": 18364
     },
     {
       "url": "https://code.claude.com/docs/en/third-party-integrations",
@@ -10572,8 +10572,8 @@
       "url": "https://code.claude.com/docs/en/settings-reference",
       "status": "success",
       "path": "en/docs/claude-code/settings-reference.md",
-      "sha256": "004163a3213075be9f8140c1526a6145fde6de78d563873ad78846dee8637cbf",
-      "size": 503435
+      "sha256": "dfa75c4ae85f5602f397cfabc2d9370905f453160bcbab7f41bcd814d204773a",
+      "size": 503448
     },
     {
       "url": "https://code.claude.com/docs/en/settings-example",
@@ -16629,6 +16629,13 @@
       "path": "support/19151300-get-started-with-claude-3d-builds.md",
       "sha256": "102de8e81f6e1ec05361c93c435af5d61cd55c82faa43c80d3ae7181dc4df933",
       "size": 6598
+    },
+    {
+      "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+      "status": "success",
+      "path": "support/19289096-removing-a-fraud-prevention-test-from-claude.md",
+      "sha256": "a46be2f235bd7661611cc68f26ed46994b3c5f4e8d7ba3277f54acd118bf6201",
+      "size": 6083
     },
     {
       "url": "https://claude.com/docs/build/overview",
@@ -38530,8 +38537,8 @@
     }
   ],
   "summary": {
-    "total": 5667,
-    "downloaded": 5284,
+    "total": 5668,
+    "downloaded": 5285,
     "skipped": 0,
     "failed": 0,
     "dead": 383,
