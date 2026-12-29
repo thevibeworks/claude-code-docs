@@ -14,6 +14,69 @@ agent:
 
 > Release notes for Claude Desktop
 
+**v20.10192.0**
+
+2026-12-29
+
+Bundled Claude Code version: 2.1.358.
+
+For administrators of SSH hosts: SSH helper version b1ed95ffed62b0c8bc4407649cafdd5df48a5df8. SSH host launcher contracts: 1 (sessions), 2 (plugin commands).
+
+**General**
+
+* Fixed unsent drafts and some settings being lost at every launch on some Windows PCs where Claude is installed on a second drive.
+* Fixed many commands failing in tasks when Claude's workspace ran out of memory.
+* Improved pasting from Word, Excel, PowerPoint, and web pages: symbols such as μ now stay right in many more cases. Some pastes can still change them, for example 25 μg into 25 mg, so check units and doses.
+* Fixed most cases in which editing or retrying a message in a task dropped another message that you had sent just before or after it.
+* Fixed most cases of messages that waited for Claude being lost when you archived a task on your computer and brought it back. They now show as "Failed to send", with Retry.
+* Improved Try again after an error or a crash in a task on your computer: Claude is now told not to repeat what it had already finished, such as a message that it had posted.
+* Fixed tasks on your computer losing a folder for good when its disk wasn't connected as Claude Desktop started. If a task has already lost one, add the folder again.
+* Fixed scheduled tasks losing a new time that you saved just as they ran, and instructions that Claude changed while you were editing only the name, time, or model.
+* Improved pages that crash in the built-in browser: more tabs now say so instead of staying white, and Reload then brings back what you had typed in many forms.
+* Improved commands that run out of time in a task: Claude now sees what they had printed until then.
+
+**Code**
+
+* Fixed the app sometimes closing on Windows when Claude stopped a shell command.
+* Fixed programs with a window that Claude had opened on Windows, such as Notepad with unsaved text, closing without asking when Windows restarts, shuts down, or signs out.
+* Fixed some forms being sent twice when Claude went on in the built-in browser while the next page was loading.
+* Fixed Claude not trying again by itself after a lost connection if you had sent a message while it was working.
+
+**3P**
+
+* Added `builtinBrowserSignInCodesEnabled`, off by default and not in the Enterprise Admin Console. If `true`, Claude can find a one-time sign-in code in connected apps, such as email, and offer it in the built-in browser. The user approves each one. The code stays in the chat and its logs.
+* Added `deniedModels`, which turns off single Claude models or a whole family, such as `opus`, in Claude Desktop, even if your model list has them. All others stay available. It doesn't cover the Microsoft 365 add-in or Claude Code in a terminal.
+* Added `incognitoChatsEnabled`, off by default. If `true`, users can start chats that stay out of their history, memory, search, and your telemetry. On the user's computer, Claude deletes them when it quits or, after a crash, when it next starts. Your model provider still gets what they send.
+* Added `locationMetadataEnabled`: if it's `false`, Claude isn't told a user's time zone. Otherwise, each user can turn this off in Settings > Privacy. In sessions on the user's computer, Claude can still read the computer's clock.
+* Added `rateChatsEnabled`: set it to `false` to remove the Good response and Bad response buttons under Claude's replies. Your telemetry collector still gets the app's other events.
+* Added `managedProjects`: ready-made projects with instructions for Claude. Each user gets a copy, and your later changes reach only the copies that users haven't changed.
+* Added Interactive content (`mcpAppWidgetsEnabled`), off by default. With it, Claude can answer with a chart, quiz, or other card, and with pictures if web search uses Brave (allow `imgs.search.brave.com`). OpenTelemetry leaves the cards out. Connectors' widgets show either way.
+* Added fast mode to the Code tab: faster output at the same model quality, for a higher price. To offer it, set `supportsFastMode` on models in `inferenceModels` for which your provider has it: on the Claude API, a gateway, or, for some models and regions, Vertex AI.
+* Added two ways to sign users in to remote `managedMcpServers` connectors without a Connect press: `oauth.autoConnect` by their Windows sign-in, and `oauth.enterpriseManaged` by your identity provider, such as Okta. If the entry lacks a setting that these need, the connector isn't loaded.
+* Added tasks, without a shell, where Claude Desktop was installed with the older Windows installer (.exe). New conversations there are now tasks, so `taskSessionRetentionDays` deletes them, not `chatSessionRetentionDays`.
+* Added live artifacts, web pages that Claude saves, to Code sessions on the user's computer, also where you turned tasks off. Claude can find, change, and make them there. To turn them off, set `liveArtifactsEnabled` to `false`.
+* Added auto-continue at your token limit: a Code session that the limit stopped goes on by itself when the limit resets, if that is within 24 hours. To keep this off unless a user turns it on, set `autoContinueAtUsageLimit` to `false` in Claude Code's managed settings.
+* Added an offer from Claude to turn steps that you often repeat into a skill, unless `skillCreationEnabled` is `false`. When Claude suggests a plugin, its reply now waits up to ten minutes for Add or Not now, and then can use the skills of a plugin that you add.
+* Changed "Trust bootstrap-delivered settings" in Setup to a menu: Not set, Trust, or Ask each user. If you want users to be asked, pick Ask each user and export the profile again.
+* Changed `allowedWorkspaceFolders` and `allowedPluginMcpServers` in Setup and the admin console: when you remove the last entry, the list now allows none. To allow all, pick Not set.
+* Changed Skip all approvals where the Enterprise Admin Console manages Claude Desktop: in tasks, it now also covers Claude in Chrome. Where `autoModeEnabled` is `true` and the model supports Auto mode, Claude no longer asks about most websites.
+* Changed the built-in browser in Code sessions on your computer: it now keeps you signed in to websites after you quit Claude, and shares those sign-ins with your tasks. To stop this, set Keep cookies to Until quit, still the default in HIPAA-ready organizations.
+* Changed "Always allow" in Code sessions over SSH: for tools of your `managedMcpServers`, it can now last for later sessions on that host. To prevent this, set `mcpPersistentAlwaysAllowEnabled` to `false`.
+* Changed web search results and sources to show each site's icon, which the app gets from Google by the site's main domain. `disableNonessentialServices` turns the icons off, along with connectors' widgets and other services.
+* Changed security scans (`skillScanningEnabled`) to cover plugins that people upload. Skills with compiled Python or Node libraries can now be saved, with a caution. Most Office files and databases no longer bring a caution.
+* Changed `Remove-ClaudeUserData.ps1`, the script for returned Windows devices: it now also deletes third-party data where an earlier .exe install was removed, and data that Claude Setup had put aside. Get the new script, and run it again on devices that had such an install.
+* Changed `mcpFileUploadsEnabled`: where it is `true`, Claude can now also attach files to Gmail messages and save files to Google Drive. It can save to OneDrive and SharePoint if you host the Microsoft 365 connector yourself.
+* Fixed tools that a plugin packs as an MCP bundle (`.mcpb` or `.dxt`) not reaching Claude. To keep them off, set `isLocalDevMcpEnabled` to `false`, which stops other local servers too. Where tasks run on the user's computer, `isDesktopExtensionEnabled` set to `false` (not just unset) is enough.
+* Fixed `otlpResourceAttributes` being ignored when one value was a number, `true`, or `false` without quotes. They count now, so check what yours hold. Also fixed an `otlpEndpoint` that ends in `/v1/logs` sending session telemetry to a wrong address.
+* Fixed artifacts that are still in use being deleted with the chat that made them when your chat retention period ends. They now stay until nobody has changed or opened them for that long.
+* Fixed messages that waited for Claude in a task being lost when a user reached your token limit. They now show as not sent, with Retry. Unsent messages in tasks now stay on the computer for up to 37 days, not 7, in some cases even after the task is deleted.
+* Fixed sign-ins to Claude and to connectors being refused on Linux when the system keyring is missing or locked. They last until you quit Claude.
+* Fixed your changes in the folders of a marketplace's plugins being lost at the next start after you removed another of its plugins. An update of the marketplace still replaces them, so keep a copy of your changes elsewhere.
+* Fixed "Merge into existing" deleting an imported project's instructions: they now wait in the project for your review. Also fixed imports changing characters in instructions, such as 10⁶ into 106. Check the instructions of projects you imported earlier.
+* Fixed Slides closing after long typing on a slide with a large picture, and some drawings in Design being lost after Claude edited them.
+* Improved "Select all" in Recents: after a search, it now takes fewer chats that only nearly match. It can still take some, for example when you search for "§ 6" or "5 %", so check the list before you delete.
+* Fixed scheduled tasks being skipped when they came due just after your computer woke up, before your organization's sign-in server could be reached.
+
 **v20.3155.2**
 
 2026-12-28

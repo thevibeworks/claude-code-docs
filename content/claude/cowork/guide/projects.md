@@ -59,7 +59,9 @@ If your organization deploys Claude Desktop with its own model provider, it can 
 
 Select a project in the sidebar to start a new Cowork session with that project's folders mounted and instructions applied. Files Claude creates land in the project's folders; what Claude learns during the session is saved to the project's memory for next time.
 
-If your organization deploys Claude Desktop with its own model provider, Claude can read two more kinds of memory. In a project, it can read what it remembers about you, and in your tasks outside projects, it can read your projects' memory. It can't change either from there. To keep a project's memory apart, open **Memory** on the project's page and turn off **Use account memory**. If your organization has turned on the project coordinator, the switch is in the project's settings, under **Memory**.
+If your organization deploys Claude Desktop with its own model provider, Claude can read two more kinds of memory. In a project, it can read what it remembers about you, and in your tasks outside projects, it can read your projects' memory. It can't change either from there. Claude saves what you tell it rather than its own findings. It's told to save private details, such as your health, your pay, or a card number, only when you ask it to. To keep a project's memory apart, open **Memory** on the project's page and turn off **Use account memory**. If your organization has turned on the project coordinator, the switch is in the project's settings, under **Memory**.
+
+If your organization deploys Claude Desktop with its own model provider, Claude can link to your earlier chats. In a chat or task on your computer, ask for a link to a chat that Claude found, and select the link to open that chat.
 
 If your organization deploys Claude Desktop with its own model provider and has turned on the project coordinator, you can comment on a page of a PDF, Word document, or PowerPoint presentation that Claude made in a thread: open the file, click the page where you want a change, and describe the change. To see what Claude changed in the project's folders, type `/diff` in the thread.
 
@@ -85,7 +87,9 @@ You can also ask Claude in the project's chat to change the project's instructio
 
 ## Delete a thread
 
-If your organization deploys Claude Desktop with its own model provider and has turned on the project coordinator, a project has threads. When you delete a thread, the files that Claude made in it stay with the project, in a folder named after the thread. A file that is already there with the same content isn't added twice, and any other file with a taken name gets a number, such as `costs 2.xlsx`. If the project can't keep the files, for example because one can't be read, the app asks you again before it deletes them with the thread.
+If your organization deploys Claude Desktop with its own model provider and has turned on the project coordinator, a project has threads. When you delete a thread from its menu in the project, the files that Claude made in it stay with the project, in a folder named after the thread. A file that is already there with the same content isn't added twice, and any other file with a taken name gets a number, such as `costs 2.xlsx`. If the project can't keep the files, for example because one can't be read, the app asks you again before it deletes them with the thread. Some files, such as hidden ones, are renamed in the project, and links to other files are left out. The app tells you after the delete if that happened. If one of the thread's files is open in another program, the delete can fail after the files were kept, and then you don't get that notice.
+
+When you delete a thread from anywhere else, such as **Recents**, the files that Claude saved outside your folders are deleted with it. The app tells you so before it deletes them. **Free up space** in Settings keeps them with the project, as the thread's own menu does, and leaves a thread alone if its files can't be kept just then.
 
 ## Pause a project
 
@@ -110,6 +114,10 @@ Archiving removes the project from your list and deletes its metadata (name, ins
 To archive, open the project's menu in the sidebar and choose **Archive**.
 
 If your organization deploys Claude Desktop with its own model provider, archiving keeps the project's name, instructions, links, and memory. To bring the project back, open the **Archived** tab on the Projects page and choose **Unarchive**.
+
+## How long a project's chats and tasks stay
+
+If your organization deploys Claude Desktop with its own model provider, it can set a period after which Claude Desktop deletes old chats and tasks. The chats and tasks of a project stay until nobody has used the project for that long. Claude Desktop then deletes them, and keeps the project with its files, instructions, and memory. A scheduled task that is on also keeps the project's chats and tasks, and so does a reminder on one of its threads that is still to come. The task's own past runs go one by one, by their age, unless your organization has turned on the project coordinator.
 
 ## Change the storage folder
 

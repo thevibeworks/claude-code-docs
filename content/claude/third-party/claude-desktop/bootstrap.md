@@ -564,13 +564,19 @@ Since 1.32885.1
 
 ### `trustBootstrapDelivery`
 
-booleanDefault: false
+boolean
 
 MDM only (You can set the key only in an MDM profile or the local configuration file. Claude Desktop ignores it in a bootstrap server's response. Where a key's description says MDM profile only, you cannot set the key in the local configuration file either.)
 
 Since 1.26832.0
 
-**Trust bootstrap-delivered settings.** Skip the per-user consent prompt for sign-in settings, inference endpoints, helper scripts, and connectors the bootstrap server delivers.
+**Trust bootstrap-delivered settings.** Skip the consent prompt for what the bootstrap server delivers. Unset: skipped only if machine-wide device management set its URL.
+
+> [accordion] More detail
+>
+> The prompt covers settings such as sign-in addresses, inference endpoints, helper scripts, and connectors.
+>
+> If a machine-wide device management profile sets `bootstrapUrl`, users are asked only if this key is `false`.
 
 ***
 
