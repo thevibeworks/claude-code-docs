@@ -191,8 +191,8 @@ Allow these hosts while `disableNonessentialServices` is `false`:
 
 | Host | Purpose |
 | - | - |
-| `www.google.com` | Connector favicons |
-| `*.gstatic.com` | Connector favicons |
+| `www.google.com` | Connector and site icons |
+| `*.gstatic.com` | Connector and site icons |
 | `www.claudeusercontent.com` | Artifact preview iframe |
 | `cdnjs.cloudflare.com` | Artifact preview asset CDNs |
 | `fonts.googleapis.com` | Artifact preview asset CDNs |

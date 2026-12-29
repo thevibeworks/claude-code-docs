@@ -87,6 +87,8 @@ The following are the default limits for plugin packages and marketplaces.
 | Marketplaces you can add | 25 |
 | Plugins per marketplace you add | 1,000 |
 
+Don't use symbolic links in a plugin or skill that you upload, because they're refused or left out. Pack the files that they point to instead.
+
 The in-app skill viewer previews individual files up to 1 MB. Larger files appear in the file list as "too large to preview" but are still available to Claude at runtime.
 
 ## Plugins managed by your organization

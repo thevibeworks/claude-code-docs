@@ -1,7 +1,7 @@
 {
   "metadata": {
     "version": "2.0",
-    "fetch_date": "2026-12-29T18:26:33.359361Z",
+    "fetch_date": "2026-12-29T22:04:58.543970Z",
     "section": "all"
   },
   "items": [
@@ -17845,8 +17845,8 @@
       "url": "https://claude.com/docs/cowork/changelog",
       "status": "success",
       "path": "claude/cowork/changelog.md",
-      "sha256": "b7f8eee323f9ea0b5baaa1f813e6f8c415c2ff5d48a09fe5fcc1309518251a4c",
-      "size": 434080
+      "sha256": "ea1f5a74b01b3bd9268feac88085da6762ea4b5d62d1ce6aa76cbce31900dd30",
+      "size": 443753
     },
     {
       "url": "https://claude.com/docs/cowork/get-started-legacy",
@@ -17866,22 +17866,22 @@
       "url": "https://claude.com/docs/cowork/guide/network-access",
       "status": "success",
       "path": "claude/cowork/guide/network-access.md",
-      "sha256": "ddcd75dc796fd06514bd448cd66aa4fc2a487ae8bb5a4c5aace2ccf284f5ca83",
-      "size": 6364
+      "sha256": "5aec304d1e543e37f78a53a29095227dee0c6080ca7a5c8485e2710c12962ce3",
+      "size": 7182
     },
     {
       "url": "https://claude.com/docs/cowork/guide/plugins",
       "status": "success",
       "path": "claude/cowork/guide/plugins.md",
-      "sha256": "e0a4a9f28c0efae08e62543da445877eaec4a1b16e66c64fbbd707a292a75625",
-      "size": 5989
+      "sha256": "9c401fa30930a97884319a749dfb3924dc762c8807206336c7ba2e1beb1d78d5",
+      "size": 6133
     },
     {
       "url": "https://claude.com/docs/cowork/guide/projects",
       "status": "success",
       "path": "claude/cowork/guide/projects.md",
-      "sha256": "5c619392ffd0ae4ef13543cc165fcc054a25e6d6608b6a4e79c52a40eb928cad",
-      "size": 11466
+      "sha256": "25db842c92a562baad80c0dd0a30f99263068decaf00127d529285cb0d0650d7",
+      "size": 13162
     },
     {
       "url": "https://claude.com/docs/cowork/guide/renamed-folders",
@@ -18615,8 +18615,8 @@
       "url": "https://claude.com/docs/third-party/claude-desktop/bootstrap",
       "status": "success",
       "path": "claude/third-party/claude-desktop/bootstrap.md",
-      "sha256": "5363b252a5bc2f56cc0b3249d298da24ce4ea0006841aedad07c660782ad8afd",
-      "size": 47311
+      "sha256": "593038fcf4eb2b8ddbec013a4500c233e5ff5babb669697739b8a30ee2868672",
+      "size": 47542
     },
     {
       "url": "https://claude.com/docs/third-party/claude-desktop/browser",
@@ -18706,15 +18706,15 @@
       "url": "https://claude.com/docs/third-party/claude-desktop/configuration",
       "status": "success",
       "path": "claude/third-party/claude-desktop/configuration.md",
-      "sha256": "6ec9226a5100575f5564e0269ba31403e973b58a6506ea5ffa5bb03068a9cf10",
-      "size": 243373
+      "sha256": "33726c5ebcc3e0bcc1ce8482f5d57c42a3201fa33835033c0216aa8d1bf24e56",
+      "size": 251383
     },
     {
       "url": "https://claude.com/docs/third-party/claude-desktop/configuration-changelog",
       "status": "success",
       "path": "claude/third-party/claude-desktop/configuration-changelog.md",
-      "sha256": "449e17751593be2e8e70343e0a7448c0f5eb708edf640db7554b99b65286b5a9",
-      "size": 113068
+      "sha256": "d8ca5e6b50f82c0bbcb767b46ec9fcbabb72b5728e2dc57e7665446951d88cda",
+      "size": 116033
     },
     {
       "url": "https://claude.com/docs/third-party/claude-desktop/configuration-format",
@@ -18825,8 +18825,8 @@
       "url": "https://claude.com/docs/third-party/claude-desktop/firewall",
       "status": "success",
       "path": "claude/third-party/claude-desktop/firewall.md",
-      "sha256": "ba2368bf629827945ff7bc832355501c386a6e8a23b73b7b98db669199ee4cb4",
-      "size": 20163
+      "sha256": "265c5e1c87914a36a37bf3034065123cddb4d692a20220e05f52de1bda979a9e",
+      "size": 20175
     },
     {
       "url": "https://claude.com/docs/third-party/claude-desktop/foundry",
@@ -19021,8 +19021,8 @@
       "url": "https://claude.com/docs/third-party/claude-desktop/overview",
       "status": "success",
       "path": "claude/third-party/claude-desktop/overview.md",
-      "sha256": "38038cb34d51f93ad4661e352e892c57692f2b65a87bce08014bb9c3ba3d875f",
-      "size": 17541
+      "sha256": "9d729c5832f497a386a49a276bd88a82a6501798e1081156595a61b38d6d6941",
+      "size": 18494
     },
     {
       "url": "https://claude.com/docs/third-party/claude-desktop/plugin-marketplaces",
