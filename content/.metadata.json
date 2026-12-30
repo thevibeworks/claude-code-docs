@@ -1,7 +1,7 @@
 {
   "metadata": {
     "version": "2.0",
-    "fetch_date": "2026-12-29T22:04:58.543970Z",
+    "fetch_date": "2026-12-30T07:37:42.887752Z",
     "section": "all"
   },
   "items": [
@@ -17845,8 +17845,8 @@
       "url": "https://claude.com/docs/cowork/changelog",
       "status": "success",
       "path": "claude/cowork/changelog.md",
-      "sha256": "ea1f5a74b01b3bd9268feac88085da6762ea4b5d62d1ce6aa76cbce31900dd30",
-      "size": 443753
+      "sha256": "02da6ba6fbc6604f2eef9dfd51cce70e1c1fb391074bcdeb0b08d255b55ba1b8",
+      "size": 444070
     },
     {
       "url": "https://claude.com/docs/cowork/get-started-legacy",
@@ -17866,8 +17866,8 @@
       "url": "https://claude.com/docs/cowork/guide/network-access",
       "status": "success",
       "path": "claude/cowork/guide/network-access.md",
-      "sha256": "5aec304d1e543e37f78a53a29095227dee0c6080ca7a5c8485e2710c12962ce3",
-      "size": 7182
+      "sha256": "90f5968298b5abc2489d1d11830a3f23fc9a76efdfcdfdf1c99d27f85c87c93f",
+      "size": 7202
     },
     {
       "url": "https://claude.com/docs/cowork/guide/plugins",
@@ -18713,8 +18713,8 @@
       "url": "https://claude.com/docs/third-party/claude-desktop/configuration-changelog",
       "status": "success",
       "path": "claude/third-party/claude-desktop/configuration-changelog.md",
-      "sha256": "d8ca5e6b50f82c0bbcb767b46ec9fcbabb72b5728e2dc57e7665446951d88cda",
-      "size": 116033
+      "sha256": "682d68109e37670ca790b2cb8eeaad369073d6ae6800b9cfe4daf1bf7e00d918",
+      "size": 116105
     },
     {
       "url": "https://claude.com/docs/third-party/claude-desktop/configuration-format",

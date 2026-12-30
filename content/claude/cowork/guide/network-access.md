@@ -70,7 +70,7 @@ Two errors don't say why. With an SSH remote, `git` reports a closed connection,
 
 ## Servers with outdated encryption
 
-Starting January 4, 2027, shell commands might not connect to servers that support only finite field Diffie-Hellman key exchange or DSA keys. PostgreSQL clients, such as `psql`, might connect to those servers without encryption instead. To prevent that, set `sslmode=require`.
+Starting January 4, 2027, shell commands might not connect to servers that support only finite field Diffie-Hellman key exchange or DSA keys. PostgreSQL clients, such as `psql`, might connect to those servers without encryption instead. To prevent that, set `sslmode=require` or a stricter value.
 
 For repositories on Azure DevOps or AWS CodeCommit, use `https://` URLs in tasks instead of SSH remotes. For other servers, see how to check and update [SSH and SFTP servers](https://claude.com/docs/third-party/claude-desktop/older-servers.md#check-an-ssh-or-sftp-server) and [HTTPS servers](https://claude.com/docs/third-party/claude-desktop/older-servers.md#check-an-https-server). Before restarting an SSH server, run `sshd -t`, because the server won't start with settings that it doesn't support.
 
