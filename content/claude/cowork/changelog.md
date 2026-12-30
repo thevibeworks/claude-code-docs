@@ -14,6 +14,18 @@ agent:
 
 > Release notes for Claude Desktop
 
+**v20.10192.1**
+
+2026-12-29
+
+Bundled Claude Code version: 2.1.358.
+
+For administrators of SSH hosts: SSH helper version b1ed95ffed62b0c8bc4407649cafdd5df48a5df8. SSH host launcher contracts: 1 (sessions), 2 (plugin commands).
+
+**General**
+
+* This is an update to 20.10192.0. The notes of 20.10192.0 apply to it too.
+
 **v20.10192.0**
 
 2026-12-29
