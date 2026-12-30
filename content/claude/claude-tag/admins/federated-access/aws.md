@@ -75,9 +75,20 @@ Keep both conditions. Because every organization's tokens come from the same iss
 
 The prefix condition is the minimum, and it admits every agent in your organization. Where your use case allows, pin the role to specific agents instead, which is the strongest form: use `StringEquals` on `identity.anthropic.com/agents:sub` with one full subject, or a JSON array of full subjects. The console doesn't show agent IDs, so you learn a subject from CloudTrail after a first sign-in under the prefix condition. Before you add a subject to the policy, check that it starts with your **Subject prefix**. Agent IDs change when a Slack channel is deleted and recreated, so update the policy when that happens. A channel's agent ID can also change when it's [shared with another workspace in your Enterprise Grid](https://claude.com/docs/claude-tag/admins/federated-access/token-reference.md#subject) or stops being shared. If the ID changes, update the policy.
 
+A policy that lists exact subjects [refuses each new agent](https://claude.com/docs/claude-tag/admins/federated-access/troubleshooting.md#a-connection-works-in-one-channel-but-not-in-a-new-one) until you add its subject. A new channel gets its own agent, except in cases such as a public channel shared across workspaces in your Enterprise Grid. Each group DM also gets its own agent, and so does each [direct message from a member without a Claude account](https://claude.com/docs/claude-tag/admins/restrict-access.md#direct-messages-from-members-without-a-claude-account).
+
+After a public channel is shared inside your Enterprise Grid, [other sessions can use its agent ID](https://claude.com/docs/claude-tag/admins/federated-access/token-reference.md#subject), such as sessions in other public channels shared the same way. A rule pinned to that agent's subject accepts tokens from all of them.
+
 **3. Attach permissions**
 
-Attach a least-privilege permissions policy to the role for the work Claude will do. The check under [Verify the connection](#verify-the-connection) needs no permissions. Each sign-in gives Claude temporary credentials that last 1 hour, the AWS default. Claude doesn't ask for a different length, and the role's maximum session duration setting doesn't change this. To cut off access before they expire, use the role's **Revoke active sessions** option in IAM or change its permissions.
+Attach a least-privilege permissions policy to the role for the work Claude will do. The check under [Verify the connection](#verify-the-connection) needs no permissions. Each sign-in gives Claude temporary credentials that last 1 hour, the AWS default. Claude doesn't ask for a different length, and the role's maximum session duration setting doesn't change this.
+
+To cut off access before the credentials expire, follow these steps in order:
+
+1. Stop new sign-ins. Either change the role's trust policy so that it doesn't accept Claude's tokens, or remove the connection. To remove the connection, click **Remove** in the role's row of the **Cloud roles** table, then **Remove role**.
+2. Wait about a minute for either change to take effect. Then, in IAM, use the role's **Revoke active sessions** option. If you revoke the sessions without stopping new sign-ins, Claude signs in again and gets new credentials.
+3. Allow a few minutes for CloudTrail to record new events. Then look in the US East (N. Virginia) region or a multi-region trail for an `AssumeRoleWithWebIdentity` event on the role that succeeded after you revoked the sessions. If you find one, check that step 1 stopped new sign-ins, then revoke the sessions again.
+4. If the role can assume other roles and the connection allowed an STS host, including through `*.amazonaws.com`, revoke those roles' sessions too. Revoking a role's sessions affects everyone who uses that role.
 
 ## Connect the role in the console
 
@@ -133,7 +144,7 @@ and tell me the HTTP status code it prints and, only if it is not 200, the first
 
 A status of 200 means the sign-in worked. Then check CloudTrail in the AWS account for an `AssumeRoleWithWebIdentity` event on your role whose identity provider names `identity.anthropic.com/agents`. Look in the US East (N. Virginia) region or in a multi-region trail, and allow a few minutes for the event to appear. Claude signs in at that region's STS endpoint, `sts.us-east-1.amazonaws.com`. If that endpoint refuses the sign-in or doesn't respond, Claude can try again at the global endpoint, `sts.amazonaws.com`, so one sign-in can appear as two events.
 
-The role session name is an opaque ID for the Claude session that signed in. Claude may reuse one sign-in's credentials for most of the hour across threads in the same channel, so not every request produces a sign-in event. After AWS denies a request, Claude signs in again on the next one.
+The role session name is an opaque ID for the Claude session that signed in. Claude may reuse one sign-in's credentials for most of the hour across threads in the same channel, so not every request produces a sign-in event. If AWS keeps answering requests with 403, Claude signs in again within about five minutes.
 
 If Claude reports that the request was refused, CloudTrail usually shows why.
 

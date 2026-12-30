@@ -85,9 +85,9 @@ To reconnect, click **Connect a gateway** in the **Gateways** section and enter 
 
 ## Errors Claude reports in the thread
 
-When a request can't be sent with a federated credential, it fails with an HTTP status and a one-line reason, which Claude usually quotes. Reasons with HTTP 403 and 502 name the connection in parentheses, for example `("gateway.example.com")`. The two 503 reasons don't name the connection.
+When a request can't be sent with a federated credential, it fails with an HTTP status and a one-line reason, which Claude usually quotes. Reasons with HTTP 403 and 502 can name the connection in parentheses, for example `("gateway.example.com")`. The two 503 reasons don't name the connection.
 
-Messages that begin "request blocked" come with HTTP 403. The request was refused on purpose, and retrying won't help. A 503 is temporary. A 502 usually means AWS, Google Cloud, or your authorization server refused the token exchange. A response from your gateway or from the cloud API itself reaches Claude as is, so those show as whatever status the other side returned.
+Messages that begin "request blocked" come with HTTP 403. The request was refused on purpose, and retrying won't help. A 503 is temporary. A 502 that begins "injection failed" usually means AWS, Google Cloud, or your authorization server refused the token exchange. A response from your gateway or from the cloud API itself reaches Claude as is, so those show as whatever status the other side returned.
 
 ### request blocked: federated connections work only in agent sessions
 
@@ -225,23 +225,49 @@ Ask Claude to retry after a minute. If one connection keeps failing this way, ch
 
 **What you see**
 
-Claude's request got HTTP 502 with a reason that begins `injection failed ("<connection name>")`. For an AWS connection whose reason continues past the connection name, see [An AWS request fails after a successful sign-in](#an-aws-request-fails-after-a-successful-sign-in) instead, unless the reason says `no identity token was issued`.
+Claude's request got HTTP 502 with a reason that begins `injection failed ("<connection name>")`. The reason can end there, or go on to say that the sign-in was refused, that no identity token was issued, or that the connection isn't available in this channel.
+
+For an AWS connection whose reason is about the hostname, a public AWS page, the size of the body, or chunked signing, see [An AWS request fails after a successful sign-in](#an-aws-request-fails-after-a-successful-sign-in) instead.
 
 **What it means**
 
-Most often, the system Claude's identity token was presented to refused the exchange. AWS refused `AssumeRoleWithWebIdentity`, Google Cloud's token exchange refused the token, or your authorization server answered the grant with an error. Claude's reply doesn't say why; for a refused exchange, your own logs can.
+Most often, the system Claude's identity token was presented to refused the exchange. AWS refused `AssumeRoleWithWebIdentity`, Google Cloud's token exchange refused the token, or your authorization server answered the grant with an error. If the reason says that the sign-in was refused, one of these refusals is the cause. The reason doesn't say why the exchange was refused, but your own logs can.
 
 **How to resolve**
+
+If the reason says that no identity token was issued or that the connection isn't available in this channel, do what the reason says, or check [where the connection applies](https://claude.com/docs/claude-tag/admins/federated-access/overview#manage-federated-connections-on-the-connectors-tab). Otherwise, if the connection works in other channels, first check that [your rule allows this channel's agent](#a-connection-works-in-one-channel-but-not-in-a-new-one).
 
 Look up the refusal where it happened and fix the configuration it names.
 
 | Connection | Where to look | Entry |
 | :- | :- | :- |
-| AWS role | CloudTrail, the `AssumeRoleWithWebIdentity` event for the role | [AWS refuses AssumeRoleWithWebIdentity](#aws-refuses-assumerolewithwebidentity) if the event failed. [An AWS request fails after a successful sign-in](#an-aws-request-fails-after-a-successful-sign-in) if the event succeeded, or there is no new event. |
+| AWS role | CloudTrail, the `AssumeRoleWithWebIdentity` event for the role, in the US East (N. Virginia) region or a multi-region trail | [AWS refuses AssumeRoleWithWebIdentity](#aws-refuses-assumerolewithwebidentity) if the event failed, or if the reason says that the sign-in was refused, even when you find no event. Otherwise, [An AWS request fails after a successful sign-in](#an-aws-request-fails-after-a-successful-sign-in) if the event succeeded, or there is no new event. |
 | Google Cloud identity | Cloud Audit Logs, the Security Token Service API entry for the token exchange and, if you named a service account, the IAM Service Account Credentials API entry. If you use VPC Service Controls, also check the Policy Denied audit log. | [Google Cloud refuses the token exchange](#google-cloud-refuses-the-token-exchange) |
 | Authorization server | Your server's log for the `POST` to the token endpoint | [Your authorization server rejects the grant](#your-authorization-server-rejects-the-grant) |
 
-Allow for log delivery delay before concluding there was no attempt. For an AWS role, no new event can also mean Claude reused credentials from an earlier sign-in. See [An AWS request fails after a successful sign-in](#an-aws-request-fails-after-a-successful-sign-in). For a Google Cloud identity, no entry can also mean that Google refused the exchange without logging it. See [Google Cloud refuses the token exchange](#google-cloud-refuses-the-token-exchange). Otherwise, if your logs show no attempt at the time of the request, the token wasn't issued. [Contact Anthropic](#contact-anthropic) with the details listed there. If your gateway refuses the token, its own response reaches Claude, so Claude reports the status your gateway returned, usually 401 or 403; see [Your gateway rejects every token](#your-gateway-rejects-every-token).
+Allow for log delivery delay before concluding there was no attempt. For an AWS role, unless the reason says that the sign-in was refused, no new event can also mean Claude reused credentials from an earlier sign-in. See [An AWS request fails after a successful sign-in](#an-aws-request-fails-after-a-successful-sign-in). For a Google Cloud identity, no entry can also mean that Google refused the exchange without logging it. See [Google Cloud refuses the token exchange](#google-cloud-refuses-the-token-exchange). Otherwise, if your logs show no attempt at the time of the request and the reason doesn't say that the sign-in was refused, the token wasn't issued. [Contact Anthropic](#contact-anthropic) with the details listed there. If your gateway refuses the token, its own response reaches Claude, so Claude reports the status your gateway returned, usually 401 or 403; see [Your gateway rejects every token](#your-gateway-rejects-every-token).
+
+### A connection works in one channel but not in a new one
+
+**What you see**
+
+In the new channel, Claude reports [injection failed](#injection-failed) for an AWS role, Google Cloud identity, or authorization server, or a 401 or 403 from your gateway or a Google API. The same request works in another channel.
+
+**What it means**
+
+If your trust policy, attribute condition, IAM grant, VPC Service Controls rule, gateway, or authorization server lists exact [subjects](https://claude.com/docs/claude-tag/admins/federated-access/token-reference.md#subject), it refuses each new agent until you add that agent's subject. A new channel gets its own agent, except in cases such as a public channel shared across workspaces in your Enterprise Grid. Each group DM also gets its own agent, and so does each [direct message from a member without a Claude account](https://claude.com/docs/claude-tag/admins/restrict-access.md#direct-messages-from-members-without-a-claude-account).
+
+**How to resolve**
+
+If your logs or the error show that the request carried no token, see [Requests from Claude arrive with no token](#requests-from-claude-arrive-with-no-token).
+
+Otherwise, if Claude should use the connection there, [find the new agent's full subject and add it to each rule that lists agents](#your-gateway-trust-policy-or-iam-binding-pins-a-full-agent-subject), then ask Claude to retry. For an AWS role or Google Cloud identity, look for the subject in the CloudTrail or Cloud Audit Logs entry for the sign-in. Google keeps those logs off by default, so [turn on Data Access audit logs for the Security Token Service API and the API that Claude calls](https://claude.com/docs/claude-tag/admins/federated-access/gcp.md#verify-the-connection) and have Claude send the request again. If you still can't find the subject, [contact Anthropic](#contact-anthropic).
+
+> [!WARNING]
+>
+> After a public channel is shared inside your Enterprise Grid, [other sessions can use its agent ID](https://claude.com/docs/claude-tag/admins/federated-access/token-reference.md#subject), such as sessions in other public channels shared the same way. A rule pinned to that agent's subject accepts tokens from all of them.
+
+If the reason says that no identity token was issued or that the connection isn't available in this channel, or your rule doesn't list exact subjects, check instead that the [connection applies to the new channel](https://claude.com/docs/claude-tag/admins/federated-access/overview#manage-federated-connections-on-the-connectors-tab). If the connection applies and Claude still gets a 401 or 403, check whether [Claude's requests arrive with no token](#requests-from-claude-arrive-with-no-token).
 
 ### An AWS request fails after a successful sign-in
 
@@ -254,6 +280,7 @@ Claude's request to an AWS service got HTTP 502 with a reason that begins `injec
 The sign-in worked, but [Agent Proxy](https://claude.com/docs/claude-tag/concepts/agent-identity.md#agent-proxy) couldn't sign the request with the role's credentials, so it never left for AWS. The reason text after the connection name says which of these applies:
 
 * **A hostname with no usable region.** Agent Proxy reads the AWS service and signing region from the hostname, so the region must be the last label before `amazonaws.com`, as in `service.region.amazonaws.com`, `my-bucket.s3.us-east-1.amazonaws.com`, or `api.ecr.us-east-1.amazonaws.com`. The [AWS SigV4 credential](https://claude.com/docs/claude-tag/admins/connections/custom.md#aws-sigv4) section lists the hostname forms Agent Proxy signs, including the services it signs with no region.
+* **A public AWS page.** `awscli.amazonaws.com`, `ip-ranges.amazonaws.com`, and `checkip.amazonaws.com` take no AWS credential, and Agent Proxy can't sign requests to them. Those requests fail when the connection's **Allowed hosts** cover them, as `*.amazonaws.com` does. The reason text can say that the hostname has no region.
 * **A large request to a service other than S3 with no content hash.** When a request has no `x-amz-content-sha256` header, Agent Proxy hashes the body before signing and refuses a body over 1 MB (1,048,576 bytes). The AWS CLI and SDKs add that header for S3 but usually not for other services.
 * **An S3 upload with signed chunks.** Agent Proxy signs the uploads the AWS CLI and SDKs send by default, including an upload sent in chunks with a checksum trailer. It can't sign an upload whose chunks the client signs one by one, which the CLI and SDKs do only when payload signing is turned on for the profile. The reason text reads `chunked signing (<mode>) is not supported through the proxy`.
 
@@ -262,6 +289,7 @@ The sign-in worked, but [Agent Proxy](https://claude.com/docs/claude-tag/concept
 | Cause | Do this |
 | :- | :- |
 | Hostname with no usable region | Use the service's regional endpoint, `service.region.amazonaws.com` (for S3, also `bucket.s3.region.amazonaws.com`), and make sure that host is in the connection's **Allowed hosts**. A host that exists only with the region before the service name, such as an OpenSearch domain endpoint, can't be reached through a federated connection. [Contact Anthropic](#contact-anthropic) with the hostname. |
+| Public AWS page | In the connection's [**Edit connection** dialog](https://claude.com/docs/claude-tag/admins/federated-access/overview#manage-federated-connections-on-the-connectors-tab), narrow **Allowed hosts** to the service hosts Claude needs. If Claude then says that the page's host isn't allowed, [add it as an allowed domain](https://claude.com/docs/claude-tag/admins/add-connections.md#add-a-domain). |
 | Large request to a service other than S3 | Keep the body under 1 MB, or have Claude send the request with an `x-amz-content-sha256` header set to the hex SHA-256 of the body, for example with `curl`. For large data, upload to S3 and pass a reference instead. |
 | S3 upload with signed chunks | Have Claude remove `payload_signing_enabled = true` from the profile in `~/.aws/config`, or add `request_checksum_calculation = WHEN_REQUIRED` to that profile as the reason text suggests, then retry. Either change makes the client send the upload in a form Agent Proxy signs. If the upload still fails, [contact Anthropic](#contact-anthropic). |
 
@@ -273,7 +301,7 @@ Claude reports a 403 from an AWS or Google API, with the provider's own error bo
 
 **What it means**
 
-The token exchange worked and Claude called the API with the exchanged credential, but the API refused the call for one of these reasons:
+The token exchange worked and Claude called the API with the exchanged credential, but the API refused the call for a reason such as one of these:
 
 * **A missing permission.** The role or identity lacks permission for that action.
 * **A Google API that needs an OAuth scope of its own.** For Google Cloud, the exchange always requests the `https://www.googleapis.com/auth/cloud-platform` scope, and there's no setting to change it. Google Cloud APIs accept that scope, and IAM decides what the credential can do on those APIs. APIs that need an OAuth scope of their own, such as the Google Drive, Calendar, and Gmail APIs, answer 403 for insufficient scopes whatever IAM allows.
@@ -283,11 +311,35 @@ If the 403 comes from a Google Cloud API, such as Cloud Storage, the OAuth scope
 
 **How to resolve**
 
-* **A missing permission.** Grant the IAM permission to the AWS role, the Google Cloud service account, or the federated identity when no service account is named. For AWS, a 403 also makes Claude assume the role again on the next request, so a fix takes effect on the next try.
+* **A missing permission.** Grant the IAM permission to the AWS role, the Google Cloud service account, or the federated identity when no service account is named. Then ask Claude to try again. For AWS, the new permission applies without a new sign-in.
 * **A Google API that needs an OAuth scope of its own.** A federated connection can't reach that API. To connect Google Drive, Calendar, or Gmail another way, see [Choose OAuth or a service account](https://claude.com/docs/claude-tag/admins/connections/google.md#choose-oauth-or-a-service-account). If a channel gets both that connection and the federated connection, keep the two from covering the same host; see [Which credential wins](https://claude.com/docs/claude-tag/admins/attach-to-scope.md#which-credential-wins).
 * **A VPC Service Controls perimeter.** [Add an ingress rule](https://claude.com/docs/claude-tag/admins/federated-access/gcp.md#allow-the-connection-through-a-vpc-service-controls-perimeter) for the API.
 
-If the role or identity already has the permission, check whether [Claude's requests arrive with no token](#requests-from-claude-arrive-with-no-token).
+If the role or identity already has the permission, check for these causes:
+
+* **Revoked AWS sessions.** After you revoke a role's sessions, AWS denies requests until Claude signs in again. Claude does that within about five minutes if AWS keeps answering requests with 403.
+* **Another AWS policy.** Check whether a bucket policy, permissions boundary, or service control policy denies the action.
+* **No token.** Check whether [Claude's requests arrive with no token](#requests-from-claude-arrive-with-no-token).
+
+### upstream request failed
+
+**What you see**
+
+Claude's request to your gateway or API got HTTP 502 with the reason `upstream request failed`.
+
+**What it means**
+
+Claude got no answer from the host it called. Either it couldn't connect, or the connection closed or timed out before a valid response arrived.
+
+**How to resolve**
+
+Check each of these for the gateway or API:
+
+* Its host name resolves in public DNS to a public IP address
+* Its TLS certificate hasn't expired, matches the host name, and comes from a public certificate authority
+* It's running and [accepts traffic from Anthropic](https://claude.com/docs/claude-tag/admins/network-requirements.md)
+
+The request might have arrived even though Claude got no answer. If the request changes data, check your logs before you ask Claude to retry.
 
 ## Rejections in your own logs
 
@@ -368,7 +420,7 @@ For a gateway, also add the **Control subject** with no access. Update the rule 
 
 **What you see**
 
-Claude reports `injection failed` with HTTP 502, and CloudTrail shows an `AssumeRoleWithWebIdentity` event for the role with an error code.
+Claude reports `injection failed` with HTTP 502, and CloudTrail shows an `AssumeRoleWithWebIdentity` event for the role with an error code. If the reason says that the sign-in was refused and you find no event, check the settings for both `InvalidIdentityToken` and `AccessDenied`.
 
 **What it means**
 
@@ -382,13 +434,13 @@ STS refused to issue credentials for Claude's token. The trust relationship betw
 | `AccessDenied` | The trust policy's condition keys start with `identity.anthropic.com/agents:`; the `aud` condition is `StringEquals` on `sts.amazonaws.com`; the `sub` condition matches the token's subject, either `StringEquals` on this agent's full subject or `StringLike` on `wimse://identity.anthropic.com/org/<your organization ID>/agent/*`. Before you add a full subject to the condition, check that it starts with your **Subject prefix**. `AccessDenied` also appears when the role was deleted or renamed. |
 | Any other code | AWS's STS documentation describes it. If the two rows above check out, the token itself is fine. |
 
-AWS credentials are reused for up to an hour for the same agent, so several threads' requests can appear under one CloudTrail session, and a trust policy change takes effect only when those credentials expire or AWS answers a request with 403.
+AWS credentials are reused for up to an hour for the same agent, so several threads' requests can appear under one CloudTrail session. A trust policy change doesn't affect credentials that Claude already has. Claude signs in again when they're about to expire, or within about five minutes if AWS keeps answering requests with 403.
 
 ### Google Cloud refuses the token exchange
 
 **What you see**
 
-Claude reports `injection failed ("<connection name>")` with HTTP 502. Google's token exchange rejected the token, or the service account impersonation that follows it was refused. Claude shows this one message for every refusal from Google, so the message doesn't say which check failed.
+Claude reports `injection failed` with HTTP 502. Google's token exchange rejected the token, or the service account impersonation that follows it was refused. The message doesn't say which check failed.
 
 **What it means**
 

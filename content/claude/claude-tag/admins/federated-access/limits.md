@@ -46,7 +46,7 @@ Federated connections are available to Claude in Slack channels, where it acts u
 | :- | :- |
 | **Role ARN** | A commercial-partition IAM role, `arn:aws:iam::<account>:role/<name>`. AWS GovCloud and AWS China roles aren't supported. |
 | **Allowed AWS hosts** | Hosts ending in `.amazonaws.com` only, for example `s3.us-east-1.amazonaws.com` or `*.amazonaws.com`. |
-| Role session | 1 hour. The exchange doesn't ask for a longer session, so raising the role's maximum session duration has no effect. Claude reuses a role session's credentials for the same agent until shortly before they expire, or until AWS answers a request with 403 (current behavior, may change). An agent can have several role sessions at the same time. |
+| Role session | 1 hour. The exchange doesn't ask for a longer session, so raising the role's maximum session duration has no effect. Claude can reuse a role session's credentials for the same agent until shortly before they expire. If AWS keeps answering requests with 403, Claude signs in again within about five minutes (current behavior, may change). An agent can have several role sessions at the same time. |
 | Token audience | `sts.amazonaws.com`, the same for every organization. Condition the trust policy on the `sub` claim as well as the audience; see [Authorize on the subject](https://claude.com/docs/claude-tag/admins/federated-access/token-reference.md#authorize-on-the-subject). |
 | One connection per role | A role can be connected once in your organization. |
 
