@@ -239,6 +239,8 @@ With Claude Desktop 4.4212.0 or later and the device's OpenSSH client, the first
 
 If the engine doesn't get them in time, the user sees `This message went without your MCP servers. If you need them, send it again once they're connected.` Have the user wait until Claude finishes responding before they resend it.
 
+In Claude Desktop 20.10192.0 or later, the first message of a new session can also go out without a server that takes more than about five seconds to start. Claude can use that server's tools in a later message, once the server has connected. Where [tool search is off](https://claude.com/docs/third-party/claude-desktop/gateway-requirements.md#mcp-tool-search), and in earlier versions, the first message waits up to about 30 seconds for such a server.
+
 ### Claude Code fails to start because of the settings file on the host
 
 The card `Couldn't start Claude Code on <host>` reads "Send the details to your IT team so they can fix the settings file on `<host>`." The remote server starts no new engines until `/etc/claude-desktop-ssh/settings.json` and the folders above it meet the conditions under [Set the time limit on the host](https://claude.com/docs/third-party/claude-desktop/ssh-disconnects.md#set-the-time-limit-on-the-host).

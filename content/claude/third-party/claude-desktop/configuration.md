@@ -1341,7 +1341,7 @@ object\[]Since 1.2581.0
 >
 > Each entry is a model ID or an object:
 >
-> ```json theme={null}
+> ```json theme={null} theme={null} theme={null} theme={null} theme={null} theme={null}
 > [
 >   {"name": "claude-sonnet-5",
 >    "supports1m": true},
@@ -5028,9 +5028,44 @@ In [**Auto**](#automodeenabled) mode in the Claude tab on macOS and Linux, the s
 
 #### Tools with no policy entry
 
-Claude's calls to a tool with no policy entry stay under the user's control, though built-in connectors apply default policies to some tools, and the [built-in web search](https://claude.com/docs/third-party/claude-desktop/web-tools.md#built-in-web-search) runs without a prompt in the Claude tab. Outside [**Auto mode**](#automodeenabled) and bypass permissions mode, the user is prompted for the call and can approve once, approve for the rest of the task (offered for tools that can modify data), or grant a standing approval unless [`mcpPersistentAlwaysAllowEnabled`](#mcppersistentalwaysallowenabled) is `false`.
+Claude's calls to a tool with no policy entry stay under the user's control, though built-in connectors apply default policies to some tools, and the [built-in web search](https://claude.com/docs/third-party/claude-desktop/web-tools.md#built-in-web-search) and [some read-only tools](#read-only-tools-that-run-without-a-prompt) run without a prompt in the Claude tab. For other tools, outside [**Auto mode**](#automodeenabled) and bypass permissions mode, the user is prompted for the call and can approve once, approve for the rest of the task (offered for tools that can modify data), or grant a standing approval unless [`mcpPersistentAlwaysAllowEnabled`](#mcppersistentalwaysallowenabled) is `false`.
 
-To end standing approvals only for tools that their server doesn't mark as read-only, in the Claude tab, set [`mcpWriteToolsAlwaysAllowEnabled`](#mcpwritetoolsalwaysallowenabled) to `false`, which requires Claude Desktop 19.9903.0 or later. The user can still approve such a tool for the rest of the task. The key doesn't cover the runs of scheduled tasks, Code sessions, or a tool that your `toolPolicy` sets to `"allow"`. In **Auto mode**, the key adds no prompt, and the safety classifier still decides.
+To end standing approvals only for tools that their server doesn't mark as read-only, in the Claude tab, set [`mcpWriteToolsAlwaysAllowEnabled`](#mcpwritetoolsalwaysallowenabled) to `false`, which requires Claude Desktop 19.9903.0 or later. The user can still approve such a tool for the rest of the task. The key doesn't cover the runs of scheduled tasks, local Code sessions, or a tool that your `toolPolicy` sets to `"allow"`. For Code sessions on an SSH host, see [Saved approvals for MCP tools](https://claude.com/docs/third-party/claude-desktop/code-keys.md#saved-approvals-for-mcp-tools). In **Auto mode**, the key adds no prompt, and the safety classifier still decides.
+
+#### Read-only tools that run without a prompt
+
+In Claude Desktop 20.3155.0 or later, Claude uses some read-only tools without asking the user in tasks, chats, and scheduled tasks in the Claude tab. This applies to a tool with no policy entry that its server marks as read-only, on these servers:
+
+* **Microsoft 365**: the [local connector](https://claude.com/docs/third-party/claude-desktop/connectors-m365-local.md), and the [remote connector](https://claude.com/docs/third-party/claude-desktop/connectors-m365-remote.md) at `microsoft365.mcp.claude.com`
+* **Google**: Google's own servers for Gmail, Calendar, Docs, Drive, Sheets, and Slides
+* **Other services**: the servers that Asana, Atlassian, Box, Canva, Figma, HubSpot, Intercom, Linear, monday.com, Notion, and Slack run themselves. On Descript's and Granola's servers, this applies only to some of the read-only tools.
+
+Claude Desktop recognizes a remote server by the exact `url` in its `managedMcpServers` entry, such as `https://mcp.linear.app/mcp`. For a server at any other address, such as another path on the same host or your own gateway in front of one of these services, the read-only tools follow the same approval rules as the server's other tools.
+
+If an entry's `headers` hold a key that your users share, Claude can read whatever that key lets these tools read, without asking the user. To have Claude ask before it uses these tools, do one of the following before devices update:
+
+* **For single tools or one server**: set the tool, or `"*"` for every tool of the server, to `"ask"` in the entry's `toolPolicy`. Claude then asks in Auto mode too, and users can't approve the tool for later runs of a scheduled task, so [each run that calls the tool waits for the user](https://claude.com/docs/third-party/claude-desktop/scheduled-tasks.md#approvals-that-last-across-runs).
+* **For every server**: set [`mcpPersistentAlwaysAllowEnabled`](#mcppersistentalwaysallowenabled) to `false`. Claude then asks, except in Auto mode and bypass permissions mode. Claude also asks before built-in web searches, and stops using the standing approvals that users gave for other tools in the Claude tab. Scheduled tasks stop using them too, unless [`mcpScheduledTaskApprovalLifetimeDays`](#mcpscheduledtaskapprovallifetimedays) is `1` or more.
+
+#### Tasks that skip all approvals
+
+In Claude Desktop 20.3155.0 or later, you can let users run tasks in the **Skip all approvals** permission mode. In this mode, Claude uses connectors, edits files, runs shell commands, and opens web pages in a task without asking the user, and no safety classifier reviews what Claude does. This can put your organization's data at risk. Other pages call this mode bypass permissions mode.
+
+The mode is off until you set [`skipApprovalsEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#skipapprovalsenabled) to `true`. Users can then choose the mode for tasks and scheduled tasks in the Claude tab. Chats and [project chats](https://claude.com/docs/third-party/claude-desktop/data-storage.md#project-chats) can't use the mode. Code sessions don't follow this key.
+
+In this mode, tools that you set to `"blocked"` stay blocked, and Claude still asks the user before it does the following:
+
+* **Use some tools**: a tool that you set to `"ask"`, or a [built-in connector's write tool](https://claude.com/docs/third-party/claude-desktop/built-in-connectors.md#approvals-for-built-in-tools) with no policy entry
+* **Change something outside the task**: add another folder to the task, delete files in a folder, save a skill, or create, change, or delete a scheduled task
+* **Use some websites**: [certain sites in the built-in browser](https://claude.com/docs/third-party/claude-desktop/browser.md#site-approvals-and-protections-in-the-built-in-browser), and, in Claude in Chrome, sites that Anthropic rates as high-risk. In some cases, Claude also [asks about other sites in Claude in Chrome](https://claude.com/docs/third-party/claude-desktop/browser.md#site-approvals-in-claude-in-chrome)
+
+Each of the following turns the mode off, even where `skipApprovalsEnabled` is `true`:
+
+* [`disableBypassPermissionsMode`](#disablebypasspermissionsmode) is `true`
+* Claude Code [managed settings](https://claude.com/docs/third-party/claude-desktop/code.md#interaction-with-claude-code%E2%80%99s-own-managed-settings) on the device set `permissions.disableBypassPermissionsMode` to `"disable"`
+* Your organization is [HIPAA-ready](https://support.claude.com/en/articles/13296973-hipaa-ready-enterprise-plans), if you use the [Enterprise Admin Console](https://claude.com/docs/third-party/claude-desktop/admin-console.md)
+
+If you turned the mode on and want to end it in tasks that are already open, set `skipApprovalsEnabled` to `false` instead of removing the key.
 
 #### Check a tool policy for mistakes
 

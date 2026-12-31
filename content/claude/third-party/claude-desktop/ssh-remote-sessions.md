@@ -103,6 +103,11 @@ When the configured credential is a refused kind, the session fails at session s
 
 The host needs its own network route to the inference endpoint and must trust the endpoint's certificate. Claude Desktop passes the endpoint address to the remote engine but not the device's proxy settings, CA certificates, or the `AWS_*` and `GOOGLE_*` variables in the user's shell. A gateway at `localhost` on the device is refused for remote sessions.
 
+If a Linux host reaches the endpoint only through a proxy, name the proxy in one of these places:
+
+* **Claude Code's settings on the host**: set `HTTPS_PROXY` under `env` in the SSH user's `~/.claude/settings.json` or in the host's managed settings, not in a project's settings, as described under [Network configuration](https://code.claude.com/docs/en/network-config). If you create the host's first managed settings for this, also set `parentSettingsBehavior` to `"merge"` in them. Otherwise, they [replace the policy that Claude Desktop supplies](https://claude.com/docs/third-party/claude-desktop/ssh-policy.md#managed-configuration-on-the-remote-host) for sessions on the host
+* **The SSH user's login shell**, for example in `/etc/profile.d`: in Claude Desktop 20.3155.0 or later, Claude Desktop uses the login shell's proxy and certificate variables, but only after a first failure. When a message fails because Claude Code on the host can't connect, the user sends another message, and Claude Code then starts with these variables. To avoid the failed message, use Claude Code's settings instead. Claude Desktop doesn't use these variables if Claude Code managed settings, on the device or on the host, set a proxy or certificate variable.
+
 ### Credentials that are already on the host
 
 Unless the host's [launcher](https://claude.com/docs/third-party/claude-desktop/code-launcher.md) starts Claude Code or the deployment uses [Amazon Bedrock with a named profile](https://claude.com/docs/third-party/claude-desktop/ssh-bedrock.md#amazon-bedrock-with-a-named-profile), Claude Desktop passes the session's credential to the remote engine. For model requests, the engine then doesn't use these on the host: an AWS profile, SSO cache, or instance or container role; an Azure CLI sign-in or managed identity; or Google application default credentials.

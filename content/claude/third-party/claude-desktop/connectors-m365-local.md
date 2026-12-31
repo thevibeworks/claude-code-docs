@@ -55,7 +55,7 @@ Choose **Microsoft 365** under **Built-in servers**, and enter these values:
 | Access | Leave empty for standard read access, or list scopes explicitly (see [Configure scopes](https://claude.com/docs/third-party/claude-desktop/connectors-m365-local-permissions.md#configure-scopes)) |
 | Sensitivity labels | Leave empty, or list the labels to block (see [Block content by sensitivity label](https://claude.com/docs/third-party/claude-desktop/connectors-m365-local-permissions.md#block-content-by-sensitivity-label)) |
 
-In the admin console, select **Save changes**, which deploys the configuration. In the configuration window, select **Test this connection** to verify that the server starts and lists its tools, select **Save Changes**, then deploy the configuration through your device-management tool.
+In the admin console, select **Save changes**, which deploys the configuration. In the configuration window, select **Test this connection** to verify that the server starts and lists its tools, select **Save Changes**, then deploy the configuration through your device-management tool. In Claude Desktop 20.3155.0 or later, you can also select **Test permissions** in the configuration window and sign in to Microsoft. The test lists each permission that isn't approved yet, with the tools that can't work without it. In Claude Desktop 20.10192.0 or later, the test also works on a device that gets the entry from the Enterprise Admin Console or your device management. If you open Microsoft's approval page from the link in the test's result and then return to the window, the window checks the permissions again by itself.
 
 If you manage configuration through JSON or a plist directly, add an entry to [`managedMcpServers`](https://claude.com/docs/third-party/claude-desktop/configuration#managedmcpservers) with the `server` field set to `microsoft365`:
 
@@ -103,7 +103,7 @@ The local connector's entry in `managedMcpServers` takes these fields:
 
 ## How users sign in
 
-After the configuration is deployed, the connector appears in **Plugins > Your plugins > Show all** in Claude Desktop. Sign-in starts when the user selects **Connect**.
+After the configuration is deployed, the connector appears on the **Plugins** page in Claude Desktop, under **From your organization**. Sign-in starts when the user selects **Add** there.
 
 On Windows and macOS, sign-in goes through the [OS identity broker](https://claude.com/docs/third-party/claude-desktop/entra-broker.md) when the device is set up for it. Brokered sign-in shows a system account picker, and its tokens carry the device identity claim that device-based Conditional Access policies (such as *Require compliant device*) evaluate.
 
@@ -119,7 +119,7 @@ The [`microsoftAuthBroker`](https://claude.com/docs/third-party/claude-desktop/c
 * **`disabled`**: always uses the browser.
 * **`required`**: makes sign-in fail when the broker is unavailable instead of opening the browser, so the refresh token stays held by the broker. Set `required` only after every device that receives the configuration is on Claude Desktop 1.49585.0 or later, because earlier versions read `required` as `disabled` and fall back to browser-only sign-in. Linux has no broker, so `required` is not supported there.
 
-To have **Connect** sign in with the work account already signed in to Windows, without the account picker, set [`microsoftAuthDefaultAccount`](https://claude.com/docs/third-party/claude-desktop/configuration#microsoftauthdefaultaccount) to `enabled`. See the key's reference entry for the requirements and the cases where users still get the picker.
+To have the sign-in use the work account already signed in to Windows, without the account picker, set [`microsoftAuthDefaultAccount`](https://claude.com/docs/third-party/claude-desktop/configuration#microsoftauthdefaultaccount) to `enabled`. See the key's reference entry for the requirements and the cases where users still get the picker.
 
 ### When brokered sign-in fails
 

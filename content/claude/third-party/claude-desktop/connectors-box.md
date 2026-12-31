@@ -83,4 +83,4 @@ If you manage configuration through MDM or a bootstrap server instead, the equiv
 
 **4. Have users connect**
 
-Each user opens **Plugins > Your plugins > Show all** in Claude Desktop, clicks **Connect** next to the Box entry, and signs in to Box in the browser.
+Each user opens **Plugins** in Claude Desktop, clicks **Add** next to the Box entry under **From your organization**, and signs in to Box in the browser.

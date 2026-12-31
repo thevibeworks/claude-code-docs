@@ -181,6 +181,10 @@ In Claude Desktop 19.39161.1 or later, a session in the Claude tab in **Manual**
 
 Your inference provider is Claude Models on Google Cloud (Anthropic managed), which Anthropic operates. Your users' conversations are [sent to Anthropic](#conversation-data-handling).
 
+## Code sessions in WSL
+
+In Claude Desktop 20.10192.0 or later, Code sessions in Windows Subsystem for Linux (WSL) work with in-app Google sign-in, if you leave **Google OAuth scopes** empty. Claude Code in the WSL distribution then gets the user's short-lived access token. An earlier version can refuse to start these sessions. With gcloud sign-in or a credentials file, Claude Desktop refuses them, so use a helper script instead.
+
 ## Code sessions over SSH
 
 With in-app Google sign-in, gcloud sign-in, or a credentials file, [SSH remote sessions](https://claude.com/docs/third-party/claude-desktop/ssh-remote-sessions.md) on a macOS or Linux host need [a launcher](https://claude.com/docs/third-party/claude-desktop/code-launcher.md) on that host. Put a credentials file on the host and have the launcher set `GOOGLE_APPLICATION_CREDENTIALS` to that file's path, because Claude Desktop passes no credential to a session that a launcher starts. For sessions on a Windows host or a host without a launcher, use a helper script on the user's device.

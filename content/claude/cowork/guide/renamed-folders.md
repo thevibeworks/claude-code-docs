@@ -14,11 +14,11 @@ agent:
 
 > On macOS, Claude Desktop can find a connected folder at its new location and ask whether to keep it connected to your session.
 
-When you connect a folder on your computer to a session that runs in the cloud, Claude reaches the folder by its location. If the folder is renamed or moved, Claude no longer finds it there. On a Mac with macOS 14 or later, Claude Desktop can find the folder at its new location and ask whether to keep it connected, so you don't have to connect it again. The prompt is available in Claude Desktop 6.6395.0 or later.
+When you connect a folder on your computer to a session that runs in the cloud, Claude reaches the folder by its location. If the folder is renamed or moved, Claude no longer finds it there. On a Mac with macOS 14 or later, Claude Desktop can find the folder at its new location and ask whether to keep it connected, so you don't have to connect it again. For cloud sessions that Anthropic hosts, the prompt is available in Claude Desktop 6.6395.0 or later. Where your organization hosts sessions on its own servers, it needs a newer version.
 
 ## Answer the prompt
 
-The prompt appears in Claude Desktop when Claude next runs a shell command in a session that uses the folder. It shows the folder's new location first, then its old location. Check both before you answer.
+The prompt appears in Claude Desktop when Claude next runs a shell command in a session that uses the folder. If your organization hosts sessions on its own servers, the prompt appears instead when Claude can't list, read, or save files in the folder. It shows the folder's new location first, then its old location. Check both before you answer.
 
 * **Keep connected**: Claude can read and modify files at the new location, and run commands that access it, in the session that tried to use the folder. Permission to delete files doesn't carry over. Any other session that uses the folder isn't changed, and asks separately.
 * **Not now**: that session won't use the folder until you connect it again. Claude Desktop can ask again after you restart it.
@@ -27,7 +27,7 @@ Claude can rename and move folders inside the folders you connect. If you didn't
 
 You answer by clicking a button. Pressing Return does nothing, and pressing Escape is the same as **Not now**. If you don't answer within 10 minutes, the prompt closes and the session stays without the folder.
 
-If the Claude Desktop window is minimized or another folder prompt is open, the prompt doesn't appear. Claude Desktop tries again when Claude next runs a shell command, after at least a minute.
+If the Claude Desktop window is minimized or another folder prompt is open, the prompt doesn't appear. Claude Desktop tries again the next time that Claude needs the folder, after at least a minute.
 
 ## When Claude Desktop doesn't ask
 
@@ -38,7 +38,7 @@ Claude Desktop asks only when it can tell that the folder is the same one and ca
 * The folder moved to another drive or volume or to the Trash, or its drive is disconnected.
 * The folder is on a network drive, or on a drive that isn't in a Mac format.
 * You connected the folder through a symbolic link, or moved it into a protected folder or one your organization doesn't allow.
-* Claude is running a scheduled task, or your organization deploys Claude Desktop with its own model provider.
+* Claude is running a scheduled task, or your organization deploys Claude Desktop with its own model provider and doesn't host sessions on its own servers.
 * The folder's old or new location is very long, or has symbols, emoji, or many spaces in it.
 
 To use the folder again, connect it to the session from its new location.

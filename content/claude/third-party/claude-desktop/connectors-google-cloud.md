@@ -71,11 +71,11 @@ If you manage configuration through MDM or a bootstrap server instead, the equiv
 
 **4. Have users connect**
 
-Each user opens **Plugins > Your plugins > Show all** in Claude Desktop, clicks **Connect** next to **BigQuery**, and approves Google's consent screen in the browser. Claude Desktop asks Google for offline access automatically, so the token refreshes in the background without another sign-in.
+Each user opens **Plugins** in Claude Desktop, clicks **Add** next to **BigQuery** under **From your organization**, and approves Google's consent screen in the browser. Claude Desktop asks Google for offline access automatically, so the token refreshes in the background without another sign-in.
 
 ## Other Google servers
 
-Google's other remote MCP servers take the same **Client ID**, **Client secret**, and **Authorization server** values. For the [Google Workspace servers](https://developers.google.com/workspace/guides/configure-mcp-servers) (Gmail, Drive, Calendar, Docs, Sheets, Slides, and Chat), the linked Google guide lists each server's URL and prerequisites, including a Google Cloud project enrolled in Google's [Workspace Developer Preview Program](https://developers.google.com/workspace/preview). The guide also asks you to select **Use this client for an AI-powered agent** on the OAuth client.
+Google's other remote MCP servers take the same **Client ID**, **Client secret**, and **Authorization server** values. For the [Google Workspace servers](https://developers.google.com/workspace/guides/configure-mcp-servers) (Gmail, Drive, Calendar, Docs, Sheets, Slides, and Chat), the linked Google guide lists each server's URL and prerequisites, such as the MCP services and APIs to enable in your Google Cloud project. On the OAuth client, also select **Use this client for an AI-powered agent**, under **Google Auth Platform > Clients** in the Google Cloud console. Otherwise, Google's Workspace servers refuse Claude's requests, even after the user signs in. Also check this on a client that you created earlier.
 
 ### Open Gmail attachments
 
@@ -85,6 +85,10 @@ With a `managedMcpServers` entry for Google's Gmail server, Claude can open and 
 * **Google Cloud project**: enable the Gmail API, as [Google's guide to its Workspace servers](https://developers.google.com/workspace/guides/configure-mcp-servers) describes.
 * **Tool policy**: your [`toolPolicy`](https://claude.com/docs/third-party/claude-desktop/configuration#tool-permissions-for-managed-mcp-servers) rule for `get_message` applies to the download too. If `download_gmail_attachment` also has a rule, the stricter of the two rules applies to the download. If your policy sets `"*"` to `"blocked"` and allows tools by name, allow both `get_message` and `download_gmail_attachment`.
 
+### Send files to Gmail and Google Drive
+
+In Claude Desktop 20.10192.0 or later, Claude can attach files to emails and drafts in Gmail, and upload files to Google Drive. Set [`mcpFileUploadsEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#mcpfileuploadsenabled) to `true`, which also lets Claude send files to your other managed servers. For size limits and approvals, see [Exchange files with managed servers](https://claude.com/docs/third-party/claude-desktop/managed-mcp-servers.md#exchange-files-with-managed-servers).
+
 ## Troubleshoot sign-in errors
 
 These messages appear in `main.log` in the [logs directory](https://claude.com/docs/third-party/claude-desktop/data-storage.md#where-data-lives) on the user's device.
@@ -92,4 +96,4 @@ These messages appear in `main.log` in the [logs directory](https://claude.com/d
 | Message | Cause | Fix |
 | - | - | - |
 | `client_secret is missing` after the browser sign-in succeeds | The entry has no **Client secret** | Enter the secret of the client named in **Client ID**, with **Authorization server** set to `["https://accounts.google.com"]` |
-| `invalid_client` | The secret doesn't belong to the client named in **Client ID**, or was deleted in Google Cloud | In **APIs & Services → Credentials**, add a new secret to that client and update **Client secret** in the server's entry. Users then open **Plugins > Your plugins > Show all** and sign in to the server again |
+| `invalid_client` | The secret doesn't belong to the client named in **Client ID**, or was deleted in Google Cloud | In **APIs & Services → Credentials**, add a new secret to that client and update **Client secret** in the server's entry. Users then sign in to the server again on the **Plugins** page |

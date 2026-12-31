@@ -67,7 +67,7 @@ To give every user of a Linux host the same skills, put each skill at `/etc/clau
 
 ## Plugin hooks on the remote host
 
-Claude Desktop copies a plugin's `hooks` directory to the host with the rest of the plugin, including for plugins that users add themselves. The plugin's [hooks](https://code.claude.com/docs/en/hooks), meaning those in that directory, then run on the host. Requires Claude Desktop 7.37095.0 or later, with macOS or Linux on both the device and the host.
+Claude Desktop copies a plugin's `hooks` directory to the host with the rest of the plugin, including for plugins that users add themselves. The plugin's [hooks](https://code.claude.com/docs/en/hooks), meaning those in that directory, then run on the host. Requires Claude Desktop 7.37095.0 or later, with macOS or Linux on both the device and the host. In Claude Desktop 20.3155.0 or later, the hooks that the plugin's manifest declares also go to the host and run there.
 
 Copying hooks is on by default for deployments on Amazon Bedrock, Amazon Bedrock Mantle, Claude Platform on AWS, Claude Models on Google Cloud (Anthropic managed), Google Cloud's Agent Platform, Microsoft Foundry, or an [LLM gateway](https://claude.com/docs/third-party/claude-desktop/gateway.md). That includes a [Claude apps gateway](https://code.claude.com/docs/en/claude-apps-gateway) that serves Code sessions no `code` settings, for example because its policies use [`cli`](https://code.claude.com/docs/en/claude-apps-gateway-config#choose-cli-or-code).
 
@@ -116,7 +116,7 @@ Don't take a missing message to mean that the hooks run. For example, the sessio
 
 A plugin isn't copied at all in cases such as these:
 
-* The plugin's manifest declares hooks.
+* The plugin's manifest declares hooks, and either the plugin's hooks [stay on the device](#when-plugin-hooks-stay-on-the-device) or the device runs a version before Claude Desktop 20.3155.0.
 * Only the device's Claude Code managed settings install the plugin and turn it on.
 * The session starts through a [launcher](https://claude.com/docs/third-party/claude-desktop/code-launcher.md) on the host that locates Claude Code itself and that the host's managed settings don't name. With a launcher that those settings name, hooks are copied.
 

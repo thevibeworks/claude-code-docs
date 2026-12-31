@@ -61,9 +61,18 @@ Optionally, set each tool to `allow`, `ask`, or `blocked` in the entry's [`toolP
 
 In Claude Desktop 19.28495.1 or later, **Test this connection** in the in-app configuration window groups a remote server's tools as **Read-only tools**, **Write/delete tools**, and **Other tools**, as the server marks them. Choosing **allow**, **ask**, or **blocked** beside a group writes a `toolPolicy` row for each tool that the server lists at that time.
 
+With the Enterprise Admin Console and Claude Desktop 20.10192.0 or later, an administrator can copy the server's tools into the console:
+
+1. Save the server's entry in the console, restart Claude Desktop, and sign in to the server if it needs a sign-in.
+2. In Claude Desktop, open the server's page under **Plugins** and click **Copy tools**.
+3. In the console, on the **Connectors** page under **Desktop 3P**, open the server's entry and paste the tools into the box under **Tool permissions**.
+4. Choose a rule for each tool or group of tools, and click **Save changes**.
+
+The console shows the tools that the server had when you copied them, so copy them again after the server's tools change.
+
 **4. Test and deploy**
 
-In the in-app configuration window, click **Test this connection** to see the server's tools or the error that it returns. After you save or deploy the configuration, check that the server connects under **Plugins > Your plugins > Show all** in Claude Desktop.
+In the in-app configuration window, click **Test this connection** to see the server's tools or the error that it returns. After you save or deploy the configuration, check in Claude Desktop that the server connects. A remote server that has never connected, for example because it needs a sign-in, can be on the **Plugins** page, under **From your organization**. If it isn't there, look under **Plugins > Your plugins > Show all**.
 
 ![In-app configuration window showing a managed MCP server named sentry, with fields for name, tool policy, headers, headers helper script, Streamable HTTP transport, and URL.](https://mintcdn.com/claude-ai/JnLDSb03Rtghdgpj/images/third-party/config-window-managed-mcp.png?fit=max\&auto=format\&n=JnLDSb03Rtghdgpj\&q=85\&s=294cce4e42a951fc5479c36676c3b3b5)
 
@@ -129,20 +138,34 @@ In Claude Desktop 19.28495.1 or later, Claude can exchange files with your `http
 * **Uploads**: set [`mcpFileUploadsEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#mcpfileuploadsenabled) to `true` to let Claude send files from the session's folders, and in a task also files that the user attached
 * **Downloads**: set [`mcpFileDownloadsEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#mcpfiledownloadsenabled) to `true` to let Claude save the files that these servers return
 
-Set these keys in your managed configuration, outside any server's entry. Each key covers all the `http` entries in `managedMcpServers`. Both keys are off by default, and neither works in Code sessions on an SSH host or in WSL.
+Set these keys in your managed configuration, outside any server's entry. Each key covers all the `http` entries in `managedMcpServers`. Both keys are off by default, and neither works in Code sessions on an SSH host or in WSL, or in a [HIPAA-ready](https://support.claude.com/en/articles/13296973-hipaa-ready-enterprise-plans) organization on the [Enterprise Admin Console](https://claude.com/docs/third-party/claude-desktop/admin-console.md).
 
 If a server keeps its files at an `https` address on another host, add that host by its full name to your [egress allowlist](https://claude.com/docs/third-party/claude-desktop/web-tools.md#set-the-egress-allowlist). Claude's shell commands and Web Fetch can then reach that host too.
+
+### Send files to Gmail, Google Drive, and Microsoft 365
+
+In Claude Desktop 20.10192.0 or later, `mcpFileUploadsEnabled` also lets Claude send files to these servers. If the key is already `true` in your configuration, Claude can do so as soon as a device updates.
+
+| Server in `managedMcpServers` | What Claude can do | Size limit |
+| - | - | - |
+| Google's Gmail server | Attach files to emails and drafts | 10 MB for each file, and 23 MB for each email |
+| Google's Drive server | Upload files | About 7 MB for each file |
+| A Microsoft 365 server that your organization hosts, if it has Anthropic's `sharepoint_upload_file` or `sharepoint_update_file` tool | Save files to OneDrive and SharePoint | 10 MB for each file |
+
+Claude can also send files to Google's servers behind your own gateway, if the gateway passes on the names and descriptions of Google's tools. A user can also upload a file to Google Drive with the **Google Drive** button on the file's card, unless the `toolPolicy` of the server blocks `create_file`.
 
 ### Approvals and size limits for files
 
 In Claude Desktop 19.56994.0 or later, these rules apply to the files that Claude exchanges with a managed server:
 
 * **Approval**: Claude asks the user once before Claude sends the first file to a server, and once before Claude saves the first file from that server, even in **Auto mode** and bypass permissions mode. After the user approves, the tool's policy and the permission mode decide whether Claude asks before a call.
+* **Files outside the session's folders**: in a Code session on the device, Claude can also send a file from outside the session's folders. Claude asks the user about each such file, except in bypass permissions mode. With [`blockReadsOutsideWorkingDirectories`](https://claude.com/docs/third-party/claude-desktop/configuration#blockreadsoutsideworkingdirectories) set to `true`, Claude can't send these files.
 * **Duration of an approval**: an approval lasts until the user disconnects the server, or you remove the server's entry or change its `url`. With [`mcpPersistentAlwaysAllowEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#mcppersistentalwaysallowenabled) set to `false`, an approval lasts only for the session.
-* **File size**: each file that Claude sends can be up to 499 MB, and each file that Claude saves can be up to 500 MB
+* **File size**: each file that Claude sends can be up to 499 MB, or less for [Gmail, Google Drive, and Microsoft 365](#send-files-to-gmail-google-drive-and-microsoft-365). Each file that Claude saves can be up to 500 MB.
+* **Photos**: in Claude Desktop 20.10192.0 or later, Claude Desktop removes the location and camera details from a JPEG, PNG, WebP, HEIC, or AVIF photo before it sends the photo. Details that Claude Desktop can't read stay in the photo. Photos that Claude uploads to Google Drive keep the location and camera details if the user signed in to Google's own Drive server, and not to a gateway in front of that server. People who can open such a photo in Drive can then see where it was taken.
 * **Refused hosts**: if Claude Desktop refuses a file's host, `main.log` in the [logs directory](https://claude.com/docs/third-party/claude-desktop/data-storage.md#where-data-lives) names that host
 
-Before that release, Claude asks no separate question about files. In those versions, the files of one call can total up to 100 MB to send and 25 MB to save.
+Before Claude Desktop 19.56994.0, Claude asks no separate question about files, and the files of one call can total up to 100 MB to send and 25 MB to save.
 
 ### Let a scheduled task exchange files
 
@@ -150,9 +173,11 @@ In Claude Desktop 19.56994.0 or later, a scheduled task that runs on its own exc
 
 Find your value of [`mcpScheduledTaskApprovalLifetimeDays`](https://claude.com/docs/third-party/claude-desktop/configuration#mcpscheduledtaskapprovallifetimedays) to see what the user does:
 
-* **Not set**: the user asks Claude, in a task or a local Code session, to exchange a file with that server, and approves. With `mcpPersistentAlwaysAllowEnabled` set to `false`, that approval ends with the session, so scheduled tasks exchange no files.
+* **Not set**: the user asks Claude, in a task or a local Code session, to exchange a file with that server, and approves. With `mcpPersistentAlwaysAllowEnabled` set to `false`, that approval ends with the session, so runs that nobody attends exchange no files.
 * **`1` or more**: the user starts a run of the scheduled task and approves in that run. The approval covers only that scheduled task and lasts for that many days, even where `mcpPersistentAlwaysAllowEnabled` is `false`. Approvals from other sessions don't count.
-* **`0`**: no approval counts, so scheduled tasks exchange no files.
+* **`0`**: no approval counts, so runs that nobody attends exchange no files.
+
+In Claude Desktop 20.10192.0 or later, a user who is at the computer during a run can also allow files in that run, whatever the value of the key. When the user allows a tool's call in the run, and the call sends or returns a file, Claude then asks about the file, unless the approval prompt already showed the file. Without an answer within five minutes, Claude doesn't exchange the file.
 
 A value of `1` or more also lets users save approvals in scheduled tasks [for other connector tools and for deleting files in a folder](https://claude.com/docs/third-party/claude-desktop/configuration.md#tool-approvals-on-scheduled-tasks).
 
@@ -168,10 +193,13 @@ Some connectors return [MCP Apps](https://claude.com/docs/connectors/building/mc
 
 To show widgets, leave [`disableNonessentialServices`](https://claude.com/docs/third-party/claude-desktop/configuration#disablenonessentialservices) unset or `false`, and allow the widget hosts listed in [Firewall rules](https://claude.com/docs/third-party/claude-desktop/firewall.md) at your perimeter firewall. Setting the key to `true` blocks `*.claudemcpcontent.com`, so the conversation shows an error in place of the widget.
 
+In Claude Desktop 20.10192.0 or later, the widget of a remote managed server can show public websites inside it, such as a map or a video player. This doesn't work in a [HIPAA-ready](https://support.claude.com/en/articles/13296973-hipaa-ready-enterprise-plans) organization on the [Enterprise Admin Console](https://claude.com/docs/third-party/claude-desktop/admin-console.md). Claude Desktop shows a website there only if the widget names the website's host in full, and [`allowedEgressHosts`](https://claude.com/docs/third-party/claude-desktop/web-tools#set-the-egress-allowlist) covers that host with an entry that isn't an object. While the key is unset, widgets show no websites. Claude's shell commands and Web Fetch can also reach a host that you add for a widget.
+
 ### MCP Apps in Code sessions
 
-In a Code session on the device or in WSL, an MCP server that Claude Code connects itself can also return an MCP App. Claude Desktop shows that widget in a frame that the app serves itself, not on `*.claudemcpcontent.com`. The widget can't call tools. Requires Claude Desktop 19.9903.0 or later.
+In a Code session on the device or in WSL, an MCP server that Claude Code connects itself can also return an MCP App. Claude Desktop shows that widget in a frame that the app serves itself, not on `*.claudemcpcontent.com`. Requires Claude Desktop 19.9903.0 or later.
 
+* **Tool calls**: in Claude Desktop 20.3155.0 or later, the widget can call the tools of its own server, also without a click from the user. Claude Code applies its permission rules, the session's permission mode, and your hooks to each call, so a call that a rule or the mode allows runs without a prompt. To block a tool, or to have Claude Code ask before each call, add a deny or ask [permission rule](https://code.claude.com/docs/en/permissions) for the tool to Claude Code's [managed settings](https://claude.com/docs/third-party/claude-desktop/code.md#interaction-with-claude-code%E2%80%99s-own-managed-settings). If the device, or the WSL distribution, has no managed settings yet, first read [Add a key to Claude Code managed settings](https://claude.com/docs/third-party/claude-desktop/ssh-access.md#add-a-key-to-claude-code-managed-settings). Otherwise, the new settings can replace the policy that Claude Desktop supplies to Claude Code, or end WSL sessions. Before Claude Desktop 20.3155.0, the widget can't call tools.
 * **Network access**: the widget can load only from public websites that it names and that [`allowedEgressHosts`](https://claude.com/docs/third-party/claude-desktop/web-tools#how-the-egress-allowlist-applies-in-code-sessions) allows, so a widget that needs any other host can stay blank.
 * **With `allowedEgressHosts` unset**: the widget loads from no website where [the unset key turns on the sandbox](https://claude.com/docs/third-party/claude-desktop/web-tools.md#unset-allowlist-in-code-sessions). On a device with only the local configuration file, the widget loads from every public website that it names.
 * **With `disableNonessentialServices` set to `true`**: the conversation shows the plain tool result
@@ -181,7 +209,7 @@ In a Code session on the device or in WSL, an MCP server that Claude Code connec
 
 The widget of a local MCP server that the user added in Claude Desktop, under **Settings > Developer** or as an extension, can call tools. In a Code session on the device or in WSL, that widget can call its own server's tools with no approval prompt, even a tool that the user turned off or set to **Blocked** for Claude.
 
-Claude Desktop refuses the widget's call to a tool that your organization's settings block or set to `ask`, for example a tool that you list in [`disabledBuiltinTools`](https://claude.com/docs/third-party/claude-desktop/configuration#disabledbuiltintools) as `mcp__<server>__<tool>`. Before Claude Desktop 19.28495.1, Claude Desktop also refuses the call to a tool that the user turned off or set to **Blocked**.
+Claude Desktop refuses the widget's call to a tool that your organization's settings block, for example a tool that you list in [`disabledBuiltinTools`](https://claude.com/docs/third-party/claude-desktop/configuration#disabledbuiltintools) as `mcp__<server>__<tool>`. When the widget calls a tool that your settings set to `ask`, Claude Desktop 20.3155.0 or later asks the user about each call, and refuses the call if the user doesn't allow it within 45 seconds. Earlier versions refuse such a call without asking. Before Claude Desktop 19.28495.1, Claude Desktop also refuses the call to a tool that the user turned off or set to **Blocked**.
 
 ## Troubleshoot a managed server
 
@@ -190,5 +218,5 @@ Claude Desktop refuses the widget's call to a tool that your organization's sett
 > For OAuth errors, see [Troubleshoot sign-in](https://claude.com/docs/third-party/claude-desktop/mcp-sign-in.md#troubleshoot-sign-in).
 
 * **The server is missing, and the app reports a configuration error**: check that the entry has a `transport`, which every entry other than a built-in server needs. Claude Desktop doesn't read `type`, the field name that a plugin's `.mcp.json` file uses.
-* **The connection test reports that redirects are not followed**: put the server's final address in `url`, including any trailing slash. Claude Desktop doesn't follow HTTP redirects from a managed server, or from its authorization server on metadata and token requests.
+* **The connection test reports that redirects are not followed**: put the server's final address in `url`, including any trailing slash. Claude Desktop 20.10192.0 or later follows an HTTP 307 or 308 redirect from a managed server if all that it changes is a slash at the end of the address, and follows no other redirect from an `http` server. Earlier versions follow no redirect from a managed server. No version follows a redirect from the server's authorization server on metadata and token requests.
 * **A user's local server shows "Replaced by organization’s server"**: the user's server has the same or a similar name as your server, so Claude Desktop doesn't start the user's server. To use both, the user renames their server in the file that **Edit config** opens.

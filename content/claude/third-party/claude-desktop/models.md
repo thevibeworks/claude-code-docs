@@ -20,9 +20,11 @@ Claude Desktop on third-party (3P) builds the model picker in the Claude and Cod
 
 [`inferenceModels`](https://claude.com/docs/third-party/claude-desktop/configuration#inferencemodels) lists the models the picker offers. Write each entry with the exact model ID your provider expects, such as `us.anthropic.claude-sonnet-5` on Amazon Bedrock or `claude-sonnet-5` on Google Cloud's Agent Platform. The first entry is the default model. New chats, tasks, and Code sessions start on the default model until a user picks another model. To control whether a user's choice carries over to later conversations and sessions, see [Start every conversation on the default model](#start-every-conversation-on-the-default-model).
 
+In Claude Desktop 20.10192.0 or later, you can add entries without typing the IDs if your provider and credential kind support model discovery. In the [in-app configuration window](https://claude.com/docs/third-party/claude-desktop/in-app-configuration.md), click **Test model discovery**, and then add the models that the test found from the **Choose a model** menu under the model list.
+
 If you leave `inferenceModels` unset and your provider and credential kind support [model discovery](https://claude.com/docs/third-party/claude-desktop/configuration.md#modeldiscoveryenabled), Claude Desktop fills the picker from the provider's model list at launch. The default model then differs by provider:
 
-* **The [Claude API](https://claude.com/docs/third-party/claude-desktop/claude-api.md), Claude Platform on AWS, and Claude Models on Google Cloud (Anthropic managed)**: the default model is Claude Code's default model, and the picker lists that model first. Anthropic's [model catalog](https://claude.com/docs/third-party/claude-desktop/configuration.md#modelcatalogenabled) names that model, and where the catalog is turned off or the Enterprise Admin Console manages the device, the copy that ships with the app does. Before Claude Desktop 19.28495.1, a device that the Enterprise Admin Console managed used the first discovered model.
+* **The [Claude API](https://claude.com/docs/third-party/claude-desktop/claude-api.md), Claude Platform on AWS, and Claude Models on Google Cloud (Anthropic managed)**: the default model is Claude Code's default model, and the picker lists that model first. Anthropic's [model catalog](https://claude.com/docs/third-party/claude-desktop/configuration.md#modelcatalogenabled) names that model, and where the app [doesn't fetch the catalog](https://claude.com/docs/third-party/claude-desktop/telemetry.md#model-catalog), the copy that ships with the app does. Before Claude Desktop 19.28495.1, a device that the Enterprise Admin Console managed used the first discovered model.
 * **Other providers**: the first discovered model is the default model
 
 Each entry is either a model ID string or an object. In an object, `name` holds the model ID and every other field is optional. These optional fields change how the picker shows the model:
@@ -31,12 +33,40 @@ Each entry is either a model ID string or an object. In an object, `name` holds 
 * `supports1m: true` adds a second entry, whose name ends in **1M**, with **1M context window** beneath it. Set it only when your deployment accepts 1M-token requests for that model. Otherwise, requests from the 1M entry fail at the provider.
 * `prefer1m: true`, with `supports1m: true`, shows the model as one entry. New conversations with it use the 1M context window. To do this for every entry that sets `supports1m`, set [`modelPrefer1mContext`](https://claude.com/docs/third-party/claude-desktop/configuration#modelprefer1mcontext) to `true`. When discovery fills the picker from a gateway, that key applies to every model the gateway [marks as supporting 1M](https://claude.com/docs/third-party/claude-desktop/gateway.md#optional-fields-in-the-model-list).
 * `behavesAs` names the Claude model behind an ID that Claude Desktop can't identify, such as a gateway routing alias. The picker then shows that model's **Effort** control. See [Map an unrecognized model ID to a Claude model](#map-an-unrecognized-model-id-to-a-claude-model).
+* `supportsFastMode: true` lets users turn on fast mode for the model in Code sessions. See [Offer fast mode in Code](#offer-fast-mode-in-code).
 
 On any provider, a chat, task, or Code session on an entry without `supports1m` assumes a context window that depends on the model ID:
 
 * **An ID recognized as a model with a native 1M context window**, such as `us.anthropic.claude-opus-5`: you don't need `supports1m` or `prefer1m`. Setting them doesn't change the assumed window. For the size at which a Code session on the model compacts, see [Compaction in Code sessions on 1M models](https://claude.com/docs/third-party/claude-desktop/gateway-context-window.md#compaction-in-code-sessions-on-1m-models). For Claude Desktop versions earlier than 2.19675.0, see [The context window that a session assumes](https://claude.com/docs/third-party/claude-desktop/gateway-context-window.md#the-context-window-that-a-session-assumes) on an LLM gateway. To check whether a model has a native 1M context window, see [Extended context](https://code.claude.com/docs/en/model-config#extended-context) in the Claude Code documentation, which lists the models that run with the 1M window by default.
 * **An ID for a model without a native 1M context window, or an unrecognized ID whose entry doesn't set `behavesAs`**, such as `us.anthropic.claude-opus-4-6-v1` or a gateway routing alias: the assumed window is 200K tokens. If your deployment accepts 1M-token requests for the model, [set a larger context window for it](#set-a-larger-context-window-for-a-model).
 * **An unrecognized ID whose entry sets [`behavesAs`](#map-an-unrecognized-model-id-to-a-claude-model)**, when sessions reach the model through an LLM gateway: the assumed window is the window of the model that `behavesAs` names.
+
+### Turn off single models
+
+In Claude Desktop 20.10192.0 or later, you can turn off single Claude models and leave all others available, including the ones that your provider adds later. Update your devices first, because an [earlier version doesn't recognize the key](https://claude.com/docs/third-party/claude-desktop/mdm.md#keys-that-an-earlier-version-does-not-recognize). Then list the models in [`deniedModels`](https://claude.com/docs/third-party/claude-desktop/configuration#deniedmodels). This example turns off every Opus model:
+
+```json theme={null}
+{
+  "deniedModels": ["opus"]
+}
+```
+
+The picker leaves these models out, even if `inferenceModels` lists them, and Claude Desktop starts no chat, task, or Code session on them. If the first model of your list is off, the next model that isn't off is the default model.
+
+Each entry turns off the following:
+
+* **`opus`, `sonnet`, `haiku`, or `fable`**: every model of that family, including later ones
+* **An ID with a full version, such as `claude-opus-5-5`**: that version, with any date or provider prefix in its ID
+* **An ID with only the main version, such as `claude-opus-5`**: every 5.x version of that model family
+* **Any other text, such as a gateway routing alias**: only the model with exactly that ID. The name that the picker shows, such as `Opus 5.5`, therefore turns off no Claude model.
+
+An entry that turns off a Claude model also turns off each ID in `inferenceModels` whose [`behavesAs`](#map-an-unrecognized-model-id-to-a-claude-model) names that model. If the value of `deniedModels` isn't a list, every Claude model is off until you correct the value.
+
+`deniedModels` doesn't cover the following:
+
+* The Claude add-in for Microsoft 365
+* Claude Code in a terminal
+* Subagents on an SSH host where a [launcher](https://claude.com/docs/third-party/claude-desktop/code-launcher.md) starts Claude Code
 
 ### Set a larger context window for a model
 
@@ -118,13 +148,55 @@ Without `behavesAs`, users can't change an unrecognized model's effort level. Wh
 
 ## Start every conversation on the default model
 
-Set [`alwaysStartWithDefaultModel`](https://claude.com/docs/third-party/claude-desktop/configuration#alwaysstartwithdefaultmodel) to `true` to start every new chat, task, and Code session on the [default model](#model-list-and-default-model) at its [starting effort level](#effort-levels), not on the user's last choice. When the user picks a model or effort level, the choice applies only to that conversation or session.
+Set [`alwaysStartWithDefaultModel`](https://claude.com/docs/third-party/claude-desktop/configuration#alwaysstartwithdefaultmodel) to `true` to start every new chat, task, and Code session on the [default model](#model-list-and-default-model) at its [starting effort level](#effort-levels), not on the user's last choice. When the user picks another model, or another effort level for the default model, the choice applies only to that conversation or session. In Claude Desktop 19.56994.0 or later, Claude Desktop remembers the effort level that the user picks for any other model, and uses it when the user next picks that model.
 
-If you leave `alwaysStartWithDefaultModel` unset, the default model and its starting effort level apply until a user picks a different model or effort level. Claude Desktop remembers that choice and starts the user's new conversations and sessions from it. In Claude Desktop 19.28495.1 or later, a new [project chat](https://claude.com/docs/third-party/claude-desktop/data-storage.md#project-chats) starts on the model that the user saved for new projects in **Settings**, if it is on your list, and otherwise on the default model.
+If you leave `alwaysStartWithDefaultModel` unset, the default model and its starting effort level apply until a user picks a different model or effort level. Claude Desktop remembers that choice and starts the user's new conversations and sessions from it. In Claude Desktop 19.28495.1 or later, a new [project chat](https://claude.com/docs/third-party/claude-desktop/data-storage.md#project-chats) starts on the model that the user saved for new projects in **Settings**, if it is on your list, and on the default model if the user saved none. If the saved model has left your list, the project chat starts on the default model. In Claude Desktop 20.10192.0 or later, it starts on [the model that replaces it](#when-a-model-leaves-your-list) if there is one.
 
 When you turn the setting on, Claude Desktop keeps the choices users saved earlier. If you later turn it off, those choices apply again.
 
 `alwaysStartWithDefaultModel` also applies when [model discovery](https://claude.com/docs/third-party/claude-desktop/configuration.md#modeldiscoveryenabled) fills the picker instead of an `inferenceModels` list.
+
+## Offer fast mode in Code
+
+[Fast mode](https://code.claude.com/docs/en/fast-mode) makes some Claude models answer significantly faster at the same quality, and costs more per token. In Claude Desktop 20.10192.0 or later, users can turn on fast mode in Code sessions for the models that you mark. Set `supportsFastMode` to `true` on each of those models in `inferenceModels`:
+
+```json theme={null}
+{
+  "inferenceModels": [
+    { "name": "claude-opus-5", "supportsFastMode": true },
+    "claude-sonnet-5"
+  ]
+}
+```
+
+Before you mark a model, check these points:
+
+* **Your provider offers fast mode for the model**: the setting works on the Claude API, on Google Cloud's Agent Platform, and through an LLM gateway. Where the Claude Console organization doesn't allow fast mode, or Google Cloud refuses a fast request, the session continues at standard speed. Where the Claude API or your gateway refuses fast mode for the model, the user's message can fail until the user turns fast mode off.
+* **Google Cloud's Agent Platform**: the setting works for Claude Fable 5.2, with `inferenceVertexRegion` set to `global`, `us`, or `eu`.
+* **Claude API with an API key**: the Claude Console organization that owns the key must also allow fast mode.
+* **Several entries for one Claude model**: mark all of them. Otherwise, users can't turn on fast mode for any of them.
+* **Where fast mode stays off**: users can't turn on fast mode in sessions that start through a [corporate launcher](https://claude.com/docs/third-party/claude-desktop/code-launcher.md), or on devices that a [Claude apps gateway](https://code.claude.com/docs/en/claude-apps-gateway) configures, because that gateway supplies the model list and can't mark models in it.
+
+## Models that Claude Desktop switches to
+
+In Claude Desktop 20.10192.0 or later, Claude Desktop can continue work on another model of your list when a model is overloaded or fails, or has left your list. Claude Desktop doesn't ask the user before it switches.
+
+### When a model is overloaded
+
+If your provider reports that the model is overloaded, returns a server error, or says that the model doesn't exist or isn't allowed, a run of a [scheduled task](https://claude.com/docs/third-party/claude-desktop/scheduled-tasks.md) continues on another model. So does a [project chat](https://claude.com/docs/third-party/claude-desktop/data-storage.md#project-chats), and so do the other chats and tasks of a project that has a project chat. Claude Desktop picks up to two other Opus models and one Sonnet model from your list. It prefers entries that you mark with `isFamilyDefault`, and then the newest models. Claude Desktop leaves out models whose context window is smaller than the one that the work uses. In other chats, tasks, and Code sessions, the model stays the same.
+
+### When a model leaves your list
+
+If the model of a chat, a task, a scheduled task, a project, or a Code session is no longer on your list, the work continues on a model of the same family, such as Opus, that is the same version or newer. Claude Desktop uses the entry that you mark with `isFamilyDefault`, or else the newest one. If no such model is on your list, or if [`alwaysStartWithDefaultModel`](#start-every-conversation-on-the-default-model) is `true`, the work continues on the default model. A scheduled task returns to its own model if you list that model again.
+
+### Regions and gateway routes when the model changes
+
+Claude Desktop reads the region or route from the parts of the model ID around the model's name, such as `eu.anthropic.` in `eu.anthropic.claude-opus-5`.
+
+* **When a model is overloaded**: Claude Desktop switches only to IDs with the same parts, so work on `eu.anthropic.claude-opus-5` continues only on other `eu.anthropic.` models. Work on a `global.anthropic.` model can continue on any ID in your list.
+* **When a model leaves your list**: Claude Desktop prefers IDs with the same parts. It can also switch to an ID with the same parts as the first entry in your list, and from a `global.anthropic.` model to any ID in your list. If no model replaces the one that left, the work continues on the default model, wherever that runs.
+
+To keep work in one region, list only model IDs for that region.
 
 ## Example configuration
 
