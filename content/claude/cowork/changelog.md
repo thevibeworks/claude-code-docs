@@ -14,6 +14,67 @@ agent:
 
 > Release notes for Claude Desktop
 
+**v20.12914.0**
+
+2026-12-31
+
+Bundled Claude Code version: 2.1.358.
+
+For administrators of SSH hosts: SSH helper version b1ed95ffed62b0c8bc4407649cafdd5df48a5df8. SSH host launcher contracts: 1 (sessions), 2 (plugin commands).
+
+**General**
+
+* Fixed some crashes on Windows when the computer is short of memory.
+* Fixed some websites crashing each time they loaded in the built-in browser.
+* Improved Claude Desktop on some Windows 10 computers with repeated blue screens: after 2 with stop code PAGE FAULT IN NONPAGED AREA within an hour, Claude starts in another way for 90 days, which may avoid a known cause. The Code tab's terminal and `!` commands don't work then.
+* Fixed many regressions where one column repeats others, such as an intercept beside a column for each region, coming out wildly wrong without an error when Claude used numpy in tasks on your computer, most often on a Mac. Some still can, so check such results, also earlier ones, in another way.
+* Fixed most cases of messages in a task on your computer getting lost when you pressed Stop before Claude had read them, or when the app crashed soon after you sent them.
+* Fixed most cases of tasks on Windows losing a file that was only in the cloud, such as in OneDrive, or that was on a network drive when the connection dropped during a save.
+* Fixed most cases of Claude removing Git's record of a worktree that another app, such as Claude Code, had made for a repository in a connected folder. Unfinished files there could be lost.
+* Fixed Claude refusing a folder that you pick on a network drive when the drive drops for a moment.
+* Fixed dictation hearing nothing when a MacBook's lid is closed and another microphone, such as a display's, is connected.
+
+**Code**
+
+* Fixed saving a folder's instructions also replacing your personal instructions for all projects if you had typed there by mistake. Claude Desktop now asks before a save removes most of them.
+* Fixed most cases of files that you attached in cloud and SSH sessions getting lost when the app reloads or crashes before you send your message.
+* Fixed most cases of Stop discarding an edit that you were making to a message you had just sent, and of edits being refused with "New messages came in" right after Stop.
+* Fixed most cases of a message in a cloud session getting lost if you quit the app while its attached file was still uploading and you had typed or sent something else meanwhile. Its text is now back in the message box.
+* Fixed sessions in a folder that isn't a Git repository still showing a pull request's branch after it was merged or closed.
+
+**3P**
+
+* Added `mcpFileMentionsEnabled`, off by default: if `true`, users can type @ in a chat or task on their computer to reference a file from Google Drive or Box, where `managedMcpServers` has them. What they type after @ goes to that service before they send the message.
+* Added `builtinBrowserDataImportEnabled`, off by default: with `builtinBrowserEnabled` on, users can import another browser's cookies and, from Chrome-based ones, saved site data. Claude can use those sites signed in as them. Windows: only Firefox. Not available with the Enterprise Admin Console.
+* Added `startDirectory` to `sshConfigs` entries: the folder on the SSH host where new Code sessions start. It begins with `/` or `~/`.
+* Added Code sessions over SSH to Linux and macOS hosts for users who sign in with AWS IAM Identity Center or Google. They sign in on the host too, except with Claude Models on Google Cloud (Anthropic managed) and default scopes: Claude Desktop then sends its sign-in token to the hosts you allow.
+* Added "Always ask" for the tools of your organization's connectors, where Auto mode is available: Claude then asks before every use, also in Auto mode.
+* Added plugins from marketplaces that users add in the Claude tab to Code sessions on the same computer, also ones added before this update. Their hooks and programs then run there too. Some plugins stay in the Claude tab alone. To keep all out, limit marketplaces in Claude Code's managed settings.
+* Added "Sync automatically" for plugin marketplaces that users add in the Claude tab, on by default for new ones. Plugins they haven't changed update about daily, with any new hooks and programs. `disableNonessentialTelemetry` keeps it off. So does `disableAutoUpdates`, which also stops app updates.
+* Added forms from local MCP servers in `managedMcpServers`: if a server asks a question during a call, users can now answer it, though the first such call can fail. Each session that uses it then runs its own copy. If yours can run only once at a time, block the tools that ask in `toolPolicy`.
+* Added a way to add files from a GitHub repository to a project on the user's computer, where your organization provides the built-in GitHub connector and `projectCoordinatorEnabled` is off. Sync now gets the newest version.
+* Added reminders in tasks on the user's computer, where scheduled tasks are allowed: ask Claude to remind you or to check back later, and it goes on in the same task at that time. It does so later if it's still working or waiting for an answer there, or if Claude Desktop is closed.
+* Added files and ready-made prompts from your organization's connectors to the + menu in the message box of chats and tasks on the user's computer, for connectors that offer them.
+* Added an automatic safety check of what Claude saves to memory in the Claude tab. What fails it isn't saved. Each save is checked up to twice, which uses tokens of one of your most capable models. Where `skillScanningEnabled` is `true`, a memory that couldn't be checked isn't saved either.
+* Added `claude.project.id` to the OpenTelemetry data of chats, tasks, and Code sessions in projects on the user's computer, to show each project's cost. Some also have `claude.project.name`: in `managedProjects`, chats and tasks always do.
+* Added `custom3p_token_limit_reached`, a record that goes to your OpenTelemetry collector when a user reaches `inferenceMaxTokensPerWindow`, so that your system can alert you.
+* Added Claude models by name to the model list in Setup, and in the Enterprise Admin Console for Amazon Bedrock outside the US. Those marked (global) let AWS process requests in any region. Names don't show for Bedrock Mantle, AWS GovCloud, or Vertex AI in a single region.
+* Changed the built-in browser where `builtinBrowserDefaultDomainPolicy` is `block`: Claude can open sites in `builtinBrowserAllowedDomains` even if `allowedEgressHosts` leaves them out. Check that list before you update. To keep a site closed, remove it or add it to `builtinBrowserBlockedDomains`.
+* Changed `inferenceModels`: if you put another model first, it now replaces most users' earlier picks, also for scheduled tasks on Default model. They can pick again. A newer model of the same family replaces only that family's picks. Projects and Code folders keep a model picked for them.
+* Changed `inferenceModels`: a changed list now reaches a running Claude Desktop without a restart, unless a setting that needs one changes too. Running work keeps its model until it ends, even if that model was taken off the list.
+* Changed the restart after `relaunchEnforcementHours` (24 if unset): it now waits up to 6 hours for uploads, imports, and Terminal commands, and up to 6 more while a Mac's keychain is locked, not counting sleep. Changed settings can apply that much later. With `0`, it won't wait for these.
+* Changed the built-in Microsoft 365 connector: in Code, most tools that write, such as those that share or delete files, don't ask in Bypass permissions, or in Auto if Claude's safety check passes. Sending mail, Teams posts, and calendar changes still ask. To keep asking, use `ask` in `toolPolicy`.
+* Changed a Microsoft 365 server you host: in chats and tasks, Claude reads mail, calendars, Teams chats, and files without asking if its `managedMcpServers` entry is named Microsoft 365 or `m365`, also with `-`, `_`, or other capitals. To have Claude ask, set those tools to `ask` in `toolPolicy`.
+* Changed Slack drafts in chats and tasks on the user's computer: outside Auto mode, Claude now saves a draft in the user's own Slack without asking. Sending still asks. To have Claude ask, set `slack_send_message_draft` to `ask` in `toolPolicy`.
+* Changed what happens when a user reaches `inferenceMaxTokensPerWindow`: Claude now finishes the message it's writing and the steps in it, then stops, so usage can go somewhat over the limit. Claude still stops at once over SSH, in WSL, with a message waiting, or with work running in the background.
+* Changed where users pick the permission mode of a task: it's now in the message box's + menu, under Permission mode, no longer in a row under the box. An icon beside + shows any mode but Auto. This holds where your organization allows Auto or Skip all approvals.
+* Changed projects on the user's computer: the model picked in the message box on a project's page is now remembered for new work there, and other chats keep theirs. Effort and Thinking are now kept for each model.
+* Changed archived projects where `projectCoordinatorEnabled` is on: archiving now stops running work. Users can still read the project's chats and tasks, also in projects archived earlier, but have to unarchive the project to go on with them.
+* Changed sign-in where a Mac's keychain or Windows' secure storage can't be opened: it now works until the user quits Claude. Until then, some features don't work, work over SSH can end, and the built-in browser lacks its saved sign-ins. On a Mac, try Restart Claude first: the keychain may then open.
+* Fixed the start page showing "Configuration may need attention" to users for problems in device policy that only IT can fix, such as HKCU settings ignored because HKLM holds any value. Those settings still aren't applied: the log and the diagnostic report name them.
+* Fixed task titles and Claude in Chrome failing behind gateways that stream every reply unless the request says not to.
+* Improved plugins from your organization's Git marketplaces: they now install on computers without Git, unless the marketplace's `credentialKind` is `userGit`. On those computers, files kept in Git LFS arrive only as placeholders.
+
 **v20.10192.1**
 
 2026-12-29

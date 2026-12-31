@@ -241,6 +241,10 @@ Since 1.2581.0
 
 **Google OAuth client ID.** Desktop-app OAuth client ID. Enables Sign in with Google instead of a credentials file.
 
+> [accordion] More detail
+>
+> With Claude Models on Google Cloud and its default scopes, Code sessions over SSH use this sign-in. On Vertex AI, or with wider scopes, its token stays on this computer. Each user then runs `gcloud auth application-default login --no-launch-browser` on each Linux or macOS host.
+
 ***
 
 #### `inferenceVertexOAuthClientSecret`
@@ -381,6 +385,10 @@ Consent required (A value that a bootstrap server delivers applies only after th
 Since 1.2581.0
 
 **GCP credentials file path.** Full path to a service-account JSON file. Unset: Application Default Credentials.
+
+> [accordion] More detail
+>
+> Code sessions over SSH to a Linux or macOS host use the file at the same place under the user's home folder there. If it is not inside the home folder on this computer, they need a launcher. Unset, they use the file that `gcloud auth application-default login` leaves there.
 
 ***
 

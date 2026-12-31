@@ -303,6 +303,8 @@ Since 1.6259.0
 >
 > * **Bedrock:** `bedrock:InvokeModel*`
 > * **Claude Platform on AWS:** `aws-external-anthropic:CreateInference`, `sts:GetWebIdentityToken` and `sts:TagGetWebIdentityToken`
+>
+> Code sessions over SSH to a Linux or macOS host sign in with an AWS profile of the host's that uses this account and role. Each user sets one up there with `aws configure sso --use-device-code`, which needs no browser on the host.
 
 ***
 
@@ -318,7 +320,7 @@ Since 1.2581.0
 
 > [accordion] More detail
 >
-> On Bedrock, Code sessions over SSH to a Linux or macOS host sign in with that host's profile of this name. On Claude Platform on AWS, they need a launcher.
+> Code sessions over SSH to a Linux or macOS host sign in with that host's profile of this name.
 >
 > * **Set up:** each user needs the profile on each host.
 > * **Permissions:** give it inference access only. Claude's `aws` commands there use it too.
@@ -339,7 +341,7 @@ Since 1.2581.0
 
 > [accordion] More detail
 >
-> On Bedrock, Code sessions over SSH read the AWS files from the same folder under the user's home folder on the host. If it is not inside the home folder on this computer, they need a launcher. With `inferenceBedrockProfile` unset, the `default` profile is used, but never from `~/.aws`: there a launcher is needed too. Use regular files, not links, in a folder of their own. Keep a `credential_process` program where the user cannot write.
+> Code sessions over SSH read the AWS files from the same folder under the user's home folder on the host. If it is not inside the home folder on this computer, they need a launcher. With `inferenceBedrockProfile` unset, the `default` profile is used, but never from `~/.aws`: there a launcher is needed too. Use regular files, not links, in a folder of their own. Keep a `credential_process` program where the user cannot write.
 
 ***
 
