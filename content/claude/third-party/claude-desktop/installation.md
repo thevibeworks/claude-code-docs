@@ -18,7 +18,7 @@ Claude Desktop on third-party (3P) is the standard Claude Desktop application pl
 
 ## System requirements
 
-In a [task](https://claude.com/docs/third-party/claude-desktop/unified-claude.md#what-users-see-with-unified-claude), Claude works with files and tools on the user's device. To run tasks, Claude Desktop on 3P needs a device that meets these requirements:
+In a [task](https://claude.com/docs/third-party/claude-desktop/unified-claude.md#what-users-see-with-unified-claude), Claude works with files and tools on the user's device. To run tasks with all their tools, Claude Desktop on 3P needs a device that meets these requirements:
 
 | Requirement | macOS | Windows | Linux (beta) |
 | - | - | - | - |
@@ -34,17 +34,28 @@ Claude Desktop runs a virtual machine on the device for tasks, so leave room for
 * **Disk space**: leave the space free on the drive that holds the [application-data directory](https://claude.com/docs/third-party/claude-desktop/data-storage.md#where-data-lives). With less than about 16 GB free, the app can refuse to download the virtual machine. In Claude Desktop 19.9903.0 and later, [`workspaceVmDiskSizeGB`](https://claude.com/docs/third-party/claude-desktop/configuration#workspacevmdisksizegb) sets the size of each user's disk for the working files of tasks, from 10 GB (the default) to 100 GB. On a [Claude apps gateway](https://code.claude.com/docs/en/claude-apps-gateway), and before Claude Desktop 19.28495.0, use the key's earlier name, `coworkVmDiskSizeGB`. If you raise the size, add the increase to the recommended free disk space.
 * **Page file (Windows)**: make sure that memory and the page file together have at least 4 GB free when the virtual machine starts. The [readiness check](#check-device-readiness) warns when less is free. To free more, close other apps or increase the size of the page file.
 
-Tasks also require working hardware virtualization and, on Windows, the Virtual Machine Platform optional feature. The [readiness check](#check-device-readiness) verifies both along with the macOS and Windows requirements above.
+The virtual machine also requires working hardware virtualization and, on Windows, the Virtual Machine Platform optional feature. The [readiness check](#check-device-readiness) verifies both along with the macOS and Windows requirements above.
 
-On Linux, tasks also need the packages and device access listed under [the Linux requirements](https://code.claude.com/docs/en/desktop-linux#cowork-requirements). The readiness check verifies these and the CPU architecture, but not the distribution or its version.
+On Linux, the virtual machine also needs the packages and device access listed under [the Linux requirements](https://code.claude.com/docs/en/desktop-linux#cowork-requirements). The readiness check verifies these and the CPU architecture, but not the distribution or its version.
 
-With [Unified Claude](https://claude.com/docs/third-party/claude-desktop/unified-claude.md) on, a message sent from the home screen starts a task on a device that can run Claude's virtual machine. On a device that can't run Claude's virtual machine, the message starts a Chat conversation.
+### Tasks without the virtual machine
+
+In Claude Desktop 20.3155.0 or later, users can also run tasks on a device that can't run Claude's virtual machine. Tasks on such a device have these limits:
+
+* **Shell commands**: Claude can't run shell commands in a task
+* **File formats**: Claude can't create Word, Excel, PowerPoint, or PDF files in a task, and writes Markdown, HTML, or CSV files instead
+
+In Claude Desktop 20.10192.0 or later, these limits also apply to tasks on a Windows device with the [legacy `.exe` install](#prepare-windows-devices), because that install leaves out the virtual machine. Before Claude Desktop 20.10192.0, a device with that install can't run tasks.
+
+On some Windows devices, the app finds out that the virtual machine can't run only when the virtual machine fails to start, for example because virtualization is off in the firmware or because a [security policy blocks it](https://claude.com/docs/third-party/claude-desktop/installation-troubleshooting.md#windows-security-policy-blocks-the-workspace). On these devices, tasks start in every version, and the shell commands that Claude runs in them fail.
+
+On other devices that can't run the virtual machine, no tasks run before Claude Desktop 20.3155.0. With [Unified Claude](https://claude.com/docs/third-party/claude-desktop/unified-claude.md) on, a message sent from the home screen then starts a Chat conversation. After the update, [scheduled tasks](https://claude.com/docs/third-party/claude-desktop/scheduled-tasks.md) that a user already has on such a device start to run at their next scheduled time. The app skips the runs that the tasks missed before the update, and turns off a one-time task whose time has passed.
 
 ### Prepare Windows devices
 
 Check these on Windows devices before rollout:
 
-* **Installer**: tasks require the `.msix` package. An install from the legacy `.exe` installer can't run tasks, so [move those devices to the `.msix` package](#deploy-to-windows-devices).
+* **Installer**: to let Claude run shell commands in tasks, install the `.msix` package. An install from the legacy `.exe` installer has no virtual machine, so its tasks have the limits under [Tasks without the virtual machine](#tasks-without-the-virtual-machine). [Move those devices to the `.msix` package](#deploy-to-windows-devices).
 * **Apps from outside the Microsoft Store**: make sure Windows policy allows trusted app packages to install from outside the Microsoft Store. If your security baseline configures **Allow all trusted apps to install** (the `ApplicationManagement/AllowAllTrustedApps` policy), set it to enabled. Windows Developer Mode isn't required. If provisioning the `.msix` package fails with error `0x80073CFF`, check this policy.
 * **Log on as a service**: if your organization assigns this user right through Group Policy or MDM, the policy can stop Claude's virtual machine from starting. See [Windows security policy blocks the workspace](https://claude.com/docs/third-party/claude-desktop/installation-troubleshooting.md#windows-security-policy-blocks-the-workspace).
 * **Hooks**: a [hook](https://code.claude.com/docs/en/hooks) command written for Bash needs Git for Windows on the device. If your Windows devices have hooks in plugins or in Claude Code managed settings, see [Hooks on Windows devices without Git for Windows](https://claude.com/docs/third-party/claude-desktop/hooks.md#hooks-on-windows-devices-without-git-for-windows).
@@ -52,7 +63,7 @@ Check these on Windows devices before rollout:
 
 ## Check device readiness
 
-Before installing Claude Desktop, you can confirm that a device can run tasks by running the readiness check: a small standalone program that requires no installation or sign-in.
+Before installing Claude Desktop, you can confirm that a device can run Claude's virtual machine by running the readiness check: a small standalone program that requires no installation or sign-in.
 
 | Platform | Download |
 | - | - |
@@ -117,11 +128,11 @@ On Windows, installing the `.msix` package requires administrator rights. Provis
 
 Users, including standard users, get the app after they next sign in to Windows.
 
-On claude.com/download, the Windows download of Claude Desktop is Claude Setup (`Claude Setup.exe`), an interactive installer for a single device. On Windows devices that you manage, deploy the `.msix` package or the [offline installer](https://claude.com/docs/third-party/claude-desktop/offline-installation.md), and tell users not to run Claude Setup. Without an administrator's approval, Claude Setup can offer the legacy `.exe` install, which can't run tasks.
+On claude.com/download, the Windows download of Claude Desktop is Claude Setup (`Claude Setup.exe`), an interactive installer for a single device. On Windows devices that you manage, deploy the `.msix` package or the [offline installer](https://claude.com/docs/third-party/claude-desktop/offline-installation.md), and tell users not to run Claude Setup. Without an administrator's approval, Claude Setup can offer the legacy `.exe` install, which has no virtual machine and so [limits what Claude can do in tasks](#tasks-without-the-virtual-machine).
 
 ### Remove a legacy Windows install
 
-Provisioning the `.msix` package leaves an existing legacy `.exe` install in place, and users who open it can't run tasks. Remove it as each affected user, not from the system account or an elevated session:
+Provisioning the `.msix` package leaves an existing legacy `.exe` install in place, and users who open it get only [tasks without the virtual machine](#tasks-without-the-virtual-machine). Remove it as each affected user, not from the system account or an elevated session:
 
 1. Quit Claude Desktop.
 2. In a Command Prompt, run `"%LOCALAPPDATA%\AnthropicClaude\Update.exe" --uninstall -s`.
@@ -131,7 +142,7 @@ Provisioning the `.msix` package leaves an existing legacy `.exe` install in pla
 
 Configure a single machine directly in the app for an evaluation or a pilot, or if your organization doesn't use MDM.
 
-1. Install Claude Desktop from [claude.com/download](https://claude.com/download). Don't install it on a device where your organization has already deployed Claude Desktop. On Windows, approve the administrator prompt, or have an administrator approve it. Without that approval, the install can't run tasks.
+1. Install Claude Desktop from [claude.com/download](https://claude.com/download). Don't install it on a device where your organization has already deployed Claude Desktop. On Windows, approve the administrator prompt, or have an administrator approve it. Without that approval, Claude [can't run shell commands in tasks](#tasks-without-the-virtual-machine).
 2. Launch the app. **Do not sign in or create an Anthropic account.** From the macOS menu bar (or on Windows and Linux, the application menu ☰ in the top-left of the login screen), go to **Help → Troubleshooting → Enable Developer Mode**, then **Developer → Configure Third-Party Inference…** to open the [in-app configuration window](https://claude.com/docs/third-party/claude-desktop/in-app-configuration.md).
 3. Enter the provider, endpoint, and credential values. Get them from your administrator, or follow the guide for an [LLM gateway](https://claude.com/docs/third-party/claude-desktop/gateway.md), [Amazon Bedrock](https://claude.com/docs/third-party/claude-desktop/bedrock.md), [Amazon Bedrock Mantle](https://claude.com/docs/third-party/claude-desktop/mantle.md), [Claude Platform on AWS](https://claude.com/docs/third-party/claude-desktop/claude-platform-on-aws.md), [Google Cloud's Agent Platform](https://claude.com/docs/third-party/claude-desktop/vertex.md), [Claude Models on Google Cloud (Anthropic managed)](https://claude.com/docs/third-party/claude-desktop/google-cloud-anthropic-managed.md), [Microsoft Foundry](https://claude.com/docs/third-party/claude-desktop/foundry.md), or the [Claude API](https://claude.com/docs/third-party/claude-desktop/claude-api.md).
 4. Click **Apply Changes**, then click **Save & Restart**. The app relaunches and the sign-in screen now offers the option to start in Claude Desktop on 3P using the configuration you entered.

@@ -85,7 +85,7 @@ To reconnect, click **Connect a gateway** in the **Gateways** section and enter 
 
 ## Errors Claude reports in the thread
 
-When a request can't be sent with a federated credential, it fails with an HTTP status and a one-line reason, which Claude usually quotes. Reasons with HTTP 403 and 502 can name the connection in parentheses, for example `("gateway.example.com")`. The two 503 reasons don't name the connection.
+When a request can't be sent with a federated credential, it fails with an HTTP status and a one-line reason, which Claude usually quotes. Reasons with HTTP 403 and 502 can name the connection in parentheses, for example `("gateway.example.com")`, except in cases such as a channel where Claude has [channel-only access](https://claude.com/docs/claude-tag/admins/restrict-access.md#how-channel-only-works). The two 503 reasons don't name the connection.
 
 Messages that begin "request blocked" come with HTTP 403. The request was refused on purpose, and retrying won't help. A 503 is temporary. A 502 that begins "injection failed" usually means AWS, Google Cloud, or your authorization server refused the token exchange. A response from your gateway or from the cloud API itself reaches Claude as is, so those show as whatever status the other side returned.
 
@@ -102,6 +102,31 @@ Federated connections work only in agent sessions, such as a Slack channel, wher
 **How to resolve**
 
 Use the connection from a channel where it applies. No setting enables federated connections in personal sessions.
+
+### A connection fails in a channel with guests or a Slack Connect channel
+
+**What you see**
+
+In a channel that includes a Slack guest, or is shared with another company or across workspaces in your Enterprise Grid, Claude's request got an error such as one of these:
+
+* HTTP 502 with the reason `injection failed: this connection isn't available in this channel`
+* HTTP 502 with a reason that includes `no identity token was issued`
+* HTTP 403 with the reason `denied by policy: proxy-supplied org credentials, header values, and re-routing are not available to channel-scoped sessions`
+* HTTP 403 with a reason that begins `request blocked: no rule`
+
+**What it means**
+
+Claude can't use the connection in this channel, for a reason such as one of these:
+
+* **Where the bundle is attached**: for example, a [channel rule](https://claude.com/docs/claude-tag/admins/attach-to-scope.md#attach-a-bundle-to-channels-by-name) alone isn't enough in these channels.
+* **Channel only in a channel shared across workspaces**: [channel-only access](https://claude.com/docs/claude-tag/admins/restrict-access.md#how-channel-only-works) applies there even with no guest. A channel created at the Enterprise Grid organization level counts as shared across workspaces, even if it appears in only one.
+* **The request came from a routine**: with a guest under **Channel only**, or in Slack Connect, a [routine](https://claude.com/docs/claude-tag/concepts/glossary.md#routine) can be refused even when the bundle is attached directly to the channel.
+
+The `no rule` reason also appears when [the host isn't allowed](https://claude.com/docs/claude-tag/admins/troubleshooting.md#claude-says-a-host-isn%E2%80%99t-allowed-or-it-can%E2%80%99t-reach-the-internet).
+
+**How to resolve**
+
+If the guests or the other company's people should be able to have Claude use everything in the bundle, attach it as [Channels with guests and Slack Connect channels](https://claude.com/docs/claude-tag/admins/federated-access/limits.md#channels-with-guests-and-slack-connect-channels) describes, then ask again in a new thread. If they shouldn't, or if Claude can't use federated connections in that channel, ask from a channel that has no guests and isn't shared. If a routine is still refused, set it up in such a channel, and attach the bundle directly to that channel.
 
 ### request blocked: this credential's audience isn't registered as a gateway for this organization
 
@@ -225,7 +250,7 @@ Ask Claude to retry after a minute. If one connection keeps failing this way, ch
 
 **What you see**
 
-Claude's request got HTTP 502 with a reason that begins `injection failed ("<connection name>")`. The reason can end there, or go on to say that the sign-in was refused, that no identity token was issued, or that the connection isn't available in this channel.
+Claude's request got HTTP 502 with a reason that begins `injection failed ("<connection name>")`. The reason can end there, or go on to say that the sign-in was refused, that no identity token was issued, or that the connection isn't available in this channel. The name can be missing, for example in a channel where Claude has [channel-only access](https://claude.com/docs/claude-tag/admins/restrict-access.md#how-channel-only-works).
 
 For an AWS connection whose reason is about the hostname, a public AWS page, the size of the body, or chunked signing, see [An AWS request fails after a successful sign-in](#an-aws-request-fails-after-a-successful-sign-in) instead.
 
@@ -235,7 +260,7 @@ Most often, the system Claude's identity token was presented to refused the exch
 
 **How to resolve**
 
-If the reason says that no identity token was issued or that the connection isn't available in this channel, do what the reason says, or check [where the connection applies](https://claude.com/docs/claude-tag/admins/federated-access/overview#manage-federated-connections-on-the-connectors-tab). Otherwise, if the connection works in other channels, first check that [your rule allows this channel's agent](#a-connection-works-in-one-channel-but-not-in-a-new-one).
+If the reason says that no identity token was issued or that the connection isn't available in this channel, do what the reason says, or check [where the connection applies](https://claude.com/docs/claude-tag/admins/federated-access/overview#manage-federated-connections-on-the-connectors-tab). For either reason in a channel that has guests or is shared, see [A connection fails in a channel with guests or a Slack Connect channel](#a-connection-fails-in-a-channel-with-guests-or-a-slack-connect-channel). For other reasons, if the connection works in other channels, first check that [your rule allows this channel's agent](#a-connection-works-in-one-channel-but-not-in-a-new-one).
 
 Look up the refusal where it happened and fix the configuration it names.
 
@@ -259,6 +284,8 @@ If your trust policy, attribute condition, IAM grant, VPC Service Controls rule,
 
 **How to resolve**
 
+Before you add a subject to any rule, check that it starts with your [**Subject prefix**](https://claude.com/docs/claude-tag/admins/federated-access/token-reference.md#subject), `wimse://identity.anthropic.com/org/<your organization ID>/agent/`, and don't add one that fails this check.
+
 If your logs or the error show that the request carried no token, see [Requests from Claude arrive with no token](#requests-from-claude-arrive-with-no-token).
 
 Otherwise, if Claude should use the connection there, [find the new agent's full subject and add it to each rule that lists agents](#your-gateway-trust-policy-or-iam-binding-pins-a-full-agent-subject), then ask Claude to retry. For an AWS role or Google Cloud identity, look for the subject in the CloudTrail or Cloud Audit Logs entry for the sign-in. Google keeps those logs off by default, so [turn on Data Access audit logs for the Security Token Service API and the API that Claude calls](https://claude.com/docs/claude-tag/admins/federated-access/gcp.md#verify-the-connection) and have Claude send the request again. If you still can't find the subject, [contact Anthropic](#contact-anthropic).
@@ -267,17 +294,17 @@ Otherwise, if Claude should use the connection there, [find the new agent's full
 >
 > After a public channel is shared inside your Enterprise Grid, [other sessions can use its agent ID](https://claude.com/docs/claude-tag/admins/federated-access/token-reference.md#subject), such as sessions in other public channels shared the same way. A rule pinned to that agent's subject accepts tokens from all of them.
 
-If the reason says that no identity token was issued or that the connection isn't available in this channel, or your rule doesn't list exact subjects, check instead that the [connection applies to the new channel](https://claude.com/docs/claude-tag/admins/federated-access/overview#manage-federated-connections-on-the-connectors-tab). If the connection applies and Claude still gets a 401 or 403, check whether [Claude's requests arrive with no token](#requests-from-claude-arrive-with-no-token).
+If the reason says that no identity token was issued or that the connection isn't available in this channel, or your rule doesn't list exact subjects, check instead that the [connection applies to the new channel](https://claude.com/docs/claude-tag/admins/federated-access/overview#manage-federated-connections-on-the-connectors-tab). If the channel has guests or is shared, also see [A connection fails in a channel with guests or a Slack Connect channel](#a-connection-fails-in-a-channel-with-guests-or-a-slack-connect-channel). If the connection applies and Claude still gets a 401 or 403, check whether [Claude's requests arrive with no token](#requests-from-claude-arrive-with-no-token).
 
 ### An AWS request fails after a successful sign-in
 
 **What you see**
 
-Claude's request to an AWS service got HTTP 502 with a reason that begins `injection failed ("<connection name>")`. CloudTrail shows that the role's `AssumeRoleWithWebIdentity` event succeeded, or shows no new event because Claude was reusing credentials from an earlier sign-in. Other kinds of request with the same connection may still work. The failure repeats for one kind of request, for example every call to one host or every upload to S3.
+Claude's request to an AWS service got HTTP 502 with a reason that begins `injection failed ("<connection name>")`. The name can be missing, for example in a channel where Claude has [channel-only access](https://claude.com/docs/claude-tag/admins/restrict-access.md#how-channel-only-works). CloudTrail shows that the role's `AssumeRoleWithWebIdentity` event succeeded, or shows no new event because Claude was reusing credentials from an earlier sign-in. Other kinds of request with the same connection may still work. The failure repeats for one kind of request, for example every call to one host or every upload to S3.
 
 **What it means**
 
-The sign-in worked, but [Agent Proxy](https://claude.com/docs/claude-tag/concepts/agent-identity.md#agent-proxy) couldn't sign the request with the role's credentials, so it never left for AWS. The reason text after the connection name says which of these applies:
+The sign-in worked, but [Agent Proxy](https://claude.com/docs/claude-tag/concepts/agent-identity.md#agent-proxy) couldn't sign the request with the role's credentials, so it never left for AWS. The rest of the reason says which of these applies:
 
 * **A hostname with no usable region.** Agent Proxy reads the AWS service and signing region from the hostname, so the region must be the last label before `amazonaws.com`, as in `service.region.amazonaws.com`, `my-bucket.s3.us-east-1.amazonaws.com`, or `api.ecr.us-east-1.amazonaws.com`. The [AWS SigV4 credential](https://claude.com/docs/claude-tag/admins/connections/custom.md#aws-sigv4) section lists the hostname forms Agent Proxy signs, including the services it signs with no region.
 * **A public AWS page.** `awscli.amazonaws.com`, `ip-ranges.amazonaws.com`, and `checkip.amazonaws.com` take no AWS credential, and Agent Proxy can't sign requests to them. Those requests fail when the connection's **Allowed hosts** cover them, as `*.amazonaws.com` does. The reason text can say that the hostname has no region.

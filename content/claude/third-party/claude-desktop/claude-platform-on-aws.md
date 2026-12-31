@@ -203,6 +203,10 @@ In Claude Desktop 19.39161.1 or later, a session in the Claude tab in **Manual**
 
 Your inference provider is Claude Platform on AWS, which Anthropic operates. Your users' conversations are [sent to Anthropic](#data-handling-on-claude-platform-on-aws).
 
+## Code sessions in WSL
+
+In Claude Desktop 20.10192.0 or later, Code sessions in Windows Subsystem for Linux (WSL) work with AWS sign-in. The WSL distribution must mount the Windows drive, as it does by default. An earlier version can refuse to start these sessions. With an AWS profile, Claude Desktop refuses them, so use an API key or a helper script instead.
+
 ## Code sessions over SSH
 
 With AWS sign-in or an AWS profile, Code sessions on a macOS or Linux host need [a launcher](https://claude.com/docs/third-party/claude-desktop/code-launcher.md) on that host, and the launcher supplies the credential. For Code sessions on a Windows host, use an API key or a helper script.

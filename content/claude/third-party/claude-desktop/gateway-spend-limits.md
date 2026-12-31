@@ -60,13 +60,29 @@ With these status codes, users can see a general error or a card about a differe
 
 ## Show users their limits
 
-Users can see their own limits under **Settings > Usage**: the share used, the reset time, and the spend. From 75%, and again from 95%, they see a notice above the message box about the limit that they're closest to.
+Users can see their own limits under **Settings > Usage**: the share used, the reset time, and the spend. They also see a notice above the message box when they come close to a limit. In Claude Desktop 20.3155.0 or later, the notice appears from these shares:
+
+* **5-hour limit**: 90%
+* **Weekly limit**: 75%
+* **Spend limit**: 75%, and again from 95%
+
+If a user is past these shares on several limits, the notice is about the limit that they're closest to. Before Claude Desktop 20.3155.0, the notice appears from 75%, and again from 95%, of any limit.
 
 A [Claude apps gateway](https://code.claude.com/docs/en/claude-apps-gateway) that sets a spend limit needs no further setup. On another gateway, [answer the usage request](#answer-the-usage-request). Support depends on how users authenticate:
 
 * **[Single sign-on](https://claude.com/docs/third-party/claude-desktop/gateway-sso.md) with your identity provider, or a [credential helper](https://claude.com/docs/third-party/claude-desktop/credential-helper.md)**: requires Claude Desktop 19.56994.0 or later.
 * **Sign-in that your gateway runs itself**: the notice requires Claude Desktop 19.56994.0 or later. Earlier versions show the limits under **Settings > Usage**.
 * **A static API key, or the `x-api-key` auth scheme**: Claude Desktop doesn't request the limits.
+
+### Let users request a higher spend limit
+
+In Claude Desktop 20.10192.0 or later, users of a [Claude apps gateway](https://code.claude.com/docs/en/claude-apps-gateway) can ask for a higher limit. A user who is at or near their own weekly or monthly spend limit clicks **Request more** in the app. The button appears only if all of these are true:
+
+* The gateway's version supports these requests
+* The gateway's configuration sets `admin_groups`, and doesn't set `blocked_message`
+* The user isn't a member of `admin_groups`
+
+The gateway sends no email about a request. Members of `admin_groups` see the number of open requests beside **Apps gateway admin** in Claude Desktop's account menu. On that page, they raise the user's limit or dismiss the request. In Claude Desktop 20.10192.0 or later, the page also shows how many users a spend limit blocks now, if the gateway's version supports that. A click on the number lists those users.
 
 ### Answer the usage request
 

@@ -94,7 +94,7 @@ To choose which plugin servers sessions connect to, set [`allowedPluginMcpServer
 
 If a [`managedMcpServers`](https://claude.com/docs/third-party/claude-desktop/managed-mcp-servers) entry has the same `url` or the same name as a plugin's remote server, Claude Desktop uses your entry in place of the plugin server. Give the entry a `transport`, the plugin server's `url`, and one of these:
 
-* **[`oauth`](https://claude.com/docs/third-party/claude-desktop/mcp-sign-in)**: each user clicks **Connect** next to your entry's name under **Plugins > Your plugins > Show all** and signs in once for tasks, chats, and Code sessions
+* **[`oauth`](https://claude.com/docs/third-party/claude-desktop/mcp-sign-in)**: each user opens **Plugins**, clicks **Add** next to your entry's name under **From your organization**, and signs in once for tasks, chats, and Code sessions
 * **[`headersHelper`](https://claude.com/docs/third-party/claude-desktop/managed-mcp-servers#short-lived-credentials-with-a-headers-helper)**: use this field, rather than the plugin's `.mcp.json`, for a server that takes its token from a script
 
 ## Troubleshoot a plugin server

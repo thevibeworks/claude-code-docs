@@ -62,15 +62,18 @@ For routing headers, set [`otlpHeaders`](https://claude.com/docs/third-party/cla
 
 **5. Restart the app and check the collector**
 
-The app reads `otlpEndpoint` and `otlpHeaders` at launch, so users must restart the app after a change. Then send a message in the app, and check the collector's own request logs to confirm data is arriving. If the collector refuses requests or can't be reached, the app keeps working, shows no error, and drops the affected telemetry batches.
+The app reads `otlpEndpoint` and `otlpHeaders` at launch, so users must restart the app after a change. Then send a message in the app, and check the collector's own request logs to confirm data is arriving. If the collector refuses requests or can't be reached, the app keeps working and drops the affected telemetry batches. The app shows no error, except to a user who sends a [rating of a reply](#what-the-export-carries), because the rating fails.
 
 ## What the export carries
 
-For third-party deployments, the export includes session metadata (event names, durations, token counts, result counts, errors) by default, but not message content. It also identifies the signed-in user, as [User attribution](#user-attribution) describes. See [Monitoring](https://claude.com/docs/cowork/monitoring.md) for the event schema and the [`otlp*` keys](https://claude.com/docs/third-party/claude-desktop/configuration#otlpendpoint) in the configuration reference.
+For third-party deployments, the export includes session metadata (event names, durations, token counts, result counts, errors) by default, but not message content. It also identifies the signed-in user, as [User attribution](#user-attribution) describes. See [Monitoring](https://claude.com/docs/cowork/monitoring.md) for the event schema and the [`otlp*` keys](https://claude.com/docs/third-party/claude-desktop/configuration#otlpendpoint) in the configuration reference. The export carries nothing about [incognito chats](https://claude.com/docs/third-party/claude-desktop/unified-claude.md#let-users-start-incognito-chats).
 
 > [!NOTE]
 >
-> Records of skill scans are an exception to leaving out message content. If you turn on [skill scanning](https://claude.com/docs/third-party/claude-desktop/extensions.md#skill-scanning), the export also carries `custom3p_skill_scan_completed` records of scan results. A record's summary can quote the skill, even when [content capture](#content-capture) (`otlpContentCapture`) is off.
+> Two kinds of records can carry text from the user even when [content capture](#content-capture) (`otlpContentCapture`) is off:
+>
+> * **Skill scans**: if you turn on [skill scanning](https://claude.com/docs/third-party/claude-desktop/extensions.md#skill-scanning), the export also carries `custom3p_skill_scan_completed` records of scan results. In Claude Desktop 20.10192.0 or later, it also carries `custom3p_plugin_scan_completed` records for uploaded plugins. A record's summary can quote the skill or plugin.
+> * **Ratings of Claude's replies**: in Claude Desktop 20.3155.0 or later, users can rate a reply in the Claude tab with **Good response** or **Bad response**. For each rating, the export carries a `custom3p_reply_rated` record with the rating, the reason that the user picked, and the comment that the user typed, but not the conversation. Claude Desktop sends ratings to your collector, not to Anthropic. To remove the rating buttons, in Claude Desktop 20.10192.0 or later, set [`rateChatsEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#ratechatsenabled) to `false`. Update your devices first, because an [earlier version doesn't recognize the key](https://claude.com/docs/third-party/claude-desktop/mdm.md#keys-that-an-earlier-version-does-not-recognize). In any version, setting [`otlpDesktopLogLevel`](https://claude.com/docs/third-party/claude-desktop/configuration#otlpdesktoploglevel) to `off` also removes the buttons, and stops all of the [desktop application's own events](#streams-in-the-export).
 
 ### Streams in the export
 
@@ -90,6 +93,8 @@ Events on the `claude-desktop` stream include:
 * **`lam_vm_edr_extension_install_completed`** and **`lam_vm_edr_extension_install_failed`**: see [EDR install events](https://claude.com/docs/third-party/claude-desktop/telemetry-edr-events.md)
 
 [`otlpDesktopLogLevel`](https://claude.com/docs/third-party/claude-desktop/configuration#otlpdesktoploglevel) sets this stream's log level. To add attributes, use [`otlpResourceAttributes`](https://claude.com/docs/third-party/claude-desktop/configuration#otlpresourceattributes), or [define tags](https://claude.com/docs/third-party/claude-desktop/usage-tags.md) that users fill in.
+
+In Claude Desktop 20.10192.0 or later, a value in `otlpResourceAttributes` can also be a number, `true`, or `false` without quotes, such as `{"cost.center": 4711}`. Before Claude Desktop 20.10192.0, one such value makes the app ignore all of the attributes. Keep the quotes around an ID whose digits must arrive unchanged, such as an ID with leading zeros or more than 15 digits.
 
 ### User attribution
 

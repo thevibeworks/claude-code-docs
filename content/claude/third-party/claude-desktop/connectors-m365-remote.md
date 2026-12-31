@@ -123,7 +123,7 @@ If your firewall or secure web gateway filters traffic by application, also allo
 
 ### Sign in as a user
 
-After the configuration is deployed, each user opens **Plugins > Your plugins > Show all** in Claude Desktop and selects **Connect** next to Microsoft 365. Their browser opens to your tenant's sign-in page; once they consent, the connector is ready to use in conversations.
+After the configuration is deployed, each user opens **Plugins** in Claude Desktop and selects **Add** next to Microsoft 365 under **From your organization**. Their browser opens to your tenant's sign-in page; once they consent, the connector is ready to use in conversations.
 
 ## Control write actions on the remote connector
 

@@ -20,6 +20,32 @@ This page collects the fixed limits of Federated agent access in one place.
 
 Federated connections are available to Claude in Slack channels, where it acts under your organization's [agent identity](https://claude.com/docs/claude-tag/concepts/agent-identity.md). They aren't available in one-to-one direct messages from members who have connected a Claude account, which run on the individual's own claude.ai account, and they need an Anthropic-hosted environment; Claude can't use them in a [self-hosted environment](https://claude.com/docs/claude-tag/concepts/security-and-data.md).
 
+### Channels with guests and Slack Connect channels
+
+The [**How should Claude work in channels with guests**](https://claude.com/docs/claude-tag/admins/restrict-access.md#restrict-guest-channels) setting decides whether Claude answers in a channel that includes a Slack guest, or in a [Slack Connect channel](https://claude.com/docs/claude-tag/admins/restrict-access.md#slack-connect-channels), one shared with another company. To let Claude use a federated connection there, attach the connection's [bundle](https://claude.com/docs/claude-tag/concepts/glossary.md#access-bundle) as follows, without limiting it to certain kinds of channel.
+
+A channel created at the Enterprise Grid organization level counts as shared across workspaces, even if it appears in only one.
+
+In a channel that isn't shared across workspaces in your Enterprise Grid:
+
+* **With a guest under Channel only, or in Slack Connect**: [attach the bundle directly to the channel](https://claude.com/docs/claude-tag/admins/attach-to-scope.md#attach-to-a-channel). A bundle inherited from the workspace or the **Slack** page isn't enough. Neither is a [channel rule](https://claude.com/docs/claude-tag/admins/attach-to-scope.md#attach-a-bundle-to-channels-by-name), even one set for these channels. Tell Claude about the connection in the channel's own [custom instructions](https://claude.com/docs/claude-tag/admins/attach-to-scope.md#add-custom-instructions), because inherited instructions don't apply.
+* **With a guest under Full access, outside Slack Connect**: attach the bundle to the channel, its workspace, or the **Slack** page. A channel rule isn't enough.
+
+With a guest under **Channel only**, or in Slack Connect, a [routine](https://claude.com/docs/claude-tag/concepts/glossary.md#routine) can be refused an identity token even when the bundle is attached directly to the channel. Set up a routine that needs a federated connection in a channel that has no guests and isn't shared, and attach the bundle directly to that channel.
+
+In a channel [shared across workspaces in your Enterprise Grid](https://claude.com/docs/claude-tag/admins/restrict-access.md#channels-shared-across-workspaces-in-your-enterprise-grid) but not with another company:
+
+* **Under Channel only, with or without a guest**: Claude can't use federated connections, even from a bundle attached directly to the channel.
+* **With a guest under Full access**: attach the bundle to the **Slack** page, which also applies it in other channels. Tell Claude about the connection in that page's custom instructions.
+
+> [!WARNING]
+>
+> Where Claude can use a federated connection, it can use it for anyone it answers there, including guests and the other company's people. The [identity token](https://claude.com/docs/claude-tag/admins/federated-access/token-reference.md#claims) doesn't name the person who asked, so grant that channel's agent only the access you'd give everyone in the channel.
+>
+> * **Other items in the bundle**: the same people can have Claude use the bundle's other connectors and repositories, so attach a bundle that holds only what they may use.
+> * **Instructions**: the same people can have Claude repeat the instructions it follows there, so include only what they may know.
+> * **Public channels shared across workspaces**: [sessions in other channels can use the same agent ID](https://claude.com/docs/claude-tag/admins/federated-access/token-reference.md#subject), so grant that agent only the access you'd give everyone in those channels too.
+
 ## Identity token
 
 | Limit | Value |

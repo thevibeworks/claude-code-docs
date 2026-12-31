@@ -54,7 +54,7 @@ Click **Artifacts** in the sidebar, open the menu on the design or deck, select 
 
 When you delete the conversation where you made a design or deck, read the confirmation first:
 
-* If it mentions artifacts or is titled **Delete chat**, the designs and decks made in the conversation are deleted too.
+* If it mentions artifacts or is titled **Delete chat**, the designs and decks made in the conversation are deleted too, except, in Claude Desktop 20.3155.0 or later, the ones that you also changed in another conversation.
 * Otherwise, they stay on the **Artifacts** page.
 
 ## Turn on Design and Slides

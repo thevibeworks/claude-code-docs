@@ -70,7 +70,7 @@ If the run doesn't end with status 0 within the limit, the session doesn't start
 
 ## A launcher that runs its own copy of Claude Code
 
-Where a launcher on an SSH host has to run its own copy of Claude Code, such as one built into a container image, Claude Desktop accepts the version that it passed and up to 30 patch releases after it. Claude Desktop 19.28495.1 or later also accepts up to 10 patch releases before it, but none before 2.1.341. If it passed 2.1.355, it accepts 2.1.345 to 2.1.385. Claude Desktop doesn't accept a pre-release build or a release that needs a newer Claude Desktop.
+Where a launcher on an SSH host has to run its own copy of Claude Code, such as one built into a container image, Claude Desktop accepts the version that it passed and up to 30 patch releases after it. Claude Desktop 19.28495.1 or later also accepts up to 10 patch releases before it, but none before 2.1.341. If it passed 2.1.355, it accepts 2.1.345 to 2.1.385. Claude Desktop 20.3155.0, which passes 2.1.358, accepts up to 13 patch releases before it, so it accepts 2.1.345 to 2.1.388. A later release can go back to 10. Claude Desktop doesn't accept a pre-release build or a release that needs a newer Claude Desktop.
 
 Claude Desktop still accepts only the version that it passed in these cases:
 

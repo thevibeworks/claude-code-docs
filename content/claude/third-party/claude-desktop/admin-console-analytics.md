@@ -30,13 +30,13 @@ Go to **Organization settings > Desktop 3P > Desktop usage**, or click **Analyti
 
 ### Read the Desktop usage page
 
-The **Team** table has a row for each member who reported usage or [downloaded your settings in Claude Code](#claude-code-settings-downloads) that month. The row shows their name, email, sessions, tokens, last active day, and last settings download.
+The **Team** table has a row for each member who reported usage or [downloaded your settings in Claude Code](#claude-code-settings-downloads) in the period that you choose at the top of the page. The row shows their name, email, sessions, tokens, last active day, and last settings download.
 
 * **Tokens**: totals leave out cached tokens, which your provider also bills
-* **Cost**: when the month's reports include cost estimates, switch the page from **Tokens** to **Cost** to show estimated cost in US dollars. If you click a member's row to show only that member's usage, the page doesn't show cost.
+* **Cost**: when the period's reports include cost estimates, switch the page from **Tokens** to **Cost** to show estimated cost in US dollars. If you click a member's row to show only that member's usage, the page doesn't show cost.
 * **CSV file**: click **Export** to download the input, output, and cached tokens and any estimated cost of each member who matches the table's search
 * **Accuracy**: the counts are approximate. For example, an app that stops unexpectedly can lose its last few minutes of counts.
-* **Dates**: days and months are in UTC, except the times of Claude Code settings downloads, which are in your browser's time zone
+* **Dates**: days are in UTC, except the times of Claude Code settings downloads, which are in your browser's time zone
 * **Code tab**: the page labels it **Claude Code**
 
 ### What a usage report contains

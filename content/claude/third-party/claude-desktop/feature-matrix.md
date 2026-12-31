@@ -29,7 +29,8 @@ The Claude Enterprise features in this table are enduring differences between Cl
 | Sessions in Anthropic's cloud |  **Yes** |  No |
 | Sharing between users |  **Yes** |  No |
 | Voice mode |  **Yes** |  No |
-| Claude Security and [Claude Tag](https://claude.com/docs/claude-tag/overview.md) |  **Yes** |  No |
+| [Claude Tag](https://claude.com/docs/claude-tag/overview.md) |  **Yes** |  No |
+| Claude Security |  **Yes** | Only as a [plugin](https://code.claude.com/docs/en/claude-security) in the Code tab |
 
 ## Features in Claude Desktop on 3P
 
@@ -69,6 +70,7 @@ Claude Desktop on 3P is administered from the web-based [admin console](https://
 >
 > * [Code](https://claude.com/docs/third-party/claude-desktop/code.md)
 > * [Auto mode in Code](https://claude.com/docs/third-party/claude-desktop/configuration.md#automodeenabled)
+> * [Fast mode in Code](https://claude.com/docs/third-party/claude-desktop/models.md#offer-fast-mode-in-code)
 > * [SSH remote Code sessions](https://claude.com/docs/third-party/claude-desktop/ssh-remote-sessions.md)
 > * [iOS Simulator](https://claude.com/docs/third-party/claude-desktop/code.md#ios-simulator)
 
@@ -82,6 +84,8 @@ Claude Desktop on 3P is administered from the web-based [admin console](https://
 > * [Organization announcement](https://claude.com/docs/third-party/claude-desktop/configuration.md#organizationannouncement)
 > * [MCP server allowlist](https://claude.com/docs/third-party/claude-desktop/extensions.md#controlling-user-extensions)
 > * [Feature toggles](https://claude.com/docs/third-party/claude-desktop/configuration.md#capabilities)
+> * [Ready-made projects for users](https://claude.com/docs/third-party/claude-desktop/unified-claude.md#give-users-ready-made-projects)
+> * [Incognito chats for users](https://claude.com/docs/third-party/claude-desktop/unified-claude.md#let-users-start-incognito-chats)
 > * [Auto-updates](https://claude.com/docs/third-party/claude-desktop/updates.md)
 > * [Per-user usage caps](https://claude.com/docs/third-party/claude-desktop/configuration.md#inferencemaxtokensperwindow)
 > * [User management via UI](https://claude.com/docs/third-party/claude-desktop/admin-console.md#connect-your-identity-provider)
@@ -104,6 +108,7 @@ Claude Desktop on 3P is administered from the web-based [admin console](https://
 > | Web search | Amazon Bedrock deployments and gateways that do not forward Anthropic server tools need a [web search provider](https://claude.com/docs/third-party/claude-desktop/web-tools.md#web-search-options) configured first. |
 > | Claude in Chrome | Claude in Chrome works with Claude Desktop on 3P only in organizations managed from the [Enterprise Admin Console](https://claude.com/docs/third-party/claude-desktop/admin-console.md). |
 > | Auto mode in the Claude tab | A task in the Claude tab offers the **Auto** mode, which needs a [model that supports it](https://code.claude.com/docs/en/permission-modes#eliminate-prompts-with-auto-mode), when an administrator sets [`autoModeEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#automodeenabled) to `true`. A new task then starts in the mode that the user last picked on the device, or in **Manual** if the user hasn't picked one. Scheduled tasks have [their own permission mode](https://claude.com/docs/third-party/claude-desktop/scheduled-tasks.md#permission-mode-of-a-scheduled-task-in-the-claude-tab). |
+> | Skip all approvals in the Claude tab | In Claude Desktop 20.3155.0 or later, a task in the Claude tab offers the **Skip all approvals** mode when an administrator sets [`skipApprovalsEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#tasks-that-skip-all-approvals) to `true`. |
 > | User management via UI and RBAC | With the [Enterprise Admin Console](https://claude.com/docs/third-party/claude-desktop/admin-console.md), administrators add users and groups, connect single sign-on and SCIM, assign administrator roles, and set per-group permission policies from **Organization settings** on claude.ai. Deployments configured through MDM or a bootstrap server manage access through those channels. |
 > | Monitoring | Many capabilities of the Compliance API and Analytics API can be achieved via [OpenTelemetry export](https://claude.com/docs/third-party/claude-desktop/telemetry-export.md) to your own collector. In organizations managed from the [Enterprise Admin Console](https://claude.com/docs/third-party/claude-desktop/admin-console.md), you can turn on the Compliance API and [read administrator activity](https://claude.com/docs/third-party/claude-desktop/admin-console-analytics.md#audit-administrator-changes) from its Activity Feed. |
 > | Telemetry | Claude Desktop on 3P sends [crash reports and product analytics](https://claude.com/docs/third-party/claude-desktop/telemetry.md#telemetry-categories) to Anthropic by default. This telemetry contains no prompt or response content, and you can fully disable it via managed configuration. |

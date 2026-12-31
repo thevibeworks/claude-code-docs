@@ -62,7 +62,7 @@ The marketplace `name` can have up to 128 ASCII letters, digits, periods, unders
 
 You can serve a marketplace as static files from a web server, artifact repository, or object store, so devices don't need git. The fetch goes through the same proxy and TLS path as the rest of the app.
 
-1. Package each plugin as a zip archive, with the plugin and its `.claude-plugin/plugin.json` at the root.
+1. Package each plugin as a zip archive, with the plugin and its `.claude-plugin/plugin.json` at the root. Put the files themselves in the archive, not symbolic links. Claude Desktop 20.10192.0 or later replaces a symbolic link with a copy of the file that the link points to, if that file is in the same archive. Earlier versions replace the link with a text file that holds only the path of the other file.
 2. List each archive's `url` and `sha256` in `marketplace.json`.
 3. Serve the archives and `marketplace.json` from the same HTTPS origin. Claude Desktop sends the [marketplace credential](#marketplace-credentials) only to that origin.
 
@@ -124,6 +124,8 @@ Add the marketplace where you manage your configuration:
 >
 > In the [in-app configuration window](https://claude.com/docs/third-party/claude-desktop/in-app-configuration.md), go to **Plugins**, click **Add marketplace**, and choose **Blank**, **GitHub repo**, **Git URL**, or **Marketplace URL**. The form validates the entry and exports the encoded JSON for you.
 >
+> In Claude Desktop 20.3155.0 or later, click **Validate** in the entry to check the marketplace itself. Claude Desktop fetches the marketplace without installing anything, and tells you why it can't load, which of its plugins Claude Desktop would leave out, and which [plugin levels](#set-a-level-for-each-plugin) have no effect.
+>
 > ![In-app configuration window Plugins section showing the plugin marketplaces card with an open Add marketplace menu offering Blank, GitHub repo, and Git URL, above the organization plugins folder path with two loaded plugins.](https://mintcdn.com/claude-ai/JnLDSb03Rtghdgpj/images/third-party/config-window-plugin-marketplaces.png?fit=max\&auto=format\&n=JnLDSb03Rtghdgpj\&q=85\&s=a9bdd6d5bdbf22716340aedf1cc2d16b)
 >
 > The Plugins section of the in-app configuration window, with the Add marketplace menu and the organization plugins folder.
@@ -144,6 +146,7 @@ Each entry takes these fields:
 | `credentialKind` | [How Claude Desktop authenticates](#marketplace-credentials) |
 | `credentialHelper` | The path of your [helper](#how-a-marketplace-credential-helper-runs). Required, and only valid, when `credentialKind` is `"credentialHelper"`. |
 | `installationPreference` | [Whether plugins install automatically](#marketplace-installation-preferences) |
+| `plugins` | [A level for each plugin](#set-a-level-for-each-plugin). Valid only when `installationPreference` is `"by_plugin"`. |
 
 ## Marketplace installation preferences
 
@@ -154,8 +157,37 @@ Set `installationPreference` to choose how the marketplace's plugins reach users
 | `"available"` (default) | Users install the plugins that they want |
 | `"auto_install"` | Every plugin installs automatically, including plugins that you add later. A plugin that a user uninstalls stays uninstalled. |
 | `"required"` | Every plugin installs automatically, and users can't uninstall or disable it |
+| `"by_plugin"` | Each plugin has [a level of its own](#set-a-level-for-each-plugin). Requires Claude Desktop 20.3155.0 or later |
 
 With `"auto_install"` or `"required"`, Claude Desktop leaves out any plugin whose archive has no `sha256`.
+
+### Set a level for each plugin
+
+In Claude Desktop 20.3155.0 or later, you can give the plugins of one marketplace different levels. Set the entry's `installationPreference` to `"by_plugin"`, and list the plugins under `plugins`, by their names in `marketplace.json` and in the same letter case:
+
+```json theme={null}
+{
+  "source": "github",
+  "repo": "acme-corp/claude-plugins",
+  "ref": "a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0",
+  "credentialKind": "userGit",
+  "installationPreference": "by_plugin",
+  "plugins": {
+    "deploy-guard": "required",
+    "expense-policy": "auto_install",
+    "old-reports": "not_available",
+    "*": "available"
+  }
+}
+```
+
+* **`"available"`, `"auto_install"`, and `"required"`**: these levels do for one plugin what they do for a whole marketplace. `"auto_install"` and `"required"` need the same [pin](#pin-the-marketplace).
+* **`"not_available"`**: Claude Desktop hides the plugin, and stops loading it for users who already have it. Claude Desktop also hides a plugin if it can't read the level, for example because the level is misspelled. If you misspell the plugin's name instead, the level has no effect, and the plugin gets the level of `"*"`. To find such names, click **Validate** in the in-app configuration window.
+* **`"*"`**: sets the level of every plugin that you don't name. If you leave `"*"` out, users can install those plugins themselves, unless [`marketplace.json` on a trusted origin](#per-plugin-auto-install-from-a-trusted-origin) sets another level.
+
+> [!WARNING]
+>
+> Update every device before you set `"by_plugin"`. An earlier version of Claude Desktop ignores the whole entry. The earlier version adds no plugins from the marketplace, and a device that already has the marketplace keeps its plugins, including the ones that you set to `"not_available"`. A [Claude apps gateway](https://code.claude.com/docs/en/claude-apps-gateway) doesn't start with `"by_plugin"` in its configuration, so don't use the value there.
 
 ### Pin the marketplace
 
@@ -198,9 +230,9 @@ Claude Desktop treats a public host that isn't [on its list](#public-hosts) as y
 
 ### Per-plugin auto-install from a trusted origin
 
-If you serve a `url` marketplace from the origin of your [inference gateway](https://claude.com/docs/third-party/claude-desktop/gateway.md) or [bootstrap server](https://claude.com/docs/third-party/claude-desktop/bootstrap.md), you can install individual plugins automatically, without a pin. On any other origin, Claude Desktop ignores per-plugin preferences.
+If you serve a `url` marketplace from the origin of your [inference gateway](https://claude.com/docs/third-party/claude-desktop/gateway.md) or [bootstrap server](https://claude.com/docs/third-party/claude-desktop/bootstrap.md), you can install individual plugins automatically, without a pin. On any other origin, Claude Desktop ignores the preferences that `marketplace.json` sets for its plugins.
 
-1. Leave the configuration entry's `installationPreference` at `"available"`. Any other value applies to every plugin instead.
+1. Leave the configuration entry's `installationPreference` at `"available"`. With `"auto_install"` or `"required"`, the entry's value applies to every plugin instead. With `"by_plugin"`, a level that [the entry sets for a plugin](#set-a-level-for-each-plugin) replaces the one in `marketplace.json`.
 2. In `marketplace.json`, set `installationPreference` beside the plugin's `name` to `"auto_install"` or `"required"`, and give the plugin's archive a `sha256`.
 
 Claude Desktop picks up a newly published version without a configuration change or an app relaunch. A plugin marked `"auto_install"` that the user removes stays removed. Users can't remove or turn off a plugin marked `"required"`, and Claude Desktop installs it again for a user who removed it under an earlier version.
@@ -251,6 +283,8 @@ Publish a new version in the way that matches your marketplace:
 
 A pinned marketplace syncs when the device receives the new pin. An unpinned marketplace syncs at launch, about every 10 minutes, and when a user opens a new session, **Plugins**, or **Settings**.
 
+An update can replace the folders of all the marketplace's plugins on the device. Changes that a user made to the files there are then lost, and so are files that a plugin saved in its own folder. Have your plugins save their data somewhere else, such as in the user's home folder.
+
 To remove a marketplace, delete its entry; Claude Desktop unregisters it and uninstalls its plugins on the next sync.
 
 In Claude Desktop 19.28495.1 or later, you can also withdraw one plugin by taking it out of `marketplace.json`. Once a device fetches the new file, sessions in the Claude tab stop loading the plugin, and load it again when you list it again. A plugin that you took out earlier stops loading when the device updates to that version.
@@ -259,6 +293,7 @@ In Claude Desktop 19.28495.1 or later, you can also withdraw one plugin by takin
 >
 > * **What counts as a change**: a new commit, or any changed byte in a hosted `marketplace.json`, so keep timestamps out of that file. A new zip at the same URL goes unseen until `marketplace.json` changes.
 > * **What your server gets**: each device asks a git server for the latest commit, or requests `marketplace.json`, at most once every 10 seconds per marketplace. After any change, each device clones the repository again, or downloads the archives that it needs for the plugins that it uses. Before Claude Desktop 19.39161.0, each device downloads every archive that `marketplace.json` lists
+> * **When a user opens a plugin's page**: in Claude Desktop 20.10192.0 or later, if the user hasn't added the plugin, and the plugin's files are in an archive or another repository, the device fetches the marketplace again and downloads that plugin to show what it contains. Claude Desktop doesn't install the plugin, and deletes the download afterward.
 > * **If the server is slow or an update fails**: a session waits up to 5 seconds for the marketplace's answer and up to 30 seconds in all, then starts with the copy it has. After a check that fails or gets no answer, or a new version that doesn't install, new sessions don't ask that marketplace again for five minutes. In Claude Desktop 19.28495.1 or later, once a marketplace's checks have failed for a day, the **Plugins** page shows "Couldn’t update this marketplace for over a day" under it, with the reason.
 > * **With `userGit` or `credentialHelper`**: when a user opens or returns to a new session, or opens Plugins or Settings, Claude Desktop checks at most once every five minutes. A new skill can be missing from the `/` list until the user sends the first message
 

@@ -16,9 +16,7 @@ agent:
 
 In Claude Desktop on third-party (3P), Claude can work with web pages in [tasks](https://claude.com/docs/third-party/claude-desktop/unified-claude.md#what-users-see-with-unified-claude) and Code sessions through [Claude in Chrome](#claude-in-chrome) or through the [built-in browser](#built-in-browser). To learn how to use them, see [Use the built-in browser](https://support.claude.com/en/articles/16607400-use-the-built-in-browser-in-claude-cowork) and [Get started with Claude in Chrome](https://support.claude.com/en/articles/12012173-get-started-with-claude-in-chrome).
 
-The [secure sign-in form](https://claude.com/docs/cowork/built-in-browser.md#secure-sign-in-form) and the option to have Claude [find sign-in codes](https://claude.com/docs/cowork/built-in-browser.md#sign-in-codes) aren't available in Claude Desktop on 3P.
-
-The [**Let Claude try** option for CAPTCHAs](https://claude.com/docs/cowork/built-in-browser.md#captchas-and-other-human-checks) isn't available in Claude Desktop on 3P.
+In Claude Desktop on 3P, Claude can [find sign-in codes](https://claude.com/docs/cowork/built-in-browser.md#sign-in-codes) only after you [turn that on](#let-claude-find-sign-in-codes). The [**Let Claude try** option for CAPTCHAs](https://claude.com/docs/cowork/built-in-browser.md#captchas-and-other-human-checks) isn't available.
 
 ## Claude in Chrome
 
@@ -43,6 +41,13 @@ Each user signs in to the extension with the same work account they use in Claud
 ### Site approvals in Claude in Chrome
 
 Outside **Auto mode** and bypass permissions mode, Claude asks the user to approve each site. In Claude Desktop 19.28495.1 or later, a task in **Auto mode** uses most sites without that question, as a Code session does. In every mode, Claude asks before each action on a site that Anthropic rates as high-risk, and can't use a site that you block.
+
+In Claude Desktop 20.10192.0 or later, in a task in [**Skip all approvals**](https://claude.com/docs/third-party/claude-desktop/configuration.md#tasks-that-skip-all-approvals), Claude uses most sites without asking the user if both of these are true:
+
+* [`autoModeEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#automodeenabled) is `true`
+* The task's model [supports Auto mode](https://code.claude.com/docs/en/permission-modes#eliminate-prompts-with-auto-mode)
+
+Otherwise, Claude asks in such a task until February 16, 2027, when Claude Code's built-in safety check [ends for all organizations](https://claude.com/docs/third-party/claude-desktop/gateway-auto-mode.md#keep-auto-mode-working-after-the-built-in-safety-check-ends). After that date, Claude uses most sites without asking. In Claude Desktop 20.3155, Claude asks unless the user turns on **Skip all approvals in Chrome**.
 
 To keep the question for every site, turn off **Allow Auto mode** and turn on **Disable bypass permissions mode** on the **Capabilities** page, and in any [permission policy](https://claude.com/docs/third-party/claude-desktop/admin-console.md#per-group-permission-policies) that sets them. The safety classifier then no longer reviews Claude's actions on a site.
 
@@ -95,7 +100,38 @@ Where [**Auto mode**](https://claude.com/docs/third-party/claude-desktop/configu
 
   If [`builtinBrowserDefaultDomainPolicy`](https://claude.com/docs/third-party/claude-desktop/configuration#builtinbrowserdefaultdomainpolicy) is `block`, some actions in **Manual** and **Accept edits** mode can run without a review on the sites listed in [`builtinBrowserAllowedDomains`](https://claude.com/docs/third-party/claude-desktop/configuration#builtinbrowseralloweddomains).
 
-Pages load directly from the user's device, so your network's proxy, firewall, and DNS filtering apply to them. Sign-ins and cookies from the pane stay in the app's own browser storage on the device, separate from the user's other browsers. Tasks keep them until the user clicks **Clear browsing data** in the pane's menu. Code sessions clear them when the app quits, unless the user sets **Keep cookies** in the pane's menu to **Shared** or **Per session**.
+Pages load directly from the user's device, so your network's proxy, firewall, and DNS filtering apply to them. Sign-ins and cookies from the pane stay in the app's own browser storage on the device, separate from the user's other browsers. Tasks keep them until the user clicks **Clear browsing data** in the pane's menu.
+
+In Claude Desktop 20.10192.0 or later, **Keep cookies** in the pane's menu is **Shared** by default for Code sessions. Code sessions then use the same saved sign-ins and cookies as tasks, and keep them after the app quits. A user who signed in to a website in a task is also signed in to that website in Code, and the other way round. Users can select another value:
+
+* **Per session**: each Code session keeps its own sign-ins and cookies
+* **Until quit**: the app clears the sign-ins and cookies of Code sessions when it quits. This value is the default in a [HIPAA-ready](https://support.claude.com/en/articles/13296973-hipaa-ready-enterprise-plans) organization on the [Enterprise Admin Console](https://claude.com/docs/third-party/claude-desktop/admin-console.md). Before Claude Desktop 20.10192.0, it is the default for every user.
+
+In Claude Desktop 20.3155.0 or later, the app also keeps the following on the device, encrypted, except in a [HIPAA-ready](https://support.claude.com/en/articles/13296973-hipaa-ready-enterprise-plans) organization on the [Enterprise Admin Console](https://claude.com/docs/third-party/claude-desktop/admin-console.md):
+
+* **Open tabs of a Code session**: the tabs come back when the user opens the session's pane again within 7 days. The app keeps them under the default **Keep cookies** setting, but not after the user selects **Until quit**.
+* **Visited addresses**: while **Keep cookies** is **Shared**, the address box in **Code** suggests pages that the user visited in the last 30 days. If [`codeSessionRetentionDays`](https://claude.com/docs/third-party/claude-desktop/configuration#codesessionretentiondays) is shorter, the app deletes the addresses after that period.
+
+The app deletes the saved tabs and addresses after you turn off the built-in browser. When a user signs out of Claude Desktop, and the app can't tell from the sign-in who the user is, for example with AWS SSO or an API key, the app deletes the saved tabs and addresses, and also the sign-ins and cookies from the pane.
+
+### Secure sign-in form and CAPTCHA card
+
+In Claude Desktop 20.3155.0 or later, Claude can show these in a task when a site needs the user:
+
+* **[Secure sign-in form](https://claude.com/docs/cowork/built-in-browser.md#secure-sign-in-form)**: the user types a password or a one-time code for the site in the form, and Claude Desktop enters it on the site. The form is designed to keep what the user types out of the conversation with Claude, but it doesn't remove every risk: if a site shows what the user entered, Claude may be able to read it. Claude Desktop holds what the user types only in memory, and doesn't send it to Anthropic.
+* **CAPTCHA card**: the card names the site that asks whether the user is human. The user selects **Go to the page** to complete the check, or **Dismiss** to have Claude leave the check alone.
+
+The secure sign-in form needs Claude Desktop on macOS or Windows, and doesn't appear on every site. Where [`projectCoordinatorEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#projectcoordinatorenabled) is `true`, the form also doesn't appear in tasks that belong to a project. When the form doesn't appear, users sign in on the site in the **Browser** pane.
+
+Neither the form nor the card has a setting of its own. Both come with the built-in browser. If Claude in Chrome is on too, Claude can also show the secure sign-in form for a site in the user's own browser, once the user's extension is a version that supports the form.
+
+### Let Claude find sign-in codes
+
+In Claude Desktop 20.10192.0 or later, you can let Claude look for a one-time sign-in code in the user's connected apps, such as email, and offer the code on the [secure sign-in form](#secure-sign-in-form-and-captcha-card). To turn this on, set [`builtinBrowserSignInCodesEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#builtinbrowsersignincodesenabled) to `true` beside `builtinBrowserEnabled`. Update your devices first, because an [earlier version doesn't recognize the key](https://claude.com/docs/third-party/claude-desktop/mdm.md#keys-that-an-earlier-version-does-not-recognize). The key isn't available in organizations managed from the [Enterprise Admin Console](https://claude.com/docs/third-party/claude-desktop/admin-console.md).
+
+* **What the user does**: the form names where Claude found the code. The user selects **Fill in** to use the code, or **Type it instead**.
+* **Where the code goes**: a code that Claude finds is part of the conversation, so the code goes to your inference provider and stays in the conversation's history on the device.
+* **Where Claude offers no code**: on the sites of banks and payment services that Claude Desktop recognizes, on the sign-in pages of Google, Apple, Microsoft, Okta, Auth0, and GitHub, and in scheduled runs
 
 ### Restrict which sites Claude can open
 
@@ -122,14 +158,15 @@ To keep the default `allow` policy and block specific sites instead, list them i
 
 Write the lists by these rules:
 
-* **Supporting hosts**: if you use `block`, also list the hosts that your allowed sites load scripts, images, and data from, because every page in the pane loads content only from sites the policy allows
+* **Embedded pages**: if you use `block`, also list the sites that your allowed sites embed in a frame, such as a video player or a sign-in form, because a frame loads only from a site the policy allows
+* **Images, styles, scripts, and data**: in Claude Desktop 20.3155.0 or later, a page in the pane loads these from any site that `builtinBrowserBlockedDomains` doesn't list, and the page's scripts can also send data to any such site. To limit both to hosts that you name, list the hosts in [`allowedEgressHosts`](https://claude.com/docs/third-party/claude-desktop/configuration#allowedegresshosts). That list also limits the sites that Claude can open, and opens each listed host to Claude's shell commands and Web Fetch. An earlier version under `block` loads images, styles, scripts, and data only from sites the policy allows, so also list the hosts that serve them in `builtinBrowserAllowedDomains` until your devices update
 * **A site on both lists**: in Claude Desktop 19.9903.0 and later, a site in `builtinBrowserBlockedDomains` also stays blocked under `block`, even when an entry in `builtinBrowserAllowedDomains` covers it
 * **Subdomains**: a hostname entry also covers its `www.` form but no other subdomain, and a `*.` wildcard covers every subdomain but not the bare domain
 * **Public suffixes**: in `builtinBrowserAllowedDomains`, the app ignores a wildcard on a public suffix, such as `*.co.uk` or `*.github.io`, so list each site by its own hostname. The [configuration reference](https://claude.com/docs/third-party/claude-desktop/configuration.md#builtinbrowseralloweddomains) lists the full entry format.
 
-The site policy restricts Claude, not the user. A user can still type a blocked site's address and open the page. The pane then shows the banner "This site is blocked by your organization's policy" and Claude's tools stay off on that page. The page loads content only from its own site and from sites the policy allows, so under `block` it often renders incompletely.
+The site policy restricts Claude, not the user. A user can still type a blocked site's address and open the page. The pane then shows the banner "This site is blocked by your organization's policy" and Claude's tools stay off on that page. Under `block`, frames on that page load only from the page's own site and from sites the policy allows, so parts of the page can be missing.
 
-If [`allowedEgressHosts`](https://claude.com/docs/third-party/claude-desktop/configuration#allowedegresshosts) lists specific hosts, Claude can open only sites on that list in the built-in browser, even when the browser's own site lists allow more. On a [Claude apps gateway](https://code.claude.com/docs/en/claude-apps-gateway), and before Claude Desktop 19.28495.0, use the key's [earlier name](https://claude.com/docs/third-party/claude-desktop/configuration.md#earlier-names-of-six-keys), `coworkEgressAllowedHosts`, because an earlier version of Claude Desktop ignores the newer name and then doesn't limit the browser to your hosts.
+If [`allowedEgressHosts`](https://claude.com/docs/third-party/claude-desktop/configuration#allowedegresshosts) lists specific hosts, Claude can open only sites on that list in the built-in browser, even when the browser's own site lists allow more. Pages in the pane then also load their content only from those hosts. Entries that are [objects](https://claude.com/docs/third-party/claude-desktop/web-tools.md#open-public-pages-or-package-sites) don't count here: if every entry is an object, the list doesn't limit the built-in browser. To have such a list allow no site, also add the entry `"none.invalid"`. On a [Claude apps gateway](https://code.claude.com/docs/en/claude-apps-gateway), and before Claude Desktop 19.28495.0, use the key's [earlier name](https://claude.com/docs/third-party/claude-desktop/configuration.md#earlier-names-of-six-keys), `coworkEgressAllowedHosts`, because an earlier version of Claude Desktop ignores the newer name and then doesn't limit the browser to your hosts.
 
 #### Flagged sites and private networks
 

@@ -50,6 +50,8 @@ Each tag takes these fields:
 | `chatsAndSessions` | Optional. Whether users can add the tag to chats, sessions, and scheduled tasks that aren't in a project: `off` (the default), `optional`, or `required`. |
 | `header` | Optional. The name of a request header that carries the tag's value to your model provider: up to 64 letters, digits, hyphens, and underscores. Claude Desktop ignores a tag whose `header` has any other character. [Don't name a header that carries a credential](#see-cost-by-tag-at-your-gateway-or-provider). |
 
+A tag can have up to 1,000 values of up to 80 characters each. In Claude Desktop 20.10192.0 or later, you can type the values in the [in-app configuration window](https://claude.com/docs/third-party/claude-desktop/in-app-configuration.md), one per line, or add them from a file with **Import CSV**.
+
 With `chatsAndSessions` set to `required`, the first message waits until the tag has a value, and so does the creation of a scheduled task. That setting isn't a guarantee: for example, a scheduled task that already exists doesn't ask, so usage without the tag can still reach your collector.
 
 ## Where users fill in tags

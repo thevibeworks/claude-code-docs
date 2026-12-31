@@ -158,6 +158,7 @@ Follow the guide for your task:
 * Meet the requirements for [preserved thinking](https://claude.com/docs/third-party/claude-desktop/gateway-requirements.md#gateway-requirements-for-preserved-thinking)
 * Turn [MCP tool search](https://claude.com/docs/third-party/claude-desktop/gateway-requirements.md#mcp-tool-search) on or off
 * [Block requests at a spend limit](https://claude.com/docs/third-party/claude-desktop/gateway-spend-limits.md) with your own message, or [warn users first](https://claude.com/docs/third-party/claude-desktop/gateway-spend-limits.md#warn-users-before-the-spend-limit)
+* [Refuse a message under your content policy](https://claude.com/docs/third-party/claude-desktop/gateway-requirements.md#refuse-a-message-under-your-content-policy) with your own message
 * [Troubleshoot](https://claude.com/docs/third-party/claude-desktop/gateway-troubleshooting.md) gateway errors
 
 ## Configuration keys

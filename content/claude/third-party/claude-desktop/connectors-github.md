@@ -25,8 +25,8 @@ Both connectors expose the same family of GitHub tools; they differ in where the
 | | Remote connector | Local connector |
 | - | - | - |
 | Where the server runs | GitHub's infrastructure | On the user's device, bundled in the app |
-| Authentication | A personal access token you issue and distribute | OAuth device flow; no tokens to issue or distribute |
-| Credential handling | Token delivered through a headers helper script | User signs in; the token is acquired and stored encrypted on the device |
+| Authentication | A personal access token you issue and distribute | OAuth device flow or, in Claude Desktop 20.10192.0 or later, the user's GitHub CLI sign-in; no tokens to issue or distribute |
+| Credential handling | Token delivered through a headers helper script | User signs in; the token is acquired and stored encrypted on the device. With the GitHub CLI sign-in, GitHub CLI keeps the token. |
 | GitHub Enterprise Server | Not available; github.com only | Supported; set `host` |
 | Tool surface controls | Per-tool [`toolPolicy`](https://claude.com/docs/third-party/claude-desktop/configuration#managedmcpservers) | `toolsets`, `readOnly`, and per-tool [`toolPolicy`](https://claude.com/docs/third-party/claude-desktop/configuration#managedmcpservers) |
 
@@ -57,6 +57,12 @@ Claude Desktop includes a built-in copy of github-mcp-server and runs it as a lo
 
 **1. Register a GitHub OAuth app**
 
+In Claude Desktop 20.10192.0 or later, you can skip this step and leave `clientId` out of the entry. Users then connect with [their GitHub CLI sign-in](#sign-in-with-github-cli). Update your devices first, because an earlier version doesn't load an entry without `clientId`. Register an app in these cases:
+
+* **You want to limit the token's access**: without an app, Claude gets all the access that the user's GitHub CLI sign-in has, within the entry's `toolsets`, `readOnly`, and `toolPolicy`
+* **You want to approve or audit Claude's access separately in GitHub**: without an app, GitHub sees Claude's requests as requests from GitHub CLI
+* **Your GitHub Enterprise Server address has a port**: GitHub CLI can't sign in there
+
 In your GitHub organization, open **Settings → Developer settings → OAuth Apps → New OAuth App** and register an app for Claude Desktop:
 
 1. Set **Application name** and **Homepage URL** to values your users will recognize on the authorization screen.
@@ -68,7 +74,7 @@ A GitHub App works in place of an OAuth app: put its client ID in the entry's `c
 
 **2. Add the managed entry**
 
-In the Claude Desktop [in-app configuration window](https://claude.com/docs/third-party/claude-desktop/in-app-configuration.md), open **Connectors**, select **Add server**, and choose **GitHub** under **Built-in servers**. Enter the client ID from step 1, select **Test this connection** to verify that the bundled server starts and lists its tools, and select **Save Changes**.
+In the Claude Desktop [in-app configuration window](https://claude.com/docs/third-party/claude-desktop/in-app-configuration.md), open **Connectors**, select **Add server**, and choose **GitHub** under **Built-in servers**. Enter the client ID from step 1, if you registered an app, select **Test this connection** to verify that the bundled server starts and lists its tools, and select **Save Changes**.
 
 If you manage configuration through JSON or a plist directly, add an entry to [`managedMcpServers`](https://claude.com/docs/third-party/claude-desktop/configuration#managedmcpservers) with the `server` field set to `github`:
 
@@ -84,9 +90,9 @@ If you manage configuration through JSON or a plist directly, add an entry to [`
 | - | - | - |
 | `name` | Yes | Unique display name, shown to users in connector settings. |
 | `server` | Yes | Must be `github`. |
-| `clientId` | Yes | The client ID of the OAuth app (or GitHub App) from step 1. |
-| `host` | No | Base URL of your GitHub Enterprise Server instance, for example `https://github.example.com`, or of your GitHub Enterprise Cloud tenant on `ghe.com`, for example `https://<tenant>.ghe.com`. Leave unset for github.com. HTTPS is required. |
-| `scope` | No | Space-separated OAuth scopes to request at sign-in, for example `repo read:org`. Defaults to `repo read:org read:user`. Ignored for GitHub Apps. |
+| `clientId` | No | The client ID of the OAuth app (or GitHub App) from step 1. Required before Claude Desktop 20.10192.0. |
+| `host` | No | Base URL of your GitHub Enterprise Server instance, for example `https://github.example.com`, or of your GitHub Enterprise Cloud tenant on `ghe.com`, for example `https://<tenant>.ghe.com`. Leave unset for github.com. HTTPS is required. An address with a port requires `clientId`. |
+| `scope` | No | Space-separated OAuth scopes to request at sign-in, for example `repo read:org`. Defaults to `repo read:org read:user`. Ignored for GitHub Apps. Requires `clientId`. |
 | `toolsets` | No | Comma-separated [github-mcp-server toolsets](https://github.com/github/github-mcp-server) to enable, for example `context,repos,issues,pull_requests`. Defaults to the bundled server's default toolsets. |
 | `readOnly` | No | `true` starts the server with read tools only; write tools are not registered at all. |
 | `toolPolicy` | No | Per-tool approval locks, the same as for any managed server. See [`toolPolicy`](https://claude.com/docs/third-party/claude-desktop/configuration#managedmcpservers). |
@@ -106,7 +112,17 @@ GitHub Enterprise Server deployments need access to the instance's own host inst
 
 ### How users sign in
 
-The first time a user opens the GitHub connector, Claude Desktop shows a short code and opens GitHub's device-authorization page in the system browser. The user enters the code, reviews the requested access, and approves it. The resulting token is stored encrypted on the device and reused until it is revoked or you change the entry's `name`, `host`, `clientId`, or `scope`; **Disconnect** in connector settings deletes it. If GitHub issues your app tokens that expire, Claude Desktop renews the token without a new sign-in.
+If the entry has a `clientId`, Claude Desktop shows a short code the first time that a user opens the GitHub connector, and opens GitHub's device-authorization page in the system browser. The user enters the code, reviews the requested access, and approves it. The resulting token is stored encrypted on the device and reused until it is revoked or you change the entry's `name`, `host`, `clientId`, or `scope`; **Disconnect** in connector settings deletes it. If GitHub issues your app tokens that expire, Claude Desktop renews the token without a new sign-in.
+
+#### Sign in with GitHub CLI
+
+In Claude Desktop 20.10192.0 or later, users sign in with [GitHub CLI](https://cli.github.com/) (`gh`) if the entry has no `clientId`:
+
+1. On the device, the user runs `gh auth login`. For a GitHub Enterprise Server instance or a tenant on `ghe.com`, the user adds `--hostname` and the host's name.
+2. The user connects the GitHub connector in Claude Desktop.
+3. Claude Desktop asks **Connect with your GitHub CLI sign-in?** and names the GitHub account. The user clicks **Connect**.
+
+Claude Desktop saves the user's answer and the name of the account, and reads the token from GitHub CLI each time the connector starts. If GitHub CLI is later signed in to another account, the user connects again. After `gh auth logout`, a running connector keeps its access until the user clicks **Disconnect** or quits Claude Desktop.
 
 ### Control what Claude can do
 
@@ -116,7 +132,7 @@ These fields of the entry limit what Claude can do through the local connector, 
 * **`toolsets`** selects which github-mcp-server tool groups are registered, so you can expose repositories and pull requests without, for example, the Actions tools.
 * **`toolPolicy`** locks the [approval state per tool](#approvals-for-github-write-tools).
 
-The default `repo` OAuth scope grants read and write access to repositories the user can reach, so pair a broad scope with `readOnly` or a restrictive `toolPolicy` rather than relying on the scope alone to keep sessions read-only. A narrower `scope` list, or a GitHub App with minimal permissions, limits what the token itself can do.
+With a client ID, the default `repo` OAuth scope grants read and write access to repositories the user can reach, so pair a broad scope with `readOnly` or a restrictive `toolPolicy` rather than relying on the scope alone to keep sessions read-only. A narrower `scope` list, or a GitHub App with minimal permissions, limits what the token itself can do.
 
 ### Approvals for GitHub write tools
 

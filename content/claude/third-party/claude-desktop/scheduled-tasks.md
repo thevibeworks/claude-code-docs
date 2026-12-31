@@ -23,9 +23,10 @@ Scheduled tasks run locally, in Claude Desktop on the user's device, which must 
 A run needs each of the following:
 
 * **The device is awake and Claude Desktop is open**: a task that misses its scheduled time runs once after the device wakes or the app opens. If the task missed several scheduled times, it runs for the latest one only, and the task's **History** shows the earlier ones as one **Skipped** entry. A recurring task doesn't run for a missed time that is more than seven days old, and that time isn't listed.
-* **The device can reach your inference provider**: while the device has no network connection, the run waits. If your provider or gateway doesn't answer, or returns a server error such as 500, 503, or 529, before Claude starts to respond, Claude Desktop starts the run again up to eight times over three to four hours, stopping at the task's next scheduled time. The user is notified of the first failure and of the final outcome. Claude Desktop doesn't retry a 401, 403, or 429 response, or a failure after Claude starts to respond.
+* **The device can reach your inference provider**: while the device has no network connection, the run waits. If your provider or gateway doesn't answer, or returns a server error such as 500, 503, or 529, before Claude starts to respond, Claude Desktop starts the run again up to eight times over three to four hours, stopping at the task's next scheduled time. The user is notified of the first failure and of the final outcome. Claude Desktop doesn't retry a 401, 403, or 429 response, or a failure after Claude starts to respond. In Claude Desktop 20.10192.0 or later, while the task's model is overloaded, the run first tries [other models on your list](https://claude.com/docs/third-party/claude-desktop/models.md#when-a-model-is-overloaded).
 * **The user is signed in**: where users sign in to your gateway, inference provider, or bootstrap server, runs wait while the sign-in has expired. Claude Desktop notifies the user to sign in again, and the runs start after that.
 * **The task's connectors are signed in**: otherwise the run continues without the connector, and its notification reads **Reconnect** or **Couldn’t use**, followed by the connector's name
+* **The task's project isn't paused**: in Claude Desktop 20.3155.0 or later, a user can pause a project that has a [project chat](https://claude.com/docs/third-party/claude-desktop/data-storage.md#project-chats). The project's scheduled tasks then don't run until the user resumes the project, and the task's **History** says that the project was paused. When the user resumes the project, a one-time task that was due more than a day earlier is turned off and doesn't run.
 * **Each step that asks for approval gets an answer**: otherwise the run waits at the prompt, and the user is notified. In the Claude tab, Claude Desktop declines a prompt that goes unanswered for two hours, and then declines every later prompt in that run at once. The run goes on without those steps and reports **Scheduled task skipped a step**. Until then, the prompt delays the task's next scheduled run. In Code, Claude Desktop denies a prompt that goes unanswered for about 48 minutes, and the run stops.
 
 ### Runs that a quit or an update interrupts
@@ -66,13 +67,15 @@ Before that release, every new scheduled task in the Claude tab starts in **Manu
 
 Where `autoModeEnabled` is `true`, the user can choose **Auto** or **Manual** under **Permissions** when creating or editing the task. **Auto** needs a [model that supports it](https://code.claude.com/docs/en/permission-modes#eliminate-prompts-with-auto-mode).
 
+In Claude Desktop 20.3155.0 or later, the user can also choose **Skip all approvals** there if you set `skipApprovalsEnabled` to `true`. Then scheduled runs act without most approvals, also when nobody is at the device. See [Tasks that skip all approvals](https://claude.com/docs/third-party/claude-desktop/configuration.md#tasks-that-skip-all-approvals).
+
 ## Where users see what ran
 
 Users can see how each task's latest run went without opening the run:
 
 * **Sidebar**: each scheduled task in the Claude tab that is turned on has its own row, marked when its latest run failed, is waiting for the user, is unread, or is running
 * **Scheduled pages in the Claude and Code tabs, and each task's page**: the status of the latest run, such as **Last run failed, will try again**, **Needs input**, **Waiting for you to sign in**, or **Didn’t run**. Code's **Scheduled** page leaves out a one-time task that has finished, until the user opens the page's sort menu and selects **Include completed**
-* **Notifications**: unless the user has turned them off, Claude Desktop sends a desktop notification when a run finishes, fails, waits for the user, or can't start
+* **Notifications**: unless the user has turned them off, Claude Desktop sends a desktop notification when a run finishes, fails, waits for the user, or can't start. In Claude Desktop 20.10192.0 or later, users can turn off these notifications alone with the **Scheduled tasks** switch under **Notifications** in **Settings**, and the notification about a finished run can show a line in which Claude says what it found. When a recurring task's run finds nothing new, Claude can end the run without a notification
 
 For a support request, the [diagnostic report](https://claude.com/docs/third-party/claude-desktop/installation-troubleshooting.md#generate-a-diagnostic-report) has a **Scheduled tasks** section.
 

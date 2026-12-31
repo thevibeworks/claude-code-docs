@@ -101,6 +101,8 @@ For how administrators provision plugins, see [Manage plugins for your organizat
 
 Cowork checks for plugin updates from the marketplace they came from. If you've edited a plugin's files locally, Cowork detects the change and warns you before an update would overwrite it.
 
+If your organization deploys Claude Desktop with its own model provider, replacing or editing a plugin that you uploaded keeps the version before it, up to 20 of them. The plugin's **Files** tab lists them, and **Roll back** puts one back in use. Removing the plugin removes its versions, too.
+
 To remove a plugin you installed, open it under **Customize > Plugins** and select **Remove**. You can't remove a plugin marked **This plugin is required by your organization**.
 
 ## Next steps

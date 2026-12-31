@@ -134,6 +134,8 @@ The console sets the same [configuration keys](https://claude.com/docs/third-par
 | **Appearance** | Banner, end-user attribution, feature announcements, and deprecation warnings |
 | **Plugins** | [Plugin marketplaces](https://claude.com/docs/third-party/claude-desktop/plugin-marketplaces.md). The app doesn't add Anthropic's or [Salesforce's](https://claude.com/docs/third-party/claude-desktop/connectors-salesforce.md) on its own, so choose them from the **Add** menu, under **Curated by Anthropic** or **From partners**. |
 
+When you remove the last entry from a saved **Allowed workspace folders** or **Allowed plugin MCP servers** list, the list stays set and empty, so it allows none. To lift the limit instead, select **Not set** in the same row.
+
 A setting takes effect only on Claude Desktop releases that support it, so a device on an earlier release gets a new restriction only after it updates. The [configuration changelog](https://claude.com/docs/third-party/claude-desktop/configuration-changelog.md) lists the release that added each key.
 
 ### Keep secrets out of the console
@@ -189,6 +191,8 @@ Policies are ranked in the order shown on the page, and you drag them to change 
 
 For example, the first policy turns Code off and selects the wiki server, and the second sets a token limit and selects the tickets server. A user in both groups has Code off, the token limit, and both servers.
 
+If you turn off a feature on the **Capabilities** or **Connectors** page, a group whose policy keeps that feature on still has the feature. To turn the feature off for those groups too, click **Turn off for everyone** under the switch, and then click **Save changes**. The switches under **Allowed surfaces**, such as the one for Code, don't have this button. To turn one of those off for such a group, change the group's policy.
+
 ### Unified Claude in the admin console
 
 [Unified Claude](https://claude.com/docs/third-party/claude-desktop/unified-claude.md) combines chats and longer tasks into one experience. It is [on by default](https://claude.com/docs/third-party/claude-desktop/unified-claude.md#enabling-unified-claude) in current versions of Claude Desktop.
@@ -225,7 +229,7 @@ Follow the guide for your task:
 
 The app picks up changes at launch. A running app also checks about every 10 minutes by default, and after the device wakes:
 
-* **Some settings, such as the token limit and the banner**: these apply without a relaunch
+* **Some settings, such as the token limit and the banner**: these apply without a relaunch. In Claude Desktop 20.10192.0 or later, so do turning Auto mode on or off, and turning on artifacts, Design, or Slides. If another change needs a relaunch, a feature that you turn on waits for that relaunch.
 * **Other settings**: the user has 24 hours to relaunch. The app then requires a restart, and restarts itself after 2 minutes of inactivity. Connection and credential settings never change in a running session.
 
 To change the 24 hours, set **Configuration relaunch window** on the **Telemetry & updates** page to a value from 0 to 336 hours. With 0, the app requires the restart as soon as it sees the change.
@@ -256,4 +260,4 @@ A removed user's device that blocks other accounts keeps the block until it [end
 * [Claude Platform on AWS](https://claude.com/docs/third-party/claude-desktop/claude-platform-on-aws.md#configure-the-provider-in-the-enterprise-admin-console) and [Claude Models on Google Cloud (Anthropic managed)](https://claude.com/docs/third-party/claude-desktop/google-cloud-anthropic-managed.md#configure-the-provider-in-the-enterprise-admin-console) require Claude Desktop 19.9903.0 or later. Claude Code outside Claude Desktop doesn't use these two connections, and the Claude for Microsoft 365 add-in can't connect through them.
 * If a device can't reach `api.anthropic.com` at launch, the app can't connect to your inference provider until it downloads the configuration. An app that is already running keeps working if the connection to Anthropic drops.
 * Bootstrap keys and settings that only make sense on the device, such as disabling claude.ai sign-in, are not available in the console.
-* The console can't hold [`modelCatalogEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#modelcatalogenabled), [`modelCatalogUrl`](https://claude.com/docs/third-party/claude-desktop/configuration#modelcatalogurl), [`deploymentDisplaySubtitle`](https://claude.com/docs/third-party/claude-desktop/configuration#deploymentdisplaysubtitle), or [`deploymentLogo`](https://claude.com/docs/third-party/claude-desktop/configuration#deploymentlogo). An app managed from the console never fetches the model catalog, so it doesn't need the two catalog keys.
+* The console can't hold [`modelCatalogEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#modelcatalogenabled), [`modelCatalogUrl`](https://claude.com/docs/third-party/claude-desktop/configuration#modelcatalogurl), [`deploymentDisplaySubtitle`](https://claude.com/docs/third-party/claude-desktop/configuration#deploymentdisplaysubtitle), or [`deploymentLogo`](https://claude.com/docs/third-party/claude-desktop/configuration#deploymentlogo). In Claude Desktop 20.10192.0 or later, an app managed from the console [fetches the model catalog](https://claude.com/docs/third-party/claude-desktop/telemetry.md#model-catalog) from Anthropic, and you can't turn the fetch off or use a mirror. Before Claude Desktop 20.10192.0, such an app never fetches the catalog.

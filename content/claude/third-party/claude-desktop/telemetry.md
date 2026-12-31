@@ -33,15 +33,15 @@ Data handling at the inference endpoint depends on the provider. For Google Clou
 
 ## Turn off connections to Anthropic
 
-Each of these connections has a managed-configuration key that turns it off, except `apt` updates on Linux, which you turn off on the device. Before you set the keys, check [where the telemetry keys apply](#where-the-telemetry-keys-apply) and the [effect on support](#essential-telemetry). For a complete configuration, see the [Locked down profile](https://claude.com/docs/third-party/claude-desktop/security-profiles.md#locked-down-profile).
+Each of these connections has a managed-configuration key that turns it off, except `apt` updates on Linux, which you turn off on the device, and the [model catalog](#model-catalog), which you can't turn off in the Enterprise Admin Console. Before you set the keys, check [where the telemetry keys apply](#where-the-telemetry-keys-apply) and the [effect on support](#essential-telemetry). For a complete configuration, see the [Locked down profile](https://claude.com/docs/third-party/claude-desktop/security-profiles.md#locked-down-profile).
 
 | Connection | What it carries | Key that turns it off |
 | - | - | - |
 | [Crash, error, and performance reporting](#essential-telemetry) | Diagnostic metadata, never prompt or response content | [`disableEssentialTelemetry`](https://claude.com/docs/third-party/claude-desktop/configuration#disableessentialtelemetry) set to `true` |
-| [Product analytics](#non-essential-telemetry) | Feature adoption, session counts, and UI interactions, plus Claude Code usage telemetry, which [includes names](#claude-code-usage-telemetry) such as those of skills and plugins. No prompt or response content. | [`disableNonessentialTelemetry`](https://claude.com/docs/third-party/claude-desktop/configuration#disablenonessentialtelemetry) set to `true` |
-| [Connector favicons, artifact previews, and MCP App widgets](#non-essential-services) | Icon fetches, and the sandboxed iframe pages that render previews and widgets. Some of these requests go to third-party hosts rather than to Anthropic, such as the icon fetches to `www.google.com` and `*.gstatic.com`. | [`disableNonessentialServices`](https://claude.com/docs/third-party/claude-desktop/configuration#disablenonessentialservices) set to `true` |
+| [Product analytics](#non-essential-telemetry) | Feature adoption, session counts, and UI interactions, plus Claude Code usage telemetry, which [includes names](#claude-code-usage-telemetry) such as those of skills and plugins, and the answer to the [question for a new user](https://claude.com/docs/third-party/claude-desktop/unified-claude.md#first-start-for-a-new-user). No prompt or response content. | [`disableNonessentialTelemetry`](https://claude.com/docs/third-party/claude-desktop/configuration#disablenonessentialtelemetry) set to `true` |
+| [Connector and site icons, artifact previews, and MCP App widgets](#non-essential-services) | Icon fetches, and the sandboxed iframe pages that render previews and widgets. Some of these requests go to third-party hosts rather than to Anthropic, such as the icon fetches to `www.google.com` and `*.gstatic.com`. | [`disableNonessentialServices`](https://claude.com/docs/third-party/claude-desktop/configuration#disablenonessentialservices) set to `true` |
 | [Auto-updates](#auto-updates) | Requests to Anthropic's update feed, and downloads of new builds | [`disableAutoUpdates`](https://claude.com/docs/third-party/claude-desktop/configuration#disableautoupdates) set to `true`. On Linux, also [keep Anthropic's apt repository off the device](#updates-through-apt-on-linux). |
-| [Model catalog](#model-catalog) | Requests for the signed model catalog that labels the model picker | [`modelCatalogEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#modelcatalogenabled) set to `false`, or [`modelCatalogUrl`](https://claude.com/docs/third-party/claude-desktop/configuration#modelcatalogurl) set to a mirror inside your network |
+| [Model catalog](#model-catalog) | Requests for the signed model catalog that labels the model picker | [`modelCatalogEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#modelcatalogenabled) set to `false`, or [`modelCatalogUrl`](https://claude.com/docs/third-party/claude-desktop/configuration#modelcatalogurl) set to a mirror inside your network. The [Enterprise Admin Console](#model-catalog) has neither key. |
 | [Web Fetch domain check](https://claude.com/docs/third-party/claude-desktop/web-tools.md#web-fetch) in [Code](https://claude.com/docs/third-party/claude-desktop/code.md) sessions | The hostname of each page Claude Code fetches, sent to `api.anthropic.com` before the fetch | [`skipWebFetchPreflight`](https://claude.com/docs/third-party/claude-desktop/configuration#skipwebfetchpreflight) set to `true`, or `WebFetch` added to [`disabledBuiltinTools`](https://claude.com/docs/third-party/claude-desktop/configuration#disabledbuiltintools) |
 
 > [!WARNING]
@@ -69,6 +69,7 @@ An app that receives its configuration from the [Enterprise Admin Console](https
 
 * **Configuration**: the app contacts `api.anthropic.com` at every launch and at each configuration check (every 10 minutes by default) to download its configuration
 * **Sign-in**: the app contacts `claude.ai` when the user signs in. For the other sign-in hosts, see [Required hosts](https://claude.com/docs/third-party/claude-desktop/admin-console.md#required-hosts).
+* **Model catalog**: in Claude Desktop 20.10192.0 or later, the app requests the [model catalog](#model-catalog) from `downloads.claude.ai`
 * **Usage analytics**: while the organization's **Report desktop usage to this organization** switch is on, the app also sends [usage analytics](https://claude.com/docs/third-party/claude-desktop/admin-console-analytics.md#usage-analytics) counts to `api.anthropic.com` every few minutes during use
 
 Some connections to other hosts also remain. The virtual machine of tasks [checks for its own updates](https://claude.com/docs/third-party/claude-desktop/firewall.md#updates-inside-the-virtual-machine) directly, and the [Locked down profile](https://claude.com/docs/third-party/claude-desktop/security-profiles.md#locked-down-profile) names the hosts that the app reaches for Code sessions.
@@ -93,6 +94,15 @@ Essential telemetry is crash reports, error stack traces, and performance timing
 
 With `disableEssentialTelemetry` set to `true`, no crash or error data leaves the device. The default is `false` (`true` with a bootstrap server). For where the reports go, see [Essential telemetry hosts](https://claude.com/docs/third-party/claude-desktop/firewall.md#essential-telemetry-hosts).
 
+In Claude Desktop 20.3155.0 or later, an app that gets its configuration from the [Enterprise Admin Console](https://claude.com/docs/third-party/claude-desktop/admin-console.md) keeps these reports on the device until a user signs in and Anthropic tells the app which data terms your organization has. If your organization has any of these terms, the app deletes the reports and sends none:
+
+* HIPAA: your organization is [HIPAA-ready](https://support.claude.com/en/articles/13296973-hipaa-ready-enterprise-plans)
+* Zero data retention, or a retention period other than Anthropic's default for the data that Anthropic stores for your organization. The console's retention periods for chats, tasks, and Code sessions on the device don't count
+* Encryption keys that your organization manages, or approval to add them
+* Data storage outside the US
+
+One report can still leave the device: if the app fails to start before it has read your organization's terms for the first time, it sends a report about that failed start. To get help while the app sends no reports, collect application logs from affected devices yourself and send them to Anthropic.
+
 > [!WARNING]
 >
 > Disabling essential telemetry opts you into a **manual support model**. Anthropic will have zero remote visibility into failures on your fleet, so to get help with an issue your team will need to collect application logs from affected machines and send them to Anthropic directly. Leave this enabled during initial rollout.
@@ -101,9 +111,11 @@ On Claude Desktop 2.7032.0 and later, the [**Keep only your organization ID and 
 
 ### Non-essential telemetry
 
-Non-essential telemetry is product-usage analytics: feature adoption, session counts, and UI interactions. It's used to understand how Claude Desktop is used in aggregate, and it contains no prompt or response content. On Claude Platform on AWS and Claude Models on Google Cloud (Anthropic managed), Anthropic can link usage metrics to your organization's workspace.
+Non-essential telemetry is product-usage analytics: feature adoption, session counts, and UI interactions. It's used to understand how Claude Desktop is used in aggregate, and it contains no prompt or response content. In Claude Desktop 20.3155.0 or later, it can include a new user's answer to the [question about what kind of work they do](https://claude.com/docs/third-party/claude-desktop/unified-claude.md#first-start-for-a-new-user). On Claude Platform on AWS and Claude Models on Google Cloud (Anthropic managed), Anthropic can link usage metrics to your organization's workspace.
 
 With `disableNonessentialTelemetry` set to `true`, no product analytics leave the device. The default is `false` (`true` with a bootstrap server).
+
+In Claude Desktop 20.3155.0 or later, the same key also removes **Send feedback** and the `/feedback` command from Code sessions. **Send feedback** [saves a report as a file](https://claude.com/docs/third-party/claude-desktop/data-storage.md#removing-data) and doesn't send the report to Anthropic.
 
 The same key stops the requests for Anthropic's list of plugins that Claude Code makes for automatic plugin updates in local Code sessions. [Automatic plugin updates](https://claude.com/docs/third-party/claude-desktop/extensions.md#automatic-plugin-updates-in-local-code-sessions) in local Code sessions stop, unless a user sets Claude Code's `FORCE_AUTOUPDATE_PLUGINS` variable.
 
@@ -122,14 +134,17 @@ The hashes for connector and tool names in the Claude tab, and the masked AWS ac
 
 ### Non-essential services
 
-Non-essential services are cosmetic third-party fetches: favicons for connectors shown in the UI, the sandboxed iframe that renders interactive artifact previews, and the sandboxed iframes that render [MCP Apps](https://claude.com/docs/connectors/building/mcp-apps/getting-started.md), the interactive widgets connectors can display. For each host, see [Non-essential service hosts](https://claude.com/docs/third-party/claude-desktop/firewall.md#non-essential-service-hosts).
+Non-essential services are cosmetic third-party fetches: icons for connectors and websites shown in the UI, the sandboxed iframe that renders interactive artifact previews, and the sandboxed iframes that render [MCP Apps](https://claude.com/docs/connectors/building/mcp-apps/getting-started.md), the interactive widgets connectors can display. For each host, see [Non-essential service hosts](https://claude.com/docs/third-party/claude-desktop/firewall.md#non-essential-service-hosts).
 
-With `disableNonessentialServices` set to `true` (the default is `false`), favicon, artifact-preview, and MCP App widget fetches are blocked, with these effects:
+In Claude Desktop 20.10192.0 or later, the app shows an icon for each website that Claude finds in a web search or cites. The app asks Google for the icon by the site's main domain, such as `example.com`, and doesn't send the address of the page. For a name without a public domain, such as an intranet host, the app sends no request. In a [HIPAA-ready](https://support.claude.com/en/articles/13296973-hipaa-ready-enterprise-plans) organization that uses the Enterprise Admin Console, the app sends none of these requests. In any other organization that handles protected health information, set `disableNonessentialServices` to `true` to stop them.
 
-* **Connectors and artifacts**: connectors show generic icons, and artifact previews are static
+With `disableNonessentialServices` set to `true` (the default is `false`), icon, artifact-preview, and MCP App widget fetches are blocked, with these effects:
+
+* **Connectors, websites, and artifacts**: connectors and websites show generic icons, and artifact previews are static. In Claude Desktop 20.3155.0 or later, React files that Claude creates in the Claude tab still open as working pages, which the app shows without Anthropic's preview page.
+* **Videos on slides**: [videos in slide decks](https://claude.com/docs/third-party/claude-desktop/design-and-slides.md#videos-on-slides) don't play
 * **MCP App widgets**: in place of a widget, the conversation shows "There was a problem displaying content from" and the connector's name
 * **Spellcheck on Linux**: the setting also applies to the spellcheck dictionary download. Without the dictionary, misspelled words aren't underlined.
-* **Code sessions**: the app doesn't read the status of GitLab merge requests or Gerrit changes. GitHub pull requests aren't affected.
+* **Code sessions**: the app doesn't read the status of GitLab merge requests or Gerrit changes. The setting doesn't affect GitHub pull requests. To find a session's pull request, the app looks up the name of the session's branch on the repository's GitHub host with the user's own GitHub sign-in, also before the branch is pushed.
 
 The key doesn't turn off [drawings and charts in conversations](#drawings-and-charts-in-conversations).
 
@@ -148,19 +163,27 @@ The [offline package for Linux](https://claude.com/docs/third-party/claude-deskt
 
 ### Model catalog
 
-The app fetches the signed model catalog that labels the model picker from `downloads.claude.ai` at launch and then every 5 to 15 minutes, including on devices installed with the offline installer. An app that receives its configuration from the [Enterprise Admin Console](https://claude.com/docs/third-party/claude-desktop/admin-console.md) never fetches the catalog, because its model names and options come from the console's settings.
+The app fetches the signed model catalog that labels the model picker from `downloads.claude.ai` at launch and then every 5 to 15 minutes, including on devices installed with the offline installer. In Claude Desktop 20.10192.0 or later, an app that receives its configuration from the [Enterprise Admin Console](https://claude.com/docs/third-party/claude-desktop/admin-console.md) fetches the catalog too, and you can't turn the fetch off or use a mirror in the console. What the console's settings say about a model takes priority over the catalog. Before Claude Desktop 20.10192.0, such an app never fetches the catalog.
 
-The catalog isn't needed to run the app, and a blocked catalog request affects nothing else. While the catalog is unreachable, sessions still start and the model picker keeps the names and effort options the app last fetched or shipped with. You can [turn the fetch off or use a mirror](#turn-off-connections-to-anthropic).
+The catalog isn't needed to run the app, and a blocked catalog request affects nothing else. While the catalog is unreachable, sessions still start and the model picker keeps the names and effort options the app last fetched or shipped with. If you don't use the Enterprise Admin Console, you can [turn the fetch off or use a mirror](#turn-off-connections-to-anthropic).
 
 ## Drawings and charts in conversations
 
-Claude can draw charts, diagrams, and question forms in a conversation, without an approval prompt. Claude Desktop shows each drawing in a frame that the app serves itself. The frame has no network access, so `disableNonessentialServices` doesn't turn drawings off. Drawings require Claude Desktop 19.9903.0 or later.
+Claude can draw charts, diagrams, and question forms in a conversation, without an approval prompt. Claude Desktop shows each drawing in a frame that the app serves itself. Drawings require Claude Desktop 19.9903.0 or later.
+
+In Claude Desktop 20.3155.0 or later, a drawing can load code libraries, map data, and fonts from six public sites: `cdnjs.cloudflare.com`, `cdn.jsdelivr.net`, `unpkg.com`, `esm.sh`, `fonts.googleapis.com`, and `fonts.gstatic.com`. A drawing reaches each site only if an entry of [`allowedEgressHosts`](https://claude.com/docs/third-party/claude-desktop/configuration#allowedegresshosts) that isn't an [object](https://claude.com/docs/third-party/claude-desktop/web-tools.md#open-public-pages-or-package-sites) allows the site, for example `"*"`. Your perimeter firewall must [allow the site](https://claude.com/docs/third-party/claude-desktop/firewall.md#hosts-for-optional-features) too. These cases differ:
+
+* **No list**: drawings in tasks and chats reach no site. In a Code session on a device whose only configuration is the local configuration file, a drawing can reach all six.
+* **[`disableNonessentialServices`](https://claude.com/docs/third-party/claude-desktop/configuration#disablenonessentialservices) is `true`**: drawings still work, but reach no site.
+
+Before Claude Desktop 20.3155.0, a drawing's frame has no network access.
 
 > [!WARNING]
 >
 > When the user clicks in a drawing, the drawing can open a web link without asking the user, and the link's address can carry text from the conversation to that site. Claude Desktop still asks the user first if there was no click, and for some links, such as an address of about 150 characters or more. Before Claude Desktop 19.28495.1, Claude Desktop asks about every link in a drawing, except in a [project chat](https://claude.com/docs/third-party/claude-desktop/data-storage.md#project-chats).
 
 * **Turn drawings off**: add `mcp__visualize__show_widget` to [`disabledBuiltinTools`](https://claude.com/docs/third-party/claude-desktop/configuration#disabledbuiltintools)
+* **Offer ready-made cards**: in Claude Desktop 20.10192.0 or later, set [`mcpAppWidgetsEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#mcpappwidgetsenabled) to `true` to let Claude also answer with ready-made cards, such as a comparison, a quiz, an itinerary, or a list of products. The cards are off by default. If your collector [records Claude's responses](https://claude.com/docs/third-party/claude-desktop/telemetry-export.md#content-capture), the records leave the cards out.
 * **Turn Claude Code's charts off**: in Claude Desktop 19.28495.1 or later, in a Code session on a macOS or Linux device, or over SSH on a macOS or Linux host, Claude can also draw charts with Claude Code's own chart tool. A session on Windows or in WSL has no such charts. To turn those charts off, add `mcp__easel__chart` to `disabledBuiltinTools`.
 * **In an organization managed from the [Enterprise Admin Console](https://claude.com/docs/third-party/claude-desktop/admin-console.md)**: Claude doesn't draw if the organization is [HIPAA-ready](https://support.claude.com/en/articles/13296973-hipaa-ready-enterprise-plans), and Claude Code's chart tool is off if the organization has zero data retention
 

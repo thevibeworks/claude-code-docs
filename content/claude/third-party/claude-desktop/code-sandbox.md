@@ -31,7 +31,7 @@ Check each kind of machine that runs Code sessions:
 Your configuration can also leave both sandboxes off:
 
 * **`allowedEgressHosts` contains `*` and `allowedWorkspaceFolders` is unset**: Claude Desktop turns on neither sandbox
-* **The local configuration file is the device's only configuration**: an unset `allowedEgressHosts` can leave both sandboxes off. See [Unset allowlist in Code sessions](https://claude.com/docs/third-party/claude-desktop/web-tools.md#unset-allowlist-in-code-sessions).
+* **The local configuration file is the device's only configuration**: an unset `allowedEgressHosts`, or one in which every entry is [an object](https://claude.com/docs/third-party/claude-desktop/web-tools.md#open-public-pages-or-package-sites), can leave both sandboxes off. See [Unset allowlist in Code sessions](https://claude.com/docs/third-party/claude-desktop/web-tools.md#unset-allowlist-in-code-sessions).
 
 On Windows, on Linux without the packages, and with the `*` configuration, [`blockReadsOutsideWorkingDirectories`](#reads-outside-the-working-directories) still confines Claude's file tools. The key hides no files from shell commands there, and [only some commands need approval](#reads-outside-the-working-directories).
 
@@ -142,7 +142,7 @@ The limits on shell commands need a [running sandbox](#where-the-sandbox-runs), 
 
 The network sandbox is restricted to the hosts that you list in [`allowedEgressHosts`](https://claude.com/docs/third-party/claude-desktop/configuration#allowedegresshosts). On a [Claude apps gateway](https://code.claude.com/docs/en/claude-apps-gateway), and before Claude Desktop 19.28495.0, use the key's [earlier name](https://claude.com/docs/third-party/claude-desktop/configuration.md#earlier-names-of-six-keys), `coworkEgressAllowedHosts`, because an earlier version of Claude Desktop ignores the newer name. A shell command or [HTTP hook](https://code.claude.com/docs/en/hooks#http-hook-fields) that calls your inference provider, `api.anthropic.com`, or your OTLP collector needs that host in the list.
 
-The key also produces `WebFetch` allow rules for the same hosts, which [don't block other hosts](https://claude.com/docs/third-party/claude-desktop/web-tools.md#how-the-egress-allowlist-applies-in-code-sessions).
+The key also produces `WebFetch` allow rules for the same hosts, except for entries that [open a host to Web Fetch alone](https://claude.com/docs/third-party/claude-desktop/web-tools.md#open-public-pages-or-package-sites). These rules [don't block other hosts](https://claude.com/docs/third-party/claude-desktop/web-tools.md#how-the-egress-allowlist-applies-in-code-sessions).
 
 ### Allowed workspace folders
 

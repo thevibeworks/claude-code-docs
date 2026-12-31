@@ -61,7 +61,9 @@ When your organization's Claude Tag usage passes 75% of the monthly spend limit,
 
 When usage reaches the spend limit, Claude stops and tells the requester in the thread that it couldn't finish. The requester can ask an admin to raise the limit.
 
-The spend limit counts usage at list price. If your organization has a negotiated discount, that discount applies at invoice time, not to the cap.
+Starting January 1, 2027 (UTC), most organizations' spend limits count usage after any negotiated discount. Before that date, they count usage at list price.
+
+If the [usage page](https://claude.ai/admin-settings/usage/claude-tag) says it shows "list-price spend," your limits count list price. Any discount still applies to your invoice.
 
 ### Rate limits versus the spend limit
 
@@ -82,7 +84,7 @@ Per-channel limits and the per-channel spend breakdown are on the same usage pag
 
 In claude.ai you see spend per channel, not per user. Channel work bills to your organization's usage balance, not to any user's seat.
 
-The usage page at [`claude.ai/admin-settings/usage/claude-tag`](https://claude.ai/admin-settings/usage/claude-tag) shows spend broken down by channel, at list price. Usage covered by a promotional credit isn't counted there and shows as \$0.00. To see each channel's list-price spend for the current month including covered usage, use the **List price** column of the **Spend by channel** table at [`claude.ai/analytics/claude-tag`](https://claude.ai/analytics/claude-tag).
+The usage page at [`claude.ai/admin-settings/usage/claude-tag`](https://claude.ai/admin-settings/usage/claude-tag) shows spend broken down by channel. Usage covered by a promotional credit isn't counted there and shows as \$0.00. To see each channel's list-price spend for the current month including covered usage, use the **List price** column of the **Spend by channel** table at [`claude.ai/analytics/claude-tag`](https://claude.ai/analytics/claude-tag).
 
 To attribute spend to teams or departments for showback or chargeback reporting, structure channels so each maps to one team or department, and give those channels [their own scopes](https://claude.com/docs/claude-tag/admins/attach-to-scope.md). The per-channel breakdown then reads as your per-team report, and per-channel spend limits act as team-level budgets.
 
