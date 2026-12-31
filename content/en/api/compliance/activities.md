@@ -97294,6 +97294,14 @@ so keep paging until `has_more` is `false`.
 
       Organization UUID where the activity occurred. Null when the activity is not tied to an organization (for example, login and logout events or calls to the Compliance API).
 
+    - `scope: optional "member_own_data" or "unspecified" or null`
+
+      Breadth of the export: 'member_own_data' when it holds only the requesting member's own data. Absent on every other export, and on records written before this field was introduced.
+
+      - `"member_own_data"`
+
+      - `"unspecified"`
+
   - `OrgDataExportCompleted object`
 
     Organization data export was completed.
@@ -97535,6 +97543,14 @@ so keep paging until `has_more` is `false`.
     - `organization_uuid: optional string or null`
 
       Organization UUID where the activity occurred. Null when the activity is not tied to an organization (for example, login and logout events or calls to the Compliance API).
+
+    - `scope: optional "member_own_data" or "unspecified" or null`
+
+      Breadth of the export: 'member_own_data' when it holds only the requesting member's own data. Absent on every other export, and on records written before this field was introduced.
+
+      - `"member_own_data"`
+
+      - `"unspecified"`
 
   - `OrgDataExportStarted object`
 
@@ -97780,7 +97796,7 @@ so keep paging until `has_more` is `false`.
 
     - `scope: optional "member_own_data" or "organization" or "unspecified" or null`
 
-      Breadth of the export — the whole organization, or only the requesting member's own data. Absent on records written before this field was introduced.
+      Breadth of the export: 'member_own_data' when it holds only the requesting member's own data. Absent on every other export, and on records written before this field was introduced.
 
       - `"member_own_data"`
 
@@ -277308,6 +277324,14 @@ curl https://api.anthropic.com/v1/compliance/activities \
 
       Organization UUID where the activity occurred. Null when the activity is not tied to an organization (for example, login and logout events or calls to the Compliance API).
 
+    - `scope: optional "member_own_data" or "unspecified" or null`
+
+      Breadth of the export: 'member_own_data' when it holds only the requesting member's own data. Absent on every other export, and on records written before this field was introduced.
+
+      - `"member_own_data"`
+
+      - `"unspecified"`
+
   - `OrgDataExportCompleted object`
 
     Organization data export was completed.
@@ -277549,6 +277573,14 @@ curl https://api.anthropic.com/v1/compliance/activities \
     - `organization_uuid: optional string or null`
 
       Organization UUID where the activity occurred. Null when the activity is not tied to an organization (for example, login and logout events or calls to the Compliance API).
+
+    - `scope: optional "member_own_data" or "unspecified" or null`
+
+      Breadth of the export: 'member_own_data' when it holds only the requesting member's own data. Absent on every other export, and on records written before this field was introduced.
+
+      - `"member_own_data"`
+
+      - `"unspecified"`
 
   - `OrgDataExportStarted object`
 
@@ -277794,7 +277826,7 @@ curl https://api.anthropic.com/v1/compliance/activities \
 
     - `scope: optional "member_own_data" or "organization" or "unspecified" or null`
 
-      Breadth of the export — the whole organization, or only the requesting member's own data. Absent on records written before this field was introduced.
+      Breadth of the export: 'member_own_data' when it holds only the requesting member's own data. Absent on every other export, and on records written before this field was introduced.
 
       - `"member_own_data"`
 

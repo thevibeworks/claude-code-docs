@@ -16,6 +16,44 @@ agent:
 
 Configuration keys by Claude Desktop release. Each section lists keys added in that release, with the MDM key name (for plist/registry deployment) and the equivalent JSON shape (for local-file or bootstrap remote configuration).
 
+**v20.12914.0**
+
+2026-12-31
+
+| MDM key | Type | Description |
+| - | - | - |
+| [`mcpFileMentionsEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#mcpfilementionsenabled) | `boolean` | Let members add files with @ |
+| [`builtinBrowserDataImportEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#builtinbrowserdataimportenabled) | `boolean` | Import cookies from other browsers |
+
+**JSON (e.g. for non-MDM users or Bootstrap):**
+
+```json theme={null}
+{
+  "mcp": {
+    "fileMentionsEnabled": "<boolean>"
+  },
+  "builtinBrowser": {
+    "dataImportEnabled": "<boolean>"
+  }
+}
+```
+
+**Changed:**
+
+* `sshConfigs`: an entry can set `startDirectory`, the folder on the SSH host where new Code sessions start. It begins with `/` or `~/`. Older versions ignore it.
+* `builtinBrowserDefaultDomainPolicy`: under `block`, sites in `builtinBrowserAllowedDomains` now open for Claude even if `allowedEgressHosts` leaves them out. Their pages load pictures, files, and frames only from addresses that you allow, also when a user opens them. In the Enterprise Admin Console, the allowed and blocked sites come from the site permissions that Claude in Chrome uses too.
+* `managedMcpServers`: more tools no longer ask, unless `toolPolicy` says `ask`. In Code's Auto and Bypass permissions: most write tools of built-in Microsoft 365. In chats and tasks: read tools of an `http` entry named Microsoft 365 or `m365` (also with `-`, `_`, or other capitals), and `slack_send_message_draft`.
+* `inferenceModels`: a changed list now reaches a running app without a restart, unless a setting that needs one changes too. When you put another model first, it now replaces most users' earlier picks for new tasks and Code sessions, except in projects and Code folders with a pick of their own.
+* `allowedWorkspaceFolders`: a folder that you add now works without an app restart, unless it's read-only or selected by default, or another changed setting needs a restart. Removing one still needs a restart.
+* `relaunchEnforcementHours`: when the time is up, the restart now also waits up to 6 hours for uploads, imports, and commands in a Terminal tab, and up to 6 more while a Mac's keychain is locked, not counting sleep. With `0`, it doesn't wait for these.
+* `skillScanningEnabled`: with `true`, Claude in the Claude tab now doesn't save a memory if the security check of its text couldn't be completed. A skill's previous version stays in use while the new one is scanned.
+* `userPluginMarketplacesEnabled`: most plugins from marketplaces that users add in the Claude tab now also run in Code sessions on the computer, unless this is `false` or Claude Code's managed settings list allowed or blocked marketplaces.
+* `disableAutoUpdates`: `true` also keeps off "Sync automatically" for plugin marketplaces that users add in the Claude tab. So does `disableNonessentialTelemetry`.
+* `inferenceMaxTokensPerWindow`: when a user reaches the limit, the app now sends `custom3p_token_limit_reached` to your collector, if `otlpEndpoint` is set and `otlpDesktopLogLevel` isn't `off`.
+* `sshHostAllowlist`: with Claude Models on Google Cloud, the app now gives these hosts a short-lived token from the user's Google sign-in for Code sessions. It's good only for Claude. If `inferenceVertexOAuthScopes` allows more, no token is sent.
+* `artifactsDesignEnabled`, `artifactsSlidesEnabled`: `false` from a configuration server or the Enterprise Admin Console now reaches running apps without a restart.
+* `claudeAiImport`: with `automatic3pImport`, which the Enterprise Admin Console turns on unless you turn it off, project instructions copied from the computer's earlier third-party sessions are now used at once, without the user's review.
+
 **v20.10192.1**
 
 2026-12-29

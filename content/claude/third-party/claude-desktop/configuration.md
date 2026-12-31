@@ -140,6 +140,7 @@ agent:
 | [`builtinBrowserDefaultDomainPolicy`](#builtinbrowserdefaultdomainpolicy) | Default site policy in the built-in browser | Capabilities | Admin Console |
 | [`builtinBrowserAllowedDomains`](#builtinbrowseralloweddomains) | Allowed sites in the built-in browser | Capabilities | Admin Console |
 | [`builtinBrowserBlockedDomains`](#builtinbrowserblockeddomains) | Blocked sites in the built-in browser | Capabilities | Admin Console |
+| [`builtinBrowserDataImportEnabled`](#builtinbrowserdataimportenabled) | Import cookies from other browsers | Capabilities | |
 | [`builtinBrowserSignInCodesEnabled`](#builtinbrowsersignincodesenabled) | One-time sign-in codes | Capabilities | |
 | [`builtinBrowserClientCertificateHosts`](#builtinbrowserclientcertificatehosts) | Sites allowed a client certificate in the built-in browser and preview panes | Capabilities | |
 | [`claudeAiImport`](#claudeaiimport) | Claude.ai data import | Capabilities | Admin Console |
@@ -160,6 +161,7 @@ agent:
 | [`mcpAppWidgetsEnabled`](#mcpappwidgetsenabled) | Interactive content | Connectors | Admin Console |
 | [`mcpFileUploadsEnabled`](#mcpfileuploadsenabled) | Allow file uploads to managed MCP servers | Connectors | Admin Console |
 | [`mcpFileDownloadsEnabled`](#mcpfiledownloadsenabled) | Allow file downloads from managed MCP servers | Connectors | Admin Console |
+| [`mcpFileMentionsEnabled`](#mcpfilementionsenabled) | Let members add files with @ | Connectors | Admin Console |
 | [`isLocalDevMcpEnabled`](#islocaldevmcpenabled) | Allow local MCP servers | Connectors | Admin Console |
 | [`allowedPluginMcpServers`](#allowedpluginmcpservers) | Allowed plugin MCP servers | Connectors | Admin Console |
 | [`deniedPluginMcpServers`](#deniedpluginmcpservers) | Blocked plugin MCP servers | Connectors | Admin Console |
@@ -893,6 +895,8 @@ Since 1.6259.0
 >
 > * **Bedrock:** `bedrock:InvokeModel*`
 > * **Claude Platform on AWS:** `aws-external-anthropic:CreateInference`, `sts:GetWebIdentityToken` and `sts:TagGetWebIdentityToken`
+>
+> Code sessions over SSH to a Linux or macOS host sign in with an AWS profile of the host's that uses this account and role. Each user sets one up there with `aws configure sso --use-device-code`, which needs no browser on the host.
 
 ***
 
@@ -908,7 +912,7 @@ Since 1.2581.0
 
 > [accordion] More detail
 >
-> On Bedrock, Code sessions over SSH to a Linux or macOS host sign in with that host's profile of this name. On Claude Platform on AWS, they need a launcher.
+> Code sessions over SSH to a Linux or macOS host sign in with that host's profile of this name.
 >
 > * **Set up:** each user needs the profile on each host.
 > * **Permissions:** give it inference access only. Claude's `aws` commands there use it too.
@@ -931,7 +935,7 @@ Since 1.2581.0
 
 > [accordion] More detail
 >
-> On Bedrock, Code sessions over SSH read the AWS files from the same folder under the user's home folder on the host. If it is not inside the home folder on this computer, they need a launcher. With `inferenceBedrockProfile` unset, the `default` profile is used, but never from `~/.aws`: there a launcher is needed too. Use regular files, not links, in a folder of their own. Keep a `credential_process` program where the user cannot write.
+> Code sessions over SSH read the AWS files from the same folder under the user's home folder on the host. If it is not inside the home folder on this computer, they need a launcher. With `inferenceBedrockProfile` unset, the `default` profile is used, but never from `~/.aws`: there a launcher is needed too. Use regular files, not links, in a folder of their own. Keep a `credential_process` program where the user cannot write.
 
 ***
 
@@ -1024,6 +1028,10 @@ Consent required (A value that a bootstrap server delivers applies only after th
 Since 1.2581.0
 
 **Google OAuth client ID.** Desktop-app OAuth client ID. Enables Sign in with Google instead of a credentials file.
+
+> [accordion] More detail
+>
+> With Claude Models on Google Cloud and its default scopes, Code sessions over SSH use this sign-in. On Vertex AI, or with wider scopes, its token stays on this computer. Each user then runs `gcloud auth application-default login --no-launch-browser` on each Linux or macOS host.
 
 ***
 
@@ -1165,6 +1173,10 @@ Consent required (A value that a bootstrap server delivers applies only after th
 Since 1.2581.0
 
 **GCP credentials file path.** Full path to a service-account JSON file. Unset: Application Default Credentials.
+
+> [accordion] More detail
+>
+> Code sessions over SSH to a Linux or macOS host use the file at the same place under the user's home folder there. If it is not inside the home folder on this computer, they need a launcher. Unset, they use the file that `gcloud auth application-default login` leaves there.
 
 ***
 
@@ -1341,7 +1353,7 @@ object\[]Since 1.2581.0
 >
 > Each entry is a model ID or an object:
 >
-> ```json theme={null} theme={null} theme={null} theme={null} theme={null} theme={null}
+> ```json theme={null}
 > [
 >   {"name": "claude-sonnet-5",
 >    "supports1m": true},
@@ -1381,6 +1393,8 @@ object\[]Since 1.2581.0
 > Significantly faster output at the same model quality in Code, at a higher rate. Set only if your provider offers it for this model.
 >
 > > [accordion] More detail
+> >
+> > Users get fast mode only with the Claude API, Vertex AI, or a gateway. A model ID that ends in a date, or that cannot be matched to a Claude model that has fast mode, does not get it.
 > >
 > > If several entries name the same Claude model, set it on all of them. Otherwise none of them gets fast mode. On Vertex AI, it works for Claude Fable 5.2, with `inferenceVertexRegion` set to `global`, `us`, or `eu`.
 >
@@ -1455,6 +1469,10 @@ booleanSince 2.110.0
 
 **Always start with the default model.** Each new conversation or task starts on the default model and effort, not the user’s last choice. Users can then change both.
 
+> [accordion] More detail
+>
+> When off, users keep their last choice until another model becomes the first entry of `inferenceModels`. When users next open Claude, that model replaces their picks, and they can pick again. If it is of the earlier one's family, such as a newer Claude Sonnet, picks of other families stay. In Code, a folder keeps the model that was last picked there. A pick can also stay if the two names differ in more than the model, such as in `eu.`.
+
 ***
 
 #### `inferenceModelPricingEnabled`
@@ -1521,7 +1539,7 @@ booleanSince 2.110.0
 
 > [accordion] More detail
 >
-> On unless set to `false`. The app fetches Anthropic's signed catalog from `downloads.claude.ai`, or from `modelCatalogUrl` if that is set. The catalog never changes which models are offered. On the Claude API, also on AWS or Google Cloud, without `inferenceModels`, it names the default model (the bundled copy does when off).
+> On unless set to `false`. The app fetches Anthropic's signed catalog from `downloads.claude.ai`, or from `modelCatalogUrl` if that is set. The catalog never changes which models people can use. On the Claude API, also on AWS or Google Cloud, without `inferenceModels`, it names the default model (the bundled copy does when off).
 >
 > When off, the app makes no catalog request. A newer model may then show no effort options until the app is updated.
 
@@ -1615,13 +1633,13 @@ string\[]Since 1.40609.0
 
 > [accordion] More detail
 >
-> The app forwards the session's inference credential (not an AWS profile's) to the SSH host, plus your collector endpoint and headers when `otlpEndpoint` is set.
+> The app may forward the session's inference credential to the SSH host (no AWS sign-in or Google credentials file). `otlpEndpoint` adds your collector endpoint and headers.
 >
 > * **Entries:** a hostname or a wildcard (`*.corp.example.com` also matches `corp.example.com`).
-> * **Aliases:** list the `HostName` from the user's `~/.ssh/config`, not the alias. List jump hosts too.
-> * **Removing a host:** ends sessions and terminals on it within minutes.
+> * **Aliases:** list the `HostName` from `~/.ssh/config`, not the alias. Add jump hosts too.
+> * **Removing a host:** ends its sessions and terminals within minutes.
 >
-> This key does not limit network access. A host's own Claude Code managed settings replace the app's rules, unless they set `parentSettingsBehavior` to `"merge"`.
+> This does not limit network access. A host's own Claude Code managed settings replace the app's rules, unless they set `parentSettingsBehavior` to `"merge"`.
 
 ***
 
@@ -1645,7 +1663,7 @@ Since 2.42304.0
 >
 > While `disableDesktopLocalSessions` is on, new sessions default to the first SSH connection in the user's list, which can be one of these.
 
-> [accordion] Child attributes (5)
+> [accordion] Child attributes (6)
 >
 > **id** `string` *required*
 >
@@ -1666,6 +1684,10 @@ Since 2.42304.0
 > **sshIdentityFile** `string`
 >
 > Path of a private key file on the user’s device.
+>
+> **startDirectory** `string`
+>
+> Folder on the host where sessions start. Begins with / or \~/.
 
 ***
 
@@ -2176,7 +2198,7 @@ booleanSince 20.10192.0
 >
 > On unless `false`. While it is on, each user can turn it off for themselves in **Settings → Privacy**. Claude is given no city or region in either case.
 >
-> When off, Claude isn’t told the user’s time zone. A task or Code session on the user’s computer still goes by that computer’s clock.
+> When off, Claude isn’t told the user’s time zone. A task or Code session on the user’s computer still goes by that computer’s clock. In a chat, the commands that Claude runs go by UTC.
 
 ***
 
@@ -2188,7 +2210,7 @@ booleanSince 2.110.0
 
 > [accordion] More detail
 >
-> Existing tasks are kept, not deleted, and run again when this is turned back on. While off, sessions also start without Claude Code's own scheduling tools, such as the `/loop` command.
+> Existing tasks are kept, not deleted, and run again when this is turned back on. While off, they no longer keep their project's chats and tasks from being deleted under a retention period. Sessions also start without Claude Code's own scheduling tools, such as the `/loop` command.
 
 ***
 
@@ -2200,9 +2222,9 @@ booleanSince 4.4212.0
 
 > [accordion] More detail
 >
-> Turning this off only hides projects. Their tasks and chats stay in the list, ungrouped. Their data stays where it is. Projects come back when you turn it on again.
+> Projects come back when you turn this on again. Until then, their tasks and chats are listed ungrouped, and **Free up space** deletes old ones with the files that Claude saved in them.
 >
-> A task that is still open in a project keeps working. On the user's own computer, the chat that starts a project's tasks takes no messages. A scheduled task set up in a project keeps running in it. To stop it, turn off `scheduledTasksEnabled`, which stops all scheduled tasks.
+> A task open in a project keeps working. On the user's own computer, the chat that starts a project's tasks takes no messages. A scheduled task in a project keeps running, even if the project was paused. To stop all scheduled tasks, turn off `scheduledTasksEnabled`.
 
 ***
 
@@ -2248,9 +2270,9 @@ booleanSince 18.57950.1
 >
 > `projectsEnabled` must be on too.
 >
-> If `autoModeEnabled` is `true`, project chats and their threads normally run in Auto mode. A user can pick another mode on the chat's own page.
+> With `autoModeEnabled`, project chats and their threads normally run in Auto mode, unless a user picks another.
 >
-> When you turn this off, people keep their projects and tasks. They can still read their project chats, but cannot send messages in them. Scheduled tasks keep running. To stop them, turn off `scheduledTasksEnabled`.
+> When you turn this off, people keep their projects and tasks, and can read project chats but not send messages there. **Free up space** then deletes a thread's files with the thread. Scheduled tasks keep running, even in paused projects. To stop them, turn off `scheduledTasksEnabled`.
 
 ***
 
@@ -2559,9 +2581,7 @@ One of: `allow` (default), `block`
 
 > [accordion] More detail
 >
-> `allowedEgressHosts` applies on top of either value if it is empty or has a plain entry other than `*`: Claude cannot open sites outside it.
->
-> The policy limits what Claude opens, and the frames in a page, even in one that a user opened. A page can load images, styles and scripts from, and exchange data with, any site that neither `builtinBrowserBlockedDomains` nor such a list keeps out.
+> Under `block`, allowed sites open even if `allowedEgressHosts` leaves them out.
 
 ***
 
@@ -2597,6 +2617,20 @@ string\[]Since 2.2553.0
 > Entries use the format of the plain ones in `allowedEgressHosts`, without `$packageManagers`. `*` blocks every external site under the `allow` policy, and does nothing under `block`. `example.com` also covers `www.example.com`, but no other subdomain.
 >
 > A blocked site is refused before the site safety check, so its address is never sent to Anthropic.
+
+***
+
+#### `builtinBrowserDataImportEnabled`
+
+booleanSince 20.12914.0
+
+**Import cookies from other browsers.** Let users import another browser’s cookies, so sites open signed in.
+
+[Admin Console](#the-works-with-column): Not available.
+
+> [accordion] More detail
+>
+> Users confirm the import on their computer, then choose the browser and the sites. Claude can then use those sites signed in as the user, under the same site policy and safety check. From Chrome-based browsers, it also copies the chosen sites’ saved data. On Windows, only Firefox cookies can be imported. If you turn this off later, cookies already imported stay until they expire or the user clears the browser’s data.
 
 ***
 
@@ -2672,9 +2706,9 @@ objectSince 1.10628.0
 > >
 > > Most copied chats and tasks continue without confirmation. Without asking, it copies more, such as:
 > >
-> > * Memory, global instructions, Instructions for Claude, and project descriptions, used at once, unreviewed.
-> > * Folders connected to projects and tasks. Claude can read and change them.
-> > * Scheduled tasks, which run on schedule if they were on. One in Auto or bypass permissions mode gets Auto mode if its tab offers it (`autoModeEnabled`).
+> > * Memory, global and project instructions, Instructions for Claude, and project descriptions, used at once, unreviewed.
+> > * Folders of projects and tasks. Claude can read and change them.
+> > * Scheduled tasks, which run if they were on. One in Auto or bypass permissions mode gets Auto mode if its tab offers it (`autoModeEnabled`).
 > > * Artifacts.
 > > * Uploaded plugins, unless `userPluginUploadsEnabled` is off. They can run programs.
 > > * Saved skills, unless `skillCreationEnabled` is off.
@@ -2765,7 +2799,7 @@ booleanSince 18.57950.0
 
 > [accordion] More detail
 >
-> Covers live artifacts made in chats, in tasks, and in Code sessions. While this is off, Claude cannot make or change one. Existing ones are not deleted, but they no longer open, so they cannot use connectors or ask Claude. `artifactsEnabled` does not govern live artifacts.
+> Covers live artifacts made in chats, in tasks, and in Code sessions. While this is off, Claude cannot make or change one. Turning it off deletes none, but they no longer open, so they cannot use connectors or ask Claude. Viewing the saved preview is not use, so `chatSessionRetentionDays` can still delete those made in chats. `artifactsEnabled` does not govern live artifacts.
 
 ***
 
@@ -2864,7 +2898,7 @@ object\[]Since 1.2581.0
 >
 > > [accordion] More detail
 > >
-> > Plugins' own code can call an `allow` or unlisted tool without approval. Built-in connectors' write tools ask by default. `blocked` can stop a hook. In SSH sessions, all but `allow` by exact name can. What the hook guards can still run.
+> > Plugins' own code can call an `allow` or unlisted tool without approval. Some built-in write tools ask by default. `blocked` can stop a hook. In SSH sessions, all but `allow` by exact name can. What the hook guards can still run.
 > >
 > > The policy also covers a plugin's server with this entry's URL or name.
 > >
@@ -3600,6 +3634,18 @@ booleanSince 19.28495.0
 
 ***
 
+#### `mcpFileMentionsEnabled`
+
+booleanSince 20.12914.0
+
+**Let members add files with @.** Members can type @ in a chat to find and reference a file.
+
+> [accordion] More detail
+>
+> Off unless `true`. Typing @ lists files from the member's own Google Drive and Box where `managedMcpServers` has them at Google's or Box's address. Google Drive also counts behind your gateway or on a server of that name. What members type after @ goes there before they send. Nothing is listed while `mcpPersistentAlwaysAllowEnabled` is `false`, where `toolPolicy` blocks or asks for the search tool, or in Admin Console organizations under HIPAA.
+
+***
+
 #### `isLocalDevMcpEnabled`
 
 booleanDefault: trueSince 1.2581.0
@@ -3608,11 +3654,11 @@ booleanDefault: trueSince 1.2581.0
 
 > [accordion] More detail
 >
-> On third-party installs, `false` covers plugins' `.mcpb` bundles and marketplace plugins, yours too. In Code, users' and projects' local servers stop too. Other org-plugins servers still start.
+> Third-party, `false` stops plugins' bundles and local servers and, in Code, users' and projects' local servers.
 >
-> Hooks and language servers still run. By default, what hooks check through a stopped server goes ahead.
+> Hooks, language servers, and org-plugins servers run. What stopped servers check may pass.
 >
-> An MDM profile's `false` limits local `managedMcpServers` entries to its own.
+> MDM `false` limits local `managedMcpServers` to its own.
 >
 > Claude Code managed settings usually win without `parentSettingsBehavior: merge`.
 
@@ -3668,14 +3714,14 @@ object\[]Since 2.16120.0
 
 integerRange: 60–3,600Since 1.37937.0
 
-**MCP tool call timeout.** Per-call timeout for MCP tool calls, in seconds. Unset: 180 in the Claude tab.
+**MCP tool call timeout.** Per-call timeout for MCP tool calls, in seconds, time on forms included. Unset: 180 in the Claude tab, plus time on forms on the device.
 
 > [accordion] More detail
 >
-> * **Unset:** the Claude tab uses 180 seconds, and the app sets none in Code. On the device, forms, approvals, and transfers for `managedMcpServers` do not count, up to an hour a call. Calls to user-added local servers also end after 30 minutes without progress.
-> * **Set:** applies in Code too.
-> * **One server:** `toolTimeoutSec` on its `managedMcpServers` entry replaces this value.
-> * **Shell tool in the Claude tab:** up to 600 seconds, or this value if lower.
+> * **Unset:** 180 seconds in the Claude tab, none in Code. On the device, forms, approvals, and transfers for `managedMcpServers` do not count, up to an hour a call. Calls to user-added local servers also end after 30 minutes without progress.
+> * **Set:** applies in Code too. Forms, file approvals, and transfers count, so 180 allows less.
+> * **One server:** `toolTimeoutSec` on its entry.
+> * **Claude tab's shell tool:** up to 600 seconds, or this value if lower.
 
 ***
 
@@ -3796,13 +3842,11 @@ booleanDefault: falseSince 1.2581.0
 
 > [accordion] More detail
 >
-> Reports include **error messages and stack traces**, **the process that crashed**, **startup failure reasons**, **performance timings**, and **version/OS metadata**. Turning this on also stops Claude Code's error reports. Reports carry a random install ID and an organization ID, which the app picks if you set none (see `deploymentOrganizationUuid`).
+> Reports include **error messages and stack traces**, **the process that crashed**, **startup failure reasons**, **performance timings**, and **version/OS metadata**. This also stops the app's product-usage analytics and Claude Code's error reports. Reports carry a random install ID and organization ID (see `deploymentOrganizationUuid`).
 >
 > Reports can also include:
 >
-> * a summary of your settings
-> * the host names of addresses you configured
-> * text you set for display
+> * a few settings, such as the inference provider
 > * a one-way digest of a session ID
 >
 > The app sends no memory dumps. With this on, it only logs crashes.
@@ -4243,17 +4287,16 @@ integerRange: 1–3,650Since 1.52386.0
 
 > [accordion] More detail
 >
-> Applies only in third-party mode. Deletion can start soon after the app gets the period. Pinned sessions go too. Opening a session or a project counts as use.
+> Applies only in third-party mode. Deletion can start soon after the app gets the period. Pinned sessions go too. Opening a session or a project counts as use, except in older versions of the app.
 >
 > It keeps, for example:
 >
-> * sessions running or on screen
-> * chats and tasks of a project used in the period or with a scheduled task on (scheduled runs only with the project coordinator on)
-> * sessions under another computer login
-> * SSH and WSL Code sessions, unless a setting adds them
+> * sessions running or on screen in the active window
+> * chats and tasks of a project used in the period or with a scheduled task on
+> * that task's runs too, but only while the project coordinator is on and can run
+> * sessions under another computer login or organization ID
 > * unlisted background tasks
 > * a task's artifacts
-> * Claude Code's prompt history, plans and shell snapshots
 >
 > An unreadable value deletes nothing.
 >
@@ -4271,17 +4314,16 @@ Before Claude Desktop 19.28495.0, this key's name is `coworkSessionRetentionDays
 
 > [accordion] More detail
 >
-> Applies only in third-party mode. Deletion can start soon after the app gets the period. Pinned sessions go too. Opening a session or a project counts as use.
+> Applies only in third-party mode. Deletion can start soon after the app gets the period. Pinned sessions go too. Opening a session or a project counts as use, except in older versions of the app.
 >
 > It keeps, for example:
 >
-> * sessions running or on screen
-> * chats and tasks of a project used in the period or with a scheduled task on (scheduled runs only with the project coordinator on)
-> * sessions under another computer login
-> * SSH and WSL Code sessions, unless a setting adds them
+> * sessions running or on screen in the active window
+> * chats and tasks of a project used in the period or with a scheduled task on
+> * that task's runs too, but only while the project coordinator is on and can run
+> * sessions under another computer login or organization ID
 > * unlisted background tasks
 > * a task's artifacts
-> * Claude Code's prompt history, plans and shell snapshots
 >
 > An unreadable value deletes nothing.
 >
@@ -4293,21 +4335,20 @@ Before Claude Desktop 19.28495.0, this key's name is `coworkSessionRetentionDays
 
 integerRange: 1–3,650Since 1.52386.0
 
-**Code retention period.** Delete Code sessions, conversation included, after this many idle days. Unset: no deletion. Uncommitted work in a chosen folder is kept.
+**Code retention period.** Delete Code sessions and conversations after this many idle days. Unset: the app deletes none. Uncommitted work in a chosen folder is kept.
 
 > [accordion] More detail
 >
-> Applies only in third-party mode. Deletion can start soon after the app gets the period. Pinned sessions go too. Opening a session or a project counts as use.
+> Applies only in third-party mode. Deletion can start soon after the app gets the period. Pinned sessions go too. Opening a session counts as use.
+>
+> `cleanupPeriodDays` in Claude Code's managed settings, or under 2 in a user's own, can delete conversations sooner, even if this is unset. An unchanged worktree goes with its Git-ignored files.
 >
 > It keeps, for example:
 >
 > * sessions running or on screen
-> * chats and tasks of a project used in the period or with a scheduled task on (scheduled runs only with the project coordinator on)
-> * sessions under another computer login
-> * SSH and WSL Code sessions, unless a setting adds them
-> * unlisted background tasks
-> * a task's artifacts
-> * Claude Code's prompt history, plans and shell snapshots
+> * sessions under another computer login or organization ID
+> * SSH and WSL sessions, unless a setting adds them
+> * prompt history and shell snapshots
 >
 > An unreadable value deletes nothing.
 >
@@ -4341,7 +4382,7 @@ integerRange: 1 or moreSince 1.2581.0
 
 > [accordion] More detail
 >
-> Has no effect unless `inferenceTokenWindowHours` is also set. A user with two devices can have a separate count on each.
+> Has no effect unless `inferenceTokenWindowHours` is also set. A user with two devices can have a separate count on each. With `otlpEndpoint` set and `otlpDesktopLogLevel` not `off`, a device on which the limit stops Claude sends `custom3p_token_limit_reached` to your collector, which can alert an admin.
 
 ***
 
