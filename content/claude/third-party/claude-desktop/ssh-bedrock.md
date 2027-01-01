@@ -26,6 +26,8 @@ Your `inferenceCustomHeaders` and your telemetry collector's endpoint and header
 >
 > Signing in with the host's profile requires Claude Desktop 7.37095.0 or later, and a Linux or macOS host.
 
+In Claude Desktop 20.12914.0 or later, the steps below also apply to an AWS profile on [Claude Platform on AWS](https://claude.com/docs/third-party/claude-desktop/claude-platform-on-aws.md#use-an-aws-profile), with that provider's permissions in place of those for Amazon Bedrock. With in-app AWS sign-in (IAM Identity Center) on either provider, users [sign in on the host](https://claude.com/docs/third-party/claude-desktop/ssh-remote-sessions.md#sign-in-on-the-host-with-aws-or-google) instead.
+
 ### Set up the profile on each host
 
 First set [`inferenceBedrockProfile`](https://claude.com/docs/third-party/claude-desktop/configuration#inferencebedrockprofile) to the profile's name. With no name, and `~/.aws` as the folder, SSH sessions are refused unless a [launcher](#named-profiles-and-corporate-launchers) starts Claude Code. Then take these steps on each host, for each user who connects to it.
@@ -111,6 +113,7 @@ The device, the host, and the saved session must all use Amazon Bedrock. Check t
 * **The device sends requests straight to Amazon Bedrock.** [`inferenceProvider`](https://claude.com/docs/third-party/claude-desktop/configuration#inferenceprovider) is `bedrock` or `mantle`, and [`inferenceBedrockBaseUrl`](https://claude.com/docs/third-party/claude-desktop/configuration#inferencebedrockbaseurl) is unset or names Amazon's own Bedrock endpoint.
   * A VPC endpoint for `bedrock-runtime` counts. With Claude Desktop 7.37095.0 or later, so does one for `bedrock-runtime-fips` or `bedrock-mantle`.
   * A proxy or gateway address doesn't count, and hides `/resume`. Identity provider sign-in needs a proxy address, so it doesn't qualify.
+* **The device doesn't use preinstalled programs.** [`sshHostProgramsPreinstalled`](https://claude.com/docs/third-party/claude-desktop/ssh-hosts#preinstall-the-remote-server-and-claude-code-on-ssh-hosts) is unset or `false`.
 * **The engine has a credential on the host.** The credential kind [works on a remote host](https://claude.com/docs/third-party/claude-desktop/ssh-remote-sessions.md#inference-credentials-on-the-remote-host), or a [launcher that the host's managed settings name](#resume-through-a-corporate-launcher) starts Claude Code and supplies the credential.
 * **The host's Claude Code managed settings, if it has any, hold the session to Amazon Bedrock.** They must contain an [`allowedProviders`](https://code.claude.com/docs/en/settings-reference#allowedproviders) list with only `bedrock` and `mantle`, or contain no such list and set `"parentSettingsBehavior": "merge"`.
 * **The whole session ran on Amazon Bedrock.** Claude Desktop leaves out a session that holds a reply from another provider, or that was ever opened under a Claude sign-in.

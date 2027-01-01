@@ -57,7 +57,7 @@ A plugin's source decides where its hooks run:
 | Your [marketplaces](https://claude.com/docs/third-party/claude-desktop/plugin-marketplaces.md) | Yes | Yes |
 | The [`org-plugins/` directory](https://claude.com/docs/third-party/claude-desktop/organization-plugins) | Yes | No |
 | Uploaded by the user | Yes | Yes |
-| Installed by the user from another marketplace | If installed outside **Code** | If installed for Claude Code |
+| Installed by the user from another marketplace | If installed outside **Code** | If installed for Claude Code. In local Code sessions in Claude Desktop 20.12914.0 or later, also [most plugins installed outside **Code**](https://claude.com/docs/third-party/claude-desktop/extensions.md#user-extensions) |
 
 Hooks in chats require Claude Desktop 1.52386.0 or later, and marketplace hooks in Code sessions require 1.32352.0 or later. In an SSH session, plugin hooks [run on the remote host, within limits](https://claude.com/docs/third-party/claude-desktop/ssh-plugins.md#plugin-hooks-on-the-remote-host).
 

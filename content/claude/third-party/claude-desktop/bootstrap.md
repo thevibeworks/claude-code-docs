@@ -124,7 +124,9 @@ Set `Cache-Control: no-store` on the response. Without it, a reverse proxy or CD
 
 ## Authentication
 
-The bootstrap request is always authenticated: either each user signs in and the app sends their bearer token, or the device sends request headers you configure. The mode is chosen by which keys you set alongside `bootstrapUrl`:
+To get its configuration, the app sends either the signed-in user's bearer token or request headers that you configure. If you configure no headers and the user needs to sign in, the app first sends a request with no bearer token. Answer that request with `401`.
+
+Choose a mode by setting its keys alongside `bootstrapUrl`:
 
 | Mode | When to use it | MDM keys |
 | - | - | - |
@@ -383,9 +385,9 @@ The app asks for consent only for values that a bootstrap response delivers. The
 
 ### Origin pinning
 
-When no `bootstrapOidc` is set (device-code or request-headers mode), `inferenceGatewayBaseUrl`, `inferenceVertexBaseUrl`, `inferenceBedrockBaseUrl`, and `inferenceFoundryBaseUrl` must share the `bootstrapUrl` origin or the field is dropped. A compromised configuration response cannot redirect inference to an attacker-controlled host because the only host it can name is your bootstrap server's own origin.
+When no `bootstrapOidc` is set (device-code or request-headers mode), `inferenceGatewayBaseUrl`, `inferenceVertexBaseUrl`, `inferenceBedrockBaseUrl`, and `inferenceFoundryBaseUrl` must share the `bootstrapUrl` origin, or the app ignores the key. Origin pinning covers only these keys. A response can still choose the inference provider, the account that receives requests, and MCP servers on other hosts, so [protect your bootstrap server](#server-responsibilities) in every mode.
 
-When you supply `bootstrapOidc`, your bootstrap server and gateway are independent hosts you control, so origin pinning is disabled and the response can name any HTTPS host. In this mode the bootstrap server's integrity is the only control on where inference and MCP traffic are sent.
+When you supply `bootstrapOidc`, your bootstrap server and gateway are independent hosts you control, so origin pinning is disabled and the response can name any HTTPS host. In this mode the bootstrap server's integrity is the only control on where inference traffic is sent.
 
 ## Availability
 
@@ -393,7 +395,9 @@ Run the endpoint across multiple replicas or regions behind a load balancer. Do 
 
 The app holds the full response **in memory** and doesn't save it for the next launch, but [files that the app writes for crash reporting](https://claude.com/docs/third-party/claude-desktop/data-storage.md#crash-files) can hold values from the response. If your bootstrap server is unreachable, users see the following:
 
-* **When Claude Desktop launches**: the user stays in the degraded sign-in state until the server recovers. On Claude Desktop 3.6556.1 or later, the tasks, Code sessions, projects, and scheduled tasks already on the device stay listed during that time. On those versions, scheduled tasks don't run until the app gets its configuration from your server, and then each task that missed a run runs once.
+* **When Claude Desktop launches**: the user stays in the degraded sign-in state until the server recovers. On Claude Desktop 3.6556.1 or later, the tasks, Code sessions, projects, and scheduled tasks already on the device stay listed during that time. On those versions, what scheduled tasks do depends on the device's own configuration:
+  * **It sets no complete connection to your inference provider**: the tasks don't run until the app gets its configuration from your server, and then each task that missed a run runs once
+  * **It sets a complete connection**: due tasks run with that connection, without the connectors, restrictions, and other settings that only your server sends. To keep a restriction on these runs, set it in the device's configuration too. Claude Desktop 20.12914.0 or later first waits for three failed tries to reach your server, about two minutes. Earlier versions don't wait
 * **While Claude Desktop is running**: the app keeps the in-memory response and retries, so the outage doesn't disrupt active users until they relaunch.
 
 ### Settings that a device keeps between launches
@@ -418,8 +422,9 @@ At the first launch in each OS user account, and after you point `bootstrapUrl` 
 
 When a background re-check returns changed values and a second check about 30 seconds later returns the same values, the change takes effect in one of these ways:
 
-* **Without a restart**: a few settings, such as the banner, the display name, the token limit, `relaunchEnforcementHours`, and `configRecheckIntervalMinutes`. In Claude Desktop 20.3155.0 or later, the [egress allowlist](https://claude.com/docs/third-party/claude-desktop/web-tools.md#changes-to-the-egress-allowlist) is one of them. In Claude Desktop 20.10192.0 or later, a change to [`autoModeEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#automodeenabled) also needs no restart, and neither does turning on `artifactsEnabled`, `artifactsDesignEnabled`, or `artifactsSlidesEnabled`. If the response also changes a setting that needs a restart, a feature that you turn on waits for that restart.
-* **After a restart**: every other setting, including inference credentials, MCP servers, and the model list. The app prompts the user to restart. In Claude Desktop 1.40609.0 and later, the user can keep working for [`relaunchEnforcementHours`](https://claude.com/docs/third-party/claude-desktop/configuration#relaunchenforcementhours), 24 hours by default. After that window the app blocks further use until it restarts, and it relaunches on its own after two minutes with no keyboard or pointer input and no Claude task running.
+* **Without a restart**: a few settings, such as the banner, the display name, the token limit, `relaunchEnforcementHours`, and `configRecheckIntervalMinutes`. In Claude Desktop 20.3155.0 or later, the [egress allowlist](https://claude.com/docs/third-party/claude-desktop/web-tools.md#changes-to-the-egress-allowlist) is one of them. In Claude Desktop 20.10192.0 or later, a change to [`autoModeEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#automodeenabled) also needs no restart, and neither does turning on `artifactsEnabled`, `artifactsDesignEnabled`, or `artifactsSlidesEnabled`. In Claude Desktop 20.12914.0 or later, these changes also need no restart: a change to `inferenceModels`, setting `artifactsDesignEnabled` or `artifactsSlidesEnabled` to `false`, and adding a folder to `allowedWorkspaceFolders` without `isDefaultSelected` and without the `mode` `ro`. Making a folder writable, or removing `allowedWorkspaceFolders`, needs no restart either. If the response also changes a setting that needs a restart, a feature that you turn on, a changed model list, and changes to the folders wait for that restart.
+* **At once, and with a restart**: in Claude Desktop 20.12914.0 or later, removing a folder from `allowedWorkspaceFolders`, making a folder read-only, or setting the key for the first time starts to apply before the restart, and can interrupt running sessions. The app still asks for the restart, because running work can keep its access until then
+* **After a restart**: every other setting, including inference credentials, MCP servers, and, before Claude Desktop 20.12914.0, the model list. The app prompts the user to restart. In Claude Desktop 1.40609.0 and later, the user can keep working for [`relaunchEnforcementHours`](https://claude.com/docs/third-party/claude-desktop/configuration#relaunchenforcementhours), 24 hours by default. After that window the app blocks further use until it restarts, and it relaunches on its own after two minutes with no keyboard or pointer input and no Claude task running. In Claude Desktop 20.12914.0 or later, this relaunch also waits, for up to six hours, for a command that runs in the foreground of a Terminal tab, an upload, unsaved work in an artifact, and an import or export. On a Mac, it can wait up to six more hours for a locked keychain. Time in which the device sleeps doesn't count. The changed settings wait as long. To have the app wait for none of these, set `relaunchEnforcementHours` to `0`, which leaves users no time to finish.
 
 Return `relaunchEnforcementHours` in the bootstrap response to change the window, and `configRecheckIntervalMinutes` to change how often running apps check for a new response. If a device's profile sets only [app-behavior keys](https://claude.com/docs/third-party/claude-desktop/mdm.md#update-keys-and-managed-precedence), the app can take these keys from the profile alone and ignore the response's values.
 
@@ -429,7 +434,7 @@ In the nested response format ([`bootstrap-config-v2`](#response-schema)) the tw
 
 When rotating an inference credential, keep the previous credential valid until your fleet has relaunched.
 
-* **Devices that are running**: allow at least one re-check interval plus the relaunch window. With the defaults, that is `configRecheckIntervalMinutes` (10 minutes) plus `relaunchEnforcementHours` (24 hours), so about a day.
+* **Devices that are running**: allow at least one re-check interval plus the relaunch window. With the defaults, that is `configRecheckIntervalMinutes` (10 minutes) plus `relaunchEnforcementHours` (24 hours), so about a day. In Claude Desktop 20.12914.0 or later, the relaunch can also wait for [unfinished work or a locked keychain](#when-configuration-changes-take-effect), so keep the previous credential valid for about three days.
 * **Devices that are off**: keep the previous credential valid until their next launch.
 
 ## MDM configuration keys

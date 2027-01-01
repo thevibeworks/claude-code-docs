@@ -24,7 +24,7 @@ A plugin marketplace is a catalog file (`marketplace.json`) that lists Claude pl
 
 **1. Install git on each device**
 
-Install Git for Windows on Windows, the Xcode Command Line Tools on macOS, and the `git` package on Linux.
+Install Git for Windows on Windows, the Xcode Command Line Tools on macOS, and the `git` package on Linux. In Claude Desktop 20.12914.0 or later, you can skip this step unless an entry sets `credentialKind` to `"userGit"`, or your plugins keep files in Git LFS. Marketplaces that users add in **Code** also still need Git.
 
 **2. Add your plugins to a repository**
 
@@ -86,7 +86,7 @@ You can serve a marketplace as static files from a web server, artifact reposito
 
 Claude Desktop verifies each archive's `sha256` before unpacking it. If an archive fails to download or fails its digest check, Claude Desktop doesn't install that archive, and the marketplace's other plugins stay available. A device that already has the plugin keeps the earlier version. Before Claude Desktop 19.39161.0, one failed archive makes the app install nothing from that fetch and retry on the next sync.
 
-A plugin's `source` can also point at a git repository. Claude Desktop clones that repository without a credential, so the device needs git and your perimeter firewall must allow the repository's host. The plugin installs automatically only when its `source` has a full commit SHA in `sha`.
+A plugin's `source` can also point at a git repository. Claude Desktop clones that repository without a credential, so your perimeter firewall must allow the repository's host. Before Claude Desktop 20.12914.0, the device also needs Git. The plugin installs automatically only when its `source` has a full commit SHA in `sha`.
 
 ## Configure the marketplace
 

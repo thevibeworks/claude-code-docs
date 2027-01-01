@@ -393,7 +393,7 @@ In Claude Desktop 19.39161.1 or later, a session in the Claude tab in **Manual**
 
 * **What the provider receives**: each request of such a session describes the session, with details such as folder paths and a user name.
 * **If the review flags a command**: the command doesn't run, and Claude doesn't ask the user.
-* **If a command gets no verdict**: your [`builtinToolPolicy`](https://claude.com/docs/third-party/claude-desktop/configuration#builtintoolpolicy) decides. By default, the command runs. With `Bash` set to `"ask"`, Claude asks the user first.
+* **If a command gets no verdict**: your [`builtinToolPolicy`](https://claude.com/docs/third-party/claude-desktop/configuration#builtintoolpolicy) decides. By default, the command runs, but Claude can refuse it if the request's content prevented the review, for example because the request was too long. With `Bash` set to `"ask"`, Claude asks the user first.
 * **If you send requests through your own proxy**: have the proxy pass each request through unchanged. If the proxy refuses requests that ask for the review, turns in the Claude tab can fail.
 
 On an earlier model, Claude's main conversation doesn't ask for the review and sends no session details for it, so your `builtinToolPolicy` decides on every command. The earlier models are the Claude 3 models (including 3.5 and 3.7), Claude Opus 4 and 4.1, and Claude Sonnet 4 and 4.5.

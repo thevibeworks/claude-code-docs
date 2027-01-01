@@ -112,7 +112,7 @@ Users authenticate to your provider separately from their Claude sign-in. Choose
 | [Claude Models on Google Cloud (Anthropic managed)](https://claude.com/docs/third-party/claude-desktop/google-cloud-anthropic-managed.md#configure-the-provider-in-the-enterprise-admin-console), with in-app Google sign-in | **Interactive sign-in**, with Claude Desktop 19.28495.1 or later | **Google OAuth client ID** and **Google OAuth client secret**, from your own Desktop-app OAuth client |
 | [Claude Models on Google Cloud (Anthropic managed)](https://claude.com/docs/third-party/claude-desktop/google-cloud-anthropic-managed.md#configure-the-provider-in-the-enterprise-admin-console), with the gcloud CLI | **Cloud vendor profile** | Leave **GCP credentials file path** empty to use each user's gcloud sign-in |
 
-Tokens from these sign-ins are stored only on the user's device. With an LLM gateway and your identity provider, the app sends the user's token to your gateway on every request, and your gateway validates it.
+Claude Desktop stores the tokens from these sign-ins only on the user's device. If you allow [SSH hosts](https://claude.com/docs/third-party/claude-desktop/ssh-remote-sessions.md#inference-credentials-on-the-remote-host), Claude Desktop can pass the token in use to them. With an LLM gateway and your identity provider, the app sends the user's token to your gateway on every request, and your gateway validates it.
 
 Depending on the provider, you can also choose these credential kinds:
 
@@ -169,8 +169,9 @@ To give one group different settings, go to **Organization settings > People > P
 
 A policy can change most settings, with these limits:
 
-* **Connection**: a policy can give the group its own connection. In the policy, click **Edit** next to **Inference provider**. The fields start as a copy of the organization-wide connection, but without the values of request headers. Change the fields that should differ, and enter the header values. The group then uses only this policy's connection and model settings, so later changes on the **Connection** page don't reach the group.
+* **Connection**: a policy can give the group its own connection. In the policy, click **Edit** next to **Inference provider**. The fields start as a copy of the organization-wide connection, but without the values of request headers. Change the fields that should differ, and enter the header values. The group then uses only this policy's connection and model settings, so later changes on the **Connection** page, other than to **Disabled models**, don't reach the group.
 * **Model list**: a policy can narrow the organization-wide list but can't add to it. A policy with its own connection has its own model list.
+* **Disabled models**: a policy can turn off more models in Claude Desktop, but can't remove an entry from the organization-wide list. That list also applies to a policy with its own connection. For each model in that policy that should be off, check that an entry of the list [matches its model ID](https://claude.com/docs/third-party/claude-desktop/models.md#turn-off-single-models). Otherwise, the group can still use the model.
 * **Managed MCP servers**: a policy can narrow the organization-wide list but can't add to it
 * **Plugin marketplaces**: a policy can give the group its own marketplaces, either in addition to the organization-wide list or instead of that list. In the policy, click **Edit** next to **Plugin marketplaces**. The **Also include the organization’s marketplaces** checkbox decides what the group gets:
   * **Selected**: the group gets the marketplaces in the policy and the marketplaces in the organization-wide list. When you add a marketplace to the organization-wide list later, the group gets that marketplace too. When you create a new list in a policy, the list is empty and the checkbox is selected.
@@ -184,7 +185,7 @@ Policies are ranked in the order shown on the page, and you drag them to change 
 
 * **Most settings**: each comes from the highest-ranked policy that sets it, or else from the organization-wide settings
 * **Connection**: the user gets the connection of the highest-ranked policy that sets **Inference provider** or another connection setting, such as a request header. For example, the first policy adds one request header, and the second policy has its own connection. A user in both groups gets the organization-wide connection with that header, and none of the second policy's connection or model settings.
-* **Model settings, such as the model list**: if the user's connection comes from a policy with its own connection, all model settings come from that policy. Otherwise, each one comes from the highest-ranked policy that sets it, or else from the organization-wide settings.
+* **Model settings, such as the model list**: if the user's connection comes from a policy with its own connection, all model settings come from that policy. Otherwise, each one comes from the highest-ranked policy that sets it, or else from the organization-wide settings. In both cases, the organization-wide **Disabled models** list also applies.
 * **Managed MCP servers**: the user gets every server that any of their policies selects
 * **Plugin marketplaces**: the highest-ranked policy that sets **Plugin marketplaces** decides whether the user also gets marketplaces from other policies and from the organization-wide list.
   * If the **Also include the organization’s marketplaces** checkbox is cleared in that policy, the user gets only the marketplaces in that policy.
@@ -235,8 +236,8 @@ Follow the guide for your task:
 
 The app picks up changes at launch. A running app also checks about every 10 minutes by default, and after the device wakes:
 
-* **Some settings, such as the token limit and the banner**: these apply without a relaunch. In Claude Desktop 20.10192.0 or later, so do turning Auto mode on or off, and turning on artifacts, Design, or Slides. If another change needs a relaunch, a feature that you turn on waits for that relaunch.
-* **Other settings**: the user has 24 hours to relaunch. The app then requires a restart, and restarts itself after 2 minutes of inactivity. Connection and credential settings never change in a running session.
+* **Some settings, such as the token limit and the banner**: these apply without a relaunch. In Claude Desktop 20.10192.0 or later, so do turning Auto mode on or off, and turning on artifacts, Design, or Slides. In Claude Desktop 20.12914.0 or later, a change to the model list, turning off Design or Slides, and adding a workspace folder that Claude can write in also apply without a relaunch. Removing a workspace folder or making it read-only starts to apply before the relaunch, and can interrupt running sessions. If another change needs a relaunch, a feature that you turn on, a changed model list, and an added folder wait for that relaunch.
+* **Other settings**: the user has 24 hours to relaunch. The app then requires a restart, and restarts itself after 2 minutes of inactivity. In Claude Desktop 20.12914.0 or later, this restart can wait up to six hours longer [for the user's unfinished work](https://claude.com/docs/third-party/claude-desktop/bootstrap.md#when-configuration-changes-take-effect). Other than the model list, connection and credential settings never change in a running session.
 
 To change the 24 hours, set **Configuration relaunch window** on the **Telemetry & updates** page to a value from 0 to 336 hours. With 0, the app requires the restart as soon as it sees the change.
 

@@ -133,7 +133,7 @@ To set up other devices, [open the configuration window](https://claude.com/docs
 
 ## Use an AWS profile
 
-1. Prepare the profile on each device, as described under [Named profile](https://claude.com/docs/third-party/claude-desktop/bedrock.md#named-profile) on the Amazon Bedrock page. That page's steps for SSH sessions don't apply to Claude Platform on AWS. See [Code sessions over SSH](#code-sessions-over-ssh).
+1. Prepare the profile on each device, as described under [Named profile](https://claude.com/docs/third-party/claude-desktop/bedrock.md#named-profile) on the Amazon Bedrock page. For SSH sessions, see [Code sessions over SSH](#code-sessions-over-ssh).
 2. Give the profile's role the permissions in [the policy for AWS sign-in](#set-up-aws-sign-in).
 3. Open the [in-app configuration window](https://claude.com/docs/third-party/claude-desktop/in-app-configuration.md#open-the-configuration-window) (**Developer > Configure Third-Party Inference…**). In the **Connection** section, set **Inference provider** to **Claude Platform on AWS** and **Credential kind** to **Cloud vendor profile**.
 4. Fill in the [connection fields](#connection-fields-and-configuration-keys), and add at least one model under **Models**.
@@ -198,7 +198,7 @@ In Claude Desktop 19.39161.1 or later, a session in the Claude tab in **Manual**
 
 * **What the provider receives**: each request of such a session describes the session, with details such as folder paths and a user name.
 * **If the review flags a command**: the command doesn't run, and Claude doesn't ask the user.
-* **If a command gets no verdict**: your [`builtinToolPolicy`](https://claude.com/docs/third-party/claude-desktop/configuration#builtintoolpolicy) decides. By default, the command runs. With `Bash` set to `"ask"`, Claude asks the user first.
+* **If a command gets no verdict**: your [`builtinToolPolicy`](https://claude.com/docs/third-party/claude-desktop/configuration#builtintoolpolicy) decides. By default, the command runs, but Claude can refuse it if the request's content prevented the review, for example because the request was too long. With `Bash` set to `"ask"`, Claude asks the user first.
 * **If you send requests through your own proxy**: have the proxy pass each request through unchanged. If the proxy refuses requests that ask for the review, turns in the Claude tab can fail.
 
 Your inference provider is Claude Platform on AWS, which Anthropic operates. Your users' conversations are [sent to Anthropic](#data-handling-on-claude-platform-on-aws).
@@ -209,7 +209,7 @@ In Claude Desktop 20.10192.0 or later, Code sessions in Windows Subsystem for Li
 
 ## Code sessions over SSH
 
-With AWS sign-in or an AWS profile, Code sessions on a macOS or Linux host need [a launcher](https://claude.com/docs/third-party/claude-desktop/code-launcher.md) on that host, and the launcher supplies the credential. For Code sessions on a Windows host, use an API key or a helper script.
+In Claude Desktop 20.12914.0 or later, with AWS sign-in or an AWS profile, users [sign in to AWS on each macOS or Linux host](https://claude.com/docs/third-party/claude-desktop/ssh-remote-sessions.md#sign-in-on-the-host-with-aws-or-google). In an earlier version, these hosts need [a launcher](https://claude.com/docs/third-party/claude-desktop/code-launcher.md) that supplies the credential. For Code sessions on a Windows host, use an API key or a helper script.
 
 > [!WARNING]
 >

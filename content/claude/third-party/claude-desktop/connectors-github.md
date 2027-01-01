@@ -134,12 +134,19 @@ These fields of the entry limit what Claude can do through the local connector, 
 
 With a client ID, the default `repo` OAuth scope grants read and write access to repositories the user can reach, so pair a broad scope with `readOnly` or a restrictive `toolPolicy` rather than relying on the scope alone to keep sessions read-only. A narrower `scope` list, or a GitHub App with minimal permissions, limits what the token itself can do.
 
+### Files from a repository in a project
+
+In Claude Desktop 20.12914.0 or later, users can add files from a GitHub repository to a project, unless you set [`projectCoordinatorEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#projectcoordinatorenabled) to `true`. With the user's sign-in to this connector, Claude Desktop copies the files to the project's folder on the device. The user gets newer versions with **Sync now**. If the user's account can no longer open the repository, the user disconnects GitHub, or you block `get_file_contents`, Claude Desktop removes the copies the next time that the user opens the project's page or Claude works in the project. Copies that somebody edited stay. All copies also stay while the user's GitHub sign-in has expired or is revoked, while GitHub can't be reached, and while your GitHub IP allow list refuses the device, even if the user has lost access to the repository. Deleting the project deletes the copies.
+
+To turn this off, set `get_file_contents` to `"blocked"` in the entry's `toolPolicy`, which also keeps Claude from reading files in repositories.
+
 ### Approvals for GitHub write tools
 
 To decide when Claude asks before it calls one of the local connector's write tools, set `toolPolicy` in the entry:
 
 * **No policy**: Claude asks the user before each call to a write tool outside Auto mode, and the prompt can offer [an approval for the rest of the task](https://claude.com/docs/third-party/claude-desktop/built-in-connectors.md#approvals-for-built-in-tools).
-* **An `allow` for `"*"` or a wildcard**: the rule doesn't cover seven irreversible tools: `merge_pull_request`, `push_files`, `create_or_update_file`, `delete_file`, `actions_run_trigger`, `pull_request_review_write`, and `delete_repository`. The user can still approve one of them for the rest of a task, unless you set the tool to `ask`.
+* **An `allow` for a narrower wildcard, such as `"issue_*"`**: the rule covers no write tool, so Claude goes on asking
+* **An `allow` for `"*"`**: the rule doesn't cover seven irreversible tools: `merge_pull_request`, `push_files`, `create_or_update_file`, `delete_file`, `actions_run_trigger`, `pull_request_review_write`, and `delete_repository`. The user can still approve one of them for the rest of a task, unless you set the tool to `ask`.
 * **An `allow` by exact name**: in Claude Desktop 19.28495.1 or later, an `allow` that names one of the seven exactly takes effect, by [the same rules as for the Microsoft 365 send tools](https://claude.com/docs/third-party/claude-desktop/connectors-m365-local-permissions.md#approvals-for-send-tools). Such an `allow` that you set earlier takes effect when a device updates, so to have Claude ask before every call, set the tool to `ask` before devices update.
 
 In Claude Desktop 19.39161.1 or later, a task in Auto mode can call write tools without a prompt, including the irreversible ones. To keep the prompt, follow [Write tools in Auto mode](https://claude.com/docs/third-party/claude-desktop/built-in-connectors.md#write-tools-in-auto-mode) before devices update.

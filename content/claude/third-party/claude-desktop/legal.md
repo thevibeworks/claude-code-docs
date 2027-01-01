@@ -43,6 +43,8 @@ See [hosting options for Claude in Microsoft Foundry](https://platform.claude.co
 
 When using Claude Platform on AWS or Claude Models on Google Cloud (Anthropic managed), conversations are sent to Anthropic and governed by Anthropic's [Commercial Terms of Service](https://www.anthropic.com/legal/commercial-terms).
 
+When using the [Claude API](https://claude.com/docs/third-party/claude-desktop/claude-api.md), Anthropic processes conversation data under your Anthropic agreement.
+
 See the [Overview](https://claude.com/docs/third-party/claude-desktop/overview.md) for the architecture and [Data handling by provider](https://claude.com/docs/third-party/claude-desktop/overview.md#data-handling-by-provider) for each provider's data path.
 
 For Anthropic's certifications and compliance reports, see the [Anthropic Trust Center](https://trust.anthropic.com).

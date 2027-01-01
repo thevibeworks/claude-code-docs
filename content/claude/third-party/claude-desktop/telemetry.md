@@ -16,13 +16,13 @@ agent:
 
 When Claude Desktop on third-party (3P) is configured with Google Cloud's Agent Platform, Amazon Bedrock, or Microsoft Foundry, the app sends conversation content only to your configured inference endpoint.
 
-The app does, by default, send a small amount of operational telemetry (crash reports and product analytics) that helps Anthropic diagnose issues and improve the product. It also checks for updates and fetches the published model catalog, and in [Code](https://claude.com/docs/third-party/claude-desktop/code.md) sessions Claude Code checks each fetched domain with Anthropic. You can [turn off each of these connections](#turn-off-connections-to-anthropic) independently in managed configuration.
+The app does, by default, send a small amount of operational telemetry (crash reports and product analytics) that helps Anthropic diagnose issues and improve the product. It also checks for updates and fetches the published model catalog, and in [Code](https://claude.com/docs/third-party/claude-desktop/code.md) sessions Claude Code checks each fetched domain with Anthropic. You can [turn off each of these connections](#turn-off-connections-to-anthropic) in managed configuration, except `apt` updates on Linux and, if you use the Enterprise Admin Console, the model catalog.
 
 ![Diagram of where Claude Desktop on a user's device sends data, for a deployment on Google Cloud's Agent Platform or Amazon Bedrock that doesn't use the Enterprise Admin Console. A solid arrow carries conversation content to your inference provider. A second solid arrow is the download of the workspace and the Claude CLI from Anthropic, which devices with the offline installer don't need. A dashed arrow, for connections that you can turn off, carries telemetry, update checks, model catalog requests, and domain checks to Anthropic. A second dashed arrow, for a connection that is off until you set it up, carries the OpenTelemetry export to your own collector.](https://mintcdn.com/claude-ai/a6BdppoXz6Wm4vdx/images/third-party/diagrams/telemetry-data-paths.svg?fit=max\&auto=format\&n=a6BdppoXz6Wm4vdx\&q=85\&s=3881a64a780e0db63b4b6ec6324bf65b)
 
 The diagram shows a deployment on Google Cloud's Agent Platform or Amazon Bedrock that doesn't use the [Enterprise Admin Console](#connections-to-anthropic-that-remain). The diagram leaves out some connections, such as sign-in, artifact previews, MCP App widgets, [optional features](#connections-that-optional-features-add), and third-party hosts.
 
-Data handling at the inference endpoint depends on the provider. For Google Cloud's Agent Platform and Amazon Bedrock, data handling is governed by the cloud provider. For Microsoft Foundry, Anthropic operates the Claude models and handles conversation data as an independent processor for Microsoft. On Claude Platform on AWS and Claude Models on Google Cloud (Anthropic managed), conversations are sent to Anthropic. See [Data handling by provider](https://claude.com/docs/third-party/claude-desktop/overview.md#data-handling-by-provider) for each provider's data path.
+Data handling at the inference endpoint depends on the provider. For Google Cloud's Agent Platform and Amazon Bedrock, data handling is governed by the cloud provider. For Microsoft Foundry, Anthropic operates the Claude models and handles conversation data as an independent processor for Microsoft. On the Claude API, Claude Platform on AWS, and Claude Models on Google Cloud (Anthropic managed), conversations are sent to Anthropic. See [Data handling by provider](https://claude.com/docs/third-party/claude-desktop/overview.md#data-handling-by-provider) for each provider's data path.
 
 > [!NOTE]
 >
@@ -46,7 +46,7 @@ Each of these connections has a managed-configuration key that turns it off, exc
 
 > [!WARNING]
 >
-> These settings control only the application's telemetry, update, and non-essential service connections. They do not change how your inference provider handles conversation content at the endpoint. On Microsoft Foundry, the Claude models behind your inference endpoint run in an Anthropic-operated service, so conversation content reaches Anthropic-operated infrastructure regardless of these settings. The same is true on Claude Platform on AWS and Claude Models on Google Cloud (Anthropic managed).
+> These settings control only the application's telemetry, update, and non-essential service connections. They do not change how your inference provider handles conversation content at the endpoint. On Microsoft Foundry, the Claude models behind your inference endpoint run in an Anthropic-operated service, so conversation content reaches Anthropic-operated infrastructure regardless of these settings. The same is true on the Claude API, Claude Platform on AWS, and Claude Models on Google Cloud (Anthropic managed).
 
 ### Where the telemetry keys apply
 
@@ -92,9 +92,9 @@ Each category has its own key. Check [where the telemetry keys apply](#where-the
 
 Essential telemetry is crash reports, error stack traces, and performance timings. It contains diagnostic metadata (app version, OS, error type, redacted stack frames) but **never prompt or response content**. It's tagged with an organization ID. Set [`deploymentOrganizationUuid`](https://claude.com/docs/third-party/claude-desktop/configuration#deploymentorganizationuuid) so Anthropic support can find issues you report.
 
-With `disableEssentialTelemetry` set to `true`, the app and Claude Code send Anthropic no crash or error reports. [Product analytics](#non-essential-telemetry), with [Claude Code's usage telemetry](#claude-code-usage-telemetry), can continue, and some of these events describe errors, such as a failed request. To stop them, also set `disableNonessentialTelemetry` to `true`.
+With `disableEssentialTelemetry` set to `true`, the app and Claude Code send Anthropic no crash or error reports. [Claude Code's usage telemetry](#claude-code-usage-telemetry) can continue, and some of its events describe errors, such as a failed request. Before Claude Desktop 20.12914.0, the same applies to the app's own [product analytics](#non-essential-telemetry). In Claude Desktop 20.12914.0 or later, the key also stops those. To stop all of these events, also set `disableNonessentialTelemetry` to `true`. To keep sending product analytics, set both keys to `false`.
 
-The default of `disableEssentialTelemetry` is `false` (`true` with a bootstrap server). For where the reports go, see [Essential telemetry hosts](https://claude.com/docs/third-party/claude-desktop/firewall.md#essential-telemetry-hosts).
+The default of `disableEssentialTelemetry` is `false`. With a bootstrap server, both keys count as `true` until your response sets them. For where the reports go, see [Essential telemetry hosts](https://claude.com/docs/third-party/claude-desktop/firewall.md#essential-telemetry-hosts).
 
 In Claude Desktop 20.3155.0 or later, an app that gets its configuration from the [Enterprise Admin Console](https://claude.com/docs/third-party/claude-desktop/admin-console.md) keeps these reports on the device until a user signs in and Anthropic tells the app which data terms your organization has. If your organization has any of these terms, the app deletes the reports and sends none:
 
@@ -136,13 +136,13 @@ The hashes for connector and tool names in the Claude tab, and the masked AWS ac
 
 ### Non-essential services
 
-Non-essential services are cosmetic third-party fetches: icons for connectors and websites shown in the UI, the sandboxed iframe that renders interactive artifact previews, and the sandboxed iframes that render [MCP Apps](https://claude.com/docs/connectors/building/mcp-apps/getting-started.md), the interactive widgets connectors can display. For each host, see [Non-essential service hosts](https://claude.com/docs/third-party/claude-desktop/firewall.md#non-essential-service-hosts).
+Non-essential services include icons for connectors and websites shown in the UI, the sandboxed iframe that renders interactive artifact previews, and the sandboxed iframes that render [MCP Apps](https://claude.com/docs/connectors/building/mcp-apps/getting-started.md), the interactive widgets connectors can display. For each host, see [Non-essential service hosts](https://claude.com/docs/third-party/claude-desktop/firewall.md#non-essential-service-hosts).
 
 In Claude Desktop 20.10192.0 or later, the app shows an icon for each website that Claude finds in a web search or cites. The app asks Google for the icon by the site's main domain, such as `example.com`, and doesn't send the address of the page. For a name without a public domain, such as an intranet host, the app sends no request. In a [HIPAA-ready](https://support.claude.com/en/articles/13296973-hipaa-ready-enterprise-plans) organization that uses the Enterprise Admin Console, the app sends none of these requests. In any other organization that handles protected health information, set `disableNonessentialServices` to `true` to stop them.
 
 With `disableNonessentialServices` set to `true` (the default is `false`), icon, artifact-preview, and MCP App widget fetches are blocked, with these effects:
 
-* **Connectors, websites, and artifacts**: connectors and websites show generic icons, and artifact previews are static. In Claude Desktop 20.3155.0 or later, React files that Claude creates in the Claude tab still open as working pages, which the app shows without Anthropic's preview page.
+* **Connectors, websites, and artifacts**: connectors and websites show generic icons. In the Claude tab, HTML files that Claude creates still open in the app as working pages. In Claude Desktop 20.3155.0 or later, React files that Claude creates in the Claude tab also open as working pages, which the app shows without Anthropic's preview page.
 * **Videos on slides**: [videos in slide decks](https://claude.com/docs/third-party/claude-desktop/design-and-slides.md#videos-on-slides) don't play
 * **MCP App widgets**: in place of a widget, the conversation shows "There was a problem displaying content from" and the connector's name
 * **Spellcheck on Linux**: the setting also applies to the spellcheck dictionary download. Without the dictionary, misspelled words aren't underlined.

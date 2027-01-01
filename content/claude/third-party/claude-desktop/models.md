@@ -20,7 +20,7 @@ Claude Desktop on third-party (3P) builds the model picker in the Claude and Cod
 
 [`inferenceModels`](https://claude.com/docs/third-party/claude-desktop/configuration#inferencemodels) lists the models the picker offers. Write each entry with the exact model ID your provider expects, such as `us.anthropic.claude-sonnet-5` on Amazon Bedrock or `claude-sonnet-5` on Google Cloud's Agent Platform. The first entry is the default model. New chats, tasks, and Code sessions start on the default model until a user picks another model. To control whether a user's choice carries over to later conversations and sessions, see [Start every conversation on the default model](#start-every-conversation-on-the-default-model).
 
-In Claude Desktop 20.10192.0 or later, you can add entries without typing the IDs if your provider and credential kind support model discovery. In the [in-app configuration window](https://claude.com/docs/third-party/claude-desktop/in-app-configuration.md), click **Test model discovery**, and then add the models that the test found from the **Choose a model** menu under the model list.
+In Claude Desktop 20.10192.0 or later, you can add entries without typing the IDs if your provider and credential kind support model discovery. In the [in-app configuration window](https://claude.com/docs/third-party/claude-desktop/in-app-configuration.md), click **Test model discovery**, and then add the models that the test found from the **Choose a model** menu under the model list. In Claude Desktop 20.12914.0 or later, the menu lists Claude models by name before you run the test, except on Amazon Bedrock Mantle, in AWS GovCloud Regions, and in a single region of Google Cloud's Agent Platform. If your gateway uses names of its own, add the models that the test found instead. Microsoft Foundry has no such test, so if your deployments have names of their own, enter those names. On Amazon Bedrock outside the US, a model marked **(global)** has a `global.` ID, so AWS can process its requests in any Region. To keep requests in your geography, enter an ID with that geography's prefix, such as `eu.`.
 
 If you leave `inferenceModels` unset and your provider and credential kind support [model discovery](https://claude.com/docs/third-party/claude-desktop/configuration.md#modeldiscoveryenabled), Claude Desktop fills the picker from the provider's model list at launch. The default model then differs by provider:
 
@@ -150,11 +150,24 @@ Without `behavesAs`, users can't change an unrecognized model's effort level. Wh
 
 Set [`alwaysStartWithDefaultModel`](https://claude.com/docs/third-party/claude-desktop/configuration#alwaysstartwithdefaultmodel) to `true` to start every new chat, task, and Code session on the [default model](#model-list-and-default-model) at its [starting effort level](#effort-levels), not on the user's last choice. When the user picks another model, or another effort level for the default model, the choice applies only to that conversation or session. In Claude Desktop 19.56994.0 or later, Claude Desktop remembers the effort level that the user picks for any other model, and uses it when the user next picks that model.
 
-If you leave `alwaysStartWithDefaultModel` unset, the default model and its starting effort level apply until a user picks a different model or effort level. Claude Desktop remembers that choice and starts the user's new conversations and sessions from it. In Claude Desktop 19.28495.1 or later, a new [project chat](https://claude.com/docs/third-party/claude-desktop/data-storage.md#project-chats) starts on the model that the user saved for new projects in **Settings**, if it is on your list, and on the default model if the user saved none. If the saved model has left your list, the project chat starts on the default model. In Claude Desktop 20.10192.0 or later, it starts on [the model that replaces it](#when-a-model-leaves-your-list) if there is one.
+If you leave `alwaysStartWithDefaultModel` unset, the default model and its starting effort level apply until a user picks a different model or effort level. Claude Desktop remembers that choice and starts the user's new conversations and sessions from it. In Claude Desktop 20.12914.0 or later, a model that the user picks on a project's page applies only to the chats and tasks that the user starts there. In Claude Desktop 19.28495.1 or later, a new [project chat](https://claude.com/docs/third-party/claude-desktop/data-storage.md#project-chats) starts on the model that the user saved for new projects in **Settings**, if it is on your list, and on the default model if the user saved none. If the saved model has left your list, the project chat starts on the default model. In Claude Desktop 20.10192.0 or later, it starts on [the model that replaces it](#when-a-model-leaves-your-list) if there is one.
 
 When you turn the setting on, Claude Desktop keeps the choices users saved earlier. If you later turn it off, those choices apply again.
 
 `alwaysStartWithDefaultModel` also applies when [model discovery](https://claude.com/docs/third-party/claude-desktop/configuration.md#modeldiscoveryenabled) fills the picker instead of an `inferenceModels` list.
+
+### When you change the default model
+
+In Claude Desktop 20.12914.0 or later, when you put another model first in `inferenceModels`, that model replaces users' earlier choices once, at the latest when they next start Claude Desktop. Users can then pick another model again. A change that reaches a device before the user has started that version replaces nothing.
+
+The change doesn't replace these choices:
+
+* **Models of another family**: if the new default model is in the same family as the earlier one, such as a newer Sonnet model, users who picked an Opus or Haiku model keep it
+* **Models in another region or on another gateway route**: a user who picked an `eu.anthropic.` model keeps it when a `global.anthropic.` model becomes the default
+* **Models with names of your own**: a user who picked a gateway alias such as `claude-smart`, or an application inference profile, keeps it
+* **Projects, and folders in Code**: new work there starts on the model that the user last picked on the project's page or in the folder. The model that a user saved for new projects in **Settings** also stays.
+
+A scheduled task saved with **Default model** can use the new default model from its next run, which can cost more. In the Claude tab, such a task follows the user's own choice of model unless `alwaysStartWithDefaultModel` is `true`, so the task keeps its model if the change doesn't replace that choice. To keep a task on one model, have the user pick that model in the task.
 
 ## Offer fast mode in Code
 
@@ -175,6 +188,7 @@ Before you mark a model, check these points:
 * **Google Cloud's Agent Platform**: the setting works for Claude Fable 5.2, with `inferenceVertexRegion` set to `global`, `us`, or `eu`.
 * **Claude API with an API key**: the Claude Console organization that owns the key must also allow fast mode.
 * **Several entries for one Claude model**: mark all of them. Otherwise, users can't turn on fast mode for any of them.
+* **A model ID that ends in a hyphen and a date (`-YYYYMMDD`)**: users can't turn on fast mode for that entry.
 * **Where fast mode stays off**: users can't turn on fast mode in sessions that start through a [corporate launcher](https://claude.com/docs/third-party/claude-desktop/code-launcher.md), or on devices that a [Claude apps gateway](https://code.claude.com/docs/en/claude-apps-gateway) configures, because that gateway supplies the model list and can't mark models in it.
 
 ## Models that Claude Desktop switches to

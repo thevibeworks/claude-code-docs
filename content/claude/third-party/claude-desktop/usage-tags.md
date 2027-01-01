@@ -71,7 +71,7 @@ After you [set up the export](https://claude.com/docs/third-party/claude-desktop
 A Code session can also get tags from a project, depending on where it runs:
 
 * **On the user's computer, in a folder that belongs to one project with tags**: the attribute is also on the session's telemetry. An archived project gives none.
-* **In a folder that belongs to two projects**: the session gets neither project's tags
+* **In a folder that belongs to two projects**: in Claude Desktop 20.12914.0 or later, the session gets the tags of the project whose folder is nearest, or neither project's tags if both projects have the same folder. In earlier versions, the session gets neither project's tags.
 * **Over SSH or in WSL**: the session gets only its own tags
 
 ## See cost by tag at your gateway or provider

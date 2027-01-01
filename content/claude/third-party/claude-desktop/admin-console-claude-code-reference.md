@@ -33,7 +33,7 @@ This table shows the fields under **Organization settings > Desktop 3P** that Cl
 | **Capabilities** | **Built-in tool policy** | Asks the developer before a call that matches an `ask` entry, and refuses it where nobody can answer, as in `claude -p`. `allow` entries have no effect. |
 | **Capabilities** | **Disable bypass permissions mode** | Refuses bypass permissions mode |
 | **Capabilities** | **Allow Auto mode** | When it's off, developers can't use Auto mode |
-| **Capabilities** | **Allowed egress hosts** | On macOS, Linux, and WSL2, Bash commands run in the [sandbox](https://code.claude.com/docs/en/sandboxing). They can reach the hosts you list, your OpenTelemetry endpoint, and `api.anthropic.com` unless **Block nonessential telemetry** is on. A developer can exclude a command from the sandbox in their own settings. On native Windows, or where the sandbox can't start, the list doesn't limit Bash commands. A list that has a `*` entry has no effect in the terminal. Claude Code in the terminal ignores entries that are [objects](https://claude.com/docs/third-party/claude-desktop/web-tools.md#open-public-pages-or-package-sites), so if every entry is an object, Bash commands in the sandbox reach none of your hosts. |
+| **Capabilities** | **Allowed egress hosts** | On macOS, Linux, and WSL2, Bash commands run in the [sandbox](https://code.claude.com/docs/en/sandboxing). They can reach the hosts you list, your OpenTelemetry endpoint, and `api.anthropic.com` unless **Block nonessential telemetry** is on. A developer can exclude a command from the sandbox in their own settings. On native Windows, or where the sandbox can't start, the list doesn't limit Bash commands. A list that has a `*` entry has no effect in the terminal. **Package managers**, **Public web pages (web fetch)**, and other entries that are [objects](https://claude.com/docs/third-party/claude-desktop/web-tools.md#open-public-pages-or-package-sites) have no effect in the terminal either. If the list holds nothing else, it doesn't turn the sandbox on, so Bash commands can reach every host. |
 | **Capabilities** | **Block reads outside working directories** | Claude's file tools can't read files outside the session's working directories. Claude Code asks before a Bash command that names such a path. |
 | **Capabilities** | **Skip WebFetch domain check** | Skips the [domain safety check](https://code.claude.com/docs/en/data-usage#webfetch-domain-safety-check) |
 | **Capabilities** | **Disable bundled skills and workflows** | Turns off the bundled skills and workflows |
@@ -312,7 +312,14 @@ Check the computer's managed settings for these:
 * **Model names**: `model`, `fallbackModel`, and `modelOverrides` persist. If those model names are for a different provider than your connection, remove them.
 * **A [policy helper](https://code.claude.com/docs/en/settings-reference#policyhelper)**: the computer ignores your console, even with `forceLoginOrgUUID` or `allowedAdminConsoleOrgUUIDs`
 
-To go back, remove your organization's ID from `forceLoginOrgUUID` or `allowedAdminConsoleOrgUUIDs`, or remove the setting if your organization's ID is the only one. Also remove `enforceAnthropicSignIn` and `parentSettingsBehavior` if you set them. Ask developers to run `claude auth logout` in their terminal, which removes the leftover sign-in and their other Claude Code logins.
+### Remove your organization from the managed settings
+
+To undo [Keep managed settings beside the console](#keep-managed-settings-beside-the-console):
+
+1. In the managed settings, remove your organization's ID from `forceLoginOrgUUID` or `allowedAdminConsoleOrgUUIDs`. If your organization's ID is the only one, remove the setting.
+2. Remove `enforceAnthropicSignIn` if you set it.
+3. If any other managed setting remains on a computer, SSH host, or WSL distribution where Claude Desktop runs sessions on your provider, leave `parentSettingsBehavior` as it is. Without `"merge"`, Claude Code by default [ignores the policy that Claude Desktop passes to its sessions](https://claude.com/docs/third-party/claude-desktop/code.md#merge-the-two-policies), including the sandbox for Code sessions. Elsewhere, remove `parentSettingsBehavior` if you set it for the console.
+4. Ask developers to run `claude auth logout` in their terminal, which removes the leftover sign-in and their other Claude Code logins.
 
 ## Where data goes
 

@@ -1353,7 +1353,7 @@ object\[]Since 1.2581.0
 >
 > Each entry is a model ID or an object:
 >
-> ```json theme={null}
+> ```json theme={null} theme={null} theme={null}
 > [
 >   {"name": "claude-sonnet-5",
 >    "supports1m": true},
@@ -5065,23 +5065,28 @@ A deny-by-default posture, `"*": "blocked"` plus exact `"allow"` entries for app
 
 In [**Auto**](#automodeenabled) mode in the Claude tab, a safety classifier still reviews calls to a tool set to `"allow"`, and can block them. See [Run vetted connector tools without classifier review](https://claude.com/docs/third-party/claude-desktop/auto-mode.md#run-vetted-connector-tools-without-classifier-review). In a task or scheduled run that Claude Desktop has switched to **Manual**, for example because the task's model doesn't support Auto mode, `"allow"` still applies with no classifier review.
 
-In [**Auto**](#automodeenabled) mode in the Claude tab on macOS and Linux, the safety classifier, not a prompt, decides whether three of Claude's own actions go ahead. They are saving a skill, opening a folder by its path, and creating, changing, or deleting a scheduled task. A scheduled run still asks before it creates, changes, or deletes a scheduled task. Your `"ask"` and `"blocked"` policies still apply.
+In [**Auto**](#automodeenabled) mode in the Claude tab on macOS and Linux, the safety classifier, not a prompt, decides whether three of Claude's own actions go ahead. They are saving a skill, opening a folder by its path, and creating, changing, or deleting a scheduled task. A scheduled run still asks before it creates, changes, or deletes a scheduled task. In Claude Desktop 20.12914.0 or later, the classifier, not a prompt, also decides whether Claude can start one of the user's scheduled tasks right away, and whether a scheduled run can pause its own task. Your `"ask"` and `"blocked"` policies still apply.
 
 #### Tools with no policy entry
 
 Claude's calls to a tool with no policy entry stay under the user's control, though built-in connectors apply default policies to some tools, and the [built-in web search](https://claude.com/docs/third-party/claude-desktop/web-tools.md#built-in-web-search) and [some read-only tools](#read-only-tools-that-run-without-a-prompt) run without a prompt in the Claude tab. For other tools, outside [**Auto mode**](#automodeenabled) and bypass permissions mode, the user is prompted for the call and can approve once, approve for the rest of the task (offered for tools that can modify data), or grant a standing approval unless [`mcpPersistentAlwaysAllowEnabled`](#mcppersistentalwaysallowenabled) is `false`.
 
-To end standing approvals only for tools that their server doesn't mark as read-only, in the Claude tab, set [`mcpWriteToolsAlwaysAllowEnabled`](#mcpwritetoolsalwaysallowenabled) to `false`, which requires Claude Desktop 19.9903.0 or later. The user can still approve such a tool for the rest of the task. The key doesn't cover the runs of scheduled tasks, local Code sessions, or a tool that your `toolPolicy` sets to `"allow"`. For Code sessions on an SSH host, see [Saved approvals for MCP tools](https://claude.com/docs/third-party/claude-desktop/code-keys.md#saved-approvals-for-mcp-tools). In **Auto mode**, the key adds no prompt, and the safety classifier still decides.
+In Claude Desktop 20.12914.0 or later, where Auto mode is available, users can also set a tool to **Always ask** on the server's page. Claude then asks before each call to the tool, also in Auto mode and in bypass permissions mode. A scheduled run that calls the tool waits for the user, unless the user has allowed the tool for that task.
+
+To end standing approvals only for tools that their server doesn't mark as read-only, in the Claude tab, set [`mcpWriteToolsAlwaysAllowEnabled`](#mcpwritetoolsalwaysallowenabled) to `false`, which requires Claude Desktop 19.9903.0 or later. The user can still approve such a tool for the rest of the task. The key doesn't cover the runs of scheduled tasks, local Code sessions, or a tool that your `toolPolicy` sets to `"allow"`. For Code sessions on an SSH host, see [Saved approvals for MCP tools](https://claude.com/docs/third-party/claude-desktop/code-keys.md#saved-approvals-for-mcp-tools). In Claude Desktop 20.12914.0 or later, the key also covers the [built-in Microsoft 365 connector's write tools](https://claude.com/docs/third-party/claude-desktop/connectors-m365-local-permissions.md#approvals-that-last-for-write-tools) in local Code sessions. In **Auto mode**, the key adds no prompt, and the safety classifier still decides.
 
 #### Read-only tools that run without a prompt
 
 In Claude Desktop 20.3155.0 or later, Claude uses some read-only tools without asking the user in tasks, chats, and scheduled tasks in the Claude tab. This applies to a tool with no policy entry that its server marks as read-only, on these servers:
 
 * **Microsoft 365**: the [local connector](https://claude.com/docs/third-party/claude-desktop/connectors-m365-local.md), and the [remote connector](https://claude.com/docs/third-party/claude-desktop/connectors-m365-remote.md) at `microsoft365.mcp.claude.com`
+* **A Microsoft 365 server that you host**: in Claude Desktop 20.12914.0 or later, a remote server at any address, if its entry's `transport` is `http` and its `name` is `Microsoft 365`, `microsoft-365`, `microsoft_365`, or `m365`, in any letter case. This applies to 21 of the read-only tools in Anthropic's Microsoft 365 server, such as `outlook_email_search`, `sharepoint_search`, `chat_message_search`, and `read_resource`. If the server uses one account for everyone, Claude can read whatever that account can read
 * **Google**: Google's own servers for Gmail, Calendar, Docs, Drive, Sheets, and Slides
 * **Other services**: the servers that Asana, Atlassian, Box, Canva, Figma, HubSpot, Intercom, Linear, monday.com, Notion, and Slack run themselves. On Descript's and Granola's servers, this applies only to some of the read-only tools.
 
-Claude Desktop recognizes a remote server by the exact `url` in its `managedMcpServers` entry, such as `https://mcp.linear.app/mcp`. For a server at any other address, such as another path on the same host or your own gateway in front of one of these services, the read-only tools follow the same approval rules as the server's other tools.
+In Claude Desktop 20.12914.0 or later, Claude also saves drafts in the user's own Slack without asking, also in scheduled runs, if Slack's own server has no policy entry for `slack_send_message_draft`. Sending a message follows the same approval rules as any other tool. To have Claude ask before every draft, in every mode and in scheduled runs, set that tool to `"ask"`. Setting [`mcpWriteToolsAlwaysAllowEnabled`](#mcpwritetoolsalwaysallowenabled) to `false` isn't enough, because that key adds no prompt in Auto mode.
+
+Except for a Microsoft 365 server that you host, Claude Desktop recognizes a remote server by the exact `url` in its `managedMcpServers` entry, such as `https://mcp.linear.app/mcp`. For any other server, such as one at another path on the same host or your own gateway in front of one of these services, the read-only tools follow the same approval rules as the server's other tools.
 
 If an entry's `headers` hold a key that your users share, Claude can read whatever that key lets these tools read, without asking the user. To have Claude ask before it uses these tools, do one of the following before devices update:
 
@@ -5096,8 +5101,8 @@ The mode is off until you set [`skipApprovalsEnabled`](https://claude.com/docs/t
 
 In this mode, tools that you set to `"blocked"` stay blocked, and Claude still asks the user before it does the following:
 
-* **Use some tools**: a tool that you set to `"ask"`, or a [built-in connector's write tool](https://claude.com/docs/third-party/claude-desktop/built-in-connectors.md#approvals-for-built-in-tools) with no policy entry
-* **Change something outside the task**: add another folder to the task, delete files in a folder, save a skill, or create, change, or delete a scheduled task
+* **Use some tools**: a tool that you set to `"ask"` or the user set to **Always ask**, or a [built-in connector's write tool](https://claude.com/docs/third-party/claude-desktop/built-in-connectors.md#approvals-for-built-in-tools) with no policy entry
+* **Change something outside the task**: add another folder to the task, delete files in a folder, save a skill, or create, change, run, or delete a scheduled task
 * **Use some websites**: [certain sites in the built-in browser](https://claude.com/docs/third-party/claude-desktop/browser.md#site-approvals-and-protections-in-the-built-in-browser), and, in Claude in Chrome, sites that Anthropic rates as high-risk. In some cases, Claude also [asks about other sites in Claude in Chrome](https://claude.com/docs/third-party/claude-desktop/browser.md#site-approvals-in-claude-in-chrome)
 
 Each of the following turns the mode off, even where `skipApprovalsEnabled` is `true`:
@@ -5125,12 +5130,12 @@ To make these approvals expire, set [`mcpScheduledTaskApprovalLifetimeDays`](#mc
 * **`1` to `3650`:** each approval lasts that many days. The prompt offers the option even while `mcpPersistentAlwaysAllowEnabled` is `false`.
 * **`0`:** the prompt doesn't offer the option, and stored approvals aren't used. A value that isn't a whole number from `0` to `3650` is treated as `0`. An empty value is treated as unset.
 
-In Code sessions, an allow rule already in Claude Code's own settings files keeps allowing the tool even while `mcpPersistentAlwaysAllowEnabled` is `false`, until someone removes it.
+In Code sessions, an allow rule already in Claude Code's own settings files keeps allowing the tool even while `mcpPersistentAlwaysAllowEnabled` is `false`, until someone removes it. Only for the [built-in Microsoft 365 connector's write tools](https://claude.com/docs/third-party/claude-desktop/connectors-m365-local-permissions.md#approvals-that-last-for-write-tools) does Claude Desktop then ignore such a rule.
 
 `mcpScheduledTaskApprovalLifetimeDays` also limits how long a scheduled task in the Claude tab keeps its [approval to delete files in a folder](https://claude.com/docs/third-party/claude-desktop/scheduled-tasks.md#approvals-that-last-across-runs). That approval lasts the number of days you set, or 30 days while the key is unset. At `0`, or while the key is unset and `mcpPersistentAlwaysAllowEnabled` is `false`, the prompt doesn't offer that approval and stored approvals aren't used.
 
 The time limit doesn't cover:
 
 * **Folder access, browser, and other built-in tool approvals:** these approvals never expire.
-* **Account-wide grants in the Claude tab:** the account-wide **Always allow** and **Allow for all tasks** grants never expire. Of `mcpScheduledTaskApprovalLifetimeDays` and `mcpPersistentAlwaysAllowEnabled`, the second affects these grants. While `mcpScheduledTaskApprovalLifetimeDays` is set, scheduled runs don't use an **Allow for all tasks** approval for a [plugin's own server](https://claude.com/docs/third-party/claude-desktop/plugin-mcp-servers.md#approvals-that-users-keep-for-a-plugin-server).
-* **Claude Code allow rules in Code sessions:** an allow rule in Claude Code's own settings files, such as one saved when a user chose **Always allow** before the key was set, keeps allowing the tool, even with a value of `0`, until someone removes it. For a scheduled task, look in the project's `.claude/settings.local.json` file.
+* **Account-wide grants in the Claude tab:** the account-wide **Always allow** and **Allow for all tasks** grants never expire. Of `mcpScheduledTaskApprovalLifetimeDays` and `mcpPersistentAlwaysAllowEnabled`, the second affects these grants. While `mcpScheduledTaskApprovalLifetimeDays` is set, scheduled runs don't use an **Allow for all tasks** approval for a [plugin's own server](https://claude.com/docs/third-party/claude-desktop/plugin-mcp-servers.md#approvals-that-users-keep-for-a-plugin-server) or for a write tool of the built-in Microsoft 365 connector.
+* **Claude Code allow rules in Code sessions:** an allow rule in Claude Code's own settings files, such as one saved when a user chose **Always allow** before the key was set, keeps allowing the tool, even with a value of `0`, until someone removes it. For a scheduled task, look in the project's `.claude/settings.local.json` file. In a scheduled task's run in the Code tab, a saved rule doesn't allow the built-in Microsoft 365 connector's write tools.
