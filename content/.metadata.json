@@ -1,7 +1,7 @@
 {
   "metadata": {
     "version": "2.0",
-    "fetch_date": "2027-01-01T18:39:56.548960Z",
+    "fetch_date": "2027-01-01T22:01:14.132974Z",
     "section": "all"
   },
   "items": [
@@ -15752,8 +15752,8 @@
       "url": "https://support.claude.com/en/articles/15171100-age-assurance-on-claude",
       "status": "success",
       "path": "support/15171100-age-assurance-on-claude.md",
-      "sha256": "01a2150ef04f2b00efa704cae4afd57654cbfc0e81b6dc0b875f91c223c01e86",
-      "size": 1831
+      "sha256": "1ae3e59162b4be3852cc724abb9faeb48013c1a7436c91caa91ed8670803687d",
+      "size": 4482
     },
     {
       "url": "https://support.claude.com/en/articles/15183774-connect-to-microsoft-365",
