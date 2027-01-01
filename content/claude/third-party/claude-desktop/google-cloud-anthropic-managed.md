@@ -51,7 +51,7 @@ Claude Desktop gets Google credentials through one of these methods:
 | [In-app Google sign-in](#set-up-in-app-google-sign-in) | Your users have their own Google accounts, and you don't want to install tools or distribute a credentials file | You list them |
 | [gcloud sign-in](#sign-in-with-the-gcloud-cli) | Your users have the gcloud CLI and their own Google accounts | You list them |
 | [Credentials file](#distribute-a-credentials-file) | You distribute a Google credentials file to devices | You list them |
-| [Helper script](#install-a-helper-script) | Your own tooling gets Google access tokens, or your users run [Code sessions over SSH](#code-sessions-over-ssh) | Claude Desktop finds them |
+| [Helper script](#install-a-helper-script) | Your own tooling gets Google access tokens | Claude Desktop finds them |
 
 ### Set up in-app Google sign-in
 
@@ -176,7 +176,7 @@ In Claude Desktop 19.39161.1 or later, a session in the Claude tab in **Manual**
 
 * **What the provider receives**: each request of such a session describes the session, with details such as folder paths and a user name.
 * **If the review flags a command**: the command doesn't run, and Claude doesn't ask the user.
-* **If a command gets no verdict**: your [`builtinToolPolicy`](https://claude.com/docs/third-party/claude-desktop/configuration#builtintoolpolicy) decides. By default, the command runs. With `Bash` set to `"ask"`, Claude asks the user first.
+* **If a command gets no verdict**: your [`builtinToolPolicy`](https://claude.com/docs/third-party/claude-desktop/configuration#builtintoolpolicy) decides. By default, the command runs, but Claude can refuse it if the request's content prevented the review, for example because the request was too long. With `Bash` set to `"ask"`, Claude asks the user first.
 * **If you send requests through your own proxy**: have the proxy pass each request through unchanged. If the proxy refuses requests that ask for the review, turns in the Claude tab can fail.
 
 Your inference provider is Claude Models on Google Cloud (Anthropic managed), which Anthropic operates. Your users' conversations are [sent to Anthropic](#conversation-data-handling).
@@ -187,13 +187,19 @@ In Claude Desktop 20.10192.0 or later, Code sessions in Windows Subsystem for Li
 
 ## Code sessions over SSH
 
-With in-app Google sign-in, gcloud sign-in, or a credentials file, [SSH remote sessions](https://claude.com/docs/third-party/claude-desktop/ssh-remote-sessions.md) on a macOS or Linux host need [a launcher](https://claude.com/docs/third-party/claude-desktop/code-launcher.md) on that host. Put a credentials file on the host and have the launcher set `GOOGLE_APPLICATION_CREDENTIALS` to that file's path, because Claude Desktop passes no credential to a session that a launcher starts. For sessions on a Windows host or a host without a launcher, use a helper script on the user's device.
+In Claude Desktop 20.12914.0 or later, [SSH remote sessions](https://claude.com/docs/third-party/claude-desktop/ssh-remote-sessions.md) work as follows:
 
-For the launcher's credentials file and for the helper script's token, use an identity whose only role is `roles/claude.user`, such as a dedicated service account. Claude Desktop uses the helper script's identity for sessions on the device too.
+* **In-app Google sign-in, with Google OAuth scopes left empty or no wider than the default**: Claude Desktop passes the user's access token to the host and renews it. The token lasts an hour and gives access only to Claude on Google Cloud and to the user's name and email address.
+* **gcloud sign-in, a credentials file, or in-app Google sign-in with wider scopes**: on a macOS or Linux host, users [sign in to Google on the host](https://claude.com/docs/third-party/claude-desktop/ssh-remote-sessions.md#sign-in-on-the-host-with-aws-or-google). A credentials file must be below the user's home directory, at the same place on the device and on the host. For a Windows host, use a helper script on the user's device.
+* **With [a launcher](https://claude.com/docs/third-party/claude-desktop/code-launcher.md) on the host**: Claude Desktop passes no credential. Put a credentials file on the host and have the launcher set `GOOGLE_APPLICATION_CREDENTIALS` to that file's path.
+
+In an earlier version, SSH sessions work only with a launcher on the host or with a helper script on the user's device.
+
+For a credentials file on the host and for the helper script's token, use an identity whose only role is `roles/claude.user`, such as a dedicated service account. Claude Desktop uses the helper script's identity for sessions on the device too.
 
 > [!WARNING]
 >
-> Unless a launcher starts the session, Claude Desktop passes the helper script's token to the SSH host. The SSH user or a root user can get that token, and can read the launcher's credentials file. Commands, hooks, and local MCP servers on the host may be able to use the file too. A service account key is a long-lived secret, so put the file only on hosts that you trust, readable only by the SSH user.
+> Unless a launcher starts the session, Claude Desktop passes the helper script's token, or the token of in-app Google sign-in with the default scopes, to the SSH host. The SSH user or a root user can get that token, and can read a credentials file or gcloud sign-in on the host. Commands, hooks, and local MCP servers on the host may be able to use the file too. A service account key is a long-lived secret, so put the file only on hosts that you trust, readable only by the SSH user.
 >
 > A file or token from a user's gcloud sign-in carries that user's other Google Cloud permissions too. An identity with only `roles/claude.user` can still read and change resources in every workspace in the project. List only hosts that you trust in `sshHostAllowlist`, as described under [Inference credentials on the remote host](https://claude.com/docs/third-party/claude-desktop/ssh-remote-sessions.md#inference-credentials-on-the-remote-host).
 

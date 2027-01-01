@@ -84,7 +84,7 @@ Before you remove or replace an entry, see [Change the allowlist](https://claude
 >
 > In `sshHostAllowlist`, list only hosts that you trust. Where Claude Desktop passes a credential, a remote session runs Claude Code on the SSH host with your organization's inference credential, for as long as that process runs, including while Claude Desktop is closed.
 >
-> The same user account on the host, or a root user, can get the credential, so prefer one that expires (single sign-on, or a credential helper that issues short-lived tokens) over a long-lived key. With [Amazon Bedrock and a named profile](https://claude.com/docs/third-party/claude-desktop/ssh-bedrock.md#amazon-bedrock-with-a-named-profile), the engine uses AWS credentials that are kept on the host, also while Claude Desktop is closed, and the same accounts can get those.
+> The same user account on the host, or a root user, can get the credential, so prefer one that expires (single sign-on, or a credential helper that issues short-lived tokens) over a long-lived key. Where users [sign in on the host with AWS or Google](#sign-in-on-the-host-with-aws-or-google), the engine uses credentials that are kept on the host, also while Claude Desktop is closed, and the same accounts can get those.
 
 Which credential kinds work on a remote host depends on the provider:
 
@@ -93,11 +93,13 @@ Which credential kinds work on a remote host depends on the provider:
 | [LLM gateway](https://claude.com/docs/third-party/claude-desktop/gateway.md) | Static API key, single sign-on, credential helper | |
 | [Claude API](https://claude.com/docs/third-party/claude-desktop/claude-api.md) | Static API key, Sign in with Claude Console, credential helper | |
 | [Microsoft Foundry](https://claude.com/docs/third-party/claude-desktop/foundry.md) | API key, in-app Entra ID sign-in, credential helper | |
-| [Amazon Bedrock](https://claude.com/docs/third-party/claude-desktop/bedrock.md) | Bearer token, identity provider sign-in, credential helper, [named profile](https://claude.com/docs/third-party/claude-desktop/ssh-bedrock.md#amazon-bedrock-with-a-named-profile) on a Linux or macOS host | In-app AWS sign-in (IAM Identity Center); named profile on a Windows host, or with `inferenceBedrockAwsDir` not below the user's home directory, or with no `inferenceBedrockProfile` where the folder is `~/.aws` |
+| [Amazon Bedrock](https://claude.com/docs/third-party/claude-desktop/bedrock.md) | Bearer token, identity provider sign-in, credential helper. On a Linux or macOS host, [with a sign-in on the host](#sign-in-on-the-host-with-aws-or-google): in-app AWS sign-in (IAM Identity Center), [named profile](https://claude.com/docs/third-party/claude-desktop/ssh-bedrock.md#amazon-bedrock-with-a-named-profile) | In-app AWS sign-in or named profile on a Windows host; named profile with `inferenceBedrockAwsDir` not below the user's home directory, or with no `inferenceBedrockProfile` where the folder is `~/.aws` |
 | [Amazon Bedrock Mantle](https://claude.com/docs/third-party/claude-desktop/mantle.md) | Bearer token, credential helper | |
-| [Claude Platform on AWS](https://claude.com/docs/third-party/claude-desktop/claude-platform-on-aws.md) | API key, credential helper | AWS sign-in (IAM Identity Center), AWS profile |
-| [Google Cloud's Agent Platform](https://claude.com/docs/third-party/claude-desktop/vertex.md) | In-app Workforce Identity sign-in, credential helper | In-app Google sign-in, service-account key or credentials file, application default credentials on the device |
-| [Claude Models on Google Cloud (Anthropic managed)](https://claude.com/docs/third-party/claude-desktop/google-cloud-anthropic-managed.md) | Credential helper | In-app Google sign-in, credentials file, gcloud sign-in on the device |
+| [Claude Platform on AWS](https://claude.com/docs/third-party/claude-desktop/claude-platform-on-aws.md) | API key, credential helper. On a Linux or macOS host, [with a sign-in on the host](#sign-in-on-the-host-with-aws-or-google): AWS sign-in (IAM Identity Center), AWS profile | The same as for Amazon Bedrock |
+| [Google Cloud's Agent Platform](https://claude.com/docs/third-party/claude-desktop/vertex.md) | In-app Workforce Identity sign-in, credential helper. On a Linux or macOS host, [with a sign-in on the host](#sign-in-on-the-host-with-aws-or-google): in-app Google sign-in, credentials file, gcloud sign-in | In-app Google sign-in, credentials file, or gcloud sign-in on a Windows host; credentials file that isn't below the user's home directory on the device |
+| [Claude Models on Google Cloud (Anthropic managed)](https://claude.com/docs/third-party/claude-desktop/google-cloud-anthropic-managed.md) | Credential helper, in-app Google sign-in with **Google OAuth scopes** empty or no wider than the default. On a Linux or macOS host, [with a sign-in on the host](#sign-in-on-the-host-with-aws-or-google): in-app Google sign-in with wider scopes, credentials file, gcloud sign-in | In-app Google sign-in with wider scopes, credentials file, or gcloud sign-in on a Windows host; credentials file that isn't below the user's home directory on the device |
+
+Before Claude Desktop 20.12914.0, the only sign-in on the host that works is an Amazon Bedrock named profile, and in-app Google sign-in is refused.
 
 When the configured credential is a refused kind, the session fails at session start unless a [launcher](https://claude.com/docs/third-party/claude-desktop/code-launcher.md) starts Claude Code. See [SSH sessions can't use your model provider settings](https://claude.com/docs/third-party/claude-desktop/ssh-troubleshooting.md#ssh-sessions-can%E2%80%99t-use-your-model-provider-settings).
 
@@ -108,9 +110,27 @@ If a Linux host reaches the endpoint only through a proxy, name the proxy in one
 * **Claude Code's settings on the host**: set `HTTPS_PROXY` under `env` in the SSH user's `~/.claude/settings.json` or in the host's managed settings, not in a project's settings, as described under [Network configuration](https://code.claude.com/docs/en/network-config). If you create the host's first managed settings for this, also set `parentSettingsBehavior` to `"merge"` in them. Otherwise, they [replace the policy that Claude Desktop supplies](https://claude.com/docs/third-party/claude-desktop/ssh-policy.md#managed-configuration-on-the-remote-host) for sessions on the host
 * **The SSH user's login shell**, for example in `/etc/profile.d`: in Claude Desktop 20.3155.0 or later, Claude Desktop uses the login shell's proxy and certificate variables, but only after a first failure. When a message fails because Claude Code on the host can't connect, the user sends another message, and Claude Code then starts with these variables. To avoid the failed message, use Claude Code's settings instead. Claude Desktop doesn't use these variables if Claude Code managed settings, on the device or on the host, set a proxy or certificate variable.
 
+### Sign in on the host with AWS or Google
+
+In Claude Desktop 20.12914.0 or later, Claude Code on a Linux or macOS host can sign in with AWS or Google credentials that are kept on the host. Claude Desktop then passes no credential. Each user prepares each host once, in a terminal there:
+
+| Credential kind in your configuration | What the host needs |
+| - | - |
+| AWS sign-in (IAM Identity Center) | A profile in `~/.aws/config`, under any name, for the AWS account and role in your configuration. The user runs `aws configure sso --use-device-code` with AWS CLI 2.22 or later, and enters your start URL and SSO region. |
+| AWS profile | [A profile of the same name](https://claude.com/docs/third-party/claude-desktop/ssh-bedrock.md#set-up-the-profile-on-each-host) |
+| In-app Google sign-in that isn't passed to the host, or gcloud sign-in | The user's gcloud sign-in. The user runs `gcloud auth application-default login --no-launch-browser`. |
+| Google credentials file | A credentials file at the same place below the user's home directory as on the device |
+
+* **When the sign-in on the host expires**: messages fail until the user signs in on the host again. Claude Desktop can't renew it.
+* **Network**: the host must also reach the [hosts that the sign-in uses](https://claude.com/docs/third-party/claude-desktop/firewall.md#inference-provider-hosts).
+* **The host's own instance role or service account**: Claude Code doesn't use it if the host has no AWS profile or Google credentials file that fits.
+* **Permissions**: commands that Claude runs on the host can use the same credentials. A gcloud sign-in carries all of the user's Google Cloud permissions. An IAM Identity Center sign-in gives access to every AWS account and role that is assigned to the user, not only to the role in the profile.
+* **Credentials that are on a host before you update**: new sessions use them as they are. To prevent this, keep the host off `sshHostAllowlist`, or have a [launcher](https://claude.com/docs/third-party/claude-desktop/code-launcher.md) start Claude Code there.
+* **Hosts where your launcher is missing**: if Claude Desktop finds no launcher on a host, a new session uses the user's sign-in on that host. Earlier versions refuse the session, except with an Amazon Bedrock named profile. Before you update, check that every host in `sshHostAllowlist` names your launcher, or take the host off the list. Also check that `claudeCodeProcessWrapperEnabled` is `true` on every device, and in your bootstrap response if you use a bootstrap server, because a device without that setting skips your launcher.
+
 ### Credentials that are already on the host
 
-Unless the host's [launcher](https://claude.com/docs/third-party/claude-desktop/code-launcher.md) starts Claude Code or the deployment uses [Amazon Bedrock with a named profile](https://claude.com/docs/third-party/claude-desktop/ssh-bedrock.md#amazon-bedrock-with-a-named-profile), Claude Desktop passes the session's credential to the remote engine. For model requests, the engine then doesn't use these on the host: an AWS profile, SSO cache, or instance or container role; an Azure CLI sign-in or managed identity; or Google application default credentials.
+Unless the host's [launcher](https://claude.com/docs/third-party/claude-desktop/code-launcher.md) starts Claude Code or your configuration uses a credential kind that [needs a sign-in on the host](#sign-in-on-the-host-with-aws-or-google), Claude Desktop passes the session's credential to the remote engine. For model requests, the engine then doesn't use these on the host: an AWS profile, SSO cache, or instance or container role; an Azure CLI sign-in or managed identity; or Google application default credentials.
 
 Commands, hooks, and local MCP servers that run on the host run as the SSH user, and may be able to use those credentials. Claude Desktop copies no AWS, Azure, or Google credential files to the host.
 

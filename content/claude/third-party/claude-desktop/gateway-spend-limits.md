@@ -82,7 +82,9 @@ In Claude Desktop 20.10192.0 or later, users of a [Claude apps gateway](https://
 * The gateway's configuration sets `admin_groups`, and doesn't set `blocked_message`
 * The user isn't a member of `admin_groups`
 
-The gateway sends no email about a request. Members of `admin_groups` see the number of open requests beside **Apps gateway admin** in Claude Desktop's account menu. On that page, they raise the user's limit or dismiss the request. In Claude Desktop 20.10192.0 or later, the page also shows how many users a spend limit blocks now, if the gateway's version supports that. A click on the number lists those users.
+In Claude Desktop 20.12914.0 or later, a user can also click **Request more** when the shared budget of the user's group is used up, if the gateway's version supports that. Admins need this version too: an earlier one shows the request as one for the user's own limit, and raising that doesn't help.
+
+The gateway sends no email about a request. Members of `admin_groups` see the number of open requests beside **Apps gateway admin** in Claude Desktop's account menu. On that page, they raise the user's limit or the group's budget, or dismiss the request. In Claude Desktop 20.10192.0 or later, the page also shows how many users a spend limit blocks now, if the gateway's version supports that. A click on the number lists those users.
 
 ### Answer the usage request
 

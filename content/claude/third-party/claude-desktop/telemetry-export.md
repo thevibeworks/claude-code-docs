@@ -66,7 +66,7 @@ The app reads `otlpEndpoint` and `otlpHeaders` at launch, so users must restart 
 
 ## What the export carries
 
-For third-party deployments, the export includes session metadata (event names, durations, token counts, result counts, errors) by default, but not message content. It also identifies the signed-in user, as [User attribution](#user-attribution) describes. See [Monitoring](https://claude.com/docs/cowork/monitoring.md) for the event schema and the [`otlp*` keys](https://claude.com/docs/third-party/claude-desktop/configuration#otlpendpoint) in the configuration reference. The export carries nothing about [incognito chats](https://claude.com/docs/third-party/claude-desktop/unified-claude.md#let-users-start-incognito-chats).
+For third-party deployments, the export includes session metadata (event names, durations, token counts, result counts, errors) by default, but not message content. It also identifies the signed-in user, as [User attribution](#user-attribution) describes. In Claude Desktop 20.12914.0 or later, it also carries a project ID, as [Cost by project](#cost-by-project) describes. See [Monitoring](https://claude.com/docs/cowork/monitoring.md) for the event schema and the [`otlp*` keys](https://claude.com/docs/third-party/claude-desktop/configuration#otlpendpoint) in the configuration reference. The export carries nothing about [incognito chats](https://claude.com/docs/third-party/claude-desktop/unified-claude.md#let-users-start-incognito-chats).
 
 > [!NOTE]
 >
@@ -90,11 +90,23 @@ Events on the `claude-desktop` stream include:
 * **`desktop_ssh_policy_check_failed`**: see [Policy events in your collector](https://claude.com/docs/third-party/claude-desktop/ssh-policy.md#policy-events-in-your-collector)
 * **`desktop_local_policy_check_failed`**: see [Policy status on the device](https://claude.com/docs/third-party/claude-desktop/code-policy-status.md)
 * **`builtin_m365_call`**: see [Audit local connector tool calls](https://claude.com/docs/third-party/claude-desktop/connectors-m365-local.md#audit-local-connector-tool-calls)
+* **`custom3p_token_limit_reached`**: in Claude Desktop 20.12914.0 or later, a user reached the [token limit](https://claude.com/docs/third-party/claude-desktop/configuration.md#inferencemaxtokensperwindow) that you set. The event carries the tokens counted, the limit, and the minutes until the limit resets. A device can send the event again in the same window, for example after the app restarts, so count each user once in an alert.
 * **`lam_vm_edr_extension_install_completed`** and **`lam_vm_edr_extension_install_failed`**: see [EDR install events](https://claude.com/docs/third-party/claude-desktop/telemetry-edr-events.md)
 
 [`otlpDesktopLogLevel`](https://claude.com/docs/third-party/claude-desktop/configuration#otlpdesktoploglevel) sets this stream's log level. To add attributes, use [`otlpResourceAttributes`](https://claude.com/docs/third-party/claude-desktop/configuration#otlpresourceattributes), or [define tags](https://claude.com/docs/third-party/claude-desktop/usage-tags.md) that users fill in.
 
 In Claude Desktop 20.10192.0 or later, a value in `otlpResourceAttributes` can also be a number, `true`, or `false` without quotes, such as `{"cost.center": 4711}`. Before Claude Desktop 20.10192.0, one such value makes the app ignore all of the attributes. Keep the quotes around an ID whose digits must arrive unchanged, such as an ID with leading zeros or more than 15 digits.
+
+### Cost by project
+
+In Claude Desktop 20.12914.0 or later, the telemetry of a chat or task in a project, and of a Code session in a project's folder on the user's computer, carries the project's ID as `claude.project.id`. To see what each project costs, sum the `claude_code.cost.usage` metric by that attribute.
+
+The ID says nothing about the project. The project's name comes as `claude.project.name` only in these cases:
+
+* **Projects that you publish with [`managedProjects`](https://claude.com/docs/third-party/claude-desktop/configuration#managedprojects)**: in chats and tasks, always, with the name that you gave the project. Code sessions carry only the ID.
+* **Projects that users create**: only if `otlpContentCapture` includes `userPrompts`
+
+To see costs by a label that you define, such as a client, use [tags](https://claude.com/docs/third-party/claude-desktop/usage-tags.md).
 
 ### User attribution
 
@@ -123,7 +135,7 @@ Content is exported only to your configured `otlpEndpoint`. Anthropic does not r
 
 | Category | Captures |
 | - | - |
-| `userPrompts` | User message text, conversation titles, and, by default, model responses |
+| `userPrompts` | User message text, conversation titles, [names of users' projects](#cost-by-project), and, by default, model responses |
 | `assistantResponses` | Model response text, up to the [content length limit](#content-length-limit) |
 | `toolDetails` | Tool input arguments (for example, the web-search query string) |
 | `toolContent` | Tool output content, up to the [content length limit](#content-length-limit). Requires [traces](#traces-beta). |

@@ -108,7 +108,7 @@ For a turn that may outlast the credential, have the user keep the device awake 
 * **Identity provider sign-in**: the identity provider must issue a refresh token.
 * **LLM gateway**: the gateway must answer an expired token with HTTP 401 or 403. Renewal after a 403 requires Claude Desktop 5.11492.5 or later.
 
-If the host's [launcher](https://claude.com/docs/third-party/claude-desktop/code-launcher.md) starts Claude Code, or the engine signs in with [the host's own AWS profile](https://claude.com/docs/third-party/claude-desktop/ssh-bedrock.md#amazon-bedrock-with-a-named-profile), Claude Desktop passes no inference credential, so it renews none.
+If the host's [launcher](https://claude.com/docs/third-party/claude-desktop/code-launcher.md) starts Claude Code, or the engine uses [an AWS or Google sign-in on the host](https://claude.com/docs/third-party/claude-desktop/ssh-remote-sessions.md#sign-in-on-the-host-with-aws-or-google), Claude Desktop passes no inference credential, so it renews none.
 
 ### Use a credential that outlives the turn
 

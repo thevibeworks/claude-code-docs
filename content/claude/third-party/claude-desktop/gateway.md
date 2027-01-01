@@ -103,7 +103,7 @@ The model picker gets its models in one of these ways:
 
 ### Gateways without a model list
 
-If your gateway doesn't implement `GET /v1/models`, give every `inferenceModels` entry the full model ID your gateway accepts. The app then skips the `/v1/models` call.
+If your gateway doesn't implement `GET /v1/models`, give every `inferenceModels` entry the full model ID your gateway accepts. The app then skips the `/v1/models` call, unless `modelDiscoveryEnabled` is `true`.
 
 A bare tier alias such as `sonnet` can't be resolved without discovery, so a list that contains one keeps discovery on. If discovery stays on and your gateway answers the call with an error, the app falls back to the `inferenceModels` list immediately. A gateway that accepts the call and hangs delays the model list at launch by up to 30 seconds in Claude Desktop 19.56994.0 or later, and by up to 10 seconds in earlier versions.
 
@@ -123,6 +123,8 @@ The app reads these optional fields on each model object in your gateway's `/v1/
 * **`display_name`**: sets the picker label when the app can't derive one from the model ID
 * **`description`**: adds a one-line description beneath the label
 * **`supports_1m: true`, or a `max_input_tokens` value of 1,000,000 or more**: marks a discovered model as supporting the 1M-token context window, as `supports1m` does on an `inferenceModels` entry
+
+These fields have no effect when the app [skips the `/v1/models` call](#gateways-without-a-model-list) because every `inferenceModels` entry is a full model ID. In that case, use the fields of the [`inferenceModels`](https://claude.com/docs/third-party/claude-desktop/configuration#inferencemodels) entries, such as `anthropicFamilyTier` and `supports1m`.
 
 ## Auto mode checks
 

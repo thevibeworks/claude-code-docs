@@ -141,6 +141,7 @@ Plan for these effects before you turn the key on:
 * **Refused hosts**: Claude Desktop refuses hosts that aren't Linux, and Linux hosts that have no version that it accepts. A remote server that already runs on a refused host keeps running, with the work under it, and a device with the key on can't connect to it.
 * **Versions**: Claude Desktop 19.39161.1 or later also [accepts older copies](#install-new-versions-before-devices-update). Earlier versions need exactly one version of each program. Claude Desktop starts Claude Code with its background updates turned off.
 * **Home directories**: the home directory must still be writable. It holds the remote server's [socket, token, and log](#files-on-the-host), uploaded files, and synced plugins with their programs. A `noexec` mount or an allowlist can stop the plugins' programs from running.
+* **Saved sessions on Amazon Bedrock**: users can't [resume a session that is saved on the host](https://claude.com/docs/third-party/claude-desktop/ssh-bedrock.md#resume-a-session-that-is-saved-on-the-host) with `/resume`.
 * **Other code on the host**: the key doesn't restrict other code that runs under the SSH user's account, so it isn't a security boundary against that account.
 
 ### Install the remote server and Claude Code on a host
@@ -292,7 +293,7 @@ With Claude Desktop 19.39161.1 or later, you can leave device updates on if you 
 
 Where a host lacks a device's own version of a program, Claude Desktop runs the newest older one that it accepts:
 
-* **Claude Code**: a version whose last number is up to ten below the device's own, but nothing before 2.1.347. Claude Desktop 20.3155.0, which needs 2.1.358, accepts up to 13 below, so it accepts 2.1.347 through 2.1.358. Don't plan for 13, because a later release can go back to ten
+* **Claude Code**: a version whose last number is up to ten below the device's own, but nothing before 2.1.347. Claude Desktop 20.3155.0 through 20.12914.0 accept a wider range, 2.1.347 through 2.1.358. Plan for ten in later releases
 * **The remote server**: one that shipped with a Claude Code version in that range
 
 A host needs an accepted version of both programs. Without it, the device can't connect to the host or reach work that already runs on it.

@@ -103,6 +103,8 @@ If you [manage Claude Code in the terminal from the Enterprise Admin Console](ht
 
 Claude Code doesn't check the programs that your script starts, or code that its interpreter loads from the developer's folders.
 
-Your **Helper script** doesn't run on a managed computer that sets its own credential for your cloud provider, such as `AWS_PROFILE`. When that happens, a cloud provider needs the developer's own credentials, and Claude Code in the terminal doesn't use your gateway. To see why, the developer runs `/status` in Claude Code.
+If your **Helper script** fails these checks, Claude Code in the terminal doesn't use your gateway or base URL. Claude Code [uses the provider and credentials that are set on the computer](https://claude.com/docs/third-party/claude-desktop/admin-console-claude-code-reference.md#credentials-and-gateways) instead, or doesn't start if no provider is set. For a cloud provider without a base URL, the developer needs their own credentials. To see why the script didn't run, the developer runs `/status` in Claude Code.
+
+Your **Helper script** also doesn't run on a computer whose Claude Code managed settings set a credential for your cloud provider, such as `AWS_PROFILE`. If you set a base URL, also see [Managed settings that conflict with the console](https://claude.com/docs/third-party/claude-desktop/admin-console-claude-code-reference.md#managed-settings-that-conflict-with-the-console).
 
 If your **OTLP headers helper script** doesn't run, Claude Code sends telemetry without its headers. To see why, the developer runs `/status` in Claude Code.

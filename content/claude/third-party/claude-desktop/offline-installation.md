@@ -42,7 +42,9 @@ Bring the installer across your network boundary with your usual software-distri
 * **Windows devices that already have the standard package**: follow [Replace the standard package with the offline package on Windows](#replace-the-standard-package-with-the-offline-package-on-windows).
 * **Linux devices**: follow [Install the offline package on Linux](#install-the-offline-package-on-linux).
 
-With updates and the catalog fetch handled this way, the only egress an air-gapped deployment needs is your inference provider; see [Firewall rules](https://claude.com/docs/third-party/claude-desktop/firewall.md). In Claude Desktop 19.28495.1 or later, the diagnostic report then doesn't test `downloads.claude.ai`.
+With updates and the catalog fetch handled this way, the only egress an air-gapped deployment needs to run sessions is your inference provider. See [Firewall rules](https://claude.com/docs/third-party/claude-desktop/firewall.md). In Claude Desktop 19.28495.1 or later, the diagnostic report then doesn't test `downloads.claude.ai`.
+
+[Web Fetch in Code sessions](https://claude.com/docs/third-party/claude-desktop/web-tools.md#web-fetch) checks each domain against Anthropic's blocklist, and fails if it can't reach `api.anthropic.com`. To let it fetch pages without that check, set [`skipWebFetchPreflight`](https://claude.com/docs/third-party/claude-desktop/configuration#skipwebfetchpreflight) to `true`.
 
 ### Offline installer download URLs
 

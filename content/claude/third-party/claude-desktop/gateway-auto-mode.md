@@ -234,7 +234,7 @@ Ending the check early doesn't affect tasks or scheduled tasks in the Claude tab
 
 ## Review of shell commands in Manual mode
 
-In Claude Desktop 19.28495.1 or later, a session in the Claude tab in **Manual** mode also asks the provider for the review, even where [`autoModeEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#automodeenabled) is `false`. That includes a scheduled task's runs, and a chat where [advanced file analysis](https://claude.com/docs/third-party/claude-desktop/chat.md#advanced-file-analysis) is on. Code sessions in **Manual** mode don't ask.
+In Claude Desktop 19.28495.1 or later, a session in the Claude tab in **Manual** mode also asks the provider for the review, even where [`autoModeEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#automodeenabled) is `false`. That includes a scheduled task's runs, and a chat where [advanced file analysis](https://claude.com/docs/third-party/claude-desktop/chat.md#advanced-file-analysis) is on. Code sessions in **Manual** mode don't ask for a review of shell commands.
 
 * **What the review covers**: shell commands, and the sub-agents that Claude starts. A command that the review flags doesn't run, and nobody is asked. A command that gets no verdict usually runs.
 * **What your gateway receives**: every request of such a session carries [the same parts](#gateway-requirements-for-auto-mode-checks) as an Auto mode request, with the same details of the session.

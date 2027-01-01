@@ -135,21 +135,25 @@ The card `Couldn't start Claude Code on <host>`, with `No AWS config found` in i
 
 [Add the named profile on the host](https://claude.com/docs/third-party/claude-desktop/ssh-bedrock.md#set-up-the-profile-on-each-host), or make the files readable for the user's account, then have the user try again. If a launcher should start Claude Code, check that the host names one.
 
-### Claude Code couldn't sign in to AWS
+### Couldn't start Claude Code: no sign-in on the host
 
-The card `Claude Code on <host> couldn't sign in to AWS` means that Claude Code got no working credentials from the host's profile, or that AWS refused the request.
+In Claude Desktop 20.12914.0 or later, if the host has no [AWS or Google sign-in that fits](https://claude.com/docs/third-party/claude-desktop/ssh-remote-sessions.md#sign-in-on-the-host-with-aws-or-google), the card `Couldn't start Claude Code on <host>` names the command to run there, or where to put the Google credentials file. Have the user do that, and then select **Try again**.
 
-1. In a terminal on the host, check that the profile named in `inferenceBedrockProfile` exists and has permission for Amazon Bedrock.
-2. Sign in to AWS on the host again.
+### Claude Code couldn't sign in to your model provider
+
+The card `Claude Code on <host> couldn't sign in to your model provider` (in earlier versions, `to AWS`) means that Claude Code got no working credentials from the AWS or Google sign-in on the host, or that the provider refused the request.
+
+1. In a terminal on the host, check that the AWS profile or the Google credentials file exists and has permission for your provider.
+2. Sign in to AWS or Google on the host again.
 3. Have the user select **Try again**.
 
 ### This session needs your organization's launcher
 
 A launcher started this session, or the session that it was made from. To continue the session, make sure that the host still names the launcher and that `claudeCodeProcessWrapperEnabled` is on.
 
-Claude Desktop shows this card only if a new session can use the host's own AWS profile. The user can select **New session**. The new session signs in with [the host's own AWS profile](https://claude.com/docs/third-party/claude-desktop/ssh-bedrock.md#amazon-bedrock-with-a-named-profile), if the host has one.
+Claude Desktop shows this card only if a new session can use [an AWS or Google sign-in on the host](https://claude.com/docs/third-party/claude-desktop/ssh-remote-sessions.md#sign-in-on-the-host-with-aws-or-google). The user can select **New session**. The new session uses that sign-in, if the host has one.
 
-In Claude Desktop 18.57950.1 or later, if the host's managed settings named the launcher that started the session and now name none, while `claudeCodeProcessWrapperEnabled` is on, the user sees the card `Continue without your organization’s launcher?` instead. If the user selects **Continue without launcher**, the session permanently moves to the host's own AWS profile, outside any sandbox that the launcher set up.
+In Claude Desktop 18.57950.1 or later, if the host's managed settings named the launcher that started the session and now name none, while `claudeCodeProcessWrapperEnabled` is on, the user sees the card `Continue without your organization’s launcher?` instead. If the user selects **Continue without launcher**, the session permanently moves to the AWS or Google sign-in on the host, outside any sandbox that the launcher set up.
 
 ## Setup on the host fails after SSH connects
 
@@ -364,6 +368,7 @@ The line's last word gives the result:
 | `wider_list_in_force` | The `allowedProviders` list in the host's managed settings holds more than `bedrock` and `mantle` |
 | `install_lacks_launcher`, `host_goes_by_launcher`, `launcher_file` | The host has a launcher that locates Claude Code itself |
 | `install_lacks_bedrock` | The device isn't set up to send requests straight to Amazon Bedrock |
+| `preinstalled` | The device has `sshHostProgramsPreinstalled` on |
 | `credential_stays_here` | The credential kind doesn't [work on a remote host](https://claude.com/docs/third-party/claude-desktop/ssh-remote-sessions.md#inference-credentials-on-the-remote-host), and the host's managed settings name no launcher |
 | `timed_out`, `silence` | The host or the launcher took too long to answer |
 | `run_failed`, `not_json`, `too_much` | `claude auth status --json` exited with an error, or printed something other than its answer |

@@ -122,6 +122,10 @@ The headers helper follows the [`inferenceCredentialHelper`](https://claude.com/
 
 Claude Desktop also re-runs the helper when the server answers HTTP 401 or 403, and retries the request once if the headers changed. If the helper fails on an open connection, Claude Desktop keeps the current headers. If the helper fails while the server is connecting, Claude Desktop shows the server as needing authentication.
 
+## Local servers that ask the user questions
+
+In Claude Desktop 20.12914.0 or later, a local (`stdio`) server in `managedMcpServers` can ask the user a question with a form while Claude calls one of its tools. The first such call after the app starts still fails, and Claude is told to make it again. After that, each task, chat, and Code session that uses the server starts a process of its own, so the server's program runs more than once on the device. If a second process quits as it starts, Claude Desktop goes on with the first one, and forms still fail. If a second process would do harm, for example because it uses up a license, set each tool that shows such a form to `blocked` in the entry's `toolPolicy`.
+
 ## TLS client certificates
 
 When a remote server in `managedMcpServers` requires a TLS client certificate (mutual TLS), Claude Desktop presents the first matching certificate from the operating system's certificate store.
@@ -136,9 +140,13 @@ Have the server reject the TLS handshake or answer HTTP 403 when no certificate 
 In Claude Desktop 19.28495.1 or later, Claude can exchange files with your `http` servers that support it.
 
 * **Uploads**: set [`mcpFileUploadsEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#mcpfileuploadsenabled) to `true` to let Claude send files from the session's folders, and in a task also files that the user attached
-* **Downloads**: set [`mcpFileDownloadsEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#mcpfiledownloadsenabled) to `true` to let Claude save the files that these servers return
+* **Downloads**: set [`mcpFileDownloadsEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#mcpfiledownloadsenabled) to `true` to let Claude save the files that these servers offer for download
 
 Set these keys in your managed configuration, outside any server's entry. Each key covers all the `http` entries in `managedMcpServers`. Both keys are off by default, and neither works in Code sessions on an SSH host or in WSL, or in a [HIPAA-ready](https://support.claude.com/en/articles/13296973-hipaa-ready-enterprise-plans) organization on the [Enterprise Admin Console](https://claude.com/docs/third-party/claude-desktop/admin-console.md).
+
+> [!NOTE]
+>
+> Some tools return a file inside their result, such as a Google Drive download or a Gmail attachment. Claude saves such a file even where `mcpFileDownloadsEnabled` is off, and asks no separate question about the file. To control these files, set the tool to `ask` or `blocked` in [`toolPolicy`](https://claude.com/docs/third-party/claude-desktop/configuration#tool-permissions-for-managed-mcp-servers).
 
 If a server keeps its files at an `https` address on another host, add that host by its full name to your [egress allowlist](https://claude.com/docs/third-party/claude-desktop/web-tools.md#set-the-egress-allowlist). Claude's shell commands and Web Fetch can then reach that host too.
 
@@ -150,18 +158,24 @@ In Claude Desktop 20.10192.0 or later, `mcpFileUploadsEnabled` also lets Claude 
 | - | - | - |
 | Google's Gmail server | Attach files to emails and drafts | 10 MB for each file, and 23 MB for each email |
 | Google's Drive server | Upload files | About 7 MB for each file |
-| A Microsoft 365 server that your organization hosts, if it has Anthropic's `sharepoint_upload_file` or `sharepoint_update_file` tool | Save files to OneDrive and SharePoint | 10 MB for each file |
+| The [remote Microsoft 365 connector](https://claude.com/docs/third-party/claude-desktop/connectors-m365-remote.md) that Anthropic hosts, or a server that your organization hosts with Anthropic's `sharepoint_upload_file` or `sharepoint_update_file` tool | Save files to OneDrive and SharePoint | 10 MB for each file |
 
 Claude can also send files to Google's servers behind your own gateway, if the gateway passes on the names and descriptions of Google's tools. A user can also upload a file to Google Drive with the **Google Drive** button on the file's card, unless the `toolPolicy` of the server blocks `create_file`.
+
+### Let users add files with @
+
+In Claude Desktop 20.12914.0 or later, set [`mcpFileMentionsEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#mcpfilementionsenabled) to `true` to let users type @ in a chat or a task and pick a file from their own Google Drive or Box. Each service needs its entry in `managedMcpServers`: Box's own server, or Google's Drive server, also behind your gateway. The key is off by default. In the [Enterprise Admin Console](https://claude.com/docs/third-party/claude-desktop/admin-console.md), it's **Let members add files with @**, and it has no effect in a [HIPAA-ready](https://support.claude.com/en/articles/13296973-hipaa-ready-enterprise-plans) organization.
+
+What a user types after @ goes to Google Drive or Box before the user sends the message. No file is listed while [`mcpPersistentAlwaysAllowEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#mcppersistentalwaysallowenabled) is `false`, or where `toolPolicy` sets the server's search tool to `ask` or `blocked`.
 
 ### Approvals and size limits for files
 
 In Claude Desktop 19.56994.0 or later, these rules apply to the files that Claude exchanges with a managed server:
 
-* **Approval**: Claude asks the user once before Claude sends the first file to a server, and once before Claude saves the first file from that server, even in **Auto mode** and bypass permissions mode. After the user approves, the tool's policy and the permission mode decide whether Claude asks before a call.
+* **Approval**: Claude asks the user once before Claude sends the first file to a server, and once before Claude saves the first file that the server offers for download, even in **Auto mode** and bypass permissions mode. After the user approves, the tool's policy and the permission mode decide whether Claude asks before a call.
 * **Files outside the session's folders**: in a Code session on the device, Claude can also send a file from outside the session's folders. Claude asks the user about each such file, except in bypass permissions mode. With [`blockReadsOutsideWorkingDirectories`](https://claude.com/docs/third-party/claude-desktop/configuration#blockreadsoutsideworkingdirectories) set to `true`, Claude can't send these files.
 * **Duration of an approval**: an approval lasts until the user disconnects the server, or you remove the server's entry or change its `url`. With [`mcpPersistentAlwaysAllowEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#mcppersistentalwaysallowenabled) set to `false`, an approval lasts only for the session.
-* **File size**: each file that Claude sends can be up to 499 MB, or less for [Gmail, Google Drive, and Microsoft 365](#send-files-to-gmail-google-drive-and-microsoft-365). Each file that Claude saves can be up to 500 MB.
+* **File size**: each file that Claude sends can be up to 499 MB, or less for [Gmail, Google Drive, and Microsoft 365](#send-files-to-gmail-google-drive-and-microsoft-365). Each file that Claude saves can be up to 500 MB. In Claude Desktop 20.12914.0 or later, Claude can save up to 1,000 files from one call in a Code session, each up to 5 GB and together up to 50 GB.
 * **Photos**: in Claude Desktop 20.10192.0 or later, Claude Desktop removes the location and camera details from a JPEG, PNG, WebP, HEIC, or AVIF photo before it sends the photo. Details that Claude Desktop can't read stay in the photo. Photos that Claude uploads to Google Drive keep the location and camera details if the user signed in to Google's own Drive server, and not to a gateway in front of that server. People who can open such a photo in Drive can then see where it was taken.
 * **Refused hosts**: if Claude Desktop refuses a file's host, `main.log` in the [logs directory](https://claude.com/docs/third-party/claude-desktop/data-storage.md#where-data-lives) names that host
 
@@ -169,7 +183,7 @@ Before Claude Desktop 19.56994.0, Claude asks no separate question about files, 
 
 ### Let a scheduled task exchange files
 
-In Claude Desktop 19.56994.0 or later, a scheduled task that runs on its own exchanges no files with a server until its user approves. Sending and saving each need their own approval. This includes existing tasks, so tell their users before you update.
+In Claude Desktop 19.56994.0 or later, a scheduled task that runs on its own exchanges no files with a server until its user approves, apart from files [inside a tool's result](#exchange-files-with-managed-servers). Sending and saving each need their own approval. This includes existing tasks, so tell their users before you update.
 
 Find your value of [`mcpScheduledTaskApprovalLifetimeDays`](https://claude.com/docs/third-party/claude-desktop/configuration#mcpscheduledtaskapprovallifetimedays) to see what the user does:
 
@@ -194,6 +208,8 @@ Some connectors return [MCP Apps](https://claude.com/docs/connectors/building/mc
 To show widgets, leave [`disableNonessentialServices`](https://claude.com/docs/third-party/claude-desktop/configuration#disablenonessentialservices) unset or `false`, and allow the widget hosts listed in [Firewall rules](https://claude.com/docs/third-party/claude-desktop/firewall.md) at your perimeter firewall. Setting the key to `true` blocks `*.claudemcpcontent.com`, so the conversation shows an error in place of the widget.
 
 In Claude Desktop 20.10192.0 or later, the widget of a remote managed server can show public websites inside it, such as a map or a video player. This doesn't work in a [HIPAA-ready](https://support.claude.com/en/articles/13296973-hipaa-ready-enterprise-plans) organization on the [Enterprise Admin Console](https://claude.com/docs/third-party/claude-desktop/admin-console.md). Claude Desktop shows a website there only if the widget names the website's host in full, and [`allowedEgressHosts`](https://claude.com/docs/third-party/claude-desktop/web-tools#set-the-egress-allowlist) covers that host with an entry that isn't an object. While the key is unset, widgets show no websites. Claude's shell commands and Web Fetch can also reach a host that you add for a widget.
+
+In Claude Desktop 20.12914.0 or later, the question that a user sees when a widget sends Claude a message in a chat or a task also offers **Always allow**, as in Code sessions. Claude then acts on that widget's messages without a click from the user, in every chat, task, and Code session that is open. An **Always allow** that the user gave in a Code session before the update then counts in chats and tasks too. To take the choice away, set [`mcpPersistentAlwaysAllowEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#mcppersistentalwaysallowenabled) or [`mcpWriteToolsAlwaysAllowEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#mcpwritetoolsalwaysallowenabled) to `false`.
 
 ### MCP Apps in Code sessions
 

@@ -113,9 +113,38 @@ Each write tool appears only when its scope is in the entry's list, so granting 
 
 Sending drafts and forwarding mail also require a mail read scope (one of `Mail.Read`, `Mail.ReadWrite`, or `Mail.Read.Shared`) for the pre-send checks; the standard read set already includes one.
 
-By default, Claude asks the user before each call to a write tool outside Auto mode. The prompt can offer [an approval for the rest of the task](https://claude.com/docs/third-party/claude-desktop/built-in-connectors.md#approvals-for-built-in-tools), except for eleven tools: `outlook_delete_event`, `outlook_respond_to_event`, `outlook_set_vacation`, and the eight [send tools](#approvals-for-send-tools). Administrators can change a tool's approval state with [`toolPolicy`](https://claude.com/docs/third-party/claude-desktop/configuration#managedmcpservers).
+By default, Claude asks the user before each call to a write tool outside Auto mode. In a Code session in bypass permissions mode, Claude Desktop 20.12914.0 or later calls every write tool except the eleven named below without asking. The prompt can offer [an approval that lasts](#approvals-that-last-for-write-tools), except for eleven tools: `outlook_delete_event`, `outlook_respond_to_event`, `outlook_set_vacation`, and the eight [send tools](#approvals-for-send-tools). Administrators can change a tool's approval state with [`toolPolicy`](https://claude.com/docs/third-party/claude-desktop/configuration#managedmcpservers).
 
-In Claude Desktop 19.39161.1 or later, a task in Auto mode can call the other write tools without a prompt. Claude still asks the user before each call to one of the eleven tools, unless your `toolPolicy` allows the tool. To keep the prompt for another write tool, follow [Write tools in Auto mode](https://claude.com/docs/third-party/claude-desktop/built-in-connectors.md#write-tools-in-auto-mode) before devices update.
+In Claude Desktop 19.39161.1 or later, a task in Auto mode can call the other write tools without a prompt. In Claude Desktop 20.12914.0 or later, so can a Code session in Auto mode. New Code sessions start in Auto mode by default, even if you never set `autoModeEnabled`. Claude still asks the user before each call to one of the eleven tools, unless your `toolPolicy` allows the tool. To keep the prompt for another write tool, follow [Write tools in Auto mode](https://claude.com/docs/third-party/claude-desktop/built-in-connectors.md#write-tools-in-auto-mode) before devices update.
+
+> [accordion] The write tools that can run without a prompt
+>
+> To keep the prompt for these 31 tools, set each one to `"ask"` in the entry's `toolPolicy`. Leave out each tool that you block, because `"ask"` under a tool's exact name overrides a `"blocked"` for `"*"` or a wildcard.
+>
+> * **Mail**: `outlook_batch_delete_messages`, `outlook_batch_modify_labels`, `outlook_create_draft`, `outlook_create_filter`, `outlook_create_label`, `outlook_create_reply_all_draft`, `outlook_create_reply_draft`, `outlook_delete_draft`, `outlook_delete_filter`, `outlook_delete_label`, `outlook_modify_labels`, `outlook_modify_thread_labels`, `outlook_trash_thread`, `outlook_untrash_thread`, `outlook_update_draft`, and `outlook_update_label`
+> * **Files and lists**: `sharepoint_copy_item`, `sharepoint_create_folder`, `sharepoint_create_list_item`, `sharepoint_create_sharing_link`, `sharepoint_delete_item`, `sharepoint_delete_list_item`, `sharepoint_move_item`, `sharepoint_rename_item`, `sharepoint_update_file`, `sharepoint_update_list_item`, and `sharepoint_upload_file`
+> * **OneNote and Teams**: `onenote_create_page`, `onenote_delete_page`, `onenote_update_page`, and `teams_create_chat`
+
+### Approvals that last for write tools
+
+In Claude Desktop 20.12914.0 or later, the user can approve a write tool other than the eleven for more than one call. What the prompt offers depends on where Claude calls the tool:
+
+* **A task or a chat**: **Allow for this task** covers the tool for the rest of the task. **Allow for all tasks** also covers later tasks and, unless you set [`mcpScheduledTaskApprovalLifetimeDays`](https://claude.com/docs/third-party/claude-desktop/configuration#mcpscheduledtaskapprovallifetimedays), the runs of scheduled tasks in the Claude tab.
+* **A Code session**: **Always allow** adds an allow rule for the tool to the user's Claude Code settings, so it covers every project. On an SSH host or in WSL, an approval covers only that session. In a scheduled task's run in the Code tab, an approval covers only that run, and an **Always allow** from another session doesn't count. In bypass permissions mode, Claude calls the tool with no prompt.
+
+> [!WARNING]
+>
+> After such an approval, text that Claude reads, such as an email, can lead Claude to use the tool again with nobody asked. These tools include the ones that delete mail and files, create mail filters, and make sharing links. The approval stays when the user disconnects the connector or signs in with another account.
+
+To limit these approvals, set one of these before devices update:
+
+* **To have Claude ask before every call, in every mode**: set the tool to `"ask"` in [`toolPolicy`](https://claude.com/docs/third-party/claude-desktop/configuration#tool-permissions-for-managed-mcp-servers)
+* **To limit an approval to one task or Code session**: set [`mcpWriteToolsAlwaysAllowEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#mcpwritetoolsalwaysallowenabled) or [`mcpPersistentAlwaysAllowEnabled`](https://claude.com/docs/third-party/claude-desktop/configuration#mcppersistentalwaysallowenabled) to `false`. Claude Desktop then doesn't use an **Always allow** that a user already gave in a Code session. If you set only `mcpWriteToolsAlwaysAllowEnabled` after devices update, scheduled tasks in the Claude tab still use each **Allow for all tasks** that a user already gave. Neither key adds a prompt in Auto mode or bypass permissions mode
+
+In these cases, Claude still asks before every call in a Code session:
+
+* The session is on an SSH host that runs a Claude Code version earlier than 2.1.301.
+* Your `toolPolicy` allows the tool only by a wildcard such as `outlook_*`. In a task, the prompt then offers **Allow for this task** as the longest approval.
 
 ### Approvals for send tools
 
@@ -176,7 +205,7 @@ An `"allow"` for either tool, by name or by `"*"`, also lets Claude publish with
 
 ### Files saved from the device
 
-In Claude Desktop 19.9903.0 or later, Claude can save a file of up to 7 MB from the device to SharePoint or OneDrive by giving `sharepoint_upload_file` or `sharepoint_update_file` the file's path. Claude Desktop then sends the file's content. Claude can name a file in the session's folders, and in a task also a file that the user attached. Code sessions on an SSH host or in WSL don't send files this way.
+In Claude Desktop 19.9903.0 or later, Claude can save a file of up to 7 MB from the device to SharePoint or OneDrive by giving `sharepoint_upload_file` or `sharepoint_update_file` the file's path. Claude Desktop then sends the file's content. Claude can name a file in the session's folders, and in a task also a file that the user attached. Claude can't send files this way in Code sessions on an SSH host or in WSL, or in a [HIPAA-ready](https://support.claude.com/en/articles/13296973-hipaa-ready-enterprise-plans) organization on the [Enterprise Admin Console](https://claude.com/docs/third-party/claude-desktop/admin-console.md).
 
 Claude Desktop refuses to send this way a file whose name marks it as a credential file, such as `.env`, or a file that a `Read` deny rule covers. The check covers only this way of saving: Claude can still put content that it has read into the call.
 

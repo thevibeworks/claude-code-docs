@@ -28,7 +28,7 @@ In [**Auto mode**](https://claude.com/docs/third-party/claude-desktop/configurat
 * **`true`**: also offers the mode in tasks in the Claude tab
 * **`false`**: removes **Auto mode** from both tabs
 
-While **Auto mode** is available, its safety classifier also decides shell commands in **Plan** mode. In Code sessions, a separately deployed Claude Code [managed-settings file](https://claude.com/docs/third-party/claude-desktop/code.md#interaction-with-claude-code%E2%80%99s-own-managed-settings) that sets `disableAutoMode` to `"disable"` also turns **Auto mode** off, whatever `autoModeEnabled` is set to.
+While **Auto mode** is available, its safety classifier also decides shell commands in **Plan** mode. In Claude Desktop 20.12914.0 or later, the classifier also decides, in Code sessions in **Plan** mode, calls to tools of your MCP servers and built-in connectors that the server marks as read-only. If the classifier allows the call, Claude uses the tool without asking the user, unless your configuration sets the tool to `ask`. In Code sessions, a separately deployed Claude Code [managed-settings file](https://claude.com/docs/third-party/claude-desktop/code.md#interaction-with-claude-code%E2%80%99s-own-managed-settings) that sets `disableAutoMode` to `"disable"` also turns **Auto mode** off, whatever `autoModeEnabled` is set to.
 
 ## Tune the Auto mode classifier
 
