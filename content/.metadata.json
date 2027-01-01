@@ -1,7 +1,7 @@
 {
   "metadata": {
     "version": "2.0",
-    "fetch_date": "2026-12-31T21:46:04.652926Z",
+    "fetch_date": "2027-01-01T07:52:56.220391Z",
     "section": "all"
   },
   "items": [
@@ -17145,8 +17145,8 @@
       "url": "https://claude.com/docs/claude-tag/admins/federated-access/connect-a-gateway",
       "status": "success",
       "path": "claude/claude-tag/admins/federated-access/connect-a-gateway.md",
-      "sha256": "2388952322ffd50d850495424846dda3f65c2f6ec0435b8b6584edbe144c2771",
-      "size": 15523
+      "sha256": "2d18bedcdb3702dafc327dd91ac4e2e52d141ac7f621aab0982adf817cd6a663",
+      "size": 15748
     },
     {
       "url": "https://claude.com/docs/claude-tag/admins/federated-access/gcp",
